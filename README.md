@@ -1,2 +1,57 @@
-# arkone-claude-study-pack
-Unofficial Claude study notes: 13 courses, 280 indexed lesson/screen summaries, source links and a browser reading preview.
+# Claude study notes
+
+Unofficial study adaptation covering the captured 13-course ArkOne syllabus. Not affiliated with or endorsed by ArkOne or Anthropic.
+
+- [Open the live preview](https://k39139215-gif.github.io/arkone-claude-study-pack/)
+- [Download all notes and files](https://github.com/k39139215-gif/arkone-claude-study-pack/archive/refs/heads/main.zip)
+- [Read the source and coverage limitations](COVERAGE-REPORT.md)
+
+# ArkOne: all 13 listed courses
+
+Open **START-HERE.html** in your browser for the combined reading view. Use **ALL-LESSONS.md** for one plain document, or open each numbered course folder's **NOTES.md**.
+
+The list was captured from the signed-in ArkOne preparation page on December 1, 2026. It contains **13 courses: 103 partner-module screens plus 177 other lesson items = 280 indexed items**. Assessments, introductions, certificates and recap screens are included in that count. It is not 280 distinct technical topics.
+
+Every captured title has a concise revision explanation and a source link. **This does not mean every original lesson detail has been downloaded or independently verified.** The first five partner modules use the captured outlines plus earlier saved revision material. Their full underlying screens were not newly read in this comparison. The remaining material uses earlier course notes and newly read AI Fluency/Claude Code 101 pages; see each source notice.
+
+## Files
+
+- [Combined browser reading view](START-HERE.html)
+- [All lesson notes in one document](ALL-LESSONS.md)
+- [Exact lesson coverage spreadsheet](LESSON-COVERAGE.csv)
+- [Source basis and remaining limits](COVERAGE-REPORT.md)
+- [Eight exam areas and four exam-day items](EXAM-AREAS-AND-DAY.md)
+- [Machine-readable syllabus](SYLLABUS-MANIFEST.json)
+
+The **Reference-notes** folder preserves the earlier expanded notes unchanged. Some historical progress statements in those files are superseded by COVERAGE-REPORT.md. Those files are kept as study references and evidence of what was previously recorded, not a fresh verification of their claims.
+
+## How to study
+
+Start with MSO Foundations. Continue through prompting/tools, integration, production/security and reusable deployment. Then use the product foundation courses and API/MCP lessons for deeper explanation. After each section, close the notes and explain a new example in your own words.
+
+For one running example, imagine a support agent that looks up an order and proposes an address change. Name the trusted user goal, lookup tool, schema, returned evidence, approval boundary, write operation and read-back verification. Explain how context, errors, prompt injection, idempotency and evaluations affect that same example.
+
+These are paraphrased study notes, not official lesson downloads, videos, full transcripts or an official exam question bank. Personal-feedback surveys, identity verification, exam booking and the professional certification remain separate. No new assessment submissions or checklist completion changes were made during this comparison.
+
+- [01. MSO Foundations](01-MSO-Foundations/NOTES.md) — 8 items
+- [02. Production-Grade Prompting, Agents & Tool Use](02-Production-Grade-Prompting-Agents-Tool-Use/NOTES.md) — 28 items
+- [03. Claude Code, MCP & Integration](03-Claude-Code-MCP-Integration/NOTES.md) — 21 items
+- [04. Production Engineering, Evals & Security](04-Production-Engineering-Evals-Security/NOTES.md) — 22 items
+- [05. Accelerators & IP Contribution](05-Accelerators-IP-Contribution/NOTES.md) — 24 items
+- [06. Claude 101](06-Claude-101/NOTES.md) — 14 items
+- [07. Claude Code 101](07-Claude-Code-101/NOTES.md) — 13 items
+- [08. Claude Platform 101](08-Claude-Platform-101/NOTES.md) — 14 items
+- [09. Claude Code in Action](09-Claude-Code-in-Action/NOTES.md) — 10 items
+- [10. AI Fluency: Framework & Foundations](10-AI-Fluency/NOTES.md) — 15 items
+- [11. Building with the Claude API](11-Building-with-Claude-API/NOTES.md) — 84 items
+- [12. Introduction to Model Context Protocol](12-Introduction-to-MCP/NOTES.md) — 13 items
+- [13. Model Context Protocol: Advanced Topics](13-Advanced-MCP/NOTES.md) — 14 items
+
+
+## Public edition
+
+Personal certificate links and learner progress records are excluded. Earlier local originals are retained separately. This repository contains paraphrased study notes, not official lesson downloads or a guarantee of full original-course coverage.
+
+## Attribution
+
+Source course links are included with every lesson. AI Fluency adaptations credit Rick Dakan, Joseph Feller and Anthropic; the inspected source pages identify CC BY-NC-SA 4.0. This repository makes no ownership claim over third-party course material.
