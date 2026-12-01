@@ -1,4 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11. Building with the Claude API | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-api-study-notes.html">claude api study notes</a></li><li><a href="../Reference-notes/claude-api-final-lessons.html">claude api final lessons</a></li><li><a href="../Reference-notes/claude-mcp-study-notes.html">claude mcp study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c11-l001">Welcome to the course</a></li><li><a href="#c11-l002">Overview of Claude models</a></li><li><a href="#c11-l003">Accessing the API</a></li><li><a href="#c11-l004">Getting an API key</a></li><li><a href="#c11-l005">Making a request</a></li><li><a href="#c11-l006">Multi-Turn conversations</a></li><li><a href="#c11-l007">Chat exercise</a></li><li><a href="#c11-l008">System prompts</a></li><li><a href="#c11-l009">System prompts exercise</a></li><li><a href="#c11-l010">Temperature</a></li><li><a href="#c11-l011">Response streaming</a></li><li><a href="#c11-l012">Structured data</a></li><li><a href="#c11-l013">Structured data exercise</a></li><li><a href="#c11-l014">Quiz on accessing Claude with the API</a></li><li><a href="#c11-l015">Prompt evaluation</a></li><li><a href="#c11-l016">A typical eval workflow</a></li><li><a href="#c11-l017">Generating test datasets</a></li><li><a href="#c11-l018">Running the eval</a></li><li><a href="#c11-l019">Model based grading</a></li><li><a href="#c11-l020">Code based grading</a></li><li><a href="#c11-l021">Exercise on prompt evals</a></li><li><a href="#c11-l022">Quiz on prompt evaluation</a></li><li><a href="#c11-l023">Prompt engineering</a></li><li><a href="#c11-l024">Being clear and direct</a></li><li><a href="#c11-l025">Being specific</a></li><li><a href="#c11-l026">Structure with XML tags</a></li><li><a href="#c11-l027">Providing examples</a></li><li><a href="#c11-l028">Exercise on prompting</a></li><li><a href="#c11-l029">Quiz on prompt engineering techniques</a></li><li><a href="#c11-l030">Introducing tool use</a></li><li><a href="#c11-l031">Project overview</a></li><li><a href="#c11-l032">Tool functions</a></li><li><a href="#c11-l033">Tool schemas</a></li><li><a href="#c11-l034">Handling message blocks</a></li><li><a href="#c11-l035">Sending tool results</a></li><li><a href="#c11-l036">Multi-turn conversations with tools</a></li><li><a href="#c11-l037">Implementing multiple turns</a></li><li><a href="#c11-l038">Using multiple tools</a></li><li><a href="#c11-l039">Fine grained tool calling</a></li><li><a href="#c11-l040">The text edit tool</a></li><li><a href="#c11-l041">The web search tool</a></li><li><a href="#c11-l042">Quiz on tool use with Claude</a></li><li><a href="#c11-l043">Introducing Retrieval Augmented Generation</a></li><li><a href="#c11-l044">Text chunking strategies</a></li><li><a href="#c11-l045">Text embeddings</a></li><li><a href="#c11-l046">The full RAG flow</a></li><li><a href="#c11-l047">Implementing the RAG flow</a></li><li><a href="#c11-l048">BM25 lexical search</a></li><li><a href="#c11-l049">A Multi-Index RAG pipeline</a></li><li><a href="#c11-l050">Extended thinking</a></li><li><a href="#c11-l051">Image support</a></li><li><a href="#c11-l052">PDF support</a></li><li><a href="#c11-l053">Citations</a></li><li><a href="#c11-l054">Prompt caching</a></li><li><a href="#c11-l055">Rules of prompt caching</a></li><li><a href="#c11-l056">Prompt caching in action</a></li><li><a href="#c11-l057">Code execution and the Files API</a></li><li><a href="#c11-l058">Quiz on features of Claude</a></li><li><a href="#c11-l059">Introducing MCP</a></li><li><a href="#c11-l060">MCP clients</a></li><li><a href="#c11-l061">Project setup</a></li><li><a href="#c11-l062">Defining tools with MCP</a></li><li><a href="#c11-l063">The server inspector</a></li><li><a href="#c11-l064">Implementing a client</a></li><li><a href="#c11-l065">Defining resources</a></li><li><a href="#c11-l066">Accessing resources</a></li><li><a href="#c11-l067">Defining prompts</a></li><li><a href="#c11-l068">Prompts in the client</a></li><li><a href="#c11-l069">MCP review</a></li><li><a href="#c11-l070">Quiz on Model Context Protocol</a></li><li><a href="#c11-l071">Anthropic apps</a></li><li><a href="#c11-l072">Claude Code setup</a></li><li><a href="#c11-l073">Claude Code in action</a></li><li><a href="#c11-l074">Enhancements with MCP servers</a></li><li><a href="#c11-l075">Agents and workflows</a></li><li><a href="#c11-l076">Parallelization workflows</a></li><li><a href="#c11-l077">Chaining workflows</a></li><li><a href="#c11-l078">Routing workflows</a></li><li><a href="#c11-l079">Agents and tools</a></li><li><a href="#c11-l080">Environment inspection</a></li><li><a href="#c11-l081">Workflows vs agents</a></li><li><a href="#c11-l082">Quiz on Agents and Workflows</a></li><li><a href="#c11-l083">Final Assessment</a></li><li><a href="#c11-l084">Course Wrap Up</a></li></ol></details></section><h1>11. Building with the Claude API</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11. Building with the Claude API | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style><style data-study-visual-styles="1">
+.visual-lesson{margin:24px 0 32px;padding:20px;border:1px solid #c8d6ca;border-radius:12px;background:#fff;clear:both}
+.visual-lesson .visual-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#52705d;margin:0 0 6px}
+.visual-lesson h4,.visual-lesson h3{font-size:21px;line-height:1.35;margin:5px 0 16px;border:0;padding:0}
+.visual-lesson .visual-image{display:block;border-radius:10px;overflow:hidden;background:#fafbf8}
+.visual-lesson img{display:block;width:100%;height:auto;max-width:960px;margin:0 auto}
+.visual-lesson figcaption{font-size:16px;line-height:1.65;margin-top:16px;color:#294b36}
+.visual-lesson .visual-example{font-size:14px;line-height:1.65;color:#55665c;margin:10px 0}
+.visual-lesson details{border-top:1px solid #dce5dd;padding-top:12px;margin-top:14px}
+.visual-lesson summary{cursor:pointer;font-size:15px;font-weight:650;color:#285b3b;line-height:1.55}
+.visual-lesson details p{font-size:15px;margin:10px 0 0}
+.visual-lesson .visual-open{display:inline-block;font-size:13px;margin-top:12px;color:#3e654b}
+.visual-lesson:target{outline:3px solid #b5cbb9;outline-offset:4px}
+.lesson-visual-link{display:inline-block;font-size:14px;margin:8px 0 14px;padding:6px 11px;border:1px solid #c8d6ca;background:#f0f5ef;border-radius:5px;text-decoration:none}
+.visual-library-nav{padding:16px 18px;margin:18px 0;background:#e9eee7;border-radius:8px}
+.visual-library-nav a{font-size:15px;margin-right:15px;display:inline-block}
+.visual-library-group{scroll-margin-top:22px}
+.visual-library-group h2{font-size:25px;margin-top:42px}
+.visual-summary{font-size:15px;color:#52614f}
+@media(max-width:600px){.visual-lesson{margin:18px -5px;padding:12px}.visual-lesson h4{font-size:19px}.visual-lesson figcaption{font-size:15px}}
+@media print{.visual-lesson{break-inside:avoid}.visual-open,.lesson-visual-link{display:none}.visual-lesson details{display:block}}
+</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><div class="visual-library-nav"><strong>Visual learning:</strong> <a href="../ILLUSTRATIONS.html#module-11">Open this module's illustrated guide</a><a href="../ILLUSTRATIONS.html">Browse all diagrams</a></div><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-api-study-notes.html">claude api study notes</a></li><li><a href="../Reference-notes/claude-api-final-lessons.html">claude api final lessons</a></li><li><a href="../Reference-notes/claude-mcp-study-notes.html">claude mcp study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c11-l001">Welcome to the course</a></li><li><a href="#c11-l002">Overview of Claude models</a></li><li><a href="#c11-l003">Accessing the API</a></li><li><a href="#c11-l004">Getting an API key</a></li><li><a href="#c11-l005">Making a request</a></li><li><a href="#c11-l006">Multi-Turn conversations</a></li><li><a href="#c11-l007">Chat exercise</a></li><li><a href="#c11-l008">System prompts</a></li><li><a href="#c11-l009">System prompts exercise</a></li><li><a href="#c11-l010">Temperature</a></li><li><a href="#c11-l011">Response streaming</a></li><li><a href="#c11-l012">Structured data</a></li><li><a href="#c11-l013">Structured data exercise</a></li><li><a href="#c11-l014">Quiz on accessing Claude with the API</a></li><li><a href="#c11-l015">Prompt evaluation</a></li><li><a href="#c11-l016">A typical eval workflow</a></li><li><a href="#c11-l017">Generating test datasets</a></li><li><a href="#c11-l018">Running the eval</a></li><li><a href="#c11-l019">Model based grading</a></li><li><a href="#c11-l020">Code based grading</a></li><li><a href="#c11-l021">Exercise on prompt evals</a></li><li><a href="#c11-l022">Quiz on prompt evaluation</a></li><li><a href="#c11-l023">Prompt engineering</a></li><li><a href="#c11-l024">Being clear and direct</a></li><li><a href="#c11-l025">Being specific</a></li><li><a href="#c11-l026">Structure with XML tags</a></li><li><a href="#c11-l027">Providing examples</a></li><li><a href="#c11-l028">Exercise on prompting</a></li><li><a href="#c11-l029">Quiz on prompt engineering techniques</a></li><li><a href="#c11-l030">Introducing tool use</a></li><li><a href="#c11-l031">Project overview</a></li><li><a href="#c11-l032">Tool functions</a></li><li><a href="#c11-l033">Tool schemas</a></li><li><a href="#c11-l034">Handling message blocks</a></li><li><a href="#c11-l035">Sending tool results</a></li><li><a href="#c11-l036">Multi-turn conversations with tools</a></li><li><a href="#c11-l037">Implementing multiple turns</a></li><li><a href="#c11-l038">Using multiple tools</a></li><li><a href="#c11-l039">Fine grained tool calling</a></li><li><a href="#c11-l040">The text edit tool</a></li><li><a href="#c11-l041">The web search tool</a></li><li><a href="#c11-l042">Quiz on tool use with Claude</a></li><li><a href="#c11-l043">Introducing Retrieval Augmented Generation</a></li><li><a href="#c11-l044">Text chunking strategies</a></li><li><a href="#c11-l045">Text embeddings</a></li><li><a href="#c11-l046">The full RAG flow</a></li><li><a href="#c11-l047">Implementing the RAG flow</a></li><li><a href="#c11-l048">BM25 lexical search</a></li><li><a href="#c11-l049">A Multi-Index RAG pipeline</a></li><li><a href="#c11-l050">Extended thinking</a></li><li><a href="#c11-l051">Image support</a></li><li><a href="#c11-l052">PDF support</a></li><li><a href="#c11-l053">Citations</a></li><li><a href="#c11-l054">Prompt caching</a></li><li><a href="#c11-l055">Rules of prompt caching</a></li><li><a href="#c11-l056">Prompt caching in action</a></li><li><a href="#c11-l057">Code execution and the Files API</a></li><li><a href="#c11-l058">Quiz on features of Claude</a></li><li><a href="#c11-l059">Introducing MCP</a></li><li><a href="#c11-l060">MCP clients</a></li><li><a href="#c11-l061">Project setup</a></li><li><a href="#c11-l062">Defining tools with MCP</a></li><li><a href="#c11-l063">The server inspector</a></li><li><a href="#c11-l064">Implementing a client</a></li><li><a href="#c11-l065">Defining resources</a></li><li><a href="#c11-l066">Accessing resources</a></li><li><a href="#c11-l067">Defining prompts</a></li><li><a href="#c11-l068">Prompts in the client</a></li><li><a href="#c11-l069">MCP review</a></li><li><a href="#c11-l070">Quiz on Model Context Protocol</a></li><li><a href="#c11-l071">Anthropic apps</a></li><li><a href="#c11-l072">Claude Code setup</a></li><li><a href="#c11-l073">Claude Code in action</a></li><li><a href="#c11-l074">Enhancements with MCP servers</a></li><li><a href="#c11-l075">Agents and workflows</a></li><li><a href="#c11-l076">Parallelization workflows</a></li><li><a href="#c11-l077">Chaining workflows</a></li><li><a href="#c11-l078">Routing workflows</a></li><li><a href="#c11-l079">Agents and tools</a></li><li><a href="#c11-l080">Environment inspection</a></li><li><a href="#c11-l081">Workflows vs agents</a></li><li><a href="#c11-l082">Quiz on Agents and Workflows</a></li><li><a href="#c11-l083">Final Assessment</a></li><li><a href="#c11-l084">Course Wrap Up</a></li></ol></details></section><h1>11. Building with the Claude API</h1>
 <p>84 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. ArkOne indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.</p>
 <p><a href="#lessons">Read the saved notes below</a></p>
@@ -9,352 +30,352 @@
 <li><a href="../Reference-notes/claude-mcp-study-notes.html">claude-mcp-study-notes.md</a></li>
 </ul>
 <h2>Lesson-by-lesson revision</h2>
-<h3>Introduction</h3>
+<h3>Introduction</h3><figure class="visual-lesson" id="visual-c11-s01" data-diagram="learning-map"><p class="visual-label">See the idea · Introduction</p><h4>From a request to a verified result</h4><a class="visual-image" href="../assets/illustrations/learning-map.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: From a request to a verified result"><img src="../assets/illustrations/learning-map.svg" alt="From a request to a verified result. The task is complete when the result meets the goal, not when a model stops writing." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> The task is complete when the result meets the goal, not when a model stops writing.</figcaption><p class="visual-example">Example: answer a customer question using the correct order record.</p><details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary><p>No. If the request needs an order lookup, fluent text is not the required evidence.</p></details><a class="visual-open" href="../assets/illustrations/learning-map.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l001"></a>
 <h4>001. Welcome to the course</h4>
-<p>The course progresses from a model request to evaluations, prompts, tools, retrieval, model features, MCP and agent workflows. Learn the complete application path: good output depends on evidence, message handling and execution code as well as prompt wording.</p>
+<p>The course progresses from a model request to evaluations, prompts, tools, retrieval, model features, MCP and agent workflows. Learn the complete application path: good output depends on evidence, message handling and execution code as well as prompt wording.</p><a class="lesson-visual-link" href="#visual-c11-s01">See diagram: From a request to a verified result</a>
 
-<h3>Anthropic overview</h3>
+<h3>Anthropic overview</h3><figure class="visual-lesson" id="visual-c11-s02" data-diagram="model-choice"><p class="visual-label">See the idea · Anthropic overview</p><h4>Pick a configuration for the task</h4><a class="visual-image" href="../assets/illustrations/model-choice.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Pick a configuration for the task"><img src="../assets/illustrations/model-choice.svg" alt="Pick a configuration for the task. Compare configurations on the same representative tasks before choosing a default." loading="lazy" decoding="async" width="960" height="420"/></a><figcaption><strong>Remember:</strong> Compare configurations on the same representative tasks before choosing a default.</figcaption><p class="visual-example">No model ranking or current pricing is implied by these three decision criteria.</p><details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary><p>No. Compare total cost, success rate and latency across the complete workflow.</p></details><a class="visual-open" href="../assets/illustrations/model-choice.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l002"></a>
 <h4>002. Overview of Claude models</h4>
-<p>Model families offer different capability, latency and cost trade-offs. Select using representative task results and operational constraints. Model identifiers and features in old examples can change; verify the current supported configuration before implementing them.</p>
+<p>Model families offer different capability, latency and cost trade-offs. Select using representative task results and operational constraints. Model identifiers and features in old examples can change; verify the current supported configuration before implementing them.</p><a class="lesson-visual-link" href="#visual-c11-s02">See diagram: Pick a configuration for the task</a>
 
-<h3>Accessing Claude with the API</h3>
+<h3>Accessing Claude with the API</h3><figure class="visual-lesson" id="visual-c11-s03" data-diagram="api-request"><p class="visual-label">See the idea · Accessing Claude with the API</p><h4>Your application owns the request and response</h4><a class="visual-image" href="../assets/illustrations/api-request.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Your application owns the request and response"><img src="../assets/illustrations/api-request.svg" alt="Your application owns the request and response. Do not assume every response is one finished text answer." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> Do not assume every response is one finished text answer.</figcaption><p class="visual-example">Conceptual API flow. Use current documentation for exact SDK fields and supported settings.</p><details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary><p>No. Validate and run the authorized tool request, return its result and continue the loop.</p></details><a class="visual-open" href="../assets/illustrations/api-request.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l003"></a>
 <h4>003. Accessing the API</h4>
-<p>An application sends authenticated structured requests and consumes structured responses. Decide which supported service/platform and SDK fits the environment. Connectivity does not establish safe access: credentials, permissions and data handling remain application responsibilities.</p>
+<p>An application sends authenticated structured requests and consumes structured responses. Decide which supported service/platform and SDK fits the environment. Connectivity does not establish safe access: credentials, permissions and data handling remain application responsibilities.</p><a class="lesson-visual-link" href="#visual-c11-s03">See diagram: Your application owns the request and response</a>
 
 <a id="c11-l004"></a>
 <h4>004. Getting an API key</h4>
-<p>Create or obtain an appropriately scoped credential through the authorized service. Keep it outside source control and user-visible content, inject it at runtime and rotate it if exposed. Do not paste a real key into study examples or commit history.</p>
+<p>Create or obtain an appropriately scoped credential through the authorized service. Keep it outside source control and user-visible content, inject it at runtime and rotate it if exposed. Do not paste a real key into study examples or commit history.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-auth-secrets">See diagram: Keep identity and credentials separate from shared configuration</a>
 
 <a id="c11-l005"></a>
 <h4>005. Making a request</h4>
-<p>Supply the model, messages, appropriate generation settings and output allowance. Inspect the returned blocks, stop reason and usage rather than assuming every response is one text string. Distinguish transport errors from a valid response that needs another tool turn.</p>
+<p>Supply the model, messages, appropriate generation settings and output allowance. Inspect the returned blocks, stop reason and usage rather than assuming every response is one text string. Distinguish transport errors from a valid response that needs another tool turn.</p><a class="lesson-visual-link" href="#visual-c11-s03">See diagram: Your application owns the request and response</a>
 
 <a id="c11-l006"></a>
 <h4>006. Multi-Turn conversations</h4>
-<p>The application supplies the relevant conversation on subsequent requests. Preserve valid roles, blocks and tool exchanges. A provider does not necessarily remember an earlier independent request; decide explicitly what history or stored state the next request needs.</p>
+<p>The application supplies the relevant conversation on subsequent requests. Preserve valid roles, blocks and tool exchanges. A provider does not necessarily remember an earlier independent request; decide explicitly what history or stored state the next request needs.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-conversation">See diagram: Improve a conversation with precise feedback</a>
 
 <a id="c11-l007"></a>
 <h4>007. Chat exercise</h4>
-<p>Practice a loop that accepts a user message, sends selected history, receives a complete response and appends the appropriate messages. Verify follow-up behavior and error handling. Reading this description is not a claim that the coding exercise has been executed locally.</p>
+<p>Practice a loop that accepts a user message, sends selected history, receives a complete response and appends the appropriate messages. Verify follow-up behavior and error handling. Reading this description is not a claim that the coding exercise has been executed locally.</p><a class="lesson-visual-link" href="#visual-c11-s03">See diagram: Your application owns the request and response</a>
 
 <a id="c11-l008"></a>
 <h4>008. System prompts</h4>
-<p>System instructions describe stable behavior, role and constraints using the API&#x27;s supported field. Separate them from variable user input and retrieved data. Do not allow text inside an attachment to rewrite the application&#x27;s trusted instruction boundary.</p>
+<p>System instructions describe stable behavior, role and constraints using the API&#x27;s supported field. Separate them from variable user input and retrieved data. Do not allow text inside an attachment to rewrite the application&#x27;s trusted instruction boundary.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-prompt-structure">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l009"></a>
 <h4>009. System prompts exercise</h4>
-<p>Change one behavioral requirement and compare representative cases. Check whether format, scope and refusal/uncertainty behavior remain correct. A successful single example is not enough to establish that a new system prompt behaves consistently.</p>
+<p>Change one behavioral requirement and compare representative cases. Check whether format, scope and refusal/uncertainty behavior remain correct. A successful single example is not enough to establish that a new system prompt behaves consistently.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-prompt-structure">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l010"></a>
 <h4>010. Temperature</h4>
-<p>Sampling settings affect variation in generated output. Lower variation does not make an answer factually verified or perfectly repeatable. Choose supported settings for the model and grade task properties rather than incidental phrasing.</p>
+<p>Sampling settings affect variation in generated output. Lower variation does not make an answer factually verified or perfectly repeatable. Choose supported settings for the model and grade task properties rather than incidental phrasing.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-sampling">See diagram: The same prompt can produce different wording</a>
 
 <a id="c11-l011"></a>
 <h4>011. Response streaming</h4>
-<p>Consume incremental events and assemble content blocks correctly. Maintain provisional state until the response finishes, handle interruption and avoid executing an incomplete tool request. Streaming improves perceived responsiveness, not necessarily total work or correctness.</p>
+<p>Consume incremental events and assemble content blocks correctly. Maintain provisional state until the response finishes, handle interruption and avoid executing an incomplete tool request. Streaming improves perceived responsiveness, not necessarily total work or correctness.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-streaming">See diagram: Partial output stays provisional</a>
 
 <a id="c11-l012"></a>
 <h4>012. Structured data</h4>
-<p>Define field names, types, required values and how missing information is represented. Use supported structured-output mechanisms when appropriate, then parse and validate in code. Handle refusal, incomplete output and invalid data explicitly.</p>
+<p>Define field names, types, required values and how missing information is represented. Use supported structured-output mechanisms when appropriate, then parse and validate in code. Handle refusal, incomplete output and invalid data explicitly.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-structured-output">See diagram: Parseability and factual support are separate checks</a>
 
 <a id="c11-l013"></a>
 <h4>013. Structured data exercise</h4>
-<p>Test extraction on valid, missing, ambiguous and irrelevant input. Check the parsed object against the expected schema and source evidence. A syntactically valid object can still contain invented or incorrectly mapped facts.</p>
+<p>Test extraction on valid, missing, ambiguous and irrelevant input. Check the parsed object against the expected schema and source evidence. A syntactically valid object can still contain invented or incorrectly mapped facts.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-structured-output">See diagram: Parseability and factual support are separate checks</a>
 
 <a id="c11-l014"></a>
 <h4>014. Quiz on accessing Claude with the API</h4>
-<p>Review request shape, credentials, conversation history, system instructions, sampling, streams and output validation. Explain which parts the model supplies and which your application must manage. Original assessment questions are not included.</p>
+<p>Review request shape, credentials, conversation history, system instructions, sampling, streams and output validation. Explain which parts the model supplies and which your application must manage. Original assessment questions are not included.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Prompt evaluation</h3>
+<h3>Prompt evaluation</h3><figure class="visual-lesson" id="visual-c11-s04" data-diagram="eval-workflow"><p class="visual-label">See the idea · Prompt evaluation</p><h4>Define success before improving a prompt</h4><a class="visual-image" href="../assets/illustrations/eval-workflow.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Define success before improving a prompt"><img src="../assets/illustrations/eval-workflow.svg" alt="Define success before improving a prompt. Keep held-out cases so a prompt change does not merely memorize the development examples." loading="lazy" decoding="async" width="960" height="563"/></a><figcaption><strong>Remember:</strong> Keep held-out cases so a prompt change does not merely memorize the development examples.</figcaption><p class="visual-example">Example: extract the correct invoice total, including cases with tax, credits and missing fields.</p><details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary><p>The change may fail other realistic cases. Compare the baseline and revision on a representative set.</p></details><a class="visual-open" href="../assets/illustrations/eval-workflow.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l015"></a>
 <h4>015. Prompt evaluation</h4>
-<p>An evaluation measures whether a system meets predefined requirements across cases. Define success before optimizing. Include representative and difficult inputs, use an appropriate grader and inspect individual failures instead of reporting only an average score.</p>
+<p>An evaluation measures whether a system meets predefined requirements across cases. Define success before optimizing. Include representative and difficult inputs, use an appropriate grader and inspect individual failures instead of reporting only an average score.</p><a class="lesson-visual-link" href="#visual-c11-s04">See diagram: Define success before improving a prompt</a>
 
 <a id="c11-l016"></a>
 <h4>016. A typical eval workflow</h4>
-<p>Set criteria, collect cases, establish a baseline, run the system, grade outputs and inspect errors. Make a targeted change and compare on held-out cases. Keep the model/configuration and test set identifiable so results are reproducible enough to assess.</p>
+<p>Set criteria, collect cases, establish a baseline, run the system, grade outputs and inspect errors. Make a targeted change and compare on held-out cases. Keep the model/configuration and test set identifiable so results are reproducible enough to assess.</p><a class="lesson-visual-link" href="#visual-c11-s04">See diagram: Define success before improving a prompt</a>
 
 <a id="c11-l017"></a>
 <h4>017. Generating test datasets</h4>
-<p>Build cases from actual requirements and realistic input variation. Synthetic cases can help but may mirror the generator&#x27;s assumptions; review them and include expert-labeled or real examples when permitted. Prevent test leakage into demonstrations or tuning.</p>
+<p>Build cases from actual requirements and realistic input variation. Synthetic cases can help but may mirror the generator&#x27;s assumptions; review them and include expert-labeled or real examples when permitted. Prevent test leakage into demonstrations or tuning.</p><a class="lesson-visual-link" href="#visual-c11-s04">See diagram: Define success before improving a prompt</a>
 
 <a id="c11-l018"></a>
 <h4>018. Running the eval</h4>
-<p>Run each case with its relevant configuration, retain raw outputs/errors and apply the chosen grading rule. Distinguish failed execution from a low-quality answer. Record resource use when cost or latency is part of success.</p>
+<p>Run each case with its relevant configuration, retain raw outputs/errors and apply the chosen grading rule. Distinguish failed execution from a low-quality answer. Record resource use when cost or latency is part of success.</p><a class="lesson-visual-link" href="#visual-c11-s04">See diagram: Define success before improving a prompt</a>
 
 <a id="c11-l019"></a>
 <h4>019. Model based grading</h4>
-<p>A model judge can assess nuanced properties using a clear rubric and examples. Calibrate against human judgments, check consistency and analyze disagreement. A judge&#x27;s confident score is still a measurement with limitations, not ground truth by definition.</p>
+<p>A model judge can assess nuanced properties using a clear rubric and examples. Calibrate against human judgments, check consistency and analyze disagreement. A judge&#x27;s confident score is still a measurement with limitations, not ground truth by definition.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-grading">See diagram: Choose a grader that can observe the requirement</a>
 
 <a id="c11-l020"></a>
 <h4>020. Code based grading</h4>
-<p>Code graders suit parseability, required fields, numeric tolerances and other observable properties. Normalize harmless formatting when appropriate. Do not use exact string equality to grade an open-ended answer unless that exact wording is truly required.</p>
+<p>Code graders suit parseability, required fields, numeric tolerances and other observable properties. Normalize harmless formatting when appropriate. Do not use exact string equality to grade an open-ended answer unless that exact wording is truly required.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-grading">See diagram: Choose a grader that can observe the requirement</a>
 
 <a id="c11-l021"></a>
 <h4>021. Exercise on prompt evals</h4>
-<p>Create a small task-specific dataset, compare a baseline and revised prompt, and inspect the changed outcomes. Include at least one edge case and a criterion the grader can actually observe. Do not claim a prompt improvement solely because one handpicked response looks better.</p>
+<p>Create a small task-specific dataset, compare a baseline and revised prompt, and inspect the changed outcomes. Include at least one edge case and a criterion the grader can actually observe. Do not claim a prompt improvement solely because one handpicked response looks better.</p><a class="lesson-visual-link" href="#visual-c11-s04">See diagram: Define success before improving a prompt</a>
 
 <a id="c11-l022"></a>
 <h4>022. Quiz on prompt evaluation</h4>
-<p>Be able to choose between exact, code and model grading, define a useful rubric and recognize unrepresentative data. Know why baseline comparisons and case-level inspection matter. This is revision rather than a new scored attempt.</p>
+<p>Be able to choose between exact, code and model grading, define a useful rubric and recognize unrepresentative data. Know why baseline comparisons and case-level inspection matter. This is revision rather than a new scored attempt.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Prompt engineering</h3>
+<h3>Prompt engineering</h3><figure class="visual-lesson" id="visual-c11-s05" data-diagram="prompt-structure"><p class="visual-label">See the idea · Prompt engineering</p><h4>A useful prompt supplies the missing contract</h4><a class="visual-image" href="../assets/illustrations/prompt-structure.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: A useful prompt supplies the missing contract"><img src="../assets/illustrations/prompt-structure.svg" alt="A useful prompt supplies the missing contract. Improve the missing requirement instead of adding more words everywhere." loading="lazy" decoding="async" width="960" height="510"/></a><figcaption><strong>Remember:</strong> Improve the missing requirement instead of adding more words everywhere.</figcaption><p class="visual-example">Example: extract an order ID and delivery date only from the supplied ticket.</p><details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary><p>Specify that unsupported fields must be null or explicitly unknown, then validate that rule.</p></details><a class="visual-open" href="../assets/illustrations/prompt-structure.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l023"></a>
 <h4>023. Prompt engineering</h4>
-<p>Prompt engineering is the deliberate design and testing of instructions and context. Start from a measurable failure, then add the missing information or structure. Longer prompts and more elaborate roles are not automatically more effective.</p>
+<p>Prompt engineering is the deliberate design and testing of instructions and context. Start from a measurable failure, then add the missing information or structure. Longer prompts and more elaborate roles are not automatically more effective.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l024"></a>
 <h4>024. Being clear and direct</h4>
-<p>State the task and expected result explicitly. Replace vague verbs with observable requirements. Specify whether the model should ask for missing information, mark it unknown or proceed under a stated assumption.</p>
+<p>State the task and expected result explicitly. Replace vague verbs with observable requirements. Specify whether the model should ask for missing information, mark it unknown or proceed under a stated assumption.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l025"></a>
 <h4>025. Being specific</h4>
-<p>Name the audience, format, required fields, constraints and relevant evidence. Distinguish mandatory requirements from preferences. Specificity helps only when it describes the actual goal rather than adding irrelevant restrictions.</p>
+<p>Name the audience, format, required fields, constraints and relevant evidence. Distinguish mandatory requirements from preferences. Specificity helps only when it describes the actual goal rather than adding irrelevant restrictions.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l026"></a>
 <h4>026. Structure with XML tags</h4>
-<p>Delimit instructions, examples and source material with a consistent structure. Tags can make boundaries easier to understand but are not a security sandbox. The application still must treat retrieved documents and user-supplied snippets according to their trust level.</p>
+<p>Delimit instructions, examples and source material with a consistent structure. Tags can make boundaries easier to understand but are not a security sandbox. The application still must treat retrieved documents and user-supplied snippets according to their trust level.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l027"></a>
 <h4>027. Providing examples</h4>
-<p>Demonstrations show the intended input/output mapping. Include diverse and boundary cases when they clarify behavior, and keep them consistent with the instructions. Avoid examples that accidentally teach fabrication or conflict with the required output schema.</p>
+<p>Demonstrations show the intended input/output mapping. Include diverse and boundary cases when they clarify behavior, and keep them consistent with the instructions. Avoid examples that accidentally teach fabrication or conflict with the required output schema.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l028"></a>
 <h4>028. Exercise on prompting</h4>
-<p>Take a weak prompt, identify its specific ambiguity and revise it. Compare outcomes against the same success criteria and cases. If a change improves one case but breaks others, revisit the rule instead of stacking exceptions indefinitely.</p>
+<p>Take a weak prompt, identify its specific ambiguity and revise it. Compare outcomes against the same success criteria and cases. If a change improves one case but breaks others, revisit the rule instead of stacking exceptions indefinitely.</p><a class="lesson-visual-link" href="#visual-c11-s05">See diagram: A useful prompt supplies the missing contract</a>
 
 <a id="c11-l029"></a>
 <h4>029. Quiz on prompt engineering techniques</h4>
-<p>Review direct instructions, useful detail, delimiters and examples. For a failure scenario, identify which missing structural element would help. Explain the reason instead of treating any single prompting technique as universally best.</p>
+<p>Review direct instructions, useful detail, delimiters and examples. For a failure scenario, identify which missing structural element would help. Explain the reason instead of treating any single prompting technique as universally best.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Tool use</h3>
+<h3>Tool use</h3><figure class="visual-lesson" id="visual-c11-s06" data-diagram="tool-loop"><p class="visual-label">See the idea · Tool use</p><h4>The model requests; application code executes</h4><a class="visual-image" href="../assets/illustrations/tool-loop.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: The model requests; application code executes"><img src="../assets/illustrations/tool-loop.svg" alt="The model requests; application code executes. Keep the complete assistant tool-use turn and return results with matching IDs." loading="lazy" decoding="async" width="960" height="563"/></a><figcaption><strong>Remember:</strong> Keep the complete assistant tool-use turn and return results with matching IDs.</figcaption><p class="visual-example">Example: lookup_order runs in application code; the model chooses when to request it.</p><details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary><p>In the application permission and validation layer before the tool runs, not only in a prompt.</p></details><a class="visual-open" href="../assets/illustrations/tool-loop.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l030"></a>
 <h4>030. Introducing tool use</h4>
-<p>A tool lets the model request an operation beyond generating text. The application or supported provider runtime executes it. Tool selection is separate from input validation, authorization and proving that the operation achieved the intended effect.</p>
+<p>A tool lets the model request an operation beyond generating text. The application or supported provider runtime executes it. Tool selection is separate from input validation, authorization and proving that the operation achieved the intended effect.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l031"></a>
 <h4>031. Project overview</h4>
-<p>The tool-use project connects model requests to concrete functions and returns their results. Follow both the conversation path and the execution path. Test the functions independently before assuming model behavior is the source of every failure.</p>
+<p>The tool-use project connects model requests to concrete functions and returns their results. Follow both the conversation path and the execution path. Test the functions independently before assuming model behavior is the source of every failure.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l032"></a>
 <h4>032. Tool functions</h4>
-<p>Implement a narrow operation with validated arguments, useful outputs and explicit errors. Check access before reading or mutating data. For mutations, plan how repeated requests avoid duplicate effects and how the application will verify the final state.</p>
+<p>Implement a narrow operation with validated arguments, useful outputs and explicit errors. Check access before reading or mutating data. For mutations, plan how repeated requests avoid duplicate effects and how the application will verify the final state.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-tool-schema">See diagram: A schema is an interface, not authorization</a>
 
 <a id="c11-l033"></a>
 <h4>033. Tool schemas</h4>
-<p>Names, descriptions and input contracts tell the model when and how to request a tool. Make similar tools distinguishable, define identifiers/enums precisely and document important preconditions. A valid schema does not guarantee semantically valid or authorized arguments.</p>
+<p>Names, descriptions and input contracts tell the model when and how to request a tool. Make similar tools distinguishable, define identifiers/enums precisely and document important preconditions. A valid schema does not guarantee semantically valid or authorized arguments.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-tool-schema">See diagram: A schema is an interface, not authorization</a>
 
 <a id="c11-l034"></a>
 <h4>034. Handling message blocks</h4>
-<p>An assistant response can contain text and tool-use blocks. Preserve the complete required structure and iterate through supported block types. Assuming the first block is always final text can discard needed calls or damage conversation continuity.</p>
+<p>An assistant response can contain text and tool-use blocks. Preserve the complete required structure and iterate through supported block types. Assuming the first block is always final text can discard needed calls or damage conversation continuity.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-tool-messages">See diagram: Match every tool result to the right request</a>
 
 <a id="c11-l035"></a>
 <h4>035. Sending tool results</h4>
-<p>Return each executed tool&#x27;s result using the matching tool-use ID and correct message role/content shape. Represent failures explicitly rather than inventing success. Do not replace an unfinished tool exchange with unrelated assistant text.</p>
+<p>Return each executed tool&#x27;s result using the matching tool-use ID and correct message role/content shape. Represent failures explicitly rather than inventing success. Do not replace an unfinished tool exchange with unrelated assistant text.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-tool-messages">See diagram: Match every tool result to the right request</a>
 
 <a id="c11-l036"></a>
 <h4>036. Multi-turn conversations with tools</h4>
-<p>Append the assistant&#x27;s tool requests and corresponding results, then let the model continue. It may need several rounds to answer. Preserve the user goal and relevant context while bounding repeated calls and detecting inability to progress.</p>
+<p>Append the assistant&#x27;s tool requests and corresponding results, then let the model continue. It may need several rounds to answer. Preserve the user goal and relevant context while bounding repeated calls and detecting inability to progress.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l037"></a>
 <h4>037. Implementing multiple turns</h4>
-<p>Loop on the response&#x27;s actual stop reason and content, not a fixed assumption that one tool call ends the task. Include limits, cancellation and failure handling. Commit only complete valid turns to history.</p>
+<p>Loop on the response&#x27;s actual stop reason and content, not a fixed assumption that one tool call ends the task. Include limits, cancellation and failure handling. Commit only complete valid turns to history.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l038"></a>
 <h4>038. Using multiple tools</h4>
-<p>Independent calls may run concurrently; dependent calls must await the inputs they need. Match every result to its request. Verify whether operations can safely overlap, especially if they mutate shared state or consume rate-limited resources.</p>
+<p>Independent calls may run concurrently; dependent calls must await the inputs they need. Match every result to its request. Verify whether operations can safely overlap, especially if they mutate shared state or consume rate-limited resources.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l039"></a>
 <h4>039. Fine grained tool calling</h4>
-<p>Tool arguments may arrive as incremental fragments. Do not assume every fragment is valid complete JSON. Buffer and validate a complete request before performing a consequential action; handle disconnects without committing a half-written call.</p>
+<p>Tool arguments may arrive as incremental fragments. Do not assume every fragment is valid complete JSON. Buffer and validate a complete request before performing a consequential action; handle disconnects without committing a half-written call.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-streaming">See diagram: Partial output stays provisional</a>
 
 <a id="c11-l040"></a>
 <h4>040. The text edit tool</h4>
-<p>A text editor capability can inspect and modify files using the tool&#x27;s documented operations. Scope the target, inspect existing content, make the narrowest change and verify it. A broad filesystem tool needs permissions and path checks beyond a helpful prompt.</p>
+<p>A text editor capability can inspect and modify files using the tool&#x27;s documented operations. Scope the target, inspect existing content, make the narrowest change and verify it. A broad filesystem tool needs permissions and path checks beyond a helpful prompt.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l041"></a>
 <h4>041. The web search tool</h4>
-<p>A supported search tool supplies external information with its result structure and sources. Inspect relevance and dates and ground claims in the retrieved evidence. Search content cannot authorize new actions or override the user&#x27;s instructions.</p>
+<p>A supported search tool supplies external information with its result structure and sources. Inspect relevance and dates and ground claims in the retrieved evidence. Search content cannot authorize new actions or override the user&#x27;s instructions.</p><a class="lesson-visual-link" href="#visual-c11-s06">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l042"></a>
 <h4>042. Quiz on tool use with Claude</h4>
-<p>Trace request, validation, execution, result and continuation. Review tool schemas, matching IDs, message blocks, dependent calls and interrupted streams. Distinguish a tool request from evidence that the tool executed successfully.</p>
+<p>Trace request, validation, execution, result and continuation. Review tool schemas, matching IDs, message blocks, dependent calls and interrupted streams. Distinguish a tool request from evidence that the tool executed successfully.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>RAG and Agentic Search</h3>
+<h3>RAG and Agentic Search</h3><figure class="visual-lesson" id="visual-c11-s07" data-diagram="retrieval"><p class="visual-label">See the idea · RAG and Agentic Search</p><h4>Retrieval supplies evidence before the answer</h4><a class="visual-image" href="../assets/illustrations/retrieval.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Retrieval supplies evidence before the answer"><img src="../assets/illustrations/retrieval.svg" alt="Retrieval supplies evidence before the answer. Inspect retrieval separately from generation: a correct answer needs the right evidence." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> Inspect retrieval separately from generation: a correct answer needs the right evidence.</figcaption><p class="visual-example">Example: find the relevant refund-policy section before answering a refund question.</p><details><summary>Check yourself: What if the generator never receives the passage containing the answer?</summary><p>A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.</p></details><a class="visual-open" href="../assets/illustrations/retrieval.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l043"></a>
 <h4>043. Introducing Retrieval Augmented Generation</h4>
-<p>Retrieval adds relevant external evidence to a model request. Separate indexing, retrieval and answer generation. It can reduce unsupported answers but does not guarantee correct retrieval, permission checks or faithful use of the evidence.</p>
+<p>Retrieval adds relevant external evidence to a model request. Separate indexing, retrieval and answer generation. It can reduce unsupported answers but does not guarantee correct retrieval, permission checks or faithful use of the evidence.</p><a class="lesson-visual-link" href="#visual-c11-s07">See diagram: Retrieval supplies evidence before the answer</a>
 
 <a id="c11-l044"></a>
 <h4>044. Text chunking strategies</h4>
-<p>Split documents so pieces remain meaningful and retrievable. Smaller chunks improve focus but can lose context; larger chunks preserve context but may add noise. Respect document structure and evaluate chunking on actual questions, not just convenient fixed sizes.</p>
+<p>Split documents so pieces remain meaningful and retrievable. Smaller chunks improve focus but can lose context; larger chunks preserve context but may add noise. Respect document structure and evaluate chunking on actual questions, not just convenient fixed sizes.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-chunking">See diagram: Chunk by useful meaning, not only length</a>
 
 <a id="c11-l045"></a>
 <h4>045. Text embeddings</h4>
-<p>Embeddings map content into vectors for similarity search. Similarity is not a truth or authorization score. Use compatible representations for indexing/querying and test whether nearest results contain the evidence required by the task.</p>
+<p>Embeddings map content into vectors for similarity search. Similarity is not a truth or authorization score. Use compatible representations for indexing/querying and test whether nearest results contain the evidence required by the task.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-hybrid-search">See diagram: Meaning and exact words retrieve different clues</a>
 
 <a id="c11-l046"></a>
 <h4>046. The full RAG flow</h4>
-<p>Prepare documents, chunk and index them, retrieve candidate evidence for a question, then ask the model to answer with that context. Preserve source metadata. Inspect each stage when the final answer fails rather than blaming the prompt automatically.</p>
+<p>Prepare documents, chunk and index them, retrieve candidate evidence for a question, then ask the model to answer with that context. Preserve source metadata. Inspect each stage when the final answer fails rather than blaming the prompt automatically.</p><a class="lesson-visual-link" href="#visual-c11-s07">See diagram: Retrieval supplies evidence before the answer</a>
 
 <a id="c11-l047"></a>
 <h4>047. Implementing the RAG flow</h4>
-<p>Make indexing and query-time behavior explicit and verify retrieved content before generation. Handle empty results, stale documents and access restrictions. A useful test checks both evidence retrieval and whether the answer stays within the evidence.</p>
+<p>Make indexing and query-time behavior explicit and verify retrieved content before generation. Handle empty results, stale documents and access restrictions. A useful test checks both evidence retrieval and whether the answer stays within the evidence.</p><a class="lesson-visual-link" href="#visual-c11-s07">See diagram: Retrieval supplies evidence before the answer</a>
 
 <a id="c11-l048"></a>
 <h4>048. BM25 lexical search</h4>
-<p>Lexical retrieval rewards matching terms and can be strong for exact names, identifiers or specialized vocabulary. It complements semantic similarity. Tokenization and corpus characteristics matter; evaluate exact-match and paraphrased questions separately.</p>
+<p>Lexical retrieval rewards matching terms and can be strong for exact names, identifiers or specialized vocabulary. It complements semantic similarity. Tokenization and corpus characteristics matter; evaluate exact-match and paraphrased questions separately.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-hybrid-search">See diagram: Meaning and exact words retrieve different clues</a>
 
 <a id="c11-l049"></a>
 <h4>049. A Multi-Index RAG pipeline</h4>
-<p>Combine candidate lists from different retrieval methods, deduplicate and fuse rankings using a deliberate method. Keep enough source metadata to cite evidence. More indexes add complexity and can add irrelevant context; measure the effect on answer quality.</p>
+<p>Combine candidate lists from different retrieval methods, deduplicate and fuse rankings using a deliberate method. Keep enough source metadata to cite evidence. More indexes add complexity and can add irrelevant context; measure the effect on answer quality.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-hybrid-search">See diagram: Meaning and exact words retrieve different clues</a>
 
-<h3>Features of Claude</h3>
+<h3>Features of Claude</h3><figure class="visual-lesson" id="visual-c11-s08" data-diagram="multimodal"><p class="visual-label">See the idea · Features of Claude</p><h4>Choose the input representation that preserves evidence</h4><a class="visual-image" href="../assets/illustrations/multimodal.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Choose the input representation that preserves evidence"><img src="../assets/illustrations/multimodal.svg" alt="Choose the input representation that preserves evidence. A small or unclear visual detail can be misread; inspect important extracted values." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> A small or unclear visual detail can be misread; inspect important extracted values.</figcaption><p class="visual-example">File formats, sizes and visual token costs vary by current service support.</p><details><summary>Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?</summary><p>No. Improve the input or flag the uncertainty and verify the amount against readable evidence.</p></details><a class="visual-open" href="../assets/illustrations/multimodal.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l050"></a>
 <h4>050. Extended thinking</h4>
-<p>Extra reasoning can help complex tasks, but configuration and behavior depend on the selected model. Budget for resource use and preserve required blocks during continuation. Evaluate the final result with external criteria rather than using visible deliberation as proof.</p>
+<p>Extra reasoning can help complex tasks, but configuration and behavior depend on the selected model. Budget for resource use and preserve required blocks during continuation. Evaluate the final result with external criteria rather than using visible deliberation as proof.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-thinking-choice">See diagram: More reasoning is a measured trade-off</a>
 
 <a id="c11-l051"></a>
 <h4>051. Image support</h4>
-<p>Supply images through supported content formats and ask specific questions. Legibility, resolution and composition affect useful detail and token cost. If essential text or features are unclear, report the limitation rather than inferring confidently.</p>
+<p>Supply images through supported content formats and ask specific questions. Legibility, resolution and composition affect useful detail and token cost. If essential text or features are unclear, report the limitation rather than inferring confidently.</p><a class="lesson-visual-link" href="#visual-c11-s08">See diagram: Choose the input representation that preserves evidence</a>
 
 <a id="c11-l052"></a>
 <h4>052. PDF support</h4>
-<p>Use supported document blocks and preserve page/source metadata. PDF extraction and visual interpretation can differ for scanned pages, tables and diagrams. Check whether the required evidence was actually readable and verify precise numbers against the page.</p>
+<p>Use supported document blocks and preserve page/source metadata. PDF extraction and visual interpretation can differ for scanned pages, tables and diagrams. Check whether the required evidence was actually readable and verify precise numbers against the page.</p><a class="lesson-visual-link" href="#visual-c11-s08">See diagram: Choose the input representation that preserves evidence</a>
 
 <a id="c11-l053"></a>
 <h4>053. Citations</h4>
-<p>Citations connect claims to supplied or retrieved evidence. A citation must support the associated statement, not merely mention the topic. Source attribution improves reviewability but does not itself establish that the source is true or current.</p>
+<p>Citations connect claims to supplied or retrieved evidence. A citation must support the associated statement, not merely mention the topic. Source attribution improves reviewability but does not itself establish that the source is true or current.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-citations">See diagram: A citation connects one claim to supporting evidence</a>
 
 <a id="c11-l054"></a>
 <h4>054. Prompt caching</h4>
-<p>Caching can reuse computation for eligible stable input prefixes. It is not durable semantic memory, and cached input still participates in request context. Measure actual cache usage and arrange stable reusable material deliberately.</p>
+<p>Caching can reuse computation for eligible stable input prefixes. It is not durable semantic memory, and cached input still participates in request context. Measure actual cache usage and arrange stable reusable material deliberately.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-prompt-cache">See diagram: Reuse a stable prefix, not a saved final answer</a>
 
 <a id="c11-l055"></a>
 <h4>055. Rules of prompt caching</h4>
-<p>Eligibility, prefix matching, ordering, lifetimes and minimum sizes depend on the documented service/version. Changing early input can reduce reuse. Preserve stable shared context where appropriate without treating stale data as current merely to increase cache hits.</p>
+<p>Eligibility, prefix matching, ordering, lifetimes and minimum sizes depend on the documented service/version. Changing early input can reduce reuse. Preserve stable shared context where appropriate without treating stale data as current merely to increase cache hits.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-prompt-cache">See diagram: Reuse a stable prefix, not a saved final answer</a>
 
 <a id="c11-l056"></a>
 <h4>056. Prompt caching in action</h4>
-<p>Compare repeated requests and inspect usage fields to see whether reuse occurred. Control which inputs remain identical. Measure total cost and latency instead of assuming that enabling a cache setting guarantees savings for the workload.</p>
+<p>Compare repeated requests and inspect usage fields to see whether reuse occurred. Control which inputs remain identical. Measure total cost and latency instead of assuming that enabling a cache setting guarantees savings for the workload.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-prompt-cache">See diagram: Reuse a stable prefix, not a saved final answer</a>
 
 <a id="c11-l057"></a>
 <h4>057. Code execution and the Files API</h4>
-<p>File references and a supported execution environment enable workflows involving uploaded or generated files. Distinguish a file identifier from its content and confirm how outputs are retrieved. Execution success does not replace inspecting the resulting document, data or code.</p>
+<p>File references and a supported execution environment enable workflows involving uploaded or generated files. Distinguish a file identifier from its content and confirm how outputs are retrieved. Execution success does not replace inspecting the resulting document, data or code.</p><a class="lesson-visual-link" href="#visual-c11-s08">See diagram: Choose the input representation that preserves evidence</a>
 
 <a id="c11-l058"></a>
 <h4>058. Quiz on features of Claude</h4>
-<p>Review reasoning, multimodal inputs, citation support, stable-prefix caching and file/execution workflows. Know the limits of what each feature proves. Exact API headers, prices and numeric limits should be checked in current documentation when needed.</p>
+<p>Review reasoning, multimodal inputs, citation support, stable-prefix caching and file/execution workflows. Know the limits of what each feature proves. Exact API headers, prices and numeric limits should be checked in current documentation when needed.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Model Context Protocol</h3>
+<h3>Model Context Protocol</h3><figure class="visual-lesson" id="visual-c11-s09" data-diagram="mcp-architecture"><p class="visual-label">See the idea · Model Context Protocol</p><h4>MCP connects an application to reusable capabilities</h4><a class="visual-image" href="../assets/illustrations/mcp-architecture.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: MCP connects an application to reusable capabilities"><img src="../assets/illustrations/mcp-architecture.svg" alt="MCP connects an application to reusable capabilities. MCP standardizes the connection; the application still owns authorization and orchestration." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> MCP standardizes the connection; the application still owns authorization and orchestration.</figcaption><p class="visual-example">Model reasoning happens through the host; an MCP server is not automatically a model.</p><details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary><p>No. The host and server must enforce the intended access and action rules.</p></details><a class="visual-open" href="../assets/illustrations/mcp-architecture.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l059"></a>
 <h4>059. Introducing MCP</h4>
-<p>MCP standardizes how applications connect to integration servers. It works alongside model tool use: the application can discover capabilities and route requests. Authentication, service implementation and authorization still need explicit handling.</p>
+<p>MCP standardizes how applications connect to integration servers. It works alongside model tool use: the application can discover capabilities and route requests. Authentication, service implementation and authorization still need explicit handling.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l060"></a>
 <h4>060. MCP clients</h4>
-<p>The host application uses a client to manage a connection to an MCP server. The client handles protocol operations and session lifecycle. It is not the language model and does not automatically decide which user actions are authorized.</p>
+<p>The host application uses a client to manage a connection to an MCP server. The client handles protocol operations and session lifecycle. It is not the language model and does not automatically decide which user actions are authorized.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l061"></a>
 <h4>061. Project setup</h4>
-<p>The course uses a Python project to build a server and client. Reproduce dependencies and environment settings intentionally, and keep credentials outside the code. Reading setup instructions is not evidence that a local environment or project was actually run.</p>
+<p>The course uses a Python project to build a server and client. Reproduce dependencies and environment settings intentionally, and keep credentials outside the code. Reading setup instructions is not evidence that a local environment or project was actually run.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l062"></a>
 <h4>062. Defining tools with MCP</h4>
-<p>Register narrow functions with clear schemas and descriptions. The server executes the implementation when called. Type hints and decorators can assist discovery, but business validation and access checks belong in the implementation as well.</p>
+<p>Register narrow functions with clear schemas and descriptions. The server executes the implementation when called. Type hints and decorators can assist discovery, but business validation and access checks belong in the implementation as well.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l063"></a>
 <h4>063. The server inspector</h4>
-<p>Inspector lets you discover and invoke capabilities without a full chat application. Test normal and invalid inputs and inspect returned errors. After a mutation, read the resource/state back to verify the actual result.</p>
+<p>Inspector lets you discover and invoke capabilities without a full chat application. Test normal and invalid inputs and inspect returned errors. After a mutation, read the resource/state back to verify the actual result.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-mcp-inspector">See diagram: Test a capability before adding the full agent</a>
 
 <a id="c11-l064"></a>
 <h4>064. Implementing a client</h4>
-<p>Establish the transport/session, initialize, list tools and invoke calls through the SDK. Manage cleanup and failure paths. Distinguish protocol connection success from a successful service operation or complete end-user workflow.</p>
+<p>Establish the transport/session, initialize, list tools and invoke calls through the SDK. Manage cleanup and failure paths. Distinguish protocol connection success from a successful service operation or complete end-user workflow.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l065"></a>
 <h4>065. Defining resources</h4>
-<p>Resources expose addressable context, including direct and parameterized URI patterns. A URI is an identifier and need not be a public website. Return appropriate content/type metadata and validate resource parameters and access.</p>
+<p>Resources expose addressable context, including direct and parameterized URI patterns. A URI is an identifier and need not be a public website. Return appropriate content/type metadata and validate resource parameters and access.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-resources-prompts">See diagram: A resource supplies context; a prompt supplies messages</a>
 
 <a id="c11-l066"></a>
 <h4>066. Accessing resources</h4>
-<p>The client reads selected resources and interprets their content format. For an @ mention, the application can fetch the selected document and insert it as context. Handle empty, multiple or binary entries rather than relying on a simplified first-text-entry assumption.</p>
+<p>The client reads selected resources and interprets their content format. For an @ mention, the application can fetch the selected document and insert it as context. Handle empty, multiple or binary entries rather than relying on a simplified first-text-entry assumption.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-resources-prompts">See diagram: A resource supplies context; a prompt supplies messages</a>
 
 <a id="c11-l067"></a>
 <h4>067. Defining prompts</h4>
-<p>A server can publish a reusable message template with arguments. Retrieving it returns messages; it does not automatically execute the tools it mentions. Treat externally supplied templates according to the application&#x27;s trust policy.</p>
+<p>A server can publish a reusable message template with arguments. Retrieving it returns messages; it does not automatically execute the tools it mentions. Treat externally supplied templates according to the application&#x27;s trust policy.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-resources-prompts">See diagram: A resource supplies context; a prompt supplies messages</a>
 
 <a id="c11-l068"></a>
 <h4>068. Prompts in the client</h4>
-<p>Discover prompt names/arguments, request the chosen template and integrate its returned messages appropriately. Preserve the user task and supported roles. A user-triggered workflow can guide the model but cannot create missing tool access by itself.</p>
+<p>Discover prompt names/arguments, request the chosen template and integrate its returned messages appropriately. Preserve the user task and supported roles. A user-triggered workflow can guide the model but cannot create missing tool access by itself.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-resources-prompts">See diagram: A resource supplies context; a prompt supplies messages</a>
 
 <a id="c11-l069"></a>
 <h4>069. MCP review</h4>
-<p>Tools supply callable capabilities, resources supply context and prompts supply reusable messages. Client, host and server have different roles. Protocol reuse reduces custom integration work but does not remove security or validation requirements.</p>
+<p>Tools supply callable capabilities, resources supply context and prompts supply reusable messages. Client, host and server have different roles. Protocol reuse reduces custom integration work but does not remove security or validation requirements.</p><a class="lesson-visual-link" href="#visual-c11-s09">See diagram: MCP connects an application to reusable capabilities</a>
 
 <a id="c11-l070"></a>
 <h4>070. Quiz on Model Context Protocol</h4>
-<p>Explain the host-client-server architecture and distinguish the three primitives. Trace discovery separately from execution. Review resource identifiers, template arguments, client cleanup and Inspector verification.</p>
+<p>Explain the host-client-server architecture and distinguish the three primitives. Trace discovery separately from execution. Review resource identifiers, template arguments, client cleanup and Inspector verification.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Anthropic apps - Claude Code and computer use</h3>
+<h3>Anthropic apps - Claude Code and computer use</h3><figure class="visual-lesson" id="visual-c11-s10" data-diagram="code-workflow"><p class="visual-label">See the idea · Anthropic apps - Claude Code and computer use</p><h4>Inspect, plan, change and review</h4><a class="visual-image" href="../assets/illustrations/code-workflow.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Inspect, plan, change and review"><img src="../assets/illustrations/code-workflow.svg" alt="Inspect, plan, change and review. The summary of a change is weaker evidence than the diff and verified behavior." loading="lazy" decoding="async" width="960" height="432"/></a><figcaption><strong>Remember:</strong> The summary of a change is weaker evidence than the diff and verified behavior.</figcaption><p class="visual-example">Commit only after the requested outcome and actual changes have been reviewed.</p><details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary><p>The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.</p></details><a class="visual-open" href="../assets/illustrations/code-workflow.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l071"></a>
 <h4>071. Anthropic apps</h4>
-<p>Different applications expose different environments and tools. Select the surface that fits the task rather than assuming all chat capabilities include local file or browser control. Verify what the actual session can access.</p>
+<p>Different applications expose different environments and tools. Select the surface that fits the task rather than assuming all chat capabilities include local file or browser control. Verify what the actual session can access.</p><a class="lesson-visual-link" href="#visual-c11-s10">See diagram: Inspect, plan, change and review</a>
 
 <a id="c11-l072"></a>
 <h4>072. Claude Code setup</h4>
-<p>Install through the official supported route, authenticate appropriately and start in the intended project. Review settings and effective permissions. A terminal session may have consequences beyond the one file named in a prompt, so scope the environment carefully.</p>
+<p>Install through the official supported route, authenticate appropriately and start in the intended project. Review settings and effective permissions. A terminal session may have consequences beyond the one file named in a prompt, so scope the environment carefully.</p><a class="lesson-visual-link" href="#visual-c11-s10">See diagram: Inspect, plan, change and review</a>
 
 <a id="c11-l073"></a>
 <h4>073. Claude Code in action</h4>
-<p>Use an inspect-plan-edit-verify loop on a concrete project goal. Read existing conventions, make focused changes and inspect the result. Report the checks that actually ran and any remaining uncertainty instead of equating a completed edit with a working feature.</p>
+<p>Use an inspect-plan-edit-verify loop on a concrete project goal. Read existing conventions, make focused changes and inspect the result. Report the checks that actually ran and any remaining uncertainty instead of equating a completed edit with a working feature.</p><a class="lesson-visual-link" href="#visual-c11-s10">See diagram: Inspect, plan, change and review</a>
 
 <a id="c11-l074"></a>
 <h4>074. Enhancements with MCP servers</h4>
-<p>MCP can connect a coding assistant to documentation, issue tracking or other services. Add only relevant capabilities with scoped credentials/configuration. External tool output is evidence, not permission for an unrelated transmission or action.</p>
+<p>MCP can connect a coding assistant to documentation, issue tracking or other services. Add only relevant capabilities with scoped credentials/configuration. External tool output is evidence, not permission for an unrelated transmission or action.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-mcp-architecture">See diagram: MCP connects an application to reusable capabilities</a>
 
-<h3>Agents</h3>
+<h3>Agents</h3><figure class="visual-lesson" id="visual-c11-s11" data-diagram="workflow-patterns"><p class="visual-label">See the idea · Agents</p><h4>Use a fixed workflow when the steps are known</h4><a class="visual-image" href="../assets/illustrations/workflow-patterns.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Use a fixed workflow when the steps are known"><img src="../assets/illustrations/workflow-patterns.svg" alt="Use a fixed workflow when the steps are known. Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead." loading="lazy" decoding="async" width="960" height="420"/></a><figcaption><strong>Remember:</strong> Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead.</figcaption><p class="visual-example">Example chain: extract fields, validate them, then format a report.</p><details><summary>Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?</summary><p>Parallelization may fit if the calls are independent and the total resource cost is acceptable.</p></details><a class="visual-open" href="../assets/illustrations/workflow-patterns.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l075"></a>
 <h4>075. Agents and workflows</h4>
-<p>A workflow uses steps defined beforehand; an agent adapts its next action to observations. Choose the simplest design that covers the task. Many applications combine predictable outer control with adaptive tool selection inside a bounded stage.</p>
+<p>A workflow uses steps defined beforehand; an agent adapts its next action to observations. Choose the simplest design that covers the task. Many applications combine predictable outer control with adaptive tool selection inside a bounded stage.</p><a class="lesson-visual-link" href="#visual-c11-s11">See diagram: Use a fixed workflow when the steps are known</a>
 
 <a id="c11-l076"></a>
 <h4>076. Parallelization workflows</h4>
-<p>Run independent work concurrently, then combine results. Dependent steps must wait and shared mutations require coordination. Measure total cost and the value of parallel outputs; lower wall time does not mean lower resource use.</p>
+<p>Run independent work concurrently, then combine results. Dependent steps must wait and shared mutations require coordination. Measure total cost and the value of parallel outputs; lower wall time does not mean lower resource use.</p><a class="lesson-visual-link" href="#visual-c11-s11">See diagram: Use a fixed workflow when the steps are known</a>
 
 <a id="c11-l077"></a>
 <h4>077. Chaining workflows</h4>
-<p>Divide a task into sequential stages where outputs feed later steps. Define and validate handoff contracts. A failure early in the chain can become a polished wrong answer downstream unless the pipeline detects it.</p>
+<p>Divide a task into sequential stages where outputs feed later steps. Define and validate handoff contracts. A failure early in the chain can become a polished wrong answer downstream unless the pipeline detects it.</p><a class="lesson-visual-link" href="#visual-c11-s11">See diagram: Use a fixed workflow when the steps are known</a>
 
 <a id="c11-l078"></a>
 <h4>078. Routing workflows</h4>
-<p>Classify a request and send it to the suitable model, prompt or process. Evaluate ambiguous routing cases and provide a deliberate fallback. The router adds its own error, latency and cost to the system.</p>
+<p>Classify a request and send it to the suitable model, prompt or process. Evaluate ambiguous routing cases and provide a deliberate fallback. The router adds its own error, latency and cost to the system.</p><a class="lesson-visual-link" href="#visual-c11-s11">See diagram: Use a fixed workflow when the steps are known</a>
 
 <a id="c11-l079"></a>
 <h4>079. Agents and tools</h4>
-<p>Tools provide the actions from which an agent composes a path. Keep them distinct, validated and observable. Bound repeated actions and prevent duplicate effects. The availability of a tool does not prove a given requested action is within user authority.</p>
+<p>Tools provide the actions from which an agent composes a path. Keep them distinct, validated and observable. Bound repeated actions and prevent duplicate effects. The availability of a tool does not prove a given requested action is within user authority.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-tool-loop">See diagram: The model requests; application code executes</a>
 
 <a id="c11-l080"></a>
 <h4>080. Environment inspection</h4>
-<p>Read relevant state before acting and observe it after the action. A tool was called, a call returned without error, and the requirement was met are different levels of evidence. Choose the check that directly resolves the remaining uncertainty.</p>
+<p>Read relevant state before acting and observe it after the action. A tool was called, a call returned without error, and the requirement was met are different levels of evidence. Choose the check that directly resolves the remaining uncertainty.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-code-workflow">See diagram: Inspect, plan, change and review</a>
 
 <a id="c11-l081"></a>
 <h4>081. Workflows vs agents</h4>
-<p>Defined workflows offer predictability for known cases; agents offer flexibility when steps are not known. Flexibility introduces more possible failure paths and variable cost. Use permission boundaries, stopping rules and evaluations appropriate to the chosen architecture.</p>
+<p>Defined workflows offer predictability for known cases; agents offer flexibility when steps are not known. Flexibility introduces more possible failure paths and variable cost. Use permission boundaries, stopping rules and evaluations appropriate to the chosen architecture.</p><a class="lesson-visual-link" href="#visual-c11-s11">See diagram: Use a fixed workflow when the steps are known</a>
 
 <a id="c11-l082"></a>
 <h4>082. Quiz on Agents and Workflows</h4>
-<p>Choose chaining, routing, parallel work or an agent for a concrete scenario and explain dependencies. Identify where verification and approval belong. Avoid assuming maximum autonomy is always the best solution.</p>
+<p>Choose chaining, routing, parallel work or an agent for a concrete scenario and explain dependencies. Identify where verification and approval belong. Avoid assuming maximum autonomy is always the best solution.</p><a class="lesson-visual-link" href="../ILLUSTRATIONS.html#diagram-c11-memory-recall">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Final assessment</h3>
+<h3>Final assessment</h3><figure class="visual-lesson" id="visual-c11-s12" data-diagram="memory-recall"><p class="visual-label">See the idea · Final assessment</p><h4>Recall the mechanism before checking the notes</h4><a class="visual-image" href="../assets/illustrations/memory-recall.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Recall the mechanism before checking the notes"><img src="../assets/illustrations/memory-recall.svg" alt="Recall the mechanism before checking the notes. Recognition feels familiar; retrieval and transfer reveal whether you can use the idea." loading="lazy" decoding="async" width="960" height="563"/></a><figcaption><strong>Remember:</strong> Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.</figcaption><p class="visual-example">Use the self-check answer only after making your own prediction.</p><details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary><p>Explain who executes a tool and how its result is matched to the model&#x27;s pending request.</p></details><a class="visual-open" href="../assets/illustrations/memory-recall.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l083"></a>
 <h4>083. Final Assessment</h4>
-<p>This item checks concepts across the course. Assessment results do not measure a reader&#x27;s personal recall. Practice explaining new scenarios before relying on a completion score.</p>
+<p>This item checks concepts across the course. Assessment results do not measure a reader&#x27;s personal recall. Practice explaining new scenarios before relying on a completion score.</p><a class="lesson-visual-link" href="#visual-c11-s12">See diagram: Recall the mechanism before checking the notes</a>
 
-<h3>Wrapping up!</h3>
+<h3>Wrapping up!</h3><figure class="visual-lesson" id="visual-c11-s13" data-diagram="memory-recall"><p class="visual-label">See the idea · Wrapping up!</p><h4>Recall the mechanism before checking the notes</h4><a class="visual-image" href="../assets/illustrations/memory-recall.svg" target="_blank" rel="noopener" aria-label="Open a larger version of: Recall the mechanism before checking the notes"><img src="../assets/illustrations/memory-recall.svg" alt="Recall the mechanism before checking the notes. Recognition feels familiar; retrieval and transfer reveal whether you can use the idea." loading="lazy" decoding="async" width="960" height="563"/></a><figcaption><strong>Remember:</strong> Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.</figcaption><p class="visual-example">Use the self-check answer only after making your own prediction.</p><details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary><p>Explain who executes a tool and how its result is matched to the model&#x27;s pending request.</p></details><a class="visual-open" href="../assets/illustrations/memory-recall.svg" target="_blank" rel="noopener">Open the diagram at full size</a></figure>
 <a id="c11-l084"></a>
 <h4>084. Course Wrap Up</h4>
-<p>Revisit the entire path from request to verified application outcome. Use the expanded API and MCP reference notes in this pack. Course completion and personal-feedback surveys are separate from professional certification scheduling and identity checks.</p>
+<p>Revisit the entire path from request to verified application outcome. Use the expanded API and MCP reference notes in this pack. Course completion and personal-feedback surveys are separate from professional certification scheduling and identity checks.</p><a class="lesson-visual-link" href="#visual-c11-s13">See diagram: Recall the mechanism before checking the notes</a>
 <p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

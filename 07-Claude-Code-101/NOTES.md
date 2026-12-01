@@ -15,6 +15,18 @@
 
 ### What is Claude Code?
 
+![Diagram: An agent decides its next step from feedback](../assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c07-l001"></a>
 #### 001. What is Claude Code?
 
@@ -31,6 +43,18 @@ The loop gathers context, takes an action, observes the result and verifies whet
 
 ### Your first prompt
 
+![Diagram: Open the intended environment before working](../assets/illustrations/code-surfaces.svg)
+
+**Remember:** Installation success does not establish which files or account a session will use.
+
+**Example:** Use the current official installation instructions for the chosen platform.
+
+<details><summary>Check yourself: Why does the working directory matter before starting a coding task?</summary>
+
+It determines the project and file scope the session works with; the wrong folder can produce wrong edits.
+
+</details>
+
 <a id="c07-l003"></a>
 #### 003. Installing Claude Code
 
@@ -46,6 +70,18 @@ Describe the desired behavior, scope, constraints and how to check success. The 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469791)
 
 ### Daily workflows
+
+![Diagram: Inspect, plan, change and review](../assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
 
 <a id="c07-l005"></a>
 #### 005. The explore → plan → code → commit workflow
@@ -69,6 +105,18 @@ Inspect the actual diff, not only the completion summary. Look for unrequested c
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469794)
 
 ### Customizing Claude Code
+
+![Diagram: Put each kind of guidance on the right surface](../assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
 
 <a id="c07-l008"></a>
 #### 008. The CLAUDE.md file
@@ -106,6 +154,18 @@ Hooks run configured code at lifecycle events. The lesson uses PreToolUse for pr
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469798)
 
 ### Quiz
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c07-l013"></a>
 #### 013. Course quiz

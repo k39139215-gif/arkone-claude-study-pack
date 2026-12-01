@@ -14,6 +14,18 @@
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c05-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -22,6 +34,18 @@ Turn a working prototype into an asset another engagement can configure, test an
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Packaging for Reuse
+
+![Diagram: A reusable asset must work for the next team](../assets/illustrations/reusable-asset.svg)
+
+**Remember:** A copied demo becomes an accelerator only when another team can configure and verify it.
+
+**Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
+
+<details><summary>Check yourself: A template runs only with the original customer ID. What is missing?</summary>
+
+Explicit configuration, validation and a test using a second realistic customer setup.
+
+</details>
 
 <a id="c05-l002"></a>
 #### 002. Packaging a working build so the next engagement starts from an asset
@@ -46,6 +70,18 @@ Replace customer-specific values with named configuration inputs, document defau
 
 ### Contributing Back
 
+![Diagram: Give a maintainer something they can verify](../assets/illustrations/contribution.svg)
+
+**Remember:** The reviewer should not need your private machine or customer environment to assess the change.
+
+**Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
+
+<details><summary>Check yourself: What should accompany a fix that only the author has tested?</summary>
+
+Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.
+
+</details>
+
 <a id="c05-l005"></a>
 #### 005. Moving an asset from private reuse into shared infrastructure a maintainer accepts
 
@@ -68,6 +104,18 @@ Decide whether the asset belongs in an internal package, partner contribution or
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Requirements & Lifecycle
+
+![Diagram: Separate behavior from operating constraints](../assets/illustrations/requirements.svg)
+
+**Remember:** Turn vague requirements into observations you can test or enforce.
+
+**Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
+
+<details><summary>Check yourself: Is use the customer-approved region a summary-format requirement?</summary>
+
+No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.
+
+</details>
 
 <a id="c05-l008"></a>
 #### 008. From business requirements to functional and infrastructure requirements
@@ -99,6 +147,18 @@ Decide residency during requirements/design, pin versions during build/release c
 
 ### Deployment & Versioning
 
+![Diagram: Treat a configuration change as a release](../assets/illustrations/versions.svg)
+
+**Remember:** A moving alias can change behavior even when application source code stays the same.
+
+**Example:** Version pinning is change control, not a guarantee that a model is correct.
+
+<details><summary>Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?</summary>
+
+Behavioral quality, output contracts, latency/cost effects and rollback viability.
+
+</details>
+
 <a id="c05-l012"></a>
 #### 012. Choosing where a Claude workload runs and versioning what ships
 
@@ -121,6 +181,18 @@ Match the customer's existing cloud, permitted identity and required region, the
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Comparing Platforms
+
+![Diagram: Eliminate unsuitable platforms before comparing preferences](../assets/illustrations/platform.svg)
+
+**Remember:** Familiarity cannot override a non-negotiable deployment requirement.
+
+**Example:** No current provider availability or compliance certification is implied by this decision flow.
+
+<details><summary>Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?</summary>
+
+No. First satisfy mandatory constraints, then compare the feasible options.
+
+</details>
 
 <a id="c05-l015"></a>
 #### 015. Comparing platforms on latency, compliance, and cost so the choice survives review
@@ -145,6 +217,18 @@ Identify the requirement the candidate violates, then select the smallest change
 
 ### Trust Boundaries
 
+![Diagram: Every component handoff needs a trust decision](../assets/illustrations/trust-boundary.svg)
+
+**Remember:** Trust does not automatically transfer from one connected component to another.
+
+**Example:** Example: a fetched document becomes input to a service that can write an internal record.
+
+<details><summary>Check yourself: Two services are trusted internally. Is their integration therefore safe by default?</summary>
+
+No. Validate data at the seam and restrict the receiving service and acting identity.
+
+</details>
+
 <a id="c05-l018"></a>
 #### 018. Coordinating several Claude deployments with the trust boundaries holding under review
 
@@ -168,6 +252,18 @@ Apply content validation at the receiving seam and least privilege to the acting
 
 ### Cumulative Task
 
+![Diagram: Find the first broken contract](../assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c05-l021"></a>
 #### 021. Cumulative task: Find all three, explain each, write the correction
 
@@ -183,6 +279,18 @@ Parameterize customer values, record tested versions and enforce boundary contro
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c05-l023"></a>
 #### 023. Key takeaways

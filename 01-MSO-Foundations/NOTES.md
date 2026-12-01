@@ -14,6 +14,18 @@
 
 ### Orientation
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c01-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -22,6 +34,18 @@ Learn to predict how tokens, context, sampling, model choice, examples and reque
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### How LLMs Behave
+
+![Diagram: A context window has competing uses](../assets/illustrations/context-budget.svg)
+
+**Remember:** Keep useful evidence and reserve room for the response. More history is not always better.
+
+**Example:** Conceptual space allocation only. The segment widths are not real token counts or model limits.
+
+<details><summary>Check yourself: If a tool returns an entire database dump, what part of the request gets crowded out?</summary>
+
+Other useful context and response space. Retrieve the needed rows or fields instead.
+
+</details>
 
 <a id="c01-l002"></a>
 #### 002. How LLMs behave: tokens, context, sampling, non-determinism
@@ -32,6 +56,18 @@ Tokens are processing units, not necessarily words. Instructions, history, tool 
 
 ### Models & Reasoning
 
+![Diagram: Pick a configuration for the task](../assets/illustrations/model-choice.svg)
+
+**Remember:** Compare configurations on the same representative tasks before choosing a default.
+
+**Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+No. Compare total cost, success rate and latency across the complete workflow.
+
+</details>
+
 <a id="c01-l003"></a>
 #### 003. Model options and reasoning modes
 
@@ -40,6 +76,18 @@ Model choice balances quality, latency and cost. Extra reasoning is a separate d
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### Prompting Modes
+
+![Diagram: Examples teach the output pattern](../assets/illustrations/prompt-modes.svg)
+
+**Remember:** Use examples to clarify the pattern and edge cases; every example also occupies context.
+
+**Example:** Example: route tickets into billing, technical support or an explicit unknown category.
+
+<details><summary>Check yourself: Why can three nearly identical easy examples fail on an ambiguous ticket?</summary>
+
+They never demonstrate the ambiguous boundary. Add a representative edge case and its rule.
+
+</details>
 
 <a id="c01-l004"></a>
 #### 004. Prompting modes: zero-shot, one-shot, multi-shot
@@ -50,6 +98,18 @@ Zero-shot gives instructions without demonstrations. One-shot gives one example;
 
 ### Technical Substrate
 
+![Diagram: Your application owns the request and response](../assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
+
 <a id="c01-l005"></a>
 #### 005. The technical substrate: SDKs, REST, streaming, async
 
@@ -58,6 +118,18 @@ REST sends structured HTTP requests; SDKs wrap request construction and response
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### Module Wrap-up
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c01-l006"></a>
 #### 006. Module quiz

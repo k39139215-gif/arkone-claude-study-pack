@@ -16,6 +16,18 @@
 
 ### Orientation
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c02-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -24,6 +36,18 @@ Move from interactive prompting to an application that handles real input, tool 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Prompting Craft
+
+![Diagram: A useful prompt supplies the missing contract](../assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
 
 <a id="c02-l002"></a>
 #### 002. System prompts, XML, few-shot, and output constraints
@@ -48,6 +72,18 @@ Look for a missing schema, source restriction, required field or absence rule. A
 
 ### Extended Thinking
 
+![Diagram: More reasoning is a measured trade-off](../assets/illustrations/thinking-choice.svg)
+
+**Remember:** Reasoning settings and model choice are separate decisions; extra effort is not automatic correctness.
+
+**Example:** The diagram shows a decision process, not an API feature-support guarantee.
+
+<details><summary>Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?</summary>
+
+No. Test whether extra reasoning improves that task enough to justify its latency and cost.
+
+</details>
+
 <a id="c02-l005"></a>
 #### 005. Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly
 
@@ -63,6 +99,18 @@ A simple lookup may not need more reasoning; a difficult multi-constraint analys
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Tool-use and Schema Design
+
+![Diagram: The model requests; application code executes](../assets/illustrations/tool-loop.svg)
+
+**Remember:** Keep the complete assistant tool-use turn and return results with matching IDs.
+
+**Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+In the application permission and validation layer before the tool runs, not only in a prompt.
+
+</details>
 
 <a id="c02-l007"></a>
 #### 007. Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns
@@ -87,6 +135,18 @@ Inspect roles, content-block shapes, matching IDs and ordering. A tool result mu
 
 ### Streaming Responses
 
+![Diagram: Partial output stays provisional](../assets/illustrations/streaming.svg)
+
+**Remember:** A disconnected stream must not leave a half-written tool call in committed history.
+
+**Example:** Example: an interrupted address-change tool request must not create a partial update.
+
+<details><summary>Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?</summary>
+
+No. Discard or recover the provisional turn and keep the last valid history.
+
+</details>
+
 <a id="c02-l010"></a>
 #### 010. Streaming responses and handling partial output without corrupting state
 
@@ -109,6 +169,18 @@ Commit conversation history only after successful message completion. Handle dis
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Context Engineering
+
+![Diagram: Reduce irrelevant context before it accumulates](../assets/illustrations/context-management.svg)
+
+**Remember:** Compaction is a summary, so important details can be lost. Preserve critical state explicitly.
+
+**Example:** Example: a support session should not repeatedly load every past tool response.
+
+<details><summary>Check yourself: What should happen to a final approved address that must survive a new session?</summary>
+
+Save it in an appropriate durable store with access control, not only in conversation history.
+
+</details>
 
 <a id="c02-l013"></a>
 #### 013. Model selection and keeping multi-turn sessions in budget
@@ -133,6 +205,18 @@ Trace input size by turn and source. Distinguish oversized results, repeated con
 
 ### Agent Construction
 
+![Diagram: An agent decides its next step from feedback](../assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c02-l016"></a>
 #### 016. Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop
 
@@ -155,6 +239,18 @@ Describe the update tool precisely, validate identity/record/change, and place a
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Memory
+
+![Diagram: Choose where state belongs](../assets/illustrations/memory-scope.svg)
+
+**Remember:** A growing transcript is not a durable database.
+
+**Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
+
+<details><summary>Check yourself: Which scope suits a customer preference needed next week?</summary>
+
+An authorized durable store. Load only the relevant record into future task context.
+
+</details>
 
 <a id="c02-l019"></a>
 #### 019. Choosing the right scope for state that survives sessions
@@ -179,6 +275,18 @@ Use stateless processing for independent transformations, current context for sh
 
 ### Cumulative Debug Task
 
+![Diagram: Find the first broken contract](../assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c02-l022"></a>
 #### 022. Cumulative debug task · Identify each bug
 
@@ -194,6 +302,18 @@ Repair message structure, commit only complete streams, bound tool-output growth
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Multimodal and Batch Ingestion
+
+![Diagram: Match the input route to the workload](../assets/illustrations/batch-input.svg)
+
+**Remember:** Batch processing and reusable file storage solve different problems.
+
+**Example:** Verify supported formats, limits and pricing before choosing an actual API route.
+
+<details><summary>Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?</summary>
+
+No. Use the supported batch facility and track each job/result when delayed completion fits.
+
+</details>
 
 <a id="c02-l024"></a>
 #### 024. Images, PDFs, and high-volume processing
@@ -217,6 +337,18 @@ A small one-off image can fit an inline route. A reusable large file may suit su
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Module Wrap-up
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c02-l027"></a>
 #### 027. Eight takeaways, one per enabling objective

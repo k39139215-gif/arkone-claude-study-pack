@@ -16,6 +16,18 @@
 
 ### Introduction
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c11-l001"></a>
 #### 001. Welcome to the course
 
@@ -25,6 +37,18 @@ The course progresses from a model request to evaluations, prompts, tools, retri
 
 ### Anthropic overview
 
+![Diagram: Pick a configuration for the task](../assets/illustrations/model-choice.svg)
+
+**Remember:** Compare configurations on the same representative tasks before choosing a default.
+
+**Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+No. Compare total cost, success rate and latency across the complete workflow.
+
+</details>
+
 <a id="c11-l002"></a>
 #### 002. Overview of Claude models
 
@@ -33,6 +57,18 @@ Model families offer different capability, latency and cost trade-offs. Select u
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287722)
 
 ### Accessing Claude with the API
+
+![Diagram: Your application owns the request and response](../assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
 
 <a id="c11-l003"></a>
 #### 003. Accessing the API
@@ -120,6 +156,18 @@ Review request shape, credentials, conversation history, system instructions, sa
 
 ### Prompt evaluation
 
+![Diagram: Define success before improving a prompt](../assets/illustrations/eval-workflow.svg)
+
+**Remember:** Keep held-out cases so a prompt change does not merely memorize the development examples.
+
+**Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
+
+<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+The change may fail other realistic cases. Compare the baseline and revision on a representative set.
+
+</details>
+
 <a id="c11-l015"></a>
 #### 015. Prompt evaluation
 
@@ -178,6 +226,18 @@ Be able to choose between exact, code and model grading, define a useful rubric 
 
 ### Prompt engineering
 
+![Diagram: A useful prompt supplies the missing contract](../assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
+
 <a id="c11-l023"></a>
 #### 023. Prompt engineering
 
@@ -228,6 +288,18 @@ Review direct instructions, useful detail, delimiters and examples. For a failur
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289121)
 
 ### Tool use
+
+![Diagram: The model requests; application code executes](../assets/illustrations/tool-loop.svg)
+
+**Remember:** Keep the complete assistant tool-use turn and return results with matching IDs.
+
+**Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+In the application permission and validation layer before the tool runs, not only in a prompt.
+
+</details>
 
 <a id="c11-l030"></a>
 #### 030. Introducing tool use
@@ -322,6 +394,18 @@ Trace request, validation, execution, result and continuation. Review tool schem
 
 ### RAG and Agentic Search
 
+![Diagram: Retrieval supplies evidence before the answer](../assets/illustrations/retrieval.svg)
+
+**Remember:** Inspect retrieval separately from generation: a correct answer needs the right evidence.
+
+**Example:** Example: find the relevant refund-policy section before answering a refund question.
+
+<details><summary>Check yourself: What if the generator never receives the passage containing the answer?</summary>
+
+A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.
+
+</details>
+
 <a id="c11-l043"></a>
 #### 043. Introducing Retrieval Augmented Generation
 
@@ -372,6 +456,18 @@ Combine candidate lists from different retrieval methods, deduplicate and fuse r
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287766)
 
 ### Features of Claude
+
+![Diagram: Choose the input representation that preserves evidence](../assets/illustrations/multimodal.svg)
+
+**Remember:** A small or unclear visual detail can be misread; inspect important extracted values.
+
+**Example:** File formats, sizes and visual token costs vary by current service support.
+
+<details><summary>Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?</summary>
+
+No. Improve the input or flag the uncertainty and verify the amount against readable evidence.
+
+</details>
 
 <a id="c11-l050"></a>
 #### 050. Extended thinking
@@ -437,6 +533,18 @@ Review reasoning, multimodal inputs, citation support, stable-prefix caching and
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289124)
 
 ### Model Context Protocol
+
+![Diagram: MCP connects an application to reusable capabilities](../assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
 
 <a id="c11-l059"></a>
 #### 059. Introducing MCP
@@ -524,6 +632,18 @@ Explain the host-client-server architecture and distinguish the three primitives
 
 ### Anthropic apps - Claude Code and computer use
 
+![Diagram: Inspect, plan, change and review](../assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
+
 <a id="c11-l071"></a>
 #### 071. Anthropic apps
 
@@ -553,6 +673,18 @@ MCP can connect a coding assistant to documentation, issue tracking or other ser
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792)
 
 ### Agents
+
+![Diagram: Use a fixed workflow when the steps are known](../assets/illustrations/workflow-patterns.svg)
+
+**Remember:** Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead.
+
+**Example:** Example chain: extract fields, validate them, then format a report.
+
+<details><summary>Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?</summary>
+
+Parallelization may fit if the calls are independent and the total resource cost is acceptable.
+
+</details>
 
 <a id="c11-l075"></a>
 #### 075. Agents and workflows
@@ -612,6 +744,18 @@ Choose chaining, routing, parallel work or an agent for a concrete scenario and 
 
 ### Final assessment
 
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
+
 <a id="c11-l083"></a>
 #### 083. Final Assessment
 
@@ -620,6 +764,18 @@ This item checks concepts across the course. Assessment results do not measure a
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/290899)
 
 ### Wrapping up!
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c11-l084"></a>
 #### 084. Course Wrap Up

@@ -16,6 +16,18 @@
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c03-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -24,6 +36,18 @@ Separate permission defaults, project guidance, reusable procedures, lifecycle e
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Permission Modes & Human Gates
+
+![Diagram: Permission posture, runtime checks and approval work together](../assets/illustrations/permissions.svg)
+
+**Remember:** More autonomy does not remove the need for least privilege and verification.
+
+**Example:** Use the actual version and environment settings when configuring permission behavior.
+
+<details><summary>Check yourself: If edits are accepted automatically, should a production credential become readable?</summary>
+
+No. Read restrictions and credential boundaries must remain independently enforced.
+
+</details>
 
 <a id="c03-l002"></a>
 #### 002. Claude Code agent loop, permission modes, settings, and where a human gate goes
@@ -48,6 +72,18 @@ Allow intended edits/builds, protect secrets and destructive operations, and gat
 
 ### Durable Project Context
 
+![Diagram: Put each kind of guidance on the right surface](../assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
+
 <a id="c03-l005"></a>
 #### 005. Durable project context with CLAUDE.md, rules files, hooks, and subagents
 
@@ -70,6 +106,18 @@ A pre-tool hook can reject a protected action before it executes. Inspect tool i
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Packaging Workflows
+
+![Diagram: Package instructions without machine-specific assumptions](../assets/illustrations/skills-plugins.svg)
+
+**Remember:** Installing a bundle successfully does not prove its scripts work on another machine.
+
+**Example:** Example: a team shares a review procedure, its scripts and required environment setup.
+
+<details><summary>Check yourself: Why is C:/Users/Alex/review.py a problem in a shared Skill?</summary>
+
+It refers to the author's machine. Use an appropriate project or bundle-relative location.
+
+</details>
 
 <a id="c03-l008"></a>
 #### 008. Packaging a workflow as a plugin: skills, custom commands, and marketplace install
@@ -101,6 +149,18 @@ Replace author-specific absolute paths with supported project/plugin-relative re
 
 ### MCP Servers
 
+![Diagram: MCP connects an application to reusable capabilities](../assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c03-l012"></a>
 #### 012. Building and configuring an MCP server: transport, scope, and the GitHub server
 
@@ -123,6 +183,18 @@ A personal local database fits a local process and personal scope. A hosted team
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Enterprise Integration
+
+![Diagram: Keep identity and credentials separate from shared configuration](../assets/illustrations/auth-secrets.svg)
+
+**Remember:** If a key was exposed, rotate it. Deleting the current text does not erase repository history.
+
+**Example:** Use the service-supported authentication method and least privilege for the deployment.
+
+<details><summary>Check yourself: OAuth works in staging but not production. What environment-specific detail might differ?</summary>
+
+Check the exact registered production redirect URI, app configuration and token/audience expectations.
+
+</details>
 
 <a id="c03-l015"></a>
 #### 015. Connecting Claude to enterprise systems and authenticating it securely
@@ -147,6 +219,18 @@ Locate whether login, token exchange, token validation or service authorization 
 
 ### Cumulative Integration Task
 
+![Diagram: Find the first broken contract](../assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c03-l018"></a>
 #### 018. Cumulative integration task: checkpoint
 
@@ -162,6 +246,18 @@ Build the smallest configuration that permits intended work, finds portable asse
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c03-l020"></a>
 #### 020. Seven key takeaways

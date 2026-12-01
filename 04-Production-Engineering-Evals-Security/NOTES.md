@@ -15,6 +15,18 @@
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c04-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -23,6 +35,18 @@ Demonstrate that an application remains correct, safe and affordable under produ
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Evals & Judges
+
+![Diagram: Define success before improving a prompt](../assets/illustrations/eval-workflow.svg)
+
+**Remember:** Keep held-out cases so a prompt change does not merely memorize the development examples.
+
+**Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
+
+<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+The change may fail other realistic cases. Compare the baseline and revision on a representative set.
+
+</details>
 
 <a id="c04-l002"></a>
 #### 002. Defining done before you ship: evals and a calibrated judge
@@ -47,6 +71,18 @@ Define what must be preserved, forbidden fabrication and acceptable uncertainty 
 
 ### Testing & Tracing
 
+![Diagram: Different tests expose different failures](../assets/illustrations/testing-levels.svg)
+
+**Remember:** Passing pieces do not prove the seam or whole workflow works.
+
+**Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
+
+<details><summary>Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?</summary>
+
+An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.
+
+</details>
+
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
@@ -69,6 +105,18 @@ Identify the first invalid boundary and add a regression check at the narrowest 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Failure Handling & Model Selection
+
+![Diagram: Classify failures before retrying](../assets/illustrations/retry-policy.svg)
+
+**Remember:** Blind retries can repeat a side effect. Idempotency and state checks matter for writes.
+
+**Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
+
+<details><summary>Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?</summary>
+
+No. Check whether the first operation took effect and use the service's idempotency mechanism.
+
+</details>
 
 <a id="c04-l008"></a>
 #### 008. Surviving production failure: tool errors
@@ -107,6 +155,18 @@ A simple lookup may prioritize latency/cost; difficult analysis may prioritize c
 
 ### Cost & Orchestration
 
+![Diagram: Parallel speed can increase total work](../assets/illustrations/cost-orchestration.svg)
+
+**Remember:** Compare total cost and quality, not only the wall-clock time of one branch.
+
+**Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
+
+<details><summary>Check yourself: Two workers repeat the same research. What cost did parallelism introduce?</summary>
+
+Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.
+
+</details>
+
 <a id="c04-l013"></a>
 #### 013. Keeping cost, latency, and reliability in budget across agents
 
@@ -129,6 +189,18 @@ Choose a fixed workflow for known steps, a single agent for adaptive sequential 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Security
+
+![Diagram: Fetched content is evidence, not authority](../assets/illustrations/prompt-injection.svg)
+
+**Remember:** An instruction inside a web page must not become permission to take a new action.
+
+**Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
+
+<details><summary>Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?</summary>
+
+Nowhere. Treat it as untrusted content and enforce tool permissions independently.
+
+</details>
 
 <a id="c04-l016"></a>
 #### 016. Securing the integration against untrusted input and a regulated review
@@ -153,6 +225,18 @@ Restrict retrieval destinations as needed, validate fetched data, constrain writ
 
 ### Cumulative Task
 
+![Diagram: Find the first broken contract](../assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c04-l019"></a>
 #### 019. Cumulative production-hardening task: find the three defects and explain each
 
@@ -168,6 +252,18 @@ Apply targeted fixes, rerun failing cases and confirm normal operations still wo
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c04-l021"></a>
 #### 021. Key takeaways

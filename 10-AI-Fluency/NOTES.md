@@ -14,6 +14,18 @@
 
 ### Introduction to AI Fluency
 
+![Diagram: Use the four competencies together](../assets/illustrations/fluency-4d.svg)
+
+**Remember:** The 4Ds apply to a simple draft as well as a more autonomous task.
+
+**Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
+
+<details><summary>Check yourself: Which competency is used when you verify a generated explanation before sharing it?</summary>
+
+Discernment evaluates it; deployment diligence means taking responsibility for the version you share.
+
+</details>
+
 <a id="c10-l001"></a>
 #### 001. Introduction to AI Fluency
 
@@ -22,6 +34,18 @@ AI Fluency means collaborating with AI effectively, efficiently, ethically and s
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291863)
 
 ### The AI Fluency Framework
+
+![Diagram: Autonomy changes the shape of collaboration](../assets/illustrations/collaboration-modes.svg)
+
+**Remember:** These are different collaboration patterns, not a ranking from bad to good.
+
+**Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
+
+<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+When the task is consequential, uncertain or benefits from frequent expert judgment.
+
+</details>
 
 <a id="c10-l002"></a>
 #### 002. Why do we need AI Fluency?
@@ -39,6 +63,18 @@ Delegation decides what to hand to AI; Description communicates the intended res
 
 ### Deep Dive 1: What is Generative AI?
 
+![Diagram: Generation is not a verified fact lookup](../assets/illustrations/genai.svg)
+
+**Remember:** The model can produce plausible text even when the necessary evidence is absent.
+
+**Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
+
+<details><summary>Check yourself: What can ground an answer about a current customer order?</summary>
+
+An authorized lookup of the actual order, followed by checking that the answer matches that record.
+
+</details>
+
 <a id="c10-l004"></a>
 #### 004. Generative AI fundamentals
 
@@ -54,6 +90,18 @@ AI can work across language tasks and adapt within a conversation, but may hallu
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291880)
 
 ### Delegation
+
+![Diagram: Decide how to divide the work](../assets/illustrations/delegation.svg)
+
+**Remember:** Consider expertise, consequence and verifiability when choosing what to delegate.
+
+**Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
+
+<details><summary>Check yourself: Can you safely judge an AI result in a domain you do not understand?</summary>
+
+Not from fluency alone. Add reliable external checks or appropriate human expertise.
+
+</details>
 
 <a id="c10-l006"></a>
 #### 006. A closer look at Delegation
@@ -71,6 +119,18 @@ Choose a manageable multi-step project, define success and break it into tasks. 
 
 ### Description
 
+![Diagram: Describe the product, process and interaction](../assets/illustrations/description.svg)
+
+**Remember:** A prompt can specify the output clearly but still leave the working method ambiguous.
+
+**Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
+
+<details><summary>Check yourself: Give one example of process description for a study-notes task.</summary>
+
+Use the supplied lesson as evidence, explain one concept at a time and verify each example.
+
+</details>
+
 <a id="c10-l008"></a>
 #### 008. A closer look at Description
 
@@ -79,6 +139,18 @@ Product description specifies output, audience, format and style. Process descri
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291891)
 
 ### Deep Dive 2: Effective prompting techniques
+
+![Diagram: A useful prompt supplies the missing contract](../assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
 
 <a id="c10-l009"></a>
 #### 009. Effective prompting techniques
@@ -89,6 +161,18 @@ Supply context, demonstrate an output pattern, define constraints, split complex
 
 ### Discernment
 
+![Diagram: Judge more than whether the answer sounds good](../assets/illustrations/discernment.svg)
+
+**Remember:** Domain knowledge and evidence make evaluation stronger than a first impression.
+
+**Example:** Assess evidence and concise explanations, not private hidden reasoning.
+
+<details><summary>Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?</summary>
+
+Product accuracy fails, and the observable evidence-selection process needs inspection.
+
+</details>
+
 <a id="c10-l010"></a>
 #### 010. A closer look at Discernment
 
@@ -97,6 +181,18 @@ Product discernment checks the result's accuracy and relevance. Process discernm
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291898)
 
 ### The Description-Discernment loop
+
+![Diagram: Improve a conversation with precise feedback](../assets/illustrations/conversation.svg)
+
+**Remember:** Specific feedback teaches the needed correction better than make it better.
+
+**Example:** Example: turn an API explanation into notes for someone making their first request.
+
+<details><summary>Check yourself: The explanation is too advanced. What feedback helps?</summary>
+
+Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.
+
+</details>
 
 <a id="c10-l011"></a>
 #### 011. The Description-Discernment loop
@@ -107,6 +203,18 @@ Describe the task, inspect the result, give precise feedback and refine the inst
 
 ### Diligence
 
+![Diagram: Responsibility continues after generation](../assets/illustrations/diligence.svg)
+
+**Remember:** A disclosure does not excuse an unverified result; verification does not remove disclosure duties.
+
+**Example:** Expectations differ by academic, professional and personal context.
+
+<details><summary>Check yourself: If AI drafted a report, who owns the final claims you publish?</summary>
+
+You remain responsible for the version you use or share, including appropriate verification and disclosure.
+
+</details>
+
 <a id="c10-l012"></a>
 #### 012. A closer look at Diligence
 
@@ -115,6 +223,18 @@ Creation diligence concerns the systems and working methods you choose. Transpar
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291904)
 
 ### Conclusion & certificate
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c10-l013"></a>
 #### 013. Conclusion

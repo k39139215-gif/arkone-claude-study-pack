@@ -14,6 +14,18 @@
 
 ### Meet Claude
 
+![Diagram: From a request to a verified result](../assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c06-l001"></a>
 #### 001. What is Claude?
 
@@ -44,6 +56,18 @@ Match the working style to the task: turn-by-turn collaboration, delegating a bo
 
 ### Organizing your work and knowledge
 
+![Diagram: Keep context, output and procedure distinct](../assets/illustrations/projects-artifacts.svg)
+
+**Remember:** Choose the surface according to what must be remembered, produced or repeated.
+
+**Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
+
+<details><summary>Check yourself: Where would a reusable review checklist differ from the report it reviews?</summary>
+
+The checklist is procedure; the report is output. Related source context belongs with the project.
+
+</details>
+
 <a id="c06-l005"></a>
 #### 005. Introduction to projects
 
@@ -66,6 +90,18 @@ A Skill packages a reusable procedure and supporting material for a particular k
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383396)
 
 ### Expanding Claude's reach
+
+![Diagram: Build a conclusion from traceable evidence](../assets/illustrations/research.svg)
+
+**Remember:** A citation is useful only if its content supports the particular claim.
+
+**Example:** Example: compare deployment options using required-region and workload evidence.
+
+<details><summary>Check yourself: Does a confident summary prove that the linked article says the same thing?</summary>
+
+No. Read the supporting passage and verify the scope, date and meaning of the claim.
+
+</details>
 
 <a id="c06-l008"></a>
 #### 008. Connecting your tools
@@ -90,6 +126,18 @@ Research suits questions requiring multiple sources and synthesis. Define scope,
 
 ### Putting it all together
 
+![Diagram: Autonomy changes the shape of collaboration](../assets/illustrations/collaboration-modes.svg)
+
+**Remember:** These are different collaboration patterns, not a ranking from bad to good.
+
+**Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
+
+<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+When the task is consequential, uncertain or benefits from frequent expert judgment.
+
+</details>
+
 <a id="c06-l011"></a>
 #### 011. Claude in action: use-cases by role
 
@@ -105,6 +153,18 @@ Different Claude surfaces provide different environments and capabilities. Choos
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383402)
 
 ### Conclusion & certificate
+
+![Diagram: Completion, understanding and certification are different](../assets/illustrations/completion.svg)
+
+**Remember:** A checked box or assistant-submitted score is not evidence of your independent mastery.
+
+**Example:** Administrative course requirements remain separate from these locally saved study notes.
+
+<details><summary>Check yourself: What is a better learning check than recognizing a paragraph you just read?</summary>
+
+Close the notes, explain the mechanism and apply it to a new example without looking.
+
+</details>
 
 <a id="c06-l013"></a>
 #### 013. What's next?

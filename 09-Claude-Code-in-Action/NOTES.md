@@ -15,6 +15,18 @@
 
 ### Steer the Work
 
+![Diagram: Make long work observable and recoverable](../assets/illustrations/long-runs.svg)
+
+**Remember:** A long-running process is not the same thing as progress toward the goal.
+
+**Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
+
+<details><summary>Check yourself: What should a checkpoint preserve after an agent investigates a bug?</summary>
+
+The verified findings, remaining uncertainty, relevant files and next concrete check.
+
+</details>
+
 <a id="c09-l001"></a>
 #### 001. Steering Long Sessions
 
@@ -23,6 +35,18 @@ Define the outcome, plan, constraints and checks before a long run. Keep a conci
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486901)
 
 ### Configure Claude
+
+![Diagram: Put each kind of guidance on the right surface](../assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
 
 <a id="c09-l002"></a>
 #### 002. A CLAUDE.md That Follows
@@ -54,6 +78,18 @@ Hooks provide lifecycle-based automation such as pre-action validation, formatti
 
 ### Automate Repeat Work
 
+![Diagram: A trigger starts a job; checks establish success](../assets/illustrations/scheduled-work.svg)
+
+**Remember:** A successful scheduler trigger does not prove the requested report was produced correctly.
+
+**Example:** This explains scheduling as a concept; it does not create a reminder or automation.
+
+<details><summary>Check yourself: A nightly job starts but produces no file. What evidence is missing?</summary>
+
+The final output, execution result and a check that the file meets the task requirements.
+
+</details>
+
 <a id="c09-l006"></a>
 #### 006. Scheduled tasks and headless
 
@@ -70,6 +106,18 @@ Managed review and a self-configured workflow have different operational respons
 
 ### Verify and Share
 
+![Diagram: A second reviewer also needs verification](../assets/illustrations/review.svg)
+
+**Remember:** A reviewer can be wrong. Check the cited code and actual behavior before fixing.
+
+**Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
+
+<details><summary>Check yourself: A review says trim is missing, but the cited line calls trim(). What next?</summary>
+
+Investigate and reject or refine the finding rather than editing working code to satisfy it.
+
+</details>
+
 <a id="c09-l008"></a>
 #### 008. Trust It: Verifying Unsupervised Runs
 
@@ -85,6 +133,18 @@ Package stable Skills, hooks, subagents and related configuration in a versioned
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486939)
 
 ### Quiz
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c09-l010"></a>
 #### 010. Course Quiz

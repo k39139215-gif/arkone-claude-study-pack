@@ -1,6 +1,6 @@
-# All 13 ArkOne courses
+# All 13 courses: illustrated study notes
 
-280 indexed lessons/screens. Read README.md and COVERAGE-REPORT.md for the source basis and limits.
+[Open the visual guide](ILLUSTRATIONS.html). See COVERAGE-REPORT.md for source limits.
 
 
 ---
@@ -21,6 +21,18 @@
 
 ### Orientation
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c01-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -29,6 +41,18 @@ Learn to predict how tokens, context, sampling, model choice, examples and reque
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### How LLMs Behave
+
+![Diagram: A context window has competing uses](assets/illustrations/context-budget.svg)
+
+**Remember:** Keep useful evidence and reserve room for the response. More history is not always better.
+
+**Example:** Conceptual space allocation only. The segment widths are not real token counts or model limits.
+
+<details><summary>Check yourself: If a tool returns an entire database dump, what part of the request gets crowded out?</summary>
+
+Other useful context and response space. Retrieve the needed rows or fields instead.
+
+</details>
 
 <a id="c01-l002"></a>
 #### 002. How LLMs behave: tokens, context, sampling, non-determinism
@@ -39,6 +63,18 @@ Tokens are processing units, not necessarily words. Instructions, history, tool 
 
 ### Models & Reasoning
 
+![Diagram: Pick a configuration for the task](assets/illustrations/model-choice.svg)
+
+**Remember:** Compare configurations on the same representative tasks before choosing a default.
+
+**Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+No. Compare total cost, success rate and latency across the complete workflow.
+
+</details>
+
 <a id="c01-l003"></a>
 #### 003. Model options and reasoning modes
 
@@ -47,6 +83,18 @@ Model choice balances quality, latency and cost. Extra reasoning is a separate d
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### Prompting Modes
+
+![Diagram: Examples teach the output pattern](assets/illustrations/prompt-modes.svg)
+
+**Remember:** Use examples to clarify the pattern and edge cases; every example also occupies context.
+
+**Example:** Example: route tickets into billing, technical support or an explicit unknown category.
+
+<details><summary>Check yourself: Why can three nearly identical easy examples fail on an ambiguous ticket?</summary>
+
+They never demonstrate the ambiguous boundary. Add a representative edge case and its rule.
+
+</details>
 
 <a id="c01-l004"></a>
 #### 004. Prompting modes: zero-shot, one-shot, multi-shot
@@ -57,6 +105,18 @@ Zero-shot gives instructions without demonstrations. One-shot gives one example;
 
 ### Technical Substrate
 
+![Diagram: Your application owns the request and response](assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
+
 <a id="c01-l005"></a>
 #### 005. The technical substrate: SDKs, REST, streaming, async
 
@@ -65,6 +125,18 @@ REST sends structured HTTP requests; SDKs wrap request construction and response
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 ### Module Wrap-up
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c01-l006"></a>
 #### 006. Module quiz
@@ -109,6 +181,18 @@ Budget tokens, inspect stop reasons, expect variability, choose model and reason
 
 ### Orientation
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c02-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -117,6 +201,18 @@ Move from interactive prompting to an application that handles real input, tool 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Prompting Craft
+
+![Diagram: A useful prompt supplies the missing contract](assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
 
 <a id="c02-l002"></a>
 #### 002. System prompts, XML, few-shot, and output constraints
@@ -141,6 +237,18 @@ Look for a missing schema, source restriction, required field or absence rule. A
 
 ### Extended Thinking
 
+![Diagram: More reasoning is a measured trade-off](assets/illustrations/thinking-choice.svg)
+
+**Remember:** Reasoning settings and model choice are separate decisions; extra effort is not automatic correctness.
+
+**Example:** The diagram shows a decision process, not an API feature-support guarantee.
+
+<details><summary>Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?</summary>
+
+No. Test whether extra reasoning improves that task enough to justify its latency and cost.
+
+</details>
+
 <a id="c02-l005"></a>
 #### 005. Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly
 
@@ -156,6 +264,18 @@ A simple lookup may not need more reasoning; a difficult multi-constraint analys
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Tool-use and Schema Design
+
+![Diagram: The model requests; application code executes](assets/illustrations/tool-loop.svg)
+
+**Remember:** Keep the complete assistant tool-use turn and return results with matching IDs.
+
+**Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+In the application permission and validation layer before the tool runs, not only in a prompt.
+
+</details>
 
 <a id="c02-l007"></a>
 #### 007. Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns
@@ -180,6 +300,18 @@ Inspect roles, content-block shapes, matching IDs and ordering. A tool result mu
 
 ### Streaming Responses
 
+![Diagram: Partial output stays provisional](assets/illustrations/streaming.svg)
+
+**Remember:** A disconnected stream must not leave a half-written tool call in committed history.
+
+**Example:** Example: an interrupted address-change tool request must not create a partial update.
+
+<details><summary>Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?</summary>
+
+No. Discard or recover the provisional turn and keep the last valid history.
+
+</details>
+
 <a id="c02-l010"></a>
 #### 010. Streaming responses and handling partial output without corrupting state
 
@@ -202,6 +334,18 @@ Commit conversation history only after successful message completion. Handle dis
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Context Engineering
+
+![Diagram: Reduce irrelevant context before it accumulates](assets/illustrations/context-management.svg)
+
+**Remember:** Compaction is a summary, so important details can be lost. Preserve critical state explicitly.
+
+**Example:** Example: a support session should not repeatedly load every past tool response.
+
+<details><summary>Check yourself: What should happen to a final approved address that must survive a new session?</summary>
+
+Save it in an appropriate durable store with access control, not only in conversation history.
+
+</details>
 
 <a id="c02-l013"></a>
 #### 013. Model selection and keeping multi-turn sessions in budget
@@ -226,6 +370,18 @@ Trace input size by turn and source. Distinguish oversized results, repeated con
 
 ### Agent Construction
 
+![Diagram: An agent decides its next step from feedback](assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c02-l016"></a>
 #### 016. Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop
 
@@ -248,6 +404,18 @@ Describe the update tool precisely, validate identity/record/change, and place a
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Memory
+
+![Diagram: Choose where state belongs](assets/illustrations/memory-scope.svg)
+
+**Remember:** A growing transcript is not a durable database.
+
+**Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
+
+<details><summary>Check yourself: Which scope suits a customer preference needed next week?</summary>
+
+An authorized durable store. Load only the relevant record into future task context.
+
+</details>
 
 <a id="c02-l019"></a>
 #### 019. Choosing the right scope for state that survives sessions
@@ -272,6 +440,18 @@ Use stateless processing for independent transformations, current context for sh
 
 ### Cumulative Debug Task
 
+![Diagram: Find the first broken contract](assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c02-l022"></a>
 #### 022. Cumulative debug task · Identify each bug
 
@@ -287,6 +467,18 @@ Repair message structure, commit only complete streams, bound tool-output growth
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Multimodal and Batch Ingestion
+
+![Diagram: Match the input route to the workload](assets/illustrations/batch-input.svg)
+
+**Remember:** Batch processing and reusable file storage solve different problems.
+
+**Example:** Verify supported formats, limits and pricing before choosing an actual API route.
+
+<details><summary>Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?</summary>
+
+No. Use the supported batch facility and track each job/result when delayed completion fits.
+
+</details>
 
 <a id="c02-l024"></a>
 #### 024. Images, PDFs, and high-volume processing
@@ -310,6 +502,18 @@ A small one-off image can fit an inline route. A reusable large file may suit su
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Module Wrap-up
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c02-l027"></a>
 #### 027. Eight takeaways, one per enabling objective
@@ -347,6 +551,18 @@ SDK: client library. Schema: input contract. Agent loop: repeated choice, action
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c03-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -355,6 +571,18 @@ Separate permission defaults, project guidance, reusable procedures, lifecycle e
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Permission Modes & Human Gates
+
+![Diagram: Permission posture, runtime checks and approval work together](assets/illustrations/permissions.svg)
+
+**Remember:** More autonomy does not remove the need for least privilege and verification.
+
+**Example:** Use the actual version and environment settings when configuring permission behavior.
+
+<details><summary>Check yourself: If edits are accepted automatically, should a production credential become readable?</summary>
+
+No. Read restrictions and credential boundaries must remain independently enforced.
+
+</details>
 
 <a id="c03-l002"></a>
 #### 002. Claude Code agent loop, permission modes, settings, and where a human gate goes
@@ -379,6 +607,18 @@ Allow intended edits/builds, protect secrets and destructive operations, and gat
 
 ### Durable Project Context
 
+![Diagram: Put each kind of guidance on the right surface](assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
+
 <a id="c03-l005"></a>
 #### 005. Durable project context with CLAUDE.md, rules files, hooks, and subagents
 
@@ -401,6 +641,18 @@ A pre-tool hook can reject a protected action before it executes. Inspect tool i
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Packaging Workflows
+
+![Diagram: Package instructions without machine-specific assumptions](assets/illustrations/skills-plugins.svg)
+
+**Remember:** Installing a bundle successfully does not prove its scripts work on another machine.
+
+**Example:** Example: a team shares a review procedure, its scripts and required environment setup.
+
+<details><summary>Check yourself: Why is C:/Users/Alex/review.py a problem in a shared Skill?</summary>
+
+It refers to the author's machine. Use an appropriate project or bundle-relative location.
+
+</details>
 
 <a id="c03-l008"></a>
 #### 008. Packaging a workflow as a plugin: skills, custom commands, and marketplace install
@@ -432,6 +684,18 @@ Replace author-specific absolute paths with supported project/plugin-relative re
 
 ### MCP Servers
 
+![Diagram: MCP connects an application to reusable capabilities](assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c03-l012"></a>
 #### 012. Building and configuring an MCP server: transport, scope, and the GitHub server
 
@@ -454,6 +718,18 @@ A personal local database fits a local process and personal scope. A hosted team
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Enterprise Integration
+
+![Diagram: Keep identity and credentials separate from shared configuration](assets/illustrations/auth-secrets.svg)
+
+**Remember:** If a key was exposed, rotate it. Deleting the current text does not erase repository history.
+
+**Example:** Use the service-supported authentication method and least privilege for the deployment.
+
+<details><summary>Check yourself: OAuth works in staging but not production. What environment-specific detail might differ?</summary>
+
+Check the exact registered production redirect URI, app configuration and token/audience expectations.
+
+</details>
 
 <a id="c03-l015"></a>
 #### 015. Connecting Claude to enterprise systems and authenticating it securely
@@ -478,6 +754,18 @@ Locate whether login, token exchange, token validation or service authorization 
 
 ### Cumulative Integration Task
 
+![Diagram: Find the first broken contract](assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c03-l018"></a>
 #### 018. Cumulative integration task: checkpoint
 
@@ -493,6 +781,18 @@ Build the smallest configuration that permits intended work, finds portable asse
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c03-l020"></a>
 #### 020. Seven key takeaways
@@ -529,6 +829,18 @@ Mode: default oversight. Gate: approval for a specific action. Hook: lifecycle c
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c04-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -537,6 +849,18 @@ Demonstrate that an application remains correct, safe and affordable under produ
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Evals & Judges
+
+![Diagram: Define success before improving a prompt](assets/illustrations/eval-workflow.svg)
+
+**Remember:** Keep held-out cases so a prompt change does not merely memorize the development examples.
+
+**Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
+
+<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+The change may fail other realistic cases. Compare the baseline and revision on a representative set.
+
+</details>
 
 <a id="c04-l002"></a>
 #### 002. Defining done before you ship: evals and a calibrated judge
@@ -561,6 +885,18 @@ Define what must be preserved, forbidden fabrication and acceptable uncertainty 
 
 ### Testing & Tracing
 
+![Diagram: Different tests expose different failures](assets/illustrations/testing-levels.svg)
+
+**Remember:** Passing pieces do not prove the seam or whole workflow works.
+
+**Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
+
+<details><summary>Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?</summary>
+
+An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.
+
+</details>
+
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
@@ -583,6 +919,18 @@ Identify the first invalid boundary and add a regression check at the narrowest 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Failure Handling & Model Selection
+
+![Diagram: Classify failures before retrying](assets/illustrations/retry-policy.svg)
+
+**Remember:** Blind retries can repeat a side effect. Idempotency and state checks matter for writes.
+
+**Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
+
+<details><summary>Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?</summary>
+
+No. Check whether the first operation took effect and use the service's idempotency mechanism.
+
+</details>
 
 <a id="c04-l008"></a>
 #### 008. Surviving production failure: tool errors
@@ -621,6 +969,18 @@ A simple lookup may prioritize latency/cost; difficult analysis may prioritize c
 
 ### Cost & Orchestration
 
+![Diagram: Parallel speed can increase total work](assets/illustrations/cost-orchestration.svg)
+
+**Remember:** Compare total cost and quality, not only the wall-clock time of one branch.
+
+**Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
+
+<details><summary>Check yourself: Two workers repeat the same research. What cost did parallelism introduce?</summary>
+
+Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.
+
+</details>
+
 <a id="c04-l013"></a>
 #### 013. Keeping cost, latency, and reliability in budget across agents
 
@@ -643,6 +1003,18 @@ Choose a fixed workflow for known steps, a single agent for adaptive sequential 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Security
+
+![Diagram: Fetched content is evidence, not authority](assets/illustrations/prompt-injection.svg)
+
+**Remember:** An instruction inside a web page must not become permission to take a new action.
+
+**Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
+
+<details><summary>Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?</summary>
+
+Nowhere. Treat it as untrusted content and enforce tool permissions independently.
+
+</details>
 
 <a id="c04-l016"></a>
 #### 016. Securing the integration against untrusted input and a regulated review
@@ -667,6 +1039,18 @@ Restrict retrieval destinations as needed, validate fetched data, constrain writ
 
 ### Cumulative Task
 
+![Diagram: Find the first broken contract](assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c04-l019"></a>
 #### 019. Cumulative production-hardening task: find the three defects and explain each
 
@@ -682,6 +1066,18 @@ Apply targeted fixes, rerun failing cases and confirm normal operations still wo
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c04-l021"></a>
 #### 021. Key takeaways
@@ -717,6 +1113,18 @@ Eval: systematic quality measurement. Judge: grader. Trace: linked execution evi
 
 ### Module Introduction
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c05-l001"></a>
 #### 001. What you will be able to do by the end
 
@@ -725,6 +1133,18 @@ Turn a working prototype into an asset another engagement can configure, test an
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Packaging for Reuse
+
+![Diagram: A reusable asset must work for the next team](assets/illustrations/reusable-asset.svg)
+
+**Remember:** A copied demo becomes an accelerator only when another team can configure and verify it.
+
+**Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
+
+<details><summary>Check yourself: A template runs only with the original customer ID. What is missing?</summary>
+
+Explicit configuration, validation and a test using a second realistic customer setup.
+
+</details>
 
 <a id="c05-l002"></a>
 #### 002. Packaging a working build so the next engagement starts from an asset
@@ -749,6 +1169,18 @@ Replace customer-specific values with named configuration inputs, document defau
 
 ### Contributing Back
 
+![Diagram: Give a maintainer something they can verify](assets/illustrations/contribution.svg)
+
+**Remember:** The reviewer should not need your private machine or customer environment to assess the change.
+
+**Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
+
+<details><summary>Check yourself: What should accompany a fix that only the author has tested?</summary>
+
+Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.
+
+</details>
+
 <a id="c05-l005"></a>
 #### 005. Moving an asset from private reuse into shared infrastructure a maintainer accepts
 
@@ -771,6 +1203,18 @@ Decide whether the asset belongs in an internal package, partner contribution or
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Requirements & Lifecycle
+
+![Diagram: Separate behavior from operating constraints](assets/illustrations/requirements.svg)
+
+**Remember:** Turn vague requirements into observations you can test or enforce.
+
+**Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
+
+<details><summary>Check yourself: Is use the customer-approved region a summary-format requirement?</summary>
+
+No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.
+
+</details>
 
 <a id="c05-l008"></a>
 #### 008. From business requirements to functional and infrastructure requirements
@@ -802,6 +1246,18 @@ Decide residency during requirements/design, pin versions during build/release c
 
 ### Deployment & Versioning
 
+![Diagram: Treat a configuration change as a release](assets/illustrations/versions.svg)
+
+**Remember:** A moving alias can change behavior even when application source code stays the same.
+
+**Example:** Version pinning is change control, not a guarantee that a model is correct.
+
+<details><summary>Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?</summary>
+
+Behavioral quality, output contracts, latency/cost effects and rollback viability.
+
+</details>
+
 <a id="c05-l012"></a>
 #### 012. Choosing where a Claude workload runs and versioning what ships
 
@@ -824,6 +1280,18 @@ Match the customer's existing cloud, permitted identity and required region, the
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Comparing Platforms
+
+![Diagram: Eliminate unsuitable platforms before comparing preferences](assets/illustrations/platform.svg)
+
+**Remember:** Familiarity cannot override a non-negotiable deployment requirement.
+
+**Example:** No current provider availability or compliance certification is implied by this decision flow.
+
+<details><summary>Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?</summary>
+
+No. First satisfy mandatory constraints, then compare the feasible options.
+
+</details>
 
 <a id="c05-l015"></a>
 #### 015. Comparing platforms on latency, compliance, and cost so the choice survives review
@@ -848,6 +1316,18 @@ Identify the requirement the candidate violates, then select the smallest change
 
 ### Trust Boundaries
 
+![Diagram: Every component handoff needs a trust decision](assets/illustrations/trust-boundary.svg)
+
+**Remember:** Trust does not automatically transfer from one connected component to another.
+
+**Example:** Example: a fetched document becomes input to a service that can write an internal record.
+
+<details><summary>Check yourself: Two services are trusted internally. Is their integration therefore safe by default?</summary>
+
+No. Validate data at the seam and restrict the receiving service and acting identity.
+
+</details>
+
 <a id="c05-l018"></a>
 #### 018. Coordinating several Claude deployments with the trust boundaries holding under review
 
@@ -871,6 +1351,18 @@ Apply content validation at the receiving seam and least privilege to the acting
 
 ### Cumulative Task
 
+![Diagram: Find the first broken contract](assets/illustrations/debug-trace.svg)
+
+**Remember:** The last visible error may be far from the step that first corrupted the state.
+
+**Example:** Example: a prompt returns total_due while the application reads amount_due.
+
+<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
+
+</details>
+
 <a id="c05-l021"></a>
 #### 021. Cumulative task: Find all three, explain each, write the correction
 
@@ -886,6 +1378,18 @@ Parameterize customer values, record tested versions and enforce boundary contro
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Key Takeaways
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c05-l023"></a>
 #### 023. Key takeaways
@@ -921,6 +1425,18 @@ Accelerator: reusable starting asset. Contribution readiness: rights, documentat
 
 ### Meet Claude
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c06-l001"></a>
 #### 001. What is Claude?
 
@@ -951,6 +1467,18 @@ Match the working style to the task: turn-by-turn collaboration, delegating a bo
 
 ### Organizing your work and knowledge
 
+![Diagram: Keep context, output and procedure distinct](assets/illustrations/projects-artifacts.svg)
+
+**Remember:** Choose the surface according to what must be remembered, produced or repeated.
+
+**Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
+
+<details><summary>Check yourself: Where would a reusable review checklist differ from the report it reviews?</summary>
+
+The checklist is procedure; the report is output. Related source context belongs with the project.
+
+</details>
+
 <a id="c06-l005"></a>
 #### 005. Introduction to projects
 
@@ -973,6 +1501,18 @@ A Skill packages a reusable procedure and supporting material for a particular k
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383396)
 
 ### Expanding Claude's reach
+
+![Diagram: Build a conclusion from traceable evidence](assets/illustrations/research.svg)
+
+**Remember:** A citation is useful only if its content supports the particular claim.
+
+**Example:** Example: compare deployment options using required-region and workload evidence.
+
+<details><summary>Check yourself: Does a confident summary prove that the linked article says the same thing?</summary>
+
+No. Read the supporting passage and verify the scope, date and meaning of the claim.
+
+</details>
 
 <a id="c06-l008"></a>
 #### 008. Connecting your tools
@@ -997,6 +1537,18 @@ Research suits questions requiring multiple sources and synthesis. Define scope,
 
 ### Putting it all together
 
+![Diagram: Autonomy changes the shape of collaboration](assets/illustrations/collaboration-modes.svg)
+
+**Remember:** These are different collaboration patterns, not a ranking from bad to good.
+
+**Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
+
+<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+When the task is consequential, uncertain or benefits from frequent expert judgment.
+
+</details>
+
 <a id="c06-l011"></a>
 #### 011. Claude in action: use-cases by role
 
@@ -1012,6 +1564,18 @@ Different Claude surfaces provide different environments and capabilities. Choos
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383402)
 
 ### Conclusion & certificate
+
+![Diagram: Completion, understanding and certification are different](assets/illustrations/completion.svg)
+
+**Remember:** A checked box or assistant-submitted score is not evidence of your independent mastery.
+
+**Example:** Administrative course requirements remain separate from these locally saved study notes.
+
+<details><summary>Check yourself: What is a better learning check than recognizing a paragraph you just read?</summary>
+
+Close the notes, explain the mechanism and apply it to a new example without looking.
+
+</details>
 
 <a id="c06-l013"></a>
 #### 013. What's next?
@@ -1048,6 +1612,18 @@ This administrative item issues or displays the course certificate when its requ
 
 ### What is Claude Code?
 
+![Diagram: An agent decides its next step from feedback](assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c07-l001"></a>
 #### 001. What is Claude Code?
 
@@ -1064,6 +1640,18 @@ The loop gathers context, takes an action, observes the result and verifies whet
 
 ### Your first prompt
 
+![Diagram: Open the intended environment before working](assets/illustrations/code-surfaces.svg)
+
+**Remember:** Installation success does not establish which files or account a session will use.
+
+**Example:** Use the current official installation instructions for the chosen platform.
+
+<details><summary>Check yourself: Why does the working directory matter before starting a coding task?</summary>
+
+It determines the project and file scope the session works with; the wrong folder can produce wrong edits.
+
+</details>
+
 <a id="c07-l003"></a>
 #### 003. Installing Claude Code
 
@@ -1079,6 +1667,18 @@ Describe the desired behavior, scope, constraints and how to check success. The 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469791)
 
 ### Daily workflows
+
+![Diagram: Inspect, plan, change and review](assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
 
 <a id="c07-l005"></a>
 #### 005. The explore → plan → code → commit workflow
@@ -1102,6 +1702,18 @@ Inspect the actual diff, not only the completion summary. Look for unrequested c
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469794)
 
 ### Customizing Claude Code
+
+![Diagram: Put each kind of guidance on the right surface](assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
 
 <a id="c07-l008"></a>
 #### 008. The CLAUDE.md file
@@ -1140,6 +1752,18 @@ Hooks run configured code at lifecycle events. The lesson uses PreToolUse for pr
 
 ### Quiz
 
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
+
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
@@ -1168,6 +1792,18 @@ Review the agent loop, explore-plan-code-commit, finite context, concise CLAUDE.
 
 ### What is the Claude Platform?
 
+![Diagram: Your application owns the request and response](assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
+
 <a id="c08-l001"></a>
 #### 001. What is the Claude Platform?
 
@@ -1191,6 +1827,18 @@ Compare task quality, latency and total cost on representative examples. Extra c
 
 ### Teaching your Agent
 
+![Diagram: An agent decides its next step from feedback](assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c08-l004"></a>
 #### 004. The agent loop explained
 
@@ -1213,6 +1861,18 @@ Additional reasoning can help difficult tasks but costs time and resources. Eval
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486256)
 
 ### Extending your Agent
+
+![Diagram: Tools, resources and prompts have different jobs](assets/illustrations/mcp-primitives.svg)
+
+**Remember:** A returned prompt supplies messages; it does not automatically execute or authorize actions.
+
+**Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
+
+<details><summary>Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?</summary>
+
+A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.
+
+</details>
 
 <a id="c08-l007"></a>
 #### 007. Built-in tools
@@ -1244,6 +1904,18 @@ The request contains finite working context: instructions, history, tools, resul
 
 ### Managed Agents
 
+![Diagram: Know who owns the loop and environment](assets/illustrations/managed-runtime.svg)
+
+**Remember:** Delegating runtime mechanics does not delegate your product requirements or access policy.
+
+**Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
+
+<details><summary>Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?</summary>
+
+The application owner still defines and enforces appropriate access, configuration and verification.
+
+</details>
+
 <a id="c08-l011"></a>
 #### 011. What are managed agents?
 
@@ -1260,6 +1932,18 @@ Specify the agent, environment and permitted capabilities, run a bounded task an
 
 ### Building with Claude Code
 
+![Diagram: Inspect, plan, change and review](assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
+
 <a id="c08-l013"></a>
 #### 013. Building with Claude Code
 
@@ -1268,6 +1952,18 @@ Use a coding assistant to inspect the project, complete the integration and run 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486266)
 
 ### Quiz
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
@@ -1297,6 +1993,18 @@ Review requests/responses, model choice, the loop, tools, reasoning, Skills, MCP
 
 ### Steer the Work
 
+![Diagram: Make long work observable and recoverable](assets/illustrations/long-runs.svg)
+
+**Remember:** A long-running process is not the same thing as progress toward the goal.
+
+**Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
+
+<details><summary>Check yourself: What should a checkpoint preserve after an agent investigates a bug?</summary>
+
+The verified findings, remaining uncertainty, relevant files and next concrete check.
+
+</details>
+
 <a id="c09-l001"></a>
 #### 001. Steering Long Sessions
 
@@ -1305,6 +2013,18 @@ Define the outcome, plan, constraints and checks before a long run. Keep a conci
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486901)
 
 ### Configure Claude
+
+![Diagram: Put each kind of guidance on the right surface](assets/illustrations/durable-context.svg)
+
+**Remember:** Guidance suggests behavior; an enforced check can block behavior.
+
+**Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
+
+</details>
 
 <a id="c09-l002"></a>
 #### 002. A CLAUDE.md That Follows
@@ -1336,6 +2056,18 @@ Hooks provide lifecycle-based automation such as pre-action validation, formatti
 
 ### Automate Repeat Work
 
+![Diagram: A trigger starts a job; checks establish success](assets/illustrations/scheduled-work.svg)
+
+**Remember:** A successful scheduler trigger does not prove the requested report was produced correctly.
+
+**Example:** This explains scheduling as a concept; it does not create a reminder or automation.
+
+<details><summary>Check yourself: A nightly job starts but produces no file. What evidence is missing?</summary>
+
+The final output, execution result and a check that the file meets the task requirements.
+
+</details>
+
 <a id="c09-l006"></a>
 #### 006. Scheduled tasks and headless
 
@@ -1352,6 +2084,18 @@ Managed review and a self-configured workflow have different operational respons
 
 ### Verify and Share
 
+![Diagram: A second reviewer also needs verification](assets/illustrations/review.svg)
+
+**Remember:** A reviewer can be wrong. Check the cited code and actual behavior before fixing.
+
+**Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
+
+<details><summary>Check yourself: A review says trim is missing, but the cited line calls trim(). What next?</summary>
+
+Investigate and reject or refine the finding rather than editing working code to satisfy it.
+
+</details>
+
 <a id="c09-l008"></a>
 #### 008. Trust It: Verifying Unsupervised Runs
 
@@ -1367,6 +2111,18 @@ Package stable Skills, hooks, subagents and related configuration in a versioned
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486939)
 
 ### Quiz
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c09-l010"></a>
 #### 010. Course Quiz
@@ -1395,6 +2151,18 @@ Explain how steering, concise context, verification Skills, permission modes, ho
 
 ### Introduction to AI Fluency
 
+![Diagram: Use the four competencies together](assets/illustrations/fluency-4d.svg)
+
+**Remember:** The 4Ds apply to a simple draft as well as a more autonomous task.
+
+**Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
+
+<details><summary>Check yourself: Which competency is used when you verify a generated explanation before sharing it?</summary>
+
+Discernment evaluates it; deployment diligence means taking responsibility for the version you share.
+
+</details>
+
 <a id="c10-l001"></a>
 #### 001. Introduction to AI Fluency
 
@@ -1403,6 +2171,18 @@ AI Fluency means collaborating with AI effectively, efficiently, ethically and s
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291863)
 
 ### The AI Fluency Framework
+
+![Diagram: Autonomy changes the shape of collaboration](assets/illustrations/collaboration-modes.svg)
+
+**Remember:** These are different collaboration patterns, not a ranking from bad to good.
+
+**Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
+
+<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+When the task is consequential, uncertain or benefits from frequent expert judgment.
+
+</details>
 
 <a id="c10-l002"></a>
 #### 002. Why do we need AI Fluency?
@@ -1420,6 +2200,18 @@ Delegation decides what to hand to AI; Description communicates the intended res
 
 ### Deep Dive 1: What is Generative AI?
 
+![Diagram: Generation is not a verified fact lookup](assets/illustrations/genai.svg)
+
+**Remember:** The model can produce plausible text even when the necessary evidence is absent.
+
+**Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
+
+<details><summary>Check yourself: What can ground an answer about a current customer order?</summary>
+
+An authorized lookup of the actual order, followed by checking that the answer matches that record.
+
+</details>
+
 <a id="c10-l004"></a>
 #### 004. Generative AI fundamentals
 
@@ -1435,6 +2227,18 @@ AI can work across language tasks and adapt within a conversation, but may hallu
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291880)
 
 ### Delegation
+
+![Diagram: Decide how to divide the work](assets/illustrations/delegation.svg)
+
+**Remember:** Consider expertise, consequence and verifiability when choosing what to delegate.
+
+**Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
+
+<details><summary>Check yourself: Can you safely judge an AI result in a domain you do not understand?</summary>
+
+Not from fluency alone. Add reliable external checks or appropriate human expertise.
+
+</details>
 
 <a id="c10-l006"></a>
 #### 006. A closer look at Delegation
@@ -1452,6 +2256,18 @@ Choose a manageable multi-step project, define success and break it into tasks. 
 
 ### Description
 
+![Diagram: Describe the product, process and interaction](assets/illustrations/description.svg)
+
+**Remember:** A prompt can specify the output clearly but still leave the working method ambiguous.
+
+**Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
+
+<details><summary>Check yourself: Give one example of process description for a study-notes task.</summary>
+
+Use the supplied lesson as evidence, explain one concept at a time and verify each example.
+
+</details>
+
 <a id="c10-l008"></a>
 #### 008. A closer look at Description
 
@@ -1460,6 +2276,18 @@ Product description specifies output, audience, format and style. Process descri
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291891)
 
 ### Deep Dive 2: Effective prompting techniques
+
+![Diagram: A useful prompt supplies the missing contract](assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
 
 <a id="c10-l009"></a>
 #### 009. Effective prompting techniques
@@ -1470,6 +2298,18 @@ Supply context, demonstrate an output pattern, define constraints, split complex
 
 ### Discernment
 
+![Diagram: Judge more than whether the answer sounds good](assets/illustrations/discernment.svg)
+
+**Remember:** Domain knowledge and evidence make evaluation stronger than a first impression.
+
+**Example:** Assess evidence and concise explanations, not private hidden reasoning.
+
+<details><summary>Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?</summary>
+
+Product accuracy fails, and the observable evidence-selection process needs inspection.
+
+</details>
+
 <a id="c10-l010"></a>
 #### 010. A closer look at Discernment
 
@@ -1478,6 +2318,18 @@ Product discernment checks the result's accuracy and relevance. Process discernm
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291898)
 
 ### The Description-Discernment loop
+
+![Diagram: Improve a conversation with precise feedback](assets/illustrations/conversation.svg)
+
+**Remember:** Specific feedback teaches the needed correction better than make it better.
+
+**Example:** Example: turn an API explanation into notes for someone making their first request.
+
+<details><summary>Check yourself: The explanation is too advanced. What feedback helps?</summary>
+
+Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.
+
+</details>
 
 <a id="c10-l011"></a>
 #### 011. The Description-Discernment loop
@@ -1488,6 +2340,18 @@ Describe the task, inspect the result, give precise feedback and refine the inst
 
 ### Diligence
 
+![Diagram: Responsibility continues after generation](assets/illustrations/diligence.svg)
+
+**Remember:** A disclosure does not excuse an unverified result; verification does not remove disclosure duties.
+
+**Example:** Expectations differ by academic, professional and personal context.
+
+<details><summary>Check yourself: If AI drafted a report, who owns the final claims you publish?</summary>
+
+You remain responsible for the version you use or share, including appropriate verification and disclosure.
+
+</details>
+
 <a id="c10-l012"></a>
 #### 012. A closer look at Diligence
 
@@ -1496,6 +2360,18 @@ Creation diligence concerns the systems and working methods you choose. Transpar
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291904)
 
 ### Conclusion & certificate
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c10-l013"></a>
 #### 013. Conclusion
@@ -1540,6 +2416,18 @@ Build a personal fluency plan, reusable prompt library and examples of effective
 
 ### Introduction
 
+![Diagram: From a request to a verified result](assets/illustrations/learning-map.svg)
+
+**Remember:** The task is complete when the result meets the goal, not when a model stops writing.
+
+**Example:** Example: answer a customer question using the correct order record.
+
+<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+No. If the request needs an order lookup, fluent text is not the required evidence.
+
+</details>
+
 <a id="c11-l001"></a>
 #### 001. Welcome to the course
 
@@ -1549,6 +2437,18 @@ The course progresses from a model request to evaluations, prompts, tools, retri
 
 ### Anthropic overview
 
+![Diagram: Pick a configuration for the task](assets/illustrations/model-choice.svg)
+
+**Remember:** Compare configurations on the same representative tasks before choosing a default.
+
+**Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+No. Compare total cost, success rate and latency across the complete workflow.
+
+</details>
+
 <a id="c11-l002"></a>
 #### 002. Overview of Claude models
 
@@ -1557,6 +2457,18 @@ Model families offer different capability, latency and cost trade-offs. Select u
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287722)
 
 ### Accessing Claude with the API
+
+![Diagram: Your application owns the request and response](assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
 
 <a id="c11-l003"></a>
 #### 003. Accessing the API
@@ -1644,6 +2556,18 @@ Review request shape, credentials, conversation history, system instructions, sa
 
 ### Prompt evaluation
 
+![Diagram: Define success before improving a prompt](assets/illustrations/eval-workflow.svg)
+
+**Remember:** Keep held-out cases so a prompt change does not merely memorize the development examples.
+
+**Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
+
+<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+The change may fail other realistic cases. Compare the baseline and revision on a representative set.
+
+</details>
+
 <a id="c11-l015"></a>
 #### 015. Prompt evaluation
 
@@ -1702,6 +2626,18 @@ Be able to choose between exact, code and model grading, define a useful rubric 
 
 ### Prompt engineering
 
+![Diagram: A useful prompt supplies the missing contract](assets/illustrations/prompt-structure.svg)
+
+**Remember:** Improve the missing requirement instead of adding more words everywhere.
+
+**Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
+
+</details>
+
 <a id="c11-l023"></a>
 #### 023. Prompt engineering
 
@@ -1752,6 +2688,18 @@ Review direct instructions, useful detail, delimiters and examples. For a failur
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289121)
 
 ### Tool use
+
+![Diagram: The model requests; application code executes](assets/illustrations/tool-loop.svg)
+
+**Remember:** Keep the complete assistant tool-use turn and return results with matching IDs.
+
+**Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+In the application permission and validation layer before the tool runs, not only in a prompt.
+
+</details>
 
 <a id="c11-l030"></a>
 #### 030. Introducing tool use
@@ -1846,6 +2794,18 @@ Trace request, validation, execution, result and continuation. Review tool schem
 
 ### RAG and Agentic Search
 
+![Diagram: Retrieval supplies evidence before the answer](assets/illustrations/retrieval.svg)
+
+**Remember:** Inspect retrieval separately from generation: a correct answer needs the right evidence.
+
+**Example:** Example: find the relevant refund-policy section before answering a refund question.
+
+<details><summary>Check yourself: What if the generator never receives the passage containing the answer?</summary>
+
+A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.
+
+</details>
+
 <a id="c11-l043"></a>
 #### 043. Introducing Retrieval Augmented Generation
 
@@ -1896,6 +2856,18 @@ Combine candidate lists from different retrieval methods, deduplicate and fuse r
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287766)
 
 ### Features of Claude
+
+![Diagram: Choose the input representation that preserves evidence](assets/illustrations/multimodal.svg)
+
+**Remember:** A small or unclear visual detail can be misread; inspect important extracted values.
+
+**Example:** File formats, sizes and visual token costs vary by current service support.
+
+<details><summary>Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?</summary>
+
+No. Improve the input or flag the uncertainty and verify the amount against readable evidence.
+
+</details>
 
 <a id="c11-l050"></a>
 #### 050. Extended thinking
@@ -1961,6 +2933,18 @@ Review reasoning, multimodal inputs, citation support, stable-prefix caching and
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289124)
 
 ### Model Context Protocol
+
+![Diagram: MCP connects an application to reusable capabilities](assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
 
 <a id="c11-l059"></a>
 #### 059. Introducing MCP
@@ -2048,6 +3032,18 @@ Explain the host-client-server architecture and distinguish the three primitives
 
 ### Anthropic apps - Claude Code and computer use
 
+![Diagram: Inspect, plan, change and review](assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
+
 <a id="c11-l071"></a>
 #### 071. Anthropic apps
 
@@ -2077,6 +3073,18 @@ MCP can connect a coding assistant to documentation, issue tracking or other ser
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792)
 
 ### Agents
+
+![Diagram: Use a fixed workflow when the steps are known](assets/illustrations/workflow-patterns.svg)
+
+**Remember:** Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead.
+
+**Example:** Example chain: extract fields, validate them, then format a report.
+
+<details><summary>Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?</summary>
+
+Parallelization may fit if the calls are independent and the total resource cost is acceptable.
+
+</details>
 
 <a id="c11-l075"></a>
 #### 075. Agents and workflows
@@ -2136,6 +3144,18 @@ Choose chaining, routing, parallel work or an agent for a concrete scenario and 
 
 ### Final assessment
 
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
+
 <a id="c11-l083"></a>
 #### 083. Final Assessment
 
@@ -2144,6 +3164,18 @@ This item checks concepts across the course. Assessment results do not measure a
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/290899)
 
 ### Wrapping up!
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c11-l084"></a>
 #### 084. Course Wrap Up
@@ -2173,6 +3205,18 @@ Revisit the entire path from request to verified application outcome. Use the ex
 
 ### Introduction
 
+![Diagram: MCP connects an application to reusable capabilities](assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c12-l001"></a>
 #### 001. Welcome to the course
 
@@ -2196,6 +3240,18 @@ A client manages a server connection on behalf of the host application. The host
 
 ### Hands-on with MCP servers
 
+![Diagram: Test a capability before adding the full agent](assets/illustrations/mcp-inspector.svg)
+
+**Remember:** Direct server tests separate a tool defect from a model-selection defect.
+
+**Example:** Example: call an order lookup directly and compare its result with the actual record.
+
+<details><summary>Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?</summary>
+
+No. Fix the tool or its data access first, then test the full model loop.
+
+</details>
+
 <a id="c12-l004"></a>
 #### 004. Project setup
 
@@ -2218,6 +3274,18 @@ Use Inspector to discover capabilities, supply arguments and inspect results/err
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693)
 
 ### Connecting with MCP clients
+
+![Diagram: A resource supplies context; a prompt supplies messages](assets/illustrations/resources-prompts.svg)
+
+**Remember:** Receiving a prompt template does not automatically run its described actions.
+
+**Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
+
+<details><summary>Check yourself: What happens after the client obtains a reusable review prompt?</summary>
+
+The host decides how to use its messages in the conversation and still governs any tool execution.
+
+</details>
 
 <a id="c12-l007"></a>
 #### 007. Implementing a client
@@ -2256,6 +3324,18 @@ List available templates, request the selected prompt with validated arguments a
 
 ### Assessment and wrap Up
 
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
+
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP
 
@@ -2290,6 +3370,18 @@ Recall: tools provide capabilities, resources provide context and prompts provid
 
 ### Introduction
 
+![Diagram: MCP connects an application to reusable capabilities](assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c13-l001"></a>
 #### 001. Let's get started!
 
@@ -2298,6 +3390,18 @@ Advanced topics extend the basic capability model with sampling, notifications, 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296349)
 
 ### Core MCP features
+
+![Diagram: The server asks the client to perform generation](assets/illustrations/mcp-sampling.svg)
+
+**Remember:** Sampling is not a transfer of the client's model credentials to the server.
+
+**Example:** Example: a research server asks the host to summarize retrieved material.
+
+<details><summary>Check yourself: Can a server assume every client will honor unlimited sampling requests?</summary>
+
+No. Client capability, policy, limits and user control still apply.
+
+</details>
 
 <a id="c13-l002"></a>
 #### 002. Sampling
@@ -2343,6 +3447,18 @@ The example uses root URIs and client/server roots requests. Resolve and validat
 
 ### Transports and communication
 
+![Diagram: Local processes and remote services have different channels](assets/illustrations/transports.svg)
+
+**Remember:** Local success does not prove remote authentication, sessions or streaming behavior.
+
+**Example:** This comparison omits implementation details that vary by SDK and protocol version.
+
+<details><summary>Check yourself: Why can printing debug text to STDIO stdout break a server?</summary>
+
+Stdout carries protocol messages. Incidental text can corrupt the expected message stream.
+
+</details>
+
 <a id="c13-l008"></a>
 #### 008. JSON message types
 
@@ -2379,6 +3495,18 @@ Stateful sessions may need coordination across replicas. Stateless operation can
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296285)
 
 ### Assessment and next steps
+
+![Diagram: Recall the mechanism before checking the notes](assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts

@@ -14,6 +14,18 @@
 
 ### Introduction
 
+![Diagram: MCP connects an application to reusable capabilities](../assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c13-l001"></a>
 #### 001. Let's get started!
 
@@ -22,6 +34,18 @@ Advanced topics extend the basic capability model with sampling, notifications, 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296349)
 
 ### Core MCP features
+
+![Diagram: The server asks the client to perform generation](../assets/illustrations/mcp-sampling.svg)
+
+**Remember:** Sampling is not a transfer of the client's model credentials to the server.
+
+**Example:** Example: a research server asks the host to summarize retrieved material.
+
+<details><summary>Check yourself: Can a server assume every client will honor unlimited sampling requests?</summary>
+
+No. Client capability, policy, limits and user control still apply.
+
+</details>
 
 <a id="c13-l002"></a>
 #### 002. Sampling
@@ -67,6 +91,18 @@ The example uses root URIs and client/server roots requests. Resolve and validat
 
 ### Transports and communication
 
+![Diagram: Local processes and remote services have different channels](../assets/illustrations/transports.svg)
+
+**Remember:** Local success does not prove remote authentication, sessions or streaming behavior.
+
+**Example:** This comparison omits implementation details that vary by SDK and protocol version.
+
+<details><summary>Check yourself: Why can printing debug text to STDIO stdout break a server?</summary>
+
+Stdout carries protocol messages. Incidental text can corrupt the expected message stream.
+
+</details>
+
 <a id="c13-l008"></a>
 #### 008. JSON message types
 
@@ -103,6 +139,18 @@ Stateful sessions may need coordination across replicas. Stateless operation can
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296285)
 
 ### Assessment and next steps
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts

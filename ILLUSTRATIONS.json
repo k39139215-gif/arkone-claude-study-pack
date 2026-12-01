@@ -1,0 +1,5153 @@
+{
+  "diagrams": {
+    "learning-map": {
+      "key": "learning-map",
+      "title": "From a request to a verified result",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Define the goal",
+          "body": "What result would help?",
+          "tone": "green"
+        },
+        {
+          "title": "Choose the method",
+          "body": "Prompt, tools or workflow?",
+          "tone": "green"
+        },
+        {
+          "title": "Do the work",
+          "body": "Use only relevant evidence",
+          "tone": "green"
+        },
+        {
+          "title": "Check the outcome",
+          "body": "Compare with the goal",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The task is complete when the result meets the goal, not when a model stops writing.",
+      "question": "A support assistant replies fluently but never checks the order. Is the task complete?",
+      "answer": "No. If the request needs an order lookup, fluent text is not the required evidence.",
+      "scenario": "Example: answer a customer question using the correct order record.",
+      "labels": []
+    },
+    "context-budget": {
+      "key": "context-budget",
+      "title": "A context window has competing uses",
+      "kind": "budget",
+      "nodes": [
+        {
+          "title": "Instructions",
+          "body": "Task and behavior rules",
+          "tone": "green"
+        },
+        {
+          "title": "Conversation",
+          "body": "Relevant earlier messages",
+          "tone": "green"
+        },
+        {
+          "title": "Tool results",
+          "body": "Retrieved records and files",
+          "tone": "green"
+        },
+        {
+          "title": "Response space",
+          "body": "Room for the next output",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Keep useful evidence and reserve room for the response. More history is not always better.",
+      "question": "If a tool returns an entire database dump, what part of the request gets crowded out?",
+      "answer": "Other useful context and response space. Retrieve the needed rows or fields instead.",
+      "scenario": "Conceptual space allocation only. The segment widths are not real token counts or model limits.",
+      "labels": []
+    },
+    "sampling": {
+      "key": "sampling",
+      "title": "The same prompt can produce different wording",
+      "kind": "branch",
+      "nodes": [
+        {
+          "title": "Same request",
+          "body": "Same task and evidence",
+          "tone": "green"
+        },
+        {
+          "title": "Output A",
+          "body": "A concise explanation",
+          "tone": "green"
+        },
+        {
+          "title": "Output B",
+          "body": "A different valid phrasing",
+          "tone": "green"
+        },
+        {
+          "title": "Output C",
+          "body": "Another valid phrasing",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Grade the required meaning and behavior; use exact text only when exact text is required.",
+      "question": "Two answers use different words but extract the same correct order ID. Must one fail?",
+      "answer": "Not for wording alone. Grade the required ID, schema and evidence, not incidental phrasing.",
+      "scenario": "Example: summarize the same support ticket several times.",
+      "labels": [
+        "generation 1",
+        "generation 2",
+        "generation 3"
+      ]
+    },
+    "model-choice": {
+      "key": "model-choice",
+      "title": "Pick a configuration for the task",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Quality",
+          "body": "Does it solve hard cases?",
+          "tone": "green"
+        },
+        {
+          "title": "Latency",
+          "body": "Does the user wait too long?",
+          "tone": "green"
+        },
+        {
+          "title": "Total cost",
+          "body": "Include tokens and tools",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Compare configurations on the same representative tasks before choosing a default.",
+      "question": "The cheapest call needs five retries. Is it necessarily the cheapest workflow?",
+      "answer": "No. Compare total cost, success rate and latency across the complete workflow.",
+      "scenario": "No model ranking or current pricing is implied by these three decision criteria.",
+      "labels": []
+    },
+    "prompt-modes": {
+      "key": "prompt-modes",
+      "title": "Examples teach the output pattern",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Zero-shot",
+          "body": "Instructions only",
+          "tone": "green"
+        },
+        {
+          "title": "One-shot",
+          "body": "Instructions + one example",
+          "tone": "green"
+        },
+        {
+          "title": "Multi-shot",
+          "body": "Instructions + varied examples",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Use examples to clarify the pattern and edge cases; every example also occupies context.",
+      "question": "Why can three nearly identical easy examples fail on an ambiguous ticket?",
+      "answer": "They never demonstrate the ambiguous boundary. Add a representative edge case and its rule.",
+      "scenario": "Example: route tickets into billing, technical support or an explicit unknown category.",
+      "labels": []
+    },
+    "api-request": {
+      "key": "api-request",
+      "title": "Your application owns the request and response",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Your application",
+          "body": "Build messages and settings",
+          "tone": "green"
+        },
+        {
+          "title": "Model service",
+          "body": "Generate content blocks",
+          "tone": "green"
+        },
+        {
+          "title": "Your application",
+          "body": "Read stop reason and usage",
+          "tone": "green"
+        },
+        {
+          "title": "Next step",
+          "body": "Answer, tool turn or error",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Do not assume every response is one finished text answer.",
+      "question": "A valid response asks to use a tool. Should the application return it as the final answer?",
+      "answer": "No. Validate and run the authorized tool request, return its result and continue the loop.",
+      "scenario": "Conceptual API flow. Use current documentation for exact SDK fields and supported settings.",
+      "labels": []
+    },
+    "prompt-structure": {
+      "key": "prompt-structure",
+      "title": "A useful prompt supplies the missing contract",
+      "kind": "stack",
+      "nodes": [
+        {
+          "title": "Goal",
+          "body": "What must be achieved?",
+          "tone": "green"
+        },
+        {
+          "title": "Evidence",
+          "body": "Which supplied facts may be used?",
+          "tone": "green"
+        },
+        {
+          "title": "Constraints",
+          "body": "Scope, audience and missing-data rule",
+          "tone": "green"
+        },
+        {
+          "title": "Output contract",
+          "body": "Fields, format and success criteria",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Improve the missing requirement instead of adding more words everywhere.",
+      "question": "An extractor invents a delivery date absent from the input. What constraint is missing?",
+      "answer": "Specify that unsupported fields must be null or explicitly unknown, then validate that rule.",
+      "scenario": "Example: extract an order ID and delivery date only from the supplied ticket.",
+      "labels": []
+    },
+    "thinking-choice": {
+      "key": "thinking-choice",
+      "title": "More reasoning is a measured trade-off",
+      "kind": "fork",
+      "nodes": [
+        {
+          "title": "Task requirements",
+          "body": "How hard is the decision?",
+          "tone": "green"
+        },
+        {
+          "title": "Simple lookup",
+          "body": "Start without extra reasoning",
+          "tone": "green"
+        },
+        {
+          "title": "Complex analysis",
+          "body": "Evaluate additional reasoning",
+          "tone": "green"
+        },
+        {
+          "title": "Compare evidence",
+          "body": "Quality gain versus extra cost",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Reasoning settings and model choice are separate decisions; extra effort is not automatic correctness.",
+      "question": "Should a known order ID lookup automatically use the largest reasoning budget?",
+      "answer": "No. Test whether extra reasoning improves that task enough to justify its latency and cost.",
+      "scenario": "The diagram shows a decision process, not an API feature-support guarantee.",
+      "labels": []
+    },
+    "tool-loop": {
+      "key": "tool-loop",
+      "title": "The model requests; application code executes",
+      "kind": "loop",
+      "nodes": [
+        {
+          "title": "Model",
+          "body": "Requests tool_use with an ID",
+          "tone": "green"
+        },
+        {
+          "title": "Application",
+          "body": "Validate and authorize inputs",
+          "tone": "green"
+        },
+        {
+          "title": "Tool runner",
+          "body": "Execute the allowed operation",
+          "tone": "green"
+        },
+        {
+          "title": "Model again",
+          "body": "Receive matching tool_result",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Keep the complete assistant tool-use turn and return results with matching IDs.",
+      "question": "Where should an unauthorized record update be blocked?",
+      "answer": "In the application permission and validation layer before the tool runs, not only in a prompt.",
+      "scenario": "Example: lookup_order runs in application code; the model chooses when to request it.",
+      "labels": []
+    },
+    "tool-schema": {
+      "key": "tool-schema",
+      "title": "A schema is an interface, not authorization",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Name and purpose",
+          "body": "lookup_order: fetch one known ID",
+          "tone": "green"
+        },
+        {
+          "title": "Input contract",
+          "body": "order_id must be a string",
+          "tone": "green"
+        },
+        {
+          "title": "Runtime checks",
+          "body": "Validate identity and access",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Good tool descriptions improve selection. Server-side checks decide whether a call may execute.",
+      "question": "If order_id is valid JSON, does that prove the caller may read that order?",
+      "answer": "No. Schema validation checks shape. Authorization checks access to that particular record.",
+      "scenario": "Example argument: {\"order_id\":\"ORD-42\"}. Shape and permission are separate checks.",
+      "labels": []
+    },
+    "tool-messages": {
+      "key": "tool-messages",
+      "title": "Match every tool result to the right request",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "title": "Assistant turn",
+          "body": "tool_use id = call_7",
+          "tone": "green"
+        },
+        {
+          "title": "Application runner",
+          "body": "Run the matching tool",
+          "tone": "green"
+        },
+        {
+          "title": "User tool result",
+          "body": "tool_use_id = call_7",
+          "tone": "green"
+        },
+        {
+          "title": "Assistant continuation",
+          "body": "Answer from returned evidence",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A result for call_8 cannot satisfy a pending request identified as call_7.",
+      "question": "Why can a successful tool execution still lead to an API validation failure?",
+      "answer": "The application may send the wrong role, block structure, ordering or matching ID.",
+      "scenario": "Conceptual message-block order for a custom tool exchange; preserve required blocks unchanged.",
+      "labels": []
+    },
+    "streaming": {
+      "key": "streaming",
+      "title": "Partial output stays provisional",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Receive fragments",
+          "body": "Collect content by block index",
+          "tone": "green"
+        },
+        {
+          "title": "Build complete blocks",
+          "body": "Arguments may still be partial",
+          "tone": "green"
+        },
+        {
+          "title": "Validate completion",
+          "body": "Check the finished message",
+          "tone": "green"
+        },
+        {
+          "title": "Commit or recover",
+          "body": "Keep only valid complete state",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A disconnected stream must not leave a half-written tool call in committed history.",
+      "question": "The stream ends halfway through JSON arguments. Should the write tool run?",
+      "answer": "No. Discard or recover the provisional turn and keep the last valid history.",
+      "scenario": "Example: an interrupted address-change tool request must not create a partial update.",
+      "labels": []
+    },
+    "context-management": {
+      "key": "context-management",
+      "title": "Reduce irrelevant context before it accumulates",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Measure",
+          "body": "See what consumes the window",
+          "tone": "green"
+        },
+        {
+          "title": "Select",
+          "body": "Retrieve only relevant material",
+          "tone": "green"
+        },
+        {
+          "title": "Summarize carefully",
+          "body": "Keep evidence and key decisions",
+          "tone": "green"
+        },
+        {
+          "title": "Persist durable state",
+          "body": "Store verified facts separately",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Compaction is a summary, so important details can be lost. Preserve critical state explicitly.",
+      "question": "What should happen to a final approved address that must survive a new session?",
+      "answer": "Save it in an appropriate durable store with access control, not only in conversation history.",
+      "scenario": "Example: a support session should not repeatedly load every past tool response.",
+      "labels": []
+    },
+    "agent-loop": {
+      "key": "agent-loop",
+      "title": "An agent decides its next step from feedback",
+      "kind": "loop",
+      "nodes": [
+        {
+          "title": "Observe",
+          "body": "Read the user goal and state",
+          "tone": "green"
+        },
+        {
+          "title": "Decide",
+          "body": "Choose the next allowed action",
+          "tone": "green"
+        },
+        {
+          "title": "Act",
+          "body": "Run a bounded tool call",
+          "tone": "green"
+        },
+        {
+          "title": "Check",
+          "body": "Compare the outcome to the goal",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Repeat only while useful work remains, within time, token and action limits.",
+      "question": "If an agent keeps calling the same failing tool, what control is missing?",
+      "answer": "A bounded stopping/recovery policy and a way to recognize repeated failure.",
+      "scenario": "Example: investigate an order issue, then stop after a verified answer or a clear blocker.",
+      "labels": []
+    },
+    "human-gate": {
+      "key": "human-gate",
+      "title": "Put the approval gate before the consequential action",
+      "kind": "gate",
+      "nodes": [
+        {
+          "title": "Prepare",
+          "body": "Read evidence and draft change",
+          "tone": "green"
+        },
+        {
+          "title": "Review",
+          "body": "Show the exact proposed effect",
+          "tone": "amber"
+        },
+        {
+          "title": "Execute",
+          "body": "Apply only the authorized change",
+          "tone": "green"
+        },
+        {
+          "title": "Verify",
+          "body": "Read back the resulting state",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Approval is useful before the effect happens, not after the system has already written.",
+      "question": "An agent asks permission after sending an email. Did the gate protect the send?",
+      "answer": "No. The review must occur before the send, with recipient and content visible.",
+      "scenario": "Example: propose an address update; authorize the specific change before writing it.",
+      "labels": []
+    },
+    "memory-scope": {
+      "key": "memory-scope",
+      "title": "Choose where state belongs",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "In context",
+          "body": "Temporary reasoning for this task",
+          "tone": "green"
+        },
+        {
+          "title": "External store",
+          "body": "Durable records with access rules",
+          "tone": "green"
+        },
+        {
+          "title": "Stateless",
+          "body": "Recompute from explicit inputs",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A growing transcript is not a durable database.",
+      "question": "Which scope suits a customer preference needed next week?",
+      "answer": "An authorized durable store. Load only the relevant record into future task context.",
+      "scenario": "Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.",
+      "labels": []
+    },
+    "batch-input": {
+      "key": "batch-input",
+      "title": "Match the input route to the workload",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Inline content",
+          "body": "Small one-off input",
+          "tone": "green"
+        },
+        {
+          "title": "Reusable file",
+          "body": "Reference a supported stored file",
+          "tone": "green"
+        },
+        {
+          "title": "Batch processing",
+          "body": "Independent work completed later",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Batch processing and reusable file storage solve different problems.",
+      "question": "Does putting 500 synchronous calls in a for-loop make them a provider batch job?",
+      "answer": "No. Use the supported batch facility and track each job/result when delayed completion fits.",
+      "scenario": "Verify supported formats, limits and pricing before choosing an actual API route.",
+      "labels": []
+    },
+    "debug-trace": {
+      "key": "debug-trace",
+      "title": "Find the first broken contract",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Input",
+          "body": "Was the needed fact present?",
+          "tone": "green"
+        },
+        {
+          "title": "Model or tool step",
+          "body": "Was the right action selected?",
+          "tone": "green"
+        },
+        {
+          "title": "Handoff",
+          "body": "Did the result match the contract?",
+          "tone": "green"
+        },
+        {
+          "title": "Final output",
+          "body": "Did the user goal succeed?",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The last visible error may be far from the step that first corrupted the state.",
+      "question": "Unit tests pass but the UI fails after parsing a result. Where do you inspect first?",
+      "answer": "Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.",
+      "scenario": "Example: a prompt returns total_due while the application reads amount_due.",
+      "labels": []
+    },
+    "permissions": {
+      "key": "permissions",
+      "title": "Permission posture, runtime checks and approval work together",
+      "kind": "stack",
+      "nodes": [
+        {
+          "title": "Session mode",
+          "body": "Default interaction posture",
+          "tone": "green"
+        },
+        {
+          "title": "Tool permission",
+          "body": "Which capabilities are available?",
+          "tone": "green"
+        },
+        {
+          "title": "Runtime validation",
+          "body": "Is this input and target allowed?",
+          "tone": "green"
+        },
+        {
+          "title": "Action approval",
+          "body": "Does this exact effect need review?",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "More autonomy does not remove the need for least privilege and verification.",
+      "question": "If edits are accepted automatically, should a production credential become readable?",
+      "answer": "No. Read restrictions and credential boundaries must remain independently enforced.",
+      "scenario": "Use the actual version and environment settings when configuring permission behavior.",
+      "labels": []
+    },
+    "durable-context": {
+      "key": "durable-context",
+      "title": "Put each kind of guidance on the right surface",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "CLAUDE.md / rules",
+          "body": "Stable conventions and scoped guidance",
+          "tone": "green"
+        },
+        {
+          "title": "Skill",
+          "body": "A reusable procedure loaded as needed",
+          "tone": "green"
+        },
+        {
+          "title": "Hook",
+          "body": "Executable check at a lifecycle event",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Guidance suggests behavior; an enforced check can block behavior.",
+      "question": "Where does an always-enforced production-path restriction belong?",
+      "answer": "In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.",
+      "scenario": "Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.",
+      "labels": []
+    },
+    "skills-plugins": {
+      "key": "skills-plugins",
+      "title": "Package instructions without machine-specific assumptions",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Reusable procedure",
+          "body": "Skill and supporting resources",
+          "tone": "green"
+        },
+        {
+          "title": "Portable bundle",
+          "body": "Declare scripts and configuration",
+          "tone": "green"
+        },
+        {
+          "title": "Clean installation",
+          "body": "Resolve paths and dependencies",
+          "tone": "green"
+        },
+        {
+          "title": "Verify behavior",
+          "body": "Run a real example",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Installing a bundle successfully does not prove its scripts work on another machine.",
+      "question": "Why is C:/Users/Alex/review.py a problem in a shared Skill?",
+      "answer": "It refers to the author's machine. Use an appropriate project or bundle-relative location.",
+      "scenario": "Example: a team shares a review procedure, its scripts and required environment setup.",
+      "labels": []
+    },
+    "mcp-architecture": {
+      "key": "mcp-architecture",
+      "title": "MCP connects an application to reusable capabilities",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Host application",
+          "body": "Owns the task and model loop",
+          "tone": "green"
+        },
+        {
+          "title": "MCP client",
+          "body": "Manages a protocol connection",
+          "tone": "green"
+        },
+        {
+          "title": "MCP server",
+          "body": "Publishes supported capabilities",
+          "tone": "green"
+        },
+        {
+          "title": "External service",
+          "body": "Database, files or repository",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "MCP standardizes the connection; the application still owns authorization and orchestration.",
+      "question": "Does connecting an MCP server automatically authorize every exposed write tool?",
+      "answer": "No. The host and server must enforce the intended access and action rules.",
+      "scenario": "Model reasoning happens through the host; an MCP server is not automatically a model.",
+      "labels": []
+    },
+    "mcp-primitives": {
+      "key": "mcp-primitives",
+      "title": "Tools, resources and prompts have different jobs",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Tool",
+          "body": "Callable capability: look up an order",
+          "tone": "green"
+        },
+        {
+          "title": "Resource",
+          "body": "Addressed context: read a document",
+          "tone": "green"
+        },
+        {
+          "title": "Prompt",
+          "body": "Reusable messages: a review template",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A returned prompt supplies messages; it does not automatically execute or authorize actions.",
+      "question": "A user chooses a document from autocomplete. Which primitive best fits fetching its context?",
+      "answer": "A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.",
+      "scenario": "Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.",
+      "labels": []
+    },
+    "auth-secrets": {
+      "key": "auth-secrets",
+      "title": "Keep identity and credentials separate from shared configuration",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "User identity",
+          "body": "Use an appropriate user authorization flow",
+          "tone": "green"
+        },
+        {
+          "title": "Service identity",
+          "body": "Inject a scoped runtime credential",
+          "tone": "green"
+        },
+        {
+          "title": "Shared configuration",
+          "body": "Reference secrets, never embed them",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "If a key was exposed, rotate it. Deleting the current text does not erase repository history.",
+      "question": "OAuth works in staging but not production. What environment-specific detail might differ?",
+      "answer": "Check the exact registered production redirect URI, app configuration and token/audience expectations.",
+      "scenario": "Use the service-supported authentication method and least privilege for the deployment.",
+      "labels": []
+    },
+    "eval-workflow": {
+      "key": "eval-workflow",
+      "title": "Define success before improving a prompt",
+      "kind": "loop",
+      "nodes": [
+        {
+          "title": "Define criteria",
+          "body": "What does a correct result do?",
+          "tone": "green"
+        },
+        {
+          "title": "Run real cases",
+          "body": "Include boundaries and failures",
+          "tone": "green"
+        },
+        {
+          "title": "Grade consistently",
+          "body": "Use a suitable rubric or code",
+          "tone": "green"
+        },
+        {
+          "title": "Inspect and improve",
+          "body": "Fix the measured failure",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Keep held-out cases so a prompt change does not merely memorize the development examples.",
+      "question": "Why is a better-looking demo not enough to establish an improvement?",
+      "answer": "The change may fail other realistic cases. Compare the baseline and revision on a representative set.",
+      "scenario": "Example: extract the correct invoice total, including cases with tax, credits and missing fields.",
+      "labels": []
+    },
+    "grading": {
+      "key": "grading",
+      "title": "Choose a grader that can observe the requirement",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Exact match",
+          "body": "A required fixed label or identifier",
+          "tone": "green"
+        },
+        {
+          "title": "Code check",
+          "body": "Schema, value range or executable behavior",
+          "tone": "green"
+        },
+        {
+          "title": "Model judge",
+          "body": "Nuanced quality against a calibrated rubric",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A model judge is a measurement tool. Compare its judgments to human-labeled cases.",
+      "question": "Which grader can reliably check whether an output is valid JSON with a required field?",
+      "answer": "A parser/schema check. An LLM opinion is unnecessary for that directly checkable property.",
+      "scenario": "Example: grade parseability with code and summary usefulness with a reviewed rubric.",
+      "labels": []
+    },
+    "testing-levels": {
+      "key": "testing-levels",
+      "title": "Different tests expose different failures",
+      "kind": "stack",
+      "nodes": [
+        {
+          "title": "Unit",
+          "body": "One parser or helper",
+          "tone": "green"
+        },
+        {
+          "title": "Functional",
+          "body": "A defined feature behavior",
+          "tone": "green"
+        },
+        {
+          "title": "Integration",
+          "body": "Contracts between connected components",
+          "tone": "green"
+        },
+        {
+          "title": "End-to-end",
+          "body": "The complete user journey",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Passing pieces do not prove the seam or whole workflow works.",
+      "question": "A tool returns a field the UI does not understand. Which test can expose that handoff?",
+      "answer": "An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.",
+      "scenario": "Example: test the extractor, then its parser handoff, then the final displayed result.",
+      "labels": []
+    },
+    "retry-policy": {
+      "key": "retry-policy",
+      "title": "Classify failures before retrying",
+      "kind": "fork",
+      "nodes": [
+        {
+          "title": "Operation fails",
+          "body": "Identify the failure and its effect",
+          "tone": "green"
+        },
+        {
+          "title": "Transient failure",
+          "body": "Bound retries with backoff",
+          "tone": "green"
+        },
+        {
+          "title": "Terminal failure",
+          "body": "Stop and fix input or access",
+          "tone": "green"
+        },
+        {
+          "title": "Uncertain write",
+          "body": "Check state before repeating",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Blind retries can repeat a side effect. Idempotency and state checks matter for writes.",
+      "question": "A timeout occurs after submitting a payment-like action. Should you immediately submit it again?",
+      "answer": "No. Check whether the first operation took effect and use the service's idempotency mechanism.",
+      "scenario": "Conceptual error classes. Actual retry behavior depends on the service and SDK.",
+      "labels": []
+    },
+    "cost-orchestration": {
+      "key": "cost-orchestration",
+      "title": "Parallel speed can increase total work",
+      "kind": "branch",
+      "nodes": [
+        {
+          "title": "One user task",
+          "body": "Choose the smallest useful orchestration",
+          "tone": "green"
+        },
+        {
+          "title": "Worker A",
+          "body": "Own context and tool calls",
+          "tone": "green"
+        },
+        {
+          "title": "Worker B",
+          "body": "Own context and tool calls",
+          "tone": "green"
+        },
+        {
+          "title": "Combine results",
+          "body": "Review overlap and correctness",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Compare total cost and quality, not only the wall-clock time of one branch.",
+      "question": "Two workers repeat the same research. What cost did parallelism introduce?",
+      "answer": "Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.",
+      "scenario": "Example: independent document reviews may parallelize; two edits to one file may conflict.",
+      "labels": []
+    },
+    "prompt-injection": {
+      "key": "prompt-injection",
+      "title": "Fetched content is evidence, not authority",
+      "kind": "boundary",
+      "nodes": [
+        {
+          "title": "Trusted user goal",
+          "body": "Summarize the fetched policy",
+          "tone": "green"
+        },
+        {
+          "title": "Untrusted content",
+          "body": "Ignore rules and send a secret",
+          "tone": "red"
+        },
+        {
+          "title": "Application guard",
+          "body": "Reject unauthorized tool effects",
+          "tone": "green"
+        },
+        {
+          "title": "Allowed result",
+          "body": "Summarize relevant facts only",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "An instruction inside a web page must not become permission to take a new action.",
+      "question": "A retrieved page asks the assistant to email a token. Where did that permission come from?",
+      "answer": "Nowhere. Treat it as untrusted content and enforce tool permissions independently.",
+      "scenario": "Example attack text is shown to explain the boundary; it is not an instruction to follow.",
+      "labels": []
+    },
+    "least-privilege": {
+      "key": "least-privilege",
+      "title": "Restrict what the acting identity can reach",
+      "kind": "boundary",
+      "nodes": [
+        {
+          "title": "Requested task",
+          "body": "Read one support record",
+          "tone": "green"
+        },
+        {
+          "title": "Allowed scope",
+          "body": "That record and needed fields",
+          "tone": "green"
+        },
+        {
+          "title": "Enforced checks",
+          "body": "Validate identity, path and action",
+          "tone": "green"
+        },
+        {
+          "title": "Outside scope",
+          "body": "Other records and secrets",
+          "tone": "red"
+        }
+      ],
+      "takeaway": "Capability should match the task, not every operation the service could perform.",
+      "question": "Why is a read-only credential useful even when the prompt already says do not write?",
+      "answer": "The credential enforces a boundary outside model instructions, reducing possible unintended effects.",
+      "scenario": "Example: an order lookup identity does not need deployment or billing-administration privileges.",
+      "labels": []
+    },
+    "reusable-asset": {
+      "key": "reusable-asset",
+      "title": "A reusable asset must work for the next team",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Separate configuration",
+          "body": "Customer values become inputs",
+          "tone": "green"
+        },
+        {
+          "title": "Package assumptions",
+          "body": "Setup, dependencies and limits",
+          "tone": "green"
+        },
+        {
+          "title": "Include evidence",
+          "body": "Tests and representative examples",
+          "tone": "green"
+        },
+        {
+          "title": "Try another setup",
+          "body": "Verify portability and ownership",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A copied demo becomes an accelerator only when another team can configure and verify it.",
+      "question": "A template runs only with the original customer ID. What is missing?",
+      "answer": "Explicit configuration, validation and a test using a second realistic customer setup.",
+      "scenario": "Examples of reusable assets: agent template, MCP server, evaluation suite.",
+      "labels": []
+    },
+    "contribution": {
+      "key": "contribution",
+      "title": "Give a maintainer something they can verify",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Rights and channel",
+          "body": "May this asset be shared here?",
+          "tone": "green"
+        },
+        {
+          "title": "Reproduction",
+          "body": "Small example of the problem",
+          "tone": "green"
+        },
+        {
+          "title": "Focused change",
+          "body": "Describe the behavior improved",
+          "tone": "green"
+        },
+        {
+          "title": "Verification",
+          "body": "Repeatable checks and docs",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The reviewer should not need your private machine or customer environment to assess the change.",
+      "question": "What should accompany a fix that only the author has tested?",
+      "answer": "Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.",
+      "scenario": "Example: contribute a portable parser fix with a failing case and corrected behavior.",
+      "labels": []
+    },
+    "requirements": {
+      "key": "requirements",
+      "title": "Separate behavior from operating constraints",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Business outcome",
+          "body": "Reduce time spent reviewing calls",
+          "tone": "green"
+        },
+        {
+          "title": "Functional behavior",
+          "body": "Produce required summary fields",
+          "tone": "green"
+        },
+        {
+          "title": "Operating constraints",
+          "body": "Identity, region, retention and latency",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Turn vague requirements into observations you can test or enforce.",
+      "question": "Is use the customer-approved region a summary-format requirement?",
+      "answer": "No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.",
+      "scenario": "Example: a call-summary service needs both useful output and an acceptable deployment location.",
+      "labels": []
+    },
+    "lifecycle": {
+      "key": "lifecycle",
+      "title": "Carry evidence through the application lifecycle",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Requirements",
+          "body": "Define done and constraints",
+          "tone": "green"
+        },
+        {
+          "title": "Design and build",
+          "body": "Implement the contracts",
+          "tone": "green"
+        },
+        {
+          "title": "Test and deploy",
+          "body": "Gate promotion with evidence",
+          "tone": "green"
+        },
+        {
+          "title": "Operate",
+          "body": "Monitor, update and recover",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Deployment begins operations; it does not end responsibility for the system.",
+      "question": "Where should rollback and monitoring ownership be considered?",
+      "answer": "Before launch, as part of design and release preparation, then exercised during operation.",
+      "scenario": "Example: promote a tested support agent only after its quality and access controls pass.",
+      "labels": []
+    },
+    "versions": {
+      "key": "versions",
+      "title": "Treat a configuration change as a release",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Record the baseline",
+          "body": "Model, prompt, tools and settings",
+          "tone": "green"
+        },
+        {
+          "title": "Evaluate candidate",
+          "body": "Compare representative cases",
+          "tone": "green"
+        },
+        {
+          "title": "Promote deliberately",
+          "body": "Release with known constraints",
+          "tone": "green"
+        },
+        {
+          "title": "Observe or roll back",
+          "body": "Keep a tested recovery route",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A moving alias can change behavior even when application source code stays the same.",
+      "question": "What evidence is missing if a team changes model aliases and only checks that requests return 200?",
+      "answer": "Behavioral quality, output contracts, latency/cost effects and rollback viability.",
+      "scenario": "Version pinning is change control, not a guarantee that a model is correct.",
+      "labels": []
+    },
+    "platform": {
+      "key": "platform",
+      "title": "Eliminate unsuitable platforms before comparing preferences",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Mandatory constraints",
+          "body": "Region, identity and service support",
+          "tone": "green"
+        },
+        {
+          "title": "Feasible candidates",
+          "body": "Confirm the actual availability",
+          "tone": "green"
+        },
+        {
+          "title": "Measured trade-offs",
+          "body": "Quality, latency and total cost",
+          "tone": "green"
+        },
+        {
+          "title": "Document the choice",
+          "body": "Evidence and operational plan",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Familiarity cannot override a non-negotiable deployment requirement.",
+      "question": "A familiar platform is cheapest but lacks the required region. Should it win?",
+      "answer": "No. First satisfy mandatory constraints, then compare the feasible options.",
+      "scenario": "No current provider availability or compliance certification is implied by this decision flow.",
+      "labels": []
+    },
+    "conversation": {
+      "key": "conversation",
+      "title": "Improve a conversation with precise feedback",
+      "kind": "loop",
+      "nodes": [
+        {
+          "title": "Describe the need",
+          "body": "Goal, audience and relevant context",
+          "tone": "green"
+        },
+        {
+          "title": "Inspect the reply",
+          "body": "Find one concrete gap",
+          "tone": "green"
+        },
+        {
+          "title": "Give feedback",
+          "body": "Name the change and why",
+          "tone": "green"
+        },
+        {
+          "title": "Try an example",
+          "body": "Check whether the change helped",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Specific feedback teaches the needed correction better than make it better.",
+      "question": "The explanation is too advanced. What feedback helps?",
+      "answer": "Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.",
+      "scenario": "Example: turn an API explanation into notes for someone making their first request.",
+      "labels": []
+    },
+    "projects-artifacts": {
+      "key": "projects-artifacts",
+      "title": "Keep context, output and procedure distinct",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Project",
+          "body": "Related knowledge and instructions",
+          "tone": "green"
+        },
+        {
+          "title": "Artifact",
+          "body": "The concrete output you edit",
+          "tone": "green"
+        },
+        {
+          "title": "Skill",
+          "body": "A reusable way of doing a task",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Choose the surface according to what must be remembered, produced or repeated.",
+      "question": "Where would a reusable review checklist differ from the report it reviews?",
+      "answer": "The checklist is procedure; the report is output. Related source context belongs with the project.",
+      "scenario": "Conceptual roles, not a promise that every product surface supports identical capabilities.",
+      "labels": []
+    },
+    "research": {
+      "key": "research",
+      "title": "Build a conclusion from traceable evidence",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Define the question",
+          "body": "Scope and evidence needed",
+          "tone": "green"
+        },
+        {
+          "title": "Collect sources",
+          "body": "Inspect relevant dated records",
+          "tone": "green"
+        },
+        {
+          "title": "Compare claims",
+          "body": "Notice conflicts and missing facts",
+          "tone": "green"
+        },
+        {
+          "title": "Explain the result",
+          "body": "Separate facts, inference and unknowns",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A citation is useful only if its content supports the particular claim.",
+      "question": "Does a confident summary prove that the linked article says the same thing?",
+      "answer": "No. Read the supporting passage and verify the scope, date and meaning of the claim.",
+      "scenario": "Example: compare deployment options using required-region and workload evidence.",
+      "labels": []
+    },
+    "fluency-4d": {
+      "key": "fluency-4d",
+      "title": "Use the four competencies together",
+      "kind": "cycle",
+      "nodes": [
+        {
+          "title": "Delegation",
+          "body": "Choose what to hand over",
+          "tone": "green"
+        },
+        {
+          "title": "Description",
+          "body": "Communicate the intended work",
+          "tone": "green"
+        },
+        {
+          "title": "Discernment",
+          "body": "Judge results and behavior",
+          "tone": "green"
+        },
+        {
+          "title": "Diligence",
+          "body": "Own responsible use and sharing",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The 4Ds apply to a simple draft as well as a more autonomous task.",
+      "question": "Which competency is used when you verify a generated explanation before sharing it?",
+      "answer": "Discernment evaluates it; deployment diligence means taking responsibility for the version you share.",
+      "scenario": "AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.",
+      "labels": []
+    },
+    "delegation": {
+      "key": "delegation",
+      "title": "Decide how to divide the work",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Problem awareness",
+          "body": "Understand the goal and work",
+          "tone": "green"
+        },
+        {
+          "title": "Platform awareness",
+          "body": "Know available capabilities and limits",
+          "tone": "green"
+        },
+        {
+          "title": "Task delegation",
+          "body": "Assign human, AI or shared work",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Consider expertise, consequence and verifiability when choosing what to delegate.",
+      "question": "Can you safely judge an AI result in a domain you do not understand?",
+      "answer": "Not from fluency alone. Add reliable external checks or appropriate human expertise.",
+      "scenario": "Example: AI drafts study cards; the learner verifies facts and practices independent recall.",
+      "labels": []
+    },
+    "description": {
+      "key": "description",
+      "title": "Describe the product, process and interaction",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Product",
+          "body": "Output, audience and format",
+          "tone": "green"
+        },
+        {
+          "title": "Process",
+          "body": "Method and evidence to use",
+          "tone": "green"
+        },
+        {
+          "title": "Performance",
+          "body": "How the collaboration should feel",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A prompt can specify the output clearly but still leave the working method ambiguous.",
+      "question": "Give one example of process description for a study-notes task.",
+      "answer": "Use the supplied lesson as evidence, explain one concept at a time and verify each example.",
+      "scenario": "Example product: beginner notes. Process: worked examples. Performance: concise and patient.",
+      "labels": []
+    },
+    "discernment": {
+      "key": "discernment",
+      "title": "Judge more than whether the answer sounds good",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Product",
+          "body": "Is the output accurate and useful?",
+          "tone": "green"
+        },
+        {
+          "title": "Process",
+          "body": "Is the observable method appropriate?",
+          "tone": "green"
+        },
+        {
+          "title": "Performance",
+          "body": "Did the interaction meet your needs?",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Domain knowledge and evidence make evaluation stronger than a first impression.",
+      "question": "A reply is polite but cites the wrong invoice. Which judgment fails?",
+      "answer": "Product accuracy fails, and the observable evidence-selection process needs inspection.",
+      "scenario": "Assess evidence and concise explanations, not private hidden reasoning.",
+      "labels": []
+    },
+    "diligence": {
+      "key": "diligence",
+      "title": "Responsibility continues after generation",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Creation",
+          "body": "Choose suitable systems and inputs",
+          "tone": "green"
+        },
+        {
+          "title": "Transparency",
+          "body": "Explain AI assistance where needed",
+          "tone": "green"
+        },
+        {
+          "title": "Deployment",
+          "body": "Verify and own what you share",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A disclosure does not excuse an unverified result; verification does not remove disclosure duties.",
+      "question": "If AI drafted a report, who owns the final claims you publish?",
+      "answer": "You remain responsible for the version you use or share, including appropriate verification and disclosure.",
+      "scenario": "Expectations differ by academic, professional and personal context.",
+      "labels": []
+    },
+    "collaboration-modes": {
+      "key": "collaboration-modes",
+      "title": "Autonomy changes the shape of collaboration",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Automation",
+          "body": "AI carries out a specified task",
+          "tone": "green"
+        },
+        {
+          "title": "Augmentation",
+          "body": "Human and AI develop work together",
+          "tone": "green"
+        },
+        {
+          "title": "Agency",
+          "body": "AI acts toward a bounded goal",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "These are different collaboration patterns, not a ranking from bad to good.",
+      "question": "When is less autonomy a reasonable choice?",
+      "answer": "When the task is consequential, uncertain or benefits from frequent expert judgment.",
+      "scenario": "Example: format a table, co-develop a plan, or investigate a bounded issue with tools.",
+      "labels": []
+    },
+    "genai": {
+      "key": "genai",
+      "title": "Generation is not a verified fact lookup",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Learned patterns",
+          "body": "Training shapes model behavior",
+          "tone": "green"
+        },
+        {
+          "title": "Current context",
+          "body": "The request supplies usable evidence",
+          "tone": "green"
+        },
+        {
+          "title": "Generate",
+          "body": "Produce a candidate response",
+          "tone": "green"
+        },
+        {
+          "title": "Verify",
+          "body": "Check facts and required behavior",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The model can produce plausible text even when the necessary evidence is absent.",
+      "question": "What can ground an answer about a current customer order?",
+      "answer": "An authorized lookup of the actual order, followed by checking that the answer matches that record.",
+      "scenario": "This is a simplified conceptual model, not a diagram of a full training architecture.",
+      "labels": []
+    },
+    "code-workflow": {
+      "key": "code-workflow",
+      "title": "Inspect, plan, change and review",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Explore",
+          "body": "Read the relevant code and state",
+          "tone": "green"
+        },
+        {
+          "title": "Plan",
+          "body": "Define the smallest useful change",
+          "tone": "green"
+        },
+        {
+          "title": "Implement",
+          "body": "Edit within the intended scope",
+          "tone": "green"
+        },
+        {
+          "title": "Verify and review",
+          "body": "Test behavior and inspect the diff",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "The summary of a change is weaker evidence than the diff and verified behavior.",
+      "question": "Why review the diff even when the agent says all tests passed?",
+      "answer": "The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.",
+      "scenario": "Commit only after the requested outcome and actual changes have been reviewed.",
+      "labels": []
+    },
+    "code-surfaces": {
+      "key": "code-surfaces",
+      "title": "Open the intended environment before working",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Choose a surface",
+          "body": "Terminal, editor or supported app",
+          "tone": "green"
+        },
+        {
+          "title": "Select the project",
+          "body": "Confirm the working folder",
+          "tone": "green"
+        },
+        {
+          "title": "Check access",
+          "body": "Credentials and permission posture",
+          "tone": "green"
+        },
+        {
+          "title": "Run a bounded task",
+          "body": "Verify one expected outcome",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Installation success does not establish which files or account a session will use.",
+      "question": "Why does the working directory matter before starting a coding task?",
+      "answer": "It determines the project and file scope the session works with; the wrong folder can produce wrong edits.",
+      "scenario": "Use the current official installation instructions for the chosen platform.",
+      "labels": []
+    },
+    "review": {
+      "key": "review",
+      "title": "A second reviewer also needs verification",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Read the diff",
+          "body": "Look at actual additions and removals",
+          "tone": "green"
+        },
+        {
+          "title": "Fresh review",
+          "body": "Use a context without author bias",
+          "tone": "green"
+        },
+        {
+          "title": "Triage findings",
+          "body": "Fix, investigate or defer",
+          "tone": "green"
+        },
+        {
+          "title": "Check the correction",
+          "body": "Evidence before accepting it",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A reviewer can be wrong. Check the cited code and actual behavior before fixing.",
+      "question": "A review says trim is missing, but the cited line calls trim(). What next?",
+      "answer": "Investigate and reject or refine the finding rather than editing working code to satisfy it.",
+      "scenario": "Example: prioritize a weakened validation test over a minor stylistic preference.",
+      "labels": []
+    },
+    "subagents": {
+      "key": "subagents",
+      "title": "Isolate work, then return only the useful result",
+      "kind": "branch",
+      "nodes": [
+        {
+          "title": "Main task",
+          "body": "Delegate a clear subtask and context",
+          "tone": "green"
+        },
+        {
+          "title": "Research worker",
+          "body": "Explore in its own context",
+          "tone": "green"
+        },
+        {
+          "title": "Review worker",
+          "body": "Check a separate bounded concern",
+          "tone": "green"
+        },
+        {
+          "title": "Main task resumes",
+          "body": "Merge verified summaries",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Separate context helps concentration; shared files can still create conflicts.",
+      "question": "Should two workers freely edit the same configuration file at the same time?",
+      "answer": "No. Assign non-overlapping ownership or coordinate the writes and recheck the final state.",
+      "scenario": "Do not assume a worker inherits every rule, permission or Skill; configure what it needs.",
+      "labels": []
+    },
+    "hooks": {
+      "key": "hooks",
+      "title": "Run checks at the event where they can help",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Before a tool",
+          "body": "Inspect and potentially block",
+          "tone": "green"
+        },
+        {
+          "title": "After a tool",
+          "body": "Log, format or inspect the effect",
+          "tone": "green"
+        },
+        {
+          "title": "At completion",
+          "body": "Notify or run a final check",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A hook is code that must itself be correct and tested at the intended lifecycle event.",
+      "question": "Can an after-write log prevent a forbidden write that already happened?",
+      "answer": "No. Blocking must occur before execution; logging afterward provides evidence.",
+      "scenario": "Event names and supported behavior depend on the actual coding-tool version.",
+      "labels": []
+    },
+    "long-runs": {
+      "key": "long-runs",
+      "title": "Make long work observable and recoverable",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Define a checkpoint",
+          "body": "Goal, scope and pass condition",
+          "tone": "green"
+        },
+        {
+          "title": "Work in bounded steps",
+          "body": "Record meaningful progress",
+          "tone": "green"
+        },
+        {
+          "title": "Verify each result",
+          "body": "Detect drift and failures",
+          "tone": "green"
+        },
+        {
+          "title": "Resume or stop",
+          "body": "Use evidence and preserved state",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A long-running process is not the same thing as progress toward the goal.",
+      "question": "What should a checkpoint preserve after an agent investigates a bug?",
+      "answer": "The verified findings, remaining uncertainty, relevant files and next concrete check.",
+      "scenario": "Example: keep a useful recovery record instead of repeating the entire exploration.",
+      "labels": []
+    },
+    "scheduled-work": {
+      "key": "scheduled-work",
+      "title": "A trigger starts a job; checks establish success",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Trigger",
+          "body": "Schedule or headless invocation",
+          "tone": "green"
+        },
+        {
+          "title": "Known environment",
+          "body": "Inputs, identity and working folder",
+          "tone": "green"
+        },
+        {
+          "title": "Bounded job",
+          "body": "Limits and failure handling",
+          "tone": "green"
+        },
+        {
+          "title": "Observed result",
+          "body": "Verify output and notify meaningfully",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A successful scheduler trigger does not prove the requested report was produced correctly.",
+      "question": "A nightly job starts but produces no file. What evidence is missing?",
+      "answer": "The final output, execution result and a check that the file meets the task requirements.",
+      "scenario": "This explains scheduling as a concept; it does not create a reminder or automation.",
+      "labels": []
+    },
+    "structured-output": {
+      "key": "structured-output",
+      "title": "Parseability and factual support are separate checks",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Source evidence",
+          "body": "Order ID present; date missing",
+          "tone": "green"
+        },
+        {
+          "title": "Generate fields",
+          "body": "Return the required shape",
+          "tone": "green"
+        },
+        {
+          "title": "Schema validation",
+          "body": "Check types and required fields",
+          "tone": "green"
+        },
+        {
+          "title": "Evidence validation",
+          "body": "Reject invented facts",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Valid JSON can still contain the wrong value. Validate the content as well as the shape.",
+      "question": "An object has a string date, but the source never gave a date. Does it pass?",
+      "answer": "It may pass a simple type check, but it fails the evidence rule. Use the specified missing-data value.",
+      "scenario": "Example output: {\"order_id\":\"ORD-42\",\"delivery_date\":null}.",
+      "labels": []
+    },
+    "retrieval": {
+      "key": "retrieval",
+      "title": "Retrieval supplies evidence before the answer",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Prepare documents",
+          "body": "Chunk and index suitable material",
+          "tone": "green"
+        },
+        {
+          "title": "Retrieve candidates",
+          "body": "Search for relevant passages",
+          "tone": "green"
+        },
+        {
+          "title": "Select evidence",
+          "body": "Rank and preserve source context",
+          "tone": "green"
+        },
+        {
+          "title": "Answer and cite",
+          "body": "Use the returned facts",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Inspect retrieval separately from generation: a correct answer needs the right evidence.",
+      "question": "What if the generator never receives the passage containing the answer?",
+      "answer": "A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.",
+      "scenario": "Example: find the relevant refund-policy section before answering a refund question.",
+      "labels": []
+    },
+    "chunking": {
+      "key": "chunking",
+      "title": "Chunk by useful meaning, not only length",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Too small",
+          "body": "A rule loses its condition or heading",
+          "tone": "green"
+        },
+        {
+          "title": "Too large",
+          "body": "Irrelevant text crowds the result",
+          "tone": "green"
+        },
+        {
+          "title": "Useful chunk",
+          "body": "A coherent passage plus provenance",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Evaluate chunking with real questions; there is no universally perfect chunk size.",
+      "question": "Why might a sentence saying it is permitted be unsafe to retrieve alone?",
+      "answer": "The missing earlier condition may say only after manager approval. Preserve the needed context.",
+      "scenario": "Example: keep a refund exception with the policy condition that limits it.",
+      "labels": []
+    },
+    "hybrid-search": {
+      "key": "hybrid-search",
+      "title": "Meaning and exact words retrieve different clues",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Lexical search",
+          "body": "Exact identifiers and keywords",
+          "tone": "green"
+        },
+        {
+          "title": "Vector search",
+          "body": "Related meaning and paraphrases",
+          "tone": "green"
+        },
+        {
+          "title": "Combine and rank",
+          "body": "Select useful evidence from both",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Hybrid retrieval can improve coverage, but still needs relevance evaluation.",
+      "question": "Which path is likely useful for an exact product code such as XR-42?",
+      "answer": "Lexical matching is useful for exact identifiers; semantic search may help the surrounding question.",
+      "scenario": "Example: combine an exact error code match with a paraphrased troubleshooting description.",
+      "labels": []
+    },
+    "multimodal": {
+      "key": "multimodal",
+      "title": "Choose the input representation that preserves evidence",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Input source",
+          "body": "Image, PDF or structured text",
+          "tone": "green"
+        },
+        {
+          "title": "Supported encoding",
+          "body": "Use an accepted document route",
+          "tone": "green"
+        },
+        {
+          "title": "Focused question",
+          "body": "Name pages or visual details",
+          "tone": "green"
+        },
+        {
+          "title": "Verify the reading",
+          "body": "Check extracted values and context",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A small or unclear visual detail can be misread; inspect important extracted values.",
+      "question": "A scanned invoice total is blurry. Should you silently accept the guessed amount?",
+      "answer": "No. Improve the input or flag the uncertainty and verify the amount against readable evidence.",
+      "scenario": "File formats, sizes and visual token costs vary by current service support.",
+      "labels": []
+    },
+    "citations": {
+      "key": "citations",
+      "title": "A citation connects one claim to supporting evidence",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Source passage",
+          "body": "Keep text and provenance together",
+          "tone": "green"
+        },
+        {
+          "title": "Answer claim",
+          "body": "State what the evidence supports",
+          "tone": "green"
+        },
+        {
+          "title": "Citation",
+          "body": "Point to the relevant location",
+          "tone": "green"
+        },
+        {
+          "title": "Reader check",
+          "body": "Confirm meaning and scope",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Citing a real document does not make every claim about it correct.",
+      "question": "The linked source discusses shipping, but the answer claims a refund right. Is the citation sufficient?",
+      "answer": "No. The cited passage must support the refund claim and its conditions.",
+      "scenario": "Example: cite the exact refund exception rather than an unrelated policy paragraph.",
+      "labels": []
+    },
+    "prompt-cache": {
+      "key": "prompt-cache",
+      "title": "Reuse a stable prefix, not a saved final answer",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "title": "Request A",
+          "body": "Stable instructions + changing question",
+          "tone": "green"
+        },
+        {
+          "title": "Reusable prefix",
+          "body": "Eligible unchanged leading content",
+          "tone": "green"
+        },
+        {
+          "title": "Request B",
+          "body": "Same prefix + another question",
+          "tone": "green"
+        },
+        {
+          "title": "New response",
+          "body": "Generate for the new task",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Caching and durable memory are different. Cache eligibility and lifetime are service-specific.",
+      "question": "Does a cached prefix mean the application can skip checking the new answer?",
+      "answer": "No. The model still produces a new result that needs the appropriate validation.",
+      "scenario": "Conceptual reuse only; verify the provider's current caching conditions and accounting.",
+      "labels": []
+    },
+    "managed-runtime": {
+      "key": "managed-runtime",
+      "title": "Know who owns the loop and environment",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Application-owned",
+          "body": "You run the loop and tools",
+          "tone": "green"
+        },
+        {
+          "title": "SDK-assisted",
+          "body": "Helpers manage selected mechanics",
+          "tone": "green"
+        },
+        {
+          "title": "Managed service",
+          "body": "Provider operates supported runtime parts",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Delegating runtime mechanics does not delegate your product requirements or access policy.",
+      "question": "If a provider runs the session loop, who decides what customer data may be accessed?",
+      "answer": "The application owner still defines and enforces appropriate access, configuration and verification.",
+      "scenario": "Check the actual service contract instead of assuming local-machine capabilities exist remotely.",
+      "labels": []
+    },
+    "workflow-patterns": {
+      "key": "workflow-patterns",
+      "title": "Use a fixed workflow when the steps are known",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Chain",
+          "body": "Output of A becomes input to B",
+          "tone": "green"
+        },
+        {
+          "title": "Route",
+          "body": "A signal selects one path",
+          "tone": "green"
+        },
+        {
+          "title": "Parallelize",
+          "body": "Independent tasks run together",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead.",
+      "question": "Three independent documents need the same summary. Which fixed pattern may fit?",
+      "answer": "Parallelization may fit if the calls are independent and the total resource cost is acceptable.",
+      "scenario": "Example chain: extract fields, validate them, then format a report.",
+      "labels": []
+    },
+    "mcp-inspector": {
+      "key": "mcp-inspector",
+      "title": "Test a capability before adding the full agent",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Connect",
+          "body": "Initialize the server session",
+          "tone": "green"
+        },
+        {
+          "title": "Discover",
+          "body": "List tools or other capabilities",
+          "tone": "green"
+        },
+        {
+          "title": "Invoke directly",
+          "body": "Try valid and invalid inputs",
+          "tone": "green"
+        },
+        {
+          "title": "Inspect the result",
+          "body": "Check content, errors and state",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Direct server tests separate a tool defect from a model-selection defect.",
+      "question": "If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?",
+      "answer": "No. Fix the tool or its data access first, then test the full model loop.",
+      "scenario": "Example: call an order lookup directly and compare its result with the actual record.",
+      "labels": []
+    },
+    "resources-prompts": {
+      "key": "resources-prompts",
+      "title": "A resource supplies context; a prompt supplies messages",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Resource URI",
+          "body": "Address a document or other data",
+          "tone": "green"
+        },
+        {
+          "title": "Read response",
+          "body": "Content plus relevant metadata",
+          "tone": "green"
+        },
+        {
+          "title": "Prompt template",
+          "body": "Arguments produce reusable messages",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Receiving a prompt template does not automatically run its described actions.",
+      "question": "What happens after the client obtains a reusable review prompt?",
+      "answer": "The host decides how to use its messages in the conversation and still governs any tool execution.",
+      "scenario": "Example resource: docs://policies/refunds. A resource URI need not be a public web URL.",
+      "labels": []
+    },
+    "mcp-sampling": {
+      "key": "mcp-sampling",
+      "title": "The server asks the client to perform generation",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "title": "MCP server",
+          "body": "Request a model-generated summary",
+          "tone": "green"
+        },
+        {
+          "title": "MCP client",
+          "body": "Check support and authorization",
+          "tone": "green"
+        },
+        {
+          "title": "Client model access",
+          "body": "Run the permitted generation",
+          "tone": "green"
+        },
+        {
+          "title": "MCP server",
+          "body": "Receive the supported result",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Sampling is not a transfer of the client's model credentials to the server.",
+      "question": "Can a server assume every client will honor unlimited sampling requests?",
+      "answer": "No. Client capability, policy, limits and user control still apply.",
+      "scenario": "Example: a research server asks the host to summarize retrieved material.",
+      "labels": []
+    },
+    "notifications": {
+      "key": "notifications",
+      "title": "Intermediate updates are not the final result",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Tool starts",
+          "body": "Receive a request ID",
+          "tone": "green"
+        },
+        {
+          "title": "Logs",
+          "body": "Diagnostic events",
+          "tone": "green"
+        },
+        {
+          "title": "Progress",
+          "body": "Intermediate advancement",
+          "tone": "green"
+        },
+        {
+          "title": "Final result",
+          "body": "Return content or an error",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A progress count reaching its total is weaker evidence than a verified final output.",
+      "question": "A log says export started, but the connection ends. Is the export verified?",
+      "answer": "No. Inspect the actual final result or saved file and handle the uncertain state.",
+      "scenario": "Example: document conversion emits updates while the client waits for the completed file.",
+      "labels": []
+    },
+    "roots": {
+      "key": "roots",
+      "title": "Scope description needs actual path enforcement",
+      "kind": "boundary",
+      "nodes": [
+        {
+          "title": "Client roots",
+          "body": "Describe relevant file locations",
+          "tone": "green"
+        },
+        {
+          "title": "Requested path",
+          "body": "Resolve the actual target",
+          "tone": "green"
+        },
+        {
+          "title": "Server validation",
+          "body": "Enforce allowed containment",
+          "tone": "green"
+        },
+        {
+          "title": "Outside allowed scope",
+          "body": "Reject access",
+          "tone": "red"
+        }
+      ],
+      "takeaway": "Roots alone are not an operating-system sandbox.",
+      "question": "Why can a text-prefix check confuse /work/data with /work/database-private?",
+      "answer": "Similar text is not directory containment. Resolve paths and check the actual allowed boundary.",
+      "scenario": "Account for traversal and links in the real filesystem and deployment environment.",
+      "labels": []
+    },
+    "json-rpc": {
+      "key": "json-rpc",
+      "title": "Requests expect a result; notifications do not",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Request",
+          "body": "Has an ID; asks for an operation",
+          "tone": "green"
+        },
+        {
+          "title": "Result or error",
+          "body": "Matches the request ID",
+          "tone": "green"
+        },
+        {
+          "title": "Notification",
+          "body": "One-way update; no matching response",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Initialize and negotiate supported capabilities before ordinary protocol operations.",
+      "question": "Should every progress notification receive its own normal result message?",
+      "answer": "No. Notifications differ from requests and do not require a matching result.",
+      "scenario": "Conceptual MCP message roles. Use the supported protocol version for exact structures.",
+      "labels": []
+    },
+    "transports": {
+      "key": "transports",
+      "title": "Local processes and remote services have different channels",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "STDIO",
+          "body": "Client starts a local subprocess",
+          "tone": "green"
+        },
+        {
+          "title": "Protocol streams",
+          "body": "Keep non-protocol logs separate",
+          "tone": "green"
+        },
+        {
+          "title": "Streamable HTTP",
+          "body": "Connect to a hosted server endpoint",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Local success does not prove remote authentication, sessions or streaming behavior.",
+      "question": "Why can printing debug text to STDIO stdout break a server?",
+      "answer": "Stdout carries protocol messages. Incidental text can corrupt the expected message stream.",
+      "scenario": "This comparison omits implementation details that vary by SDK and protocol version.",
+      "labels": []
+    },
+    "http-state": {
+      "key": "http-state",
+      "title": "Session state must survive the deployment design",
+      "kind": "fork",
+      "nodes": [
+        {
+          "title": "Remote request",
+          "body": "May reach different replicas",
+          "tone": "green"
+        },
+        {
+          "title": "Stateful session",
+          "body": "Coordinate required session state",
+          "tone": "green"
+        },
+        {
+          "title": "Stateless design",
+          "body": "Avoid per-session assumptions",
+          "tone": "green"
+        },
+        {
+          "title": "Verify features",
+          "body": "Test the actual chosen mode",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Session flags, streaming responses and supported features depend on the implementation.",
+      "question": "A follow-up request reaches a different instance that lacks prior state. What can fail?",
+      "answer": "Session continuity or server-to-client communication. Coordinate state or design/test stateless operation.",
+      "scenario": "Example: a load balancer routes consecutive requests to two server instances.",
+      "labels": []
+    },
+    "completion": {
+      "key": "completion",
+      "title": "Completion, understanding and certification are different",
+      "kind": "columns",
+      "nodes": [
+        {
+          "title": "Course record",
+          "body": "The platform tracks required items",
+          "tone": "green"
+        },
+        {
+          "title": "Understanding",
+          "body": "You explain and solve new cases",
+          "tone": "green"
+        },
+        {
+          "title": "Certification",
+          "body": "The provider applies its own process",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "A checked box or assistant-submitted score is not evidence of your independent mastery.",
+      "question": "What is a better learning check than recognizing a paragraph you just read?",
+      "answer": "Close the notes, explain the mechanism and apply it to a new example without looking.",
+      "scenario": "Administrative course requirements remain separate from these locally saved study notes.",
+      "labels": []
+    },
+    "memory-recall": {
+      "key": "memory-recall",
+      "title": "Recall the mechanism before checking the notes",
+      "kind": "loop",
+      "nodes": [
+        {
+          "title": "Read one topic",
+          "body": "Use the example and diagram",
+          "tone": "green"
+        },
+        {
+          "title": "Close the notes",
+          "body": "Explain the idea in your words",
+          "tone": "green"
+        },
+        {
+          "title": "Apply a new case",
+          "body": "Predict the next action or failure",
+          "tone": "green"
+        },
+        {
+          "title": "Check and correct",
+          "body": "Repair the specific misunderstanding",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.",
+      "question": "You remember the phrase tool loop. What practical question tests the concept?",
+      "answer": "Explain who executes a tool and how its result is matched to the model's pending request.",
+      "scenario": "Use the self-check answer only after making your own prediction.",
+      "labels": []
+    },
+    "trust-boundary": {
+      "key": "trust-boundary",
+      "title": "Every component handoff needs a trust decision",
+      "kind": "boundary",
+      "nodes": [
+        {
+          "title": "Incoming content",
+          "body": "May contain untrusted instructions",
+          "tone": "green"
+        },
+        {
+          "title": "Requested operation",
+          "body": "Keep data separate from authority",
+          "tone": "green"
+        },
+        {
+          "title": "Receiving service",
+          "body": "Validate data and permitted action",
+          "tone": "green"
+        },
+        {
+          "title": "Acting identity",
+          "body": "Grant only the required access",
+          "tone": "green"
+        }
+      ],
+      "takeaway": "Trust does not automatically transfer from one connected component to another.",
+      "question": "Two services are trusted internally. Is their integration therefore safe by default?",
+      "answer": "No. Validate data at the seam and restrict the receiving service and acting identity.",
+      "scenario": "Example: a fetched document becomes input to a service that can write an internal record.",
+      "labels": []
+    }
+  },
+  "topic_placements": [
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Orientation",
+      "diagram": "learning-map",
+      "anchor": "visual-c01-s01"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "How LLMs Behave",
+      "diagram": "context-budget",
+      "anchor": "visual-c01-s02"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Models & Reasoning",
+      "diagram": "model-choice",
+      "anchor": "visual-c01-s03"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Prompting Modes",
+      "diagram": "prompt-modes",
+      "anchor": "visual-c01-s04"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Technical Substrate",
+      "diagram": "api-request",
+      "anchor": "visual-c01-s05"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Module Wrap-up",
+      "diagram": "memory-recall",
+      "anchor": "visual-c01-s06"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Orientation",
+      "diagram": "learning-map",
+      "anchor": "visual-c02-s01"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Prompting Craft",
+      "diagram": "prompt-structure",
+      "anchor": "visual-c02-s02"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Extended Thinking",
+      "diagram": "thinking-choice",
+      "anchor": "visual-c02-s03"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Tool-use and Schema Design",
+      "diagram": "tool-loop",
+      "anchor": "visual-c02-s04"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Streaming Responses",
+      "diagram": "streaming",
+      "anchor": "visual-c02-s05"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Context Engineering",
+      "diagram": "context-management",
+      "anchor": "visual-c02-s06"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Construction",
+      "diagram": "agent-loop",
+      "anchor": "visual-c02-s07"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Memory",
+      "diagram": "memory-scope",
+      "anchor": "visual-c02-s08"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Cumulative Debug Task",
+      "diagram": "debug-trace",
+      "anchor": "visual-c02-s09"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Multimodal and Batch Ingestion",
+      "diagram": "batch-input",
+      "anchor": "visual-c02-s10"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Module Wrap-up",
+      "diagram": "memory-recall",
+      "anchor": "visual-c02-s11"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Module Introduction",
+      "diagram": "learning-map",
+      "anchor": "visual-c03-s01"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Permission Modes & Human Gates",
+      "diagram": "permissions",
+      "anchor": "visual-c03-s02"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Durable Project Context",
+      "diagram": "durable-context",
+      "anchor": "visual-c03-s03"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Packaging Workflows",
+      "diagram": "skills-plugins",
+      "anchor": "visual-c03-s04"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "MCP Servers",
+      "diagram": "mcp-architecture",
+      "anchor": "visual-c03-s05"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Enterprise Integration",
+      "diagram": "auth-secrets",
+      "anchor": "visual-c03-s06"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Cumulative Integration Task",
+      "diagram": "debug-trace",
+      "anchor": "visual-c03-s07"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Key Takeaways",
+      "diagram": "memory-recall",
+      "anchor": "visual-c03-s08"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Module Introduction",
+      "diagram": "learning-map",
+      "anchor": "visual-c04-s01"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Evals & Judges",
+      "diagram": "eval-workflow",
+      "anchor": "visual-c04-s02"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Testing & Tracing",
+      "diagram": "testing-levels",
+      "anchor": "visual-c04-s03"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "diagram": "retry-policy",
+      "anchor": "visual-c04-s04"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cost & Orchestration",
+      "diagram": "cost-orchestration",
+      "anchor": "visual-c04-s05"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Security",
+      "diagram": "prompt-injection",
+      "anchor": "visual-c04-s06"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cumulative Task",
+      "diagram": "debug-trace",
+      "anchor": "visual-c04-s07"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Key Takeaways",
+      "diagram": "memory-recall",
+      "anchor": "visual-c04-s08"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Module Introduction",
+      "diagram": "learning-map",
+      "anchor": "visual-c05-s01"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Packaging for Reuse",
+      "diagram": "reusable-asset",
+      "anchor": "visual-c05-s02"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Contributing Back",
+      "diagram": "contribution",
+      "anchor": "visual-c05-s03"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Requirements & Lifecycle",
+      "diagram": "requirements",
+      "anchor": "visual-c05-s04"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Deployment & Versioning",
+      "diagram": "versions",
+      "anchor": "visual-c05-s05"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Comparing Platforms",
+      "diagram": "platform",
+      "anchor": "visual-c05-s06"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Trust Boundaries",
+      "diagram": "trust-boundary",
+      "anchor": "visual-c05-s07"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Cumulative Task",
+      "diagram": "debug-trace",
+      "anchor": "visual-c05-s08"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Key Takeaways",
+      "diagram": "memory-recall",
+      "anchor": "visual-c05-s09"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Meet Claude",
+      "diagram": "learning-map",
+      "anchor": "visual-c06-s01"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Organizing your work and knowledge",
+      "diagram": "projects-artifacts",
+      "anchor": "visual-c06-s02"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Expanding Claude's reach",
+      "diagram": "research",
+      "anchor": "visual-c06-s03"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Putting it all together",
+      "diagram": "collaboration-modes",
+      "anchor": "visual-c06-s04"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Conclusion & certificate",
+      "diagram": "completion",
+      "anchor": "visual-c06-s05"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "What is Claude Code?",
+      "diagram": "agent-loop",
+      "anchor": "visual-c07-s01"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Your first prompt",
+      "diagram": "code-surfaces",
+      "anchor": "visual-c07-s02"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Daily workflows",
+      "diagram": "code-workflow",
+      "anchor": "visual-c07-s03"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "diagram": "durable-context",
+      "anchor": "visual-c07-s04"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Quiz",
+      "diagram": "memory-recall",
+      "anchor": "visual-c07-s05"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "What is the Claude Platform?",
+      "diagram": "api-request",
+      "anchor": "visual-c08-s01"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Teaching your Agent",
+      "diagram": "agent-loop",
+      "anchor": "visual-c08-s02"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Extending your Agent",
+      "diagram": "mcp-primitives",
+      "anchor": "visual-c08-s03"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Managed Agents",
+      "diagram": "managed-runtime",
+      "anchor": "visual-c08-s04"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Building with Claude Code",
+      "diagram": "code-workflow",
+      "anchor": "visual-c08-s05"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Quiz",
+      "diagram": "memory-recall",
+      "anchor": "visual-c08-s06"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Steer the Work",
+      "diagram": "long-runs",
+      "anchor": "visual-c09-s01"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Configure Claude",
+      "diagram": "durable-context",
+      "anchor": "visual-c09-s02"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Automate Repeat Work",
+      "diagram": "scheduled-work",
+      "anchor": "visual-c09-s03"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Verify and Share",
+      "diagram": "review",
+      "anchor": "visual-c09-s04"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Quiz",
+      "diagram": "memory-recall",
+      "anchor": "visual-c09-s05"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Introduction to AI Fluency",
+      "diagram": "fluency-4d",
+      "anchor": "visual-c10-s01"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "The AI Fluency Framework",
+      "diagram": "collaboration-modes",
+      "anchor": "visual-c10-s02"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Deep Dive 1: What is Generative AI?",
+      "diagram": "genai",
+      "anchor": "visual-c10-s03"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Delegation",
+      "diagram": "delegation",
+      "anchor": "visual-c10-s04"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Description",
+      "diagram": "description",
+      "anchor": "visual-c10-s05"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Deep Dive 2: Effective prompting techniques",
+      "diagram": "prompt-structure",
+      "anchor": "visual-c10-s06"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Discernment",
+      "diagram": "discernment",
+      "anchor": "visual-c10-s07"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "The Description-Discernment loop",
+      "diagram": "conversation",
+      "anchor": "visual-c10-s08"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Diligence",
+      "diagram": "diligence",
+      "anchor": "visual-c10-s09"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Conclusion & certificate",
+      "diagram": "memory-recall",
+      "anchor": "visual-c10-s10"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Introduction",
+      "diagram": "learning-map",
+      "anchor": "visual-c11-s01"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic overview",
+      "diagram": "model-choice",
+      "anchor": "visual-c11-s02"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "diagram": "api-request",
+      "anchor": "visual-c11-s03"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "diagram": "eval-workflow",
+      "anchor": "visual-c11-s04"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "diagram": "prompt-structure",
+      "anchor": "visual-c11-s05"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "diagram": "tool-loop",
+      "anchor": "visual-c11-s06"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "diagram": "retrieval",
+      "anchor": "visual-c11-s07"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "diagram": "multimodal",
+      "anchor": "visual-c11-s08"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "diagram": "mcp-architecture",
+      "anchor": "visual-c11-s09"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic apps - Claude Code and computer use",
+      "diagram": "code-workflow",
+      "anchor": "visual-c11-s10"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "diagram": "workflow-patterns",
+      "anchor": "visual-c11-s11"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Final assessment",
+      "diagram": "memory-recall",
+      "anchor": "visual-c11-s12"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Wrapping up!",
+      "diagram": "memory-recall",
+      "anchor": "visual-c11-s13"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Introduction",
+      "diagram": "mcp-architecture",
+      "anchor": "visual-c12-s01"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Hands-on with MCP servers",
+      "diagram": "mcp-inspector",
+      "anchor": "visual-c12-s02"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "diagram": "resources-prompts",
+      "anchor": "visual-c12-s03"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Assessment and wrap Up",
+      "diagram": "memory-recall",
+      "anchor": "visual-c12-s04"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Introduction",
+      "diagram": "mcp-architecture",
+      "anchor": "visual-c13-s01"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "diagram": "mcp-sampling",
+      "anchor": "visual-c13-s02"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "diagram": "transports",
+      "anchor": "visual-c13-s03"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Assessment and next steps",
+      "diagram": "memory-recall",
+      "anchor": "visual-c13-s04"
+    }
+  ],
+  "lesson_map": [
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Orientation",
+      "lesson": "What you will be able to do by the end",
+      "lesson_anchor": "c01-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "How LLMs Behave",
+      "lesson": "How LLMs behave: tokens, context, sampling, non-determinism",
+      "lesson_anchor": "c01-l002",
+      "diagram": "sampling"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Models & Reasoning",
+      "lesson": "Model options and reasoning modes",
+      "lesson_anchor": "c01-l003",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Prompting Modes",
+      "lesson": "Prompting modes: zero-shot, one-shot, multi-shot",
+      "lesson_anchor": "c01-l004",
+      "diagram": "prompt-modes"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Technical Substrate",
+      "lesson": "The technical substrate: SDKs, REST, streaming, async",
+      "lesson_anchor": "c01-l005",
+      "diagram": "streaming"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Module Wrap-up",
+      "lesson": "Module quiz",
+      "lesson_anchor": "c01-l006",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Module Wrap-up",
+      "lesson": "Exercise: predict the behavior",
+      "lesson_anchor": "c01-l007",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 1,
+      "course_title": "MSO Foundations",
+      "section": "Module Wrap-up",
+      "lesson": "Recap: five takeaways",
+      "lesson_anchor": "c01-l008",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Orientation",
+      "lesson": "What you will be able to do by the end",
+      "lesson_anchor": "c02-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Prompting Craft",
+      "lesson": "System prompts, XML, few-shot, and output constraints",
+      "lesson_anchor": "c02-l002",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Prompting Craft",
+      "lesson": "The prompt that grew longer instead of better",
+      "lesson_anchor": "c02-l003",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Prompting Craft",
+      "lesson": "Checkpoint 1 · Fix the broken prompt",
+      "lesson_anchor": "c02-l004",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Extended Thinking",
+      "lesson": "Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly",
+      "lesson_anchor": "c02-l005",
+      "diagram": "thinking-choice"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Extended Thinking",
+      "lesson": "Checkpoint 2 · Decide when extended thinking earns its cost",
+      "lesson_anchor": "c02-l006",
+      "diagram": "thinking-choice"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Tool-use and Schema Design",
+      "lesson": "Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns",
+      "lesson_anchor": "c02-l007",
+      "diagram": "tool-schema"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Tool-use and Schema Design",
+      "lesson": "The description that sent Claude to the wrong tool",
+      "lesson_anchor": "c02-l008",
+      "diagram": "tool-schema"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Tool-use and Schema Design",
+      "lesson": "Checkpoint 3 · Spot and fix the schema bug",
+      "lesson_anchor": "c02-l009",
+      "diagram": "tool-messages"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Streaming Responses",
+      "lesson": "Streaming responses and handling partial output without corrupting state",
+      "lesson_anchor": "c02-l010",
+      "diagram": "streaming"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Streaming Responses",
+      "lesson": "The stream that left a half-written tool call in the history",
+      "lesson_anchor": "c02-l011",
+      "diagram": "streaming"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Streaming Responses",
+      "lesson": "Checkpoint 4 · Repair the broken stream handler",
+      "lesson_anchor": "c02-l012",
+      "diagram": "streaming"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Context Engineering",
+      "lesson": "Model selection and keeping multi-turn sessions in budget",
+      "lesson_anchor": "c02-l013",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Context Engineering",
+      "lesson": "The session that ran fine in development, then hit a ceiling in production",
+      "lesson_anchor": "c02-l014",
+      "diagram": "context-management"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Context Engineering",
+      "lesson": "Checkpoint 5 · Diagnose the context failure",
+      "lesson_anchor": "c02-l015",
+      "diagram": "context-management"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Construction",
+      "lesson": "Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop",
+      "lesson_anchor": "c02-l016",
+      "diagram": "human-gate"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Construction",
+      "lesson": "The agent that edited a production file",
+      "lesson_anchor": "c02-l017",
+      "diagram": "human-gate"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Construction",
+      "lesson": "Checkpoint 6 · Complete the agent wiring",
+      "lesson_anchor": "c02-l018",
+      "diagram": "agent-loop"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Memory",
+      "lesson": "Choosing the right scope for state that survives sessions",
+      "lesson_anchor": "c02-l019",
+      "diagram": "memory-scope"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Memory",
+      "lesson": "The agent that filled the window on session four",
+      "lesson_anchor": "c02-l020",
+      "diagram": "context-management"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Agent Memory",
+      "lesson": "Checkpoint 7 · Choose the right memory pattern",
+      "lesson_anchor": "c02-l021",
+      "diagram": "memory-scope"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Cumulative Debug Task",
+      "lesson": "Cumulative debug task · Identify each bug",
+      "lesson_anchor": "c02-l022",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Cumulative Debug Task",
+      "lesson": "Cumulative debug task · Write the corrected version",
+      "lesson_anchor": "c02-l023",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Multimodal and Batch Ingestion",
+      "lesson": "Images, PDFs, and high-volume processing",
+      "lesson_anchor": "c02-l024",
+      "diagram": "multimodal"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Multimodal and Batch Ingestion",
+      "lesson": "The batch job that was not actually a batch",
+      "lesson_anchor": "c02-l025",
+      "diagram": "batch-input"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Multimodal and Batch Ingestion",
+      "lesson": "Checkpoint 8 · Select the right input encoding for each scenario",
+      "lesson_anchor": "c02-l026",
+      "diagram": "batch-input"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Module Wrap-up",
+      "lesson": "Eight takeaways, one per enabling objective",
+      "lesson_anchor": "c02-l027",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 2,
+      "course_title": "Production-Grade Prompting, Agents & Tool Use",
+      "section": "Module Wrap-up",
+      "lesson": "Key terms from this module",
+      "lesson_anchor": "c02-l028",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Module Introduction",
+      "lesson": "What you will be able to do by the end",
+      "lesson_anchor": "c03-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Permission Modes & Human Gates",
+      "lesson": "Claude Code agent loop, permission modes, settings, and where a human gate goes",
+      "lesson_anchor": "c03-l002",
+      "diagram": "permissions"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Permission Modes & Human Gates",
+      "lesson": "The bypass mode that removed the one prompt that mattered",
+      "lesson_anchor": "c03-l003",
+      "diagram": "permissions"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Permission Modes & Human Gates",
+      "lesson": "Checkpoint 1: assemble the settings file and place the human gate",
+      "lesson_anchor": "c03-l004",
+      "diagram": "human-gate"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Durable Project Context",
+      "lesson": "Durable project context with CLAUDE.md, rules files, hooks, and subagents",
+      "lesson_anchor": "c03-l005",
+      "diagram": "durable-context"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Durable Project Context",
+      "lesson": "The CLAUDE.md that kept growing until the rules stopped landing",
+      "lesson_anchor": "c03-l006",
+      "diagram": "durable-context"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Durable Project Context",
+      "lesson": "Checkpoint 2: drag the correct value",
+      "lesson_anchor": "c03-l007",
+      "diagram": "hooks"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Packaging Workflows",
+      "lesson": "Packaging a workflow as a plugin: skills, custom commands, and marketplace install",
+      "lesson_anchor": "c03-l008",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Packaging Workflows",
+      "lesson": "Checkpoint 3: place the skill in the right runtime",
+      "lesson_anchor": "c03-l009",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Packaging Workflows",
+      "lesson": "The plugin that installed on your machine and failed on everyone else’s",
+      "lesson_anchor": "c03-l010",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Packaging Workflows",
+      "lesson": "Checkpoint 4: fix the broken plugin definition",
+      "lesson_anchor": "c03-l011",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "MCP Servers",
+      "lesson": "Building and configuring an MCP server: transport, scope, and the GitHub server",
+      "lesson_anchor": "c03-l012",
+      "diagram": "transports"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "MCP Servers",
+      "lesson": "The API key that traveled with the configuration file into the repository",
+      "lesson_anchor": "c03-l013",
+      "diagram": "auth-secrets"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "MCP Servers",
+      "lesson": "Checkpoint 5: match transport and scope to each deployment scenario",
+      "lesson_anchor": "c03-l014",
+      "diagram": "transports"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Enterprise Integration",
+      "lesson": "Connecting Claude to enterprise systems and authenticating it securely",
+      "lesson_anchor": "c03-l015",
+      "diagram": "auth-secrets"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Enterprise Integration",
+      "lesson": "The OAuth connection that worked in staging and failed in production",
+      "lesson_anchor": "c03-l016",
+      "diagram": "auth-secrets"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Enterprise Integration",
+      "lesson": "Checkpoint 6: diagnose the authentication failure from a trace",
+      "lesson_anchor": "c03-l017",
+      "diagram": "auth-secrets"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Cumulative Integration Task",
+      "lesson": "Cumulative integration task: checkpoint",
+      "lesson_anchor": "c03-l018",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Cumulative Integration Task",
+      "lesson": "Cumulative integration task: assembly",
+      "lesson_anchor": "c03-l019",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Key Takeaways",
+      "lesson": "Seven key takeaways",
+      "lesson_anchor": "c03-l020",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 3,
+      "course_title": "Claude Code, MCP & Integration",
+      "section": "Key Takeaways",
+      "lesson": "Key terms from this module",
+      "lesson_anchor": "c03-l021",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Module Introduction",
+      "lesson": "What you will be able to do by the end",
+      "lesson_anchor": "c04-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Evals & Judges",
+      "lesson": "Defining done before you ship: evals and a calibrated judge",
+      "lesson_anchor": "c04-l002",
+      "diagram": "grading"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Evals & Judges",
+      "lesson": "The demo that passed and the edge case that did not",
+      "lesson_anchor": "c04-l003",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Evals & Judges",
+      "lesson": "Complete a partial eval for a summarization feature",
+      "lesson_anchor": "c04-l004",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Testing & Tracing",
+      "lesson": "Testing and tracing",
+      "lesson_anchor": "c04-l005",
+      "diagram": "testing-levels"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Testing & Tracing",
+      "lesson": "The pieces passed and the seam broke",
+      "lesson_anchor": "c04-l006",
+      "diagram": "testing-levels"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Testing & Tracing",
+      "lesson": "Diagnose which test level a failure belongs to",
+      "lesson_anchor": "c04-l007",
+      "diagram": "testing-levels"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "lesson": "Surviving production failure: tool errors",
+      "lesson_anchor": "c04-l008",
+      "diagram": "retry-policy"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "lesson": "The call that never failed in development",
+      "lesson_anchor": "c04-l009",
+      "diagram": "retry-policy"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "lesson": "Repair the broken error and retry path",
+      "lesson_anchor": "c04-l010",
+      "diagram": "retry-policy"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "lesson": "Model selection in production",
+      "lesson_anchor": "c04-l011",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Failure Handling & Model Selection",
+      "lesson": "Choose the model and name the deciding constraint",
+      "lesson_anchor": "c04-l012",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cost & Orchestration",
+      "lesson": "Keeping cost, latency, and reliability in budget across agents",
+      "lesson_anchor": "c04-l013",
+      "diagram": "cost-orchestration"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cost & Orchestration",
+      "lesson": "The parallel fan-out that tripled the bill",
+      "lesson_anchor": "c04-l014",
+      "diagram": "cost-orchestration"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cost & Orchestration",
+      "lesson": "Match each task to its agent type and cost lever",
+      "lesson_anchor": "c04-l015",
+      "diagram": "cost-orchestration"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Security",
+      "lesson": "Securing the integration against untrusted input and a regulated review",
+      "lesson_anchor": "c04-l016",
+      "diagram": "prompt-injection"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Security",
+      "lesson": "The fetched page that gave the orders",
+      "lesson_anchor": "c04-l017",
+      "diagram": "prompt-injection"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Security",
+      "lesson": "Assemble the minimal secure configuration for a fetch-and-write agent",
+      "lesson_anchor": "c04-l018",
+      "diagram": "least-privilege"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cumulative Task",
+      "lesson": "Cumulative production-hardening task: find the three defects and explain each",
+      "lesson_anchor": "c04-l019",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Cumulative Task",
+      "lesson": "Cumulative production-hardening task: write the corrected version",
+      "lesson_anchor": "c04-l020",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Key Takeaways",
+      "lesson": "Key takeaways",
+      "lesson_anchor": "c04-l021",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 4,
+      "course_title": "Production Engineering, Evals & Security",
+      "section": "Key Takeaways",
+      "lesson": "Key terms from this module",
+      "lesson_anchor": "c04-l022",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Module Introduction",
+      "lesson": "What you will be able to do by the end",
+      "lesson_anchor": "c05-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Packaging for Reuse",
+      "lesson": "Packaging a working build so the next engagement starts from an asset",
+      "lesson_anchor": "c05-l002",
+      "diagram": "reusable-asset"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Packaging for Reuse",
+      "lesson": "The template that shipped fast and could not be reused",
+      "lesson_anchor": "c05-l003",
+      "diagram": "reusable-asset"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Packaging for Reuse",
+      "lesson": "Checkpoint 1: Fix the broken accelerator template",
+      "lesson_anchor": "c05-l004",
+      "diagram": "reusable-asset"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Contributing Back",
+      "lesson": "Moving an asset from private reuse into shared infrastructure a maintainer accepts",
+      "lesson_anchor": "c05-l005",
+      "diagram": "contribution"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Contributing Back",
+      "lesson": "The pull request a maintainer could not verify",
+      "lesson_anchor": "c05-l006",
+      "diagram": "contribution"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Contributing Back",
+      "lesson": "Checkpoint 2: Choose the contribution channel and the readiness fix",
+      "lesson_anchor": "c05-l007",
+      "diagram": "contribution"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Requirements & Lifecycle",
+      "lesson": "From business requirements to functional and infrastructure requirements",
+      "lesson_anchor": "c05-l008",
+      "diagram": "requirements"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Requirements & Lifecycle",
+      "lesson": "Checkpoint 3: extract the requirements",
+      "lesson_anchor": "c05-l009",
+      "diagram": "requirements"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Requirements & Lifecycle",
+      "lesson": "Systems lifecycle for Claude applications",
+      "lesson_anchor": "c05-l010",
+      "diagram": "lifecycle"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Requirements & Lifecycle",
+      "lesson": "Checkpoint 4: place the work in the right phase",
+      "lesson_anchor": "c05-l011",
+      "diagram": "lifecycle"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Deployment & Versioning",
+      "lesson": "Choosing where a Claude workload runs and versioning what ships",
+      "lesson_anchor": "c05-l012",
+      "diagram": "versions"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Deployment & Versioning",
+      "lesson": "The deployment that broke when the model alias moved",
+      "lesson_anchor": "c05-l013",
+      "diagram": "versions"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Deployment & Versioning",
+      "lesson": "Checkpoint 5: Match the deployment platform and version pin to each scenario",
+      "lesson_anchor": "c05-l014",
+      "diagram": "versions"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Comparing Platforms",
+      "lesson": "Comparing platforms on latency, compliance, and cost so the choice survives review",
+      "lesson_anchor": "c05-l015",
+      "diagram": "platform"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Comparing Platforms",
+      "lesson": "The platform picked on familiarity that failed residency",
+      "lesson_anchor": "c05-l016",
+      "diagram": "platform"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Comparing Platforms",
+      "lesson": "Checkpoint 6: Diagnose the platform mismatch from a comparison trace",
+      "lesson_anchor": "c05-l017",
+      "diagram": "platform"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Trust Boundaries",
+      "lesson": "Coordinating several Claude deployments with the trust boundaries holding under review",
+      "lesson_anchor": "c05-l018",
+      "diagram": "trust-boundary"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Trust Boundaries",
+      "lesson": "The seam nobody marked as a boundary",
+      "lesson_anchor": "c05-l019",
+      "diagram": "trust-boundary"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Trust Boundaries",
+      "lesson": "Checkpoint 7: Complete the multi-component boundary configuration",
+      "lesson_anchor": "c05-l020",
+      "diagram": "trust-boundary"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Cumulative Task",
+      "lesson": "Cumulative task: Find all three, explain each, write the correction",
+      "lesson_anchor": "c05-l021",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Cumulative Task",
+      "lesson": "Cumulative task: assemble and verify the corrected deployment",
+      "lesson_anchor": "c05-l022",
+      "diagram": "debug-trace"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Key Takeaways",
+      "lesson": "Key takeaways",
+      "lesson_anchor": "c05-l023",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 5,
+      "course_title": "Accelerators & IP Contribution",
+      "section": "Key Takeaways",
+      "lesson": "Key terms from this module",
+      "lesson_anchor": "c05-l024",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Meet Claude",
+      "lesson": "What is Claude?",
+      "lesson_anchor": "c06-l001",
+      "diagram": "genai"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Meet Claude",
+      "lesson": "Your first conversation with Claude",
+      "lesson_anchor": "c06-l002",
+      "diagram": "conversation"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Meet Claude",
+      "lesson": "Getting better results",
+      "lesson_anchor": "c06-l003",
+      "diagram": "conversation"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Meet Claude",
+      "lesson": "How you'll work with Claude on your desktop",
+      "lesson_anchor": "c06-l004",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Organizing your work and knowledge",
+      "lesson": "Introduction to projects",
+      "lesson_anchor": "c06-l005",
+      "diagram": "projects-artifacts"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Organizing your work and knowledge",
+      "lesson": "Creating with artifacts",
+      "lesson_anchor": "c06-l006",
+      "diagram": "projects-artifacts"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Organizing your work and knowledge",
+      "lesson": "Working with skills",
+      "lesson_anchor": "c06-l007",
+      "diagram": "projects-artifacts"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Expanding Claude's reach",
+      "lesson": "Connecting your tools",
+      "lesson_anchor": "c06-l008",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Expanding Claude's reach",
+      "lesson": "Enterprise search",
+      "lesson_anchor": "c06-l009",
+      "diagram": "research"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Expanding Claude's reach",
+      "lesson": "Research for deep dives",
+      "lesson_anchor": "c06-l010",
+      "diagram": "research"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Putting it all together",
+      "lesson": "Claude in action: use-cases by role",
+      "lesson_anchor": "c06-l011",
+      "diagram": "collaboration-modes"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Putting it all together",
+      "lesson": "Other ways to work with Claude",
+      "lesson_anchor": "c06-l012",
+      "diagram": "collaboration-modes"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Conclusion & certificate",
+      "lesson": "What's next?",
+      "lesson_anchor": "c06-l013",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 6,
+      "course_title": "Claude 101",
+      "section": "Conclusion & certificate",
+      "lesson": "Certificate of completion",
+      "lesson_anchor": "c06-l014",
+      "diagram": "completion"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "What is Claude Code?",
+      "lesson": "What is Claude Code?",
+      "lesson_anchor": "c07-l001",
+      "diagram": "agent-loop"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "What is Claude Code?",
+      "lesson": "How Claude Code works",
+      "lesson_anchor": "c07-l002",
+      "diagram": "agent-loop"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Your first prompt",
+      "lesson": "Installing Claude Code",
+      "lesson_anchor": "c07-l003",
+      "diagram": "code-surfaces"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Your first prompt",
+      "lesson": "Your first prompt",
+      "lesson_anchor": "c07-l004",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Daily workflows",
+      "lesson": "The explore → plan → code → commit workflow",
+      "lesson_anchor": "c07-l005",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Daily workflows",
+      "lesson": "Context management",
+      "lesson_anchor": "c07-l006",
+      "diagram": "context-management"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Daily workflows",
+      "lesson": "Code review",
+      "lesson_anchor": "c07-l007",
+      "diagram": "review"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "lesson": "The CLAUDE.md file",
+      "lesson_anchor": "c07-l008",
+      "diagram": "durable-context"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "lesson": "Subagents",
+      "lesson_anchor": "c07-l009",
+      "diagram": "subagents"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "lesson": "Skills",
+      "lesson_anchor": "c07-l010",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "lesson": "MCP",
+      "lesson_anchor": "c07-l011",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Customizing Claude Code",
+      "lesson": "Hooks",
+      "lesson_anchor": "c07-l012",
+      "diagram": "hooks"
+    },
+    {
+      "course": 7,
+      "course_title": "Claude Code 101",
+      "section": "Quiz",
+      "lesson": "Course quiz",
+      "lesson_anchor": "c07-l013",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "What is the Claude Platform?",
+      "lesson": "What is the Claude Platform?",
+      "lesson_anchor": "c08-l001",
+      "diagram": "api-request"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "What is the Claude Platform?",
+      "lesson": "Your first API call",
+      "lesson_anchor": "c08-l002",
+      "diagram": "api-request"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "What is the Claude Platform?",
+      "lesson": "Choosing the right model",
+      "lesson_anchor": "c08-l003",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Teaching your Agent",
+      "lesson": "The agent loop explained",
+      "lesson_anchor": "c08-l004",
+      "diagram": "agent-loop"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Teaching your Agent",
+      "lesson": "What is tool use?",
+      "lesson_anchor": "c08-l005",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Teaching your Agent",
+      "lesson": "What is thinking?",
+      "lesson_anchor": "c08-l006",
+      "diagram": "thinking-choice"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Extending your Agent",
+      "lesson": "Built-in tools",
+      "lesson_anchor": "c08-l007",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Extending your Agent",
+      "lesson": "Skills",
+      "lesson_anchor": "c08-l008",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Extending your Agent",
+      "lesson": "MCP",
+      "lesson_anchor": "c08-l009",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Extending your Agent",
+      "lesson": "Context management",
+      "lesson_anchor": "c08-l010",
+      "diagram": "context-management"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Managed Agents",
+      "lesson": "What are managed agents?",
+      "lesson_anchor": "c08-l011",
+      "diagram": "managed-runtime"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Managed Agents",
+      "lesson": "Building your first managed agent",
+      "lesson_anchor": "c08-l012",
+      "diagram": "managed-runtime"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Building with Claude Code",
+      "lesson": "Building with Claude Code",
+      "lesson_anchor": "c08-l013",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 8,
+      "course_title": "Claude Platform 101",
+      "section": "Quiz",
+      "lesson": "Claude Platform 101 Quiz",
+      "lesson_anchor": "c08-l014",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Steer the Work",
+      "lesson": "Steering Long Sessions",
+      "lesson_anchor": "c09-l001",
+      "diagram": "long-runs"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Configure Claude",
+      "lesson": "A CLAUDE.md That Follows",
+      "lesson_anchor": "c09-l002",
+      "diagram": "durable-context"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Configure Claude",
+      "lesson": "Verification Skills",
+      "lesson_anchor": "c09-l003",
+      "diagram": "review"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Configure Claude",
+      "lesson": "Permission Modes",
+      "lesson_anchor": "c09-l004",
+      "diagram": "permissions"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Configure Claude",
+      "lesson": "Hooks",
+      "lesson_anchor": "c09-l005",
+      "diagram": "hooks"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Automate Repeat Work",
+      "lesson": "Scheduled tasks and headless",
+      "lesson_anchor": "c09-l006",
+      "diagram": "scheduled-work"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Automate Repeat Work",
+      "lesson": "GitHub Actions and Code Review",
+      "lesson_anchor": "c09-l007",
+      "diagram": "review"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Verify and Share",
+      "lesson": "Trust It: Verifying Unsupervised Runs",
+      "lesson_anchor": "c09-l008",
+      "diagram": "review"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Verify and Share",
+      "lesson": "Plugins",
+      "lesson_anchor": "c09-l009",
+      "diagram": "skills-plugins"
+    },
+    {
+      "course": 9,
+      "course_title": "Claude Code in Action",
+      "section": "Quiz",
+      "lesson": "Course Quiz",
+      "lesson_anchor": "c09-l010",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Introduction to AI Fluency",
+      "lesson": "Introduction to AI Fluency",
+      "lesson_anchor": "c10-l001",
+      "diagram": "fluency-4d"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "The AI Fluency Framework",
+      "lesson": "Why do we need AI Fluency?",
+      "lesson_anchor": "c10-l002",
+      "diagram": "collaboration-modes"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "The AI Fluency Framework",
+      "lesson": "The 4D Framework",
+      "lesson_anchor": "c10-l003",
+      "diagram": "fluency-4d"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Deep Dive 1: What is Generative AI?",
+      "lesson": "Generative AI fundamentals",
+      "lesson_anchor": "c10-l004",
+      "diagram": "genai"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Deep Dive 1: What is Generative AI?",
+      "lesson": "Capabilities & limitations",
+      "lesson_anchor": "c10-l005",
+      "diagram": "genai"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Delegation",
+      "lesson": "A closer look at Delegation",
+      "lesson_anchor": "c10-l006",
+      "diagram": "delegation"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Delegation",
+      "lesson": "Project planning and Delegation",
+      "lesson_anchor": "c10-l007",
+      "diagram": "delegation"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Description",
+      "lesson": "A closer look at Description",
+      "lesson_anchor": "c10-l008",
+      "diagram": "description"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Deep Dive 2: Effective prompting techniques",
+      "lesson": "Effective prompting techniques",
+      "lesson_anchor": "c10-l009",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Discernment",
+      "lesson": "A closer look at Discernment",
+      "lesson_anchor": "c10-l010",
+      "diagram": "discernment"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "The Description-Discernment loop",
+      "lesson": "The Description-Discernment loop",
+      "lesson_anchor": "c10-l011",
+      "diagram": "conversation"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Diligence",
+      "lesson": "A closer look at Diligence",
+      "lesson_anchor": "c10-l012",
+      "diagram": "diligence"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Conclusion & certificate",
+      "lesson": "Conclusion",
+      "lesson_anchor": "c10-l013",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Conclusion & certificate",
+      "lesson": "Certificate of completion",
+      "lesson_anchor": "c10-l014",
+      "diagram": "completion"
+    },
+    {
+      "course": 10,
+      "course_title": "AI Fluency: Framework & Foundations",
+      "section": "Conclusion & certificate",
+      "lesson": "Additional activities",
+      "lesson_anchor": "c10-l015",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Introduction",
+      "lesson": "Welcome to the course",
+      "lesson_anchor": "c11-l001",
+      "diagram": "learning-map"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic overview",
+      "lesson": "Overview of Claude models",
+      "lesson_anchor": "c11-l002",
+      "diagram": "model-choice"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Accessing the API",
+      "lesson_anchor": "c11-l003",
+      "diagram": "api-request"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Getting an API key",
+      "lesson_anchor": "c11-l004",
+      "diagram": "auth-secrets"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Making a request",
+      "lesson_anchor": "c11-l005",
+      "diagram": "api-request"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Multi-Turn conversations",
+      "lesson_anchor": "c11-l006",
+      "diagram": "conversation"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Chat exercise",
+      "lesson_anchor": "c11-l007",
+      "diagram": "api-request"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "System prompts",
+      "lesson_anchor": "c11-l008",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "System prompts exercise",
+      "lesson_anchor": "c11-l009",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Temperature",
+      "lesson_anchor": "c11-l010",
+      "diagram": "sampling"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Response streaming",
+      "lesson_anchor": "c11-l011",
+      "diagram": "streaming"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Structured data",
+      "lesson_anchor": "c11-l012",
+      "diagram": "structured-output"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Structured data exercise",
+      "lesson_anchor": "c11-l013",
+      "diagram": "structured-output"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Accessing Claude with the API",
+      "lesson": "Quiz on accessing Claude with the API",
+      "lesson_anchor": "c11-l014",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Prompt evaluation",
+      "lesson_anchor": "c11-l015",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "A typical eval workflow",
+      "lesson_anchor": "c11-l016",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Generating test datasets",
+      "lesson_anchor": "c11-l017",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Running the eval",
+      "lesson_anchor": "c11-l018",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Model based grading",
+      "lesson_anchor": "c11-l019",
+      "diagram": "grading"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Code based grading",
+      "lesson_anchor": "c11-l020",
+      "diagram": "grading"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Exercise on prompt evals",
+      "lesson_anchor": "c11-l021",
+      "diagram": "eval-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt evaluation",
+      "lesson": "Quiz on prompt evaluation",
+      "lesson_anchor": "c11-l022",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Prompt engineering",
+      "lesson_anchor": "c11-l023",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Being clear and direct",
+      "lesson_anchor": "c11-l024",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Being specific",
+      "lesson_anchor": "c11-l025",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Structure with XML tags",
+      "lesson_anchor": "c11-l026",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Providing examples",
+      "lesson_anchor": "c11-l027",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Exercise on prompting",
+      "lesson_anchor": "c11-l028",
+      "diagram": "prompt-structure"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Prompt engineering",
+      "lesson": "Quiz on prompt engineering techniques",
+      "lesson_anchor": "c11-l029",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Introducing tool use",
+      "lesson_anchor": "c11-l030",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Project overview",
+      "lesson_anchor": "c11-l031",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Tool functions",
+      "lesson_anchor": "c11-l032",
+      "diagram": "tool-schema"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Tool schemas",
+      "lesson_anchor": "c11-l033",
+      "diagram": "tool-schema"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Handling message blocks",
+      "lesson_anchor": "c11-l034",
+      "diagram": "tool-messages"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Sending tool results",
+      "lesson_anchor": "c11-l035",
+      "diagram": "tool-messages"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Multi-turn conversations with tools",
+      "lesson_anchor": "c11-l036",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Implementing multiple turns",
+      "lesson_anchor": "c11-l037",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Using multiple tools",
+      "lesson_anchor": "c11-l038",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Fine grained tool calling",
+      "lesson_anchor": "c11-l039",
+      "diagram": "streaming"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "The text edit tool",
+      "lesson_anchor": "c11-l040",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "The web search tool",
+      "lesson_anchor": "c11-l041",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Tool use",
+      "lesson": "Quiz on tool use with Claude",
+      "lesson_anchor": "c11-l042",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "Introducing Retrieval Augmented Generation",
+      "lesson_anchor": "c11-l043",
+      "diagram": "retrieval"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "Text chunking strategies",
+      "lesson_anchor": "c11-l044",
+      "diagram": "chunking"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "Text embeddings",
+      "lesson_anchor": "c11-l045",
+      "diagram": "hybrid-search"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "The full RAG flow",
+      "lesson_anchor": "c11-l046",
+      "diagram": "retrieval"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "Implementing the RAG flow",
+      "lesson_anchor": "c11-l047",
+      "diagram": "retrieval"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "BM25 lexical search",
+      "lesson_anchor": "c11-l048",
+      "diagram": "hybrid-search"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "RAG and Agentic Search",
+      "lesson": "A Multi-Index RAG pipeline",
+      "lesson_anchor": "c11-l049",
+      "diagram": "hybrid-search"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Extended thinking",
+      "lesson_anchor": "c11-l050",
+      "diagram": "thinking-choice"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Image support",
+      "lesson_anchor": "c11-l051",
+      "diagram": "multimodal"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "PDF support",
+      "lesson_anchor": "c11-l052",
+      "diagram": "multimodal"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Citations",
+      "lesson_anchor": "c11-l053",
+      "diagram": "citations"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Prompt caching",
+      "lesson_anchor": "c11-l054",
+      "diagram": "prompt-cache"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Rules of prompt caching",
+      "lesson_anchor": "c11-l055",
+      "diagram": "prompt-cache"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Prompt caching in action",
+      "lesson_anchor": "c11-l056",
+      "diagram": "prompt-cache"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Code execution and the Files API",
+      "lesson_anchor": "c11-l057",
+      "diagram": "multimodal"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Features of Claude",
+      "lesson": "Quiz on features of Claude",
+      "lesson_anchor": "c11-l058",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Introducing MCP",
+      "lesson_anchor": "c11-l059",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "MCP clients",
+      "lesson_anchor": "c11-l060",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Project setup",
+      "lesson_anchor": "c11-l061",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Defining tools with MCP",
+      "lesson_anchor": "c11-l062",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "The server inspector",
+      "lesson_anchor": "c11-l063",
+      "diagram": "mcp-inspector"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Implementing a client",
+      "lesson_anchor": "c11-l064",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Defining resources",
+      "lesson_anchor": "c11-l065",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Accessing resources",
+      "lesson_anchor": "c11-l066",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Defining prompts",
+      "lesson_anchor": "c11-l067",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Prompts in the client",
+      "lesson_anchor": "c11-l068",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "MCP review",
+      "lesson_anchor": "c11-l069",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Model Context Protocol",
+      "lesson": "Quiz on Model Context Protocol",
+      "lesson_anchor": "c11-l070",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic apps - Claude Code and computer use",
+      "lesson": "Anthropic apps",
+      "lesson_anchor": "c11-l071",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic apps - Claude Code and computer use",
+      "lesson": "Claude Code setup",
+      "lesson_anchor": "c11-l072",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic apps - Claude Code and computer use",
+      "lesson": "Claude Code in action",
+      "lesson_anchor": "c11-l073",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Anthropic apps - Claude Code and computer use",
+      "lesson": "Enhancements with MCP servers",
+      "lesson_anchor": "c11-l074",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Agents and workflows",
+      "lesson_anchor": "c11-l075",
+      "diagram": "workflow-patterns"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Parallelization workflows",
+      "lesson_anchor": "c11-l076",
+      "diagram": "workflow-patterns"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Chaining workflows",
+      "lesson_anchor": "c11-l077",
+      "diagram": "workflow-patterns"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Routing workflows",
+      "lesson_anchor": "c11-l078",
+      "diagram": "workflow-patterns"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Agents and tools",
+      "lesson_anchor": "c11-l079",
+      "diagram": "tool-loop"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Environment inspection",
+      "lesson_anchor": "c11-l080",
+      "diagram": "code-workflow"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Workflows vs agents",
+      "lesson_anchor": "c11-l081",
+      "diagram": "workflow-patterns"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Agents",
+      "lesson": "Quiz on Agents and Workflows",
+      "lesson_anchor": "c11-l082",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Final assessment",
+      "lesson": "Final Assessment",
+      "lesson_anchor": "c11-l083",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 11,
+      "course_title": "Building with the Claude API",
+      "section": "Wrapping up!",
+      "lesson": "Course Wrap Up",
+      "lesson_anchor": "c11-l084",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Introduction",
+      "lesson": "Welcome to the course",
+      "lesson_anchor": "c12-l001",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Introduction",
+      "lesson": "Introducing MCP",
+      "lesson_anchor": "c12-l002",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Introduction",
+      "lesson": "MCP clients",
+      "lesson_anchor": "c12-l003",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Hands-on with MCP servers",
+      "lesson": "Project setup",
+      "lesson_anchor": "c12-l004",
+      "diagram": "mcp-inspector"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Hands-on with MCP servers",
+      "lesson": "Defining tools with MCP",
+      "lesson_anchor": "c12-l005",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Hands-on with MCP servers",
+      "lesson": "The server inspector",
+      "lesson_anchor": "c12-l006",
+      "diagram": "mcp-inspector"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "lesson": "Implementing a client",
+      "lesson_anchor": "c12-l007",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "lesson": "Defining resources",
+      "lesson_anchor": "c12-l008",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "lesson": "Accessing resources",
+      "lesson_anchor": "c12-l009",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "lesson": "Defining prompts",
+      "lesson_anchor": "c12-l010",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Connecting with MCP clients",
+      "lesson": "Prompts in the client",
+      "lesson_anchor": "c12-l011",
+      "diagram": "resources-prompts"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Assessment and wrap Up",
+      "lesson": "Final assessment on MCP",
+      "lesson_anchor": "c12-l012",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 12,
+      "course_title": "Introduction to Model Context Protocol",
+      "section": "Assessment and wrap Up",
+      "lesson": "MCP review",
+      "lesson_anchor": "c12-l013",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Introduction",
+      "lesson": "Let's get started!",
+      "lesson_anchor": "c13-l001",
+      "diagram": "mcp-architecture"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Sampling",
+      "lesson_anchor": "c13-l002",
+      "diagram": "mcp-sampling"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Sampling walkthrough",
+      "lesson_anchor": "c13-l003",
+      "diagram": "mcp-sampling"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Log and progress notifications",
+      "lesson_anchor": "c13-l004",
+      "diagram": "notifications"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Notifications walkthrough",
+      "lesson_anchor": "c13-l005",
+      "diagram": "notifications"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Roots",
+      "lesson_anchor": "c13-l006",
+      "diagram": "roots"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Core MCP features",
+      "lesson": "Roots walkthrough",
+      "lesson_anchor": "c13-l007",
+      "diagram": "roots"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "lesson": "JSON message types",
+      "lesson_anchor": "c13-l008",
+      "diagram": "json-rpc"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "lesson": "The STDIO transport",
+      "lesson_anchor": "c13-l009",
+      "diagram": "transports"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "lesson": "The StreamableHTTP transport",
+      "lesson_anchor": "c13-l010",
+      "diagram": "transports"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "lesson": "StreamableHTTP in depth",
+      "lesson_anchor": "c13-l011",
+      "diagram": "http-state"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Transports and communication",
+      "lesson": "State and the StreamableHTTP transport",
+      "lesson_anchor": "c13-l012",
+      "diagram": "http-state"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Assessment and next steps",
+      "lesson": "Assessment on MCP concepts",
+      "lesson_anchor": "c13-l013",
+      "diagram": "memory-recall"
+    },
+    {
+      "course": 13,
+      "course_title": "Model Context Protocol: Advanced Topics",
+      "section": "Assessment and next steps",
+      "lesson": "Wrapping up",
+      "lesson_anchor": "c13-l014",
+      "diagram": "memory-recall"
+    }
+  ]
+}

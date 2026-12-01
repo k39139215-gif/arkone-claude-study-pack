@@ -65,3 +65,10 @@ The course navigation opens notes on this website. Each lesson contains its revi
 ## Direct saved-note navigation
 
 Course and lesson reading links now open the HTML notes included in this pack. They do not open Skilljar. All HTML course-provider links have been replaced with local saved-note destinations, and source URLs remain in the Markdown and manifest for provenance. Download the repository ZIP to read offline.
+
+
+## Illustrated learning
+
+[Open the illustrated topic guide](ILLUSTRATIONS.html). The notes include 74 original SVG concept diagrams, placed at all 94 topic sections across 13 courses. Each of the 280 listed lessons links to its relevant illustration. Every visual includes an example and a self-check question with a hidden answer. SVGs and guide pages are included for offline use.
+
+Illustrations explain existing notes. They do not establish full original-course coverage or current product configuration details.

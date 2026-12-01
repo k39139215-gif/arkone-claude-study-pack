@@ -15,6 +15,18 @@
 
 ### Introduction
 
+![Diagram: MCP connects an application to reusable capabilities](../assets/illustrations/mcp-architecture.svg)
+
+**Remember:** MCP standardizes the connection; the application still owns authorization and orchestration.
+
+**Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+No. The host and server must enforce the intended access and action rules.
+
+</details>
+
 <a id="c12-l001"></a>
 #### 001. Welcome to the course
 
@@ -38,6 +50,18 @@ A client manages a server connection on behalf of the host application. The host
 
 ### Hands-on with MCP servers
 
+![Diagram: Test a capability before adding the full agent](../assets/illustrations/mcp-inspector.svg)
+
+**Remember:** Direct server tests separate a tool defect from a model-selection defect.
+
+**Example:** Example: call an order lookup directly and compare its result with the actual record.
+
+<details><summary>Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?</summary>
+
+No. Fix the tool or its data access first, then test the full model loop.
+
+</details>
+
 <a id="c12-l004"></a>
 #### 004. Project setup
 
@@ -60,6 +84,18 @@ Use Inspector to discover capabilities, supply arguments and inspect results/err
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693)
 
 ### Connecting with MCP clients
+
+![Diagram: A resource supplies context; a prompt supplies messages](../assets/illustrations/resources-prompts.svg)
+
+**Remember:** Receiving a prompt template does not automatically run its described actions.
+
+**Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
+
+<details><summary>Check yourself: What happens after the client obtains a reusable review prompt?</summary>
+
+The host decides how to use its messages in the conversation and still governs any tool execution.
+
+</details>
 
 <a id="c12-l007"></a>
 #### 007. Implementing a client
@@ -97,6 +133,18 @@ List available templates, request the selected prompt with validated arguments a
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692)
 
 ### Assessment and wrap Up
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP

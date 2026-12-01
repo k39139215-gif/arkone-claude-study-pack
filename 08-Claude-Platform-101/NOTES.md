@@ -15,6 +15,18 @@
 
 ### What is the Claude Platform?
 
+![Diagram: Your application owns the request and response](../assets/illustrations/api-request.svg)
+
+**Remember:** Do not assume every response is one finished text answer.
+
+**Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+No. Validate and run the authorized tool request, return its result and continue the loop.
+
+</details>
+
 <a id="c08-l001"></a>
 #### 001. What is the Claude Platform?
 
@@ -38,6 +50,18 @@ Compare task quality, latency and total cost on representative examples. Extra c
 
 ### Teaching your Agent
 
+![Diagram: An agent decides its next step from feedback](../assets/illustrations/agent-loop.svg)
+
+**Remember:** Repeat only while useful work remains, within time, token and action limits.
+
+**Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+A bounded stopping/recovery policy and a way to recognize repeated failure.
+
+</details>
+
 <a id="c08-l004"></a>
 #### 004. The agent loop explained
 
@@ -60,6 +84,18 @@ Additional reasoning can help difficult tasks but costs time and resources. Eval
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486256)
 
 ### Extending your Agent
+
+![Diagram: Tools, resources and prompts have different jobs](../assets/illustrations/mcp-primitives.svg)
+
+**Remember:** A returned prompt supplies messages; it does not automatically execute or authorize actions.
+
+**Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
+
+<details><summary>Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?</summary>
+
+A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.
+
+</details>
 
 <a id="c08-l007"></a>
 #### 007. Built-in tools
@@ -91,6 +127,18 @@ The request contains finite working context: instructions, history, tools, resul
 
 ### Managed Agents
 
+![Diagram: Know who owns the loop and environment](../assets/illustrations/managed-runtime.svg)
+
+**Remember:** Delegating runtime mechanics does not delegate your product requirements or access policy.
+
+**Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
+
+<details><summary>Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?</summary>
+
+The application owner still defines and enforces appropriate access, configuration and verification.
+
+</details>
+
 <a id="c08-l011"></a>
 #### 011. What are managed agents?
 
@@ -107,6 +155,18 @@ Specify the agent, environment and permitted capabilities, run a bounded task an
 
 ### Building with Claude Code
 
+![Diagram: Inspect, plan, change and review](../assets/illustrations/code-workflow.svg)
+
+**Remember:** The summary of a change is weaker evidence than the diff and verified behavior.
+
+**Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
+
+</details>
+
 <a id="c08-l013"></a>
 #### 013. Building with Claude Code
 
@@ -115,6 +175,18 @@ Use a coding assistant to inspect the project, complete the integration and run 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486266)
 
 ### Quiz
+
+![Diagram: Recall the mechanism before checking the notes](../assets/illustrations/memory-recall.svg)
+
+**Remember:** Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
+
+**Example:** Use the self-check answer only after making your own prediction.
+
+<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+Explain who executes a tool and how its result is matched to the model's pending request.
+
+</details>
 
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz

@@ -30,3 +30,10 @@ This package's creation does not change any course completion status. Earlier as
 ## Verification performed on the package
 
 The builder checks 13 courses and 280 unique item references, item counts per course, lesson anchors, local links in new Markdown, byte-for-byte preservation of earlier notes and every entry in the ZIP. These file checks verify packaging, not subject-matter completeness or actual course/exam completion.
+
+
+## Illustration coverage
+
+74 original SVG concept diagrams have been added. All 94 captured course sections have a diagram beside their notes. Every listed lesson maps to a relevant diagram, and 66 topic diagrams are also included in the expanded HTML references. Shared concepts reuse the same clearly identified diagram. Administrative items use a completion or recall diagram instead of pretending to teach a new technical concept.
+
+The visuals are conceptual explanations of saved notes, not current API specifications. Space diagrams explicitly avoid quantitative claims. Original full-course coverage limitations above continue to apply.
