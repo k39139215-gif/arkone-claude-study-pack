@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>09. Claude Code in Action | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>09. Claude Code in Action</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>09. Claude Code in Action | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-code-in-action-study-notes.html">claude code in action study notes</a></li><li><a href="../Reference-notes/claude-code-mcp-integration-notes.html">claude code mcp integration notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c09-l001">Steering Long Sessions</a></li><li><a href="#c09-l002">A CLAUDE.md That Follows</a></li><li><a href="#c09-l003">Verification Skills</a></li><li><a href="#c09-l004">Permission Modes</a></li><li><a href="#c09-l005">Hooks</a></li><li><a href="#c09-l006">Scheduled tasks and headless</a></li><li><a href="#c09-l007">GitHub Actions and Code Review</a></li><li><a href="#c09-l008">Trust It: Verifying Unsupervised Runs</a></li><li><a href="#c09-l009">Plugins</a></li><li><a href="#c09-l010">Course Quiz</a></li></ol></details></section><h1>09. Claude Code in Action</h1>
 <p>10 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<p><a href="#lessons">Read the saved notes below</a></p>
 <h2>Expanded reference notes</h2>
 <ul>
 <li><a href="../Reference-notes/claude-code-in-action-study-notes.html">claude-code-in-action-study-notes.md</a></li>
@@ -12,44 +12,44 @@
 <a id="c09-l001"></a>
 <h4>001. Steering Long Sessions</h4>
 <p>Define the outcome, plan, constraints and checks before a long run. Keep a concise checkpoint of decisions and remaining work. Give the agent ways to inspect results and recover. Time spent running is not progress evidence by itself.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486901" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Configure Claude</h3>
 <a id="c09-l002"></a>
 <h4>002. A CLAUDE.md That Follows</h4>
 <p>Keep recurring guidance concise and actionable. Move narrow material into scoped references or Skills. A growing wall of instructions can obscure the one rule that matters. Enforce hard restrictions through code and permissions rather than repetition.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486929" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c09-l003"></a>
 <h4>003. Verification Skills</h4>
 <p>A verification Skill describes how to inspect the result and choose meaningful checks for the project. It should require outcome evidence, not simply repeat the implementation&#x27;s assumptions. Keep checks appropriate to the change and inspect actual outputs when presentation matters.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486930" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c09-l004"></a>
 <h4>004. Permission Modes</h4>
 <p>Match autonomy to the consequences of errors and the environment&#x27;s scope. A session-level mode is not a substitute for an approval gate before a protected action. Verify effective access; convenience settings should not silently grant broad destructive capability.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486932" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c09-l005"></a>
 <h4>005. Hooks</h4>
 <p>Hooks provide lifecycle-based automation such as pre-action validation, formatting or audit logging. Implement precise matching and useful failure messages. A hook can consistently run a flawed script, so test allowed and disallowed cases and avoid claiming it creates a complete sandbox.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486933" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Automate Repeat Work</h3>
 <a id="c09-l006"></a>
 <h4>006. Scheduled tasks and headless</h4>
 <p>A scheduled task or headless invocation needs explicit inputs, credentials, working directory, limits and output handling. Distinguish a service-managed schedule from a process you operate. Observe failures and verify results instead of treating a successful scheduler trigger as successful task completion.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486935" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c09-l007"></a>
 <h4>007. GitHub Actions and Code Review</h4>
 <p>Managed review and a self-configured workflow have different operational responsibilities. Scope repository/token permissions, protect untrusted contributions and make findings reviewable. A review recommendation still needs evidence and judgment before changes are accepted.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486936" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Verify and Share</h3>
 <a id="c09-l008"></a>
 <h4>008. Trust It: Verifying Unsupervised Runs</h4>
 <p>Inspect the actual changes, check relevant tests and compare the outcome to the original goal. Increase scrutiny with broader freedom or more consequential effects. Completion logs can omit accidental edits, weakened tests or actions outside the requested scope.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486938" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c09-l009"></a>
 <h4>009. Plugins</h4>
 <p>Package stable Skills, hooks, subagents and related configuration in a versioned bundle. Include portable paths, declared dependencies and setup instructions. Test a clean installation and verify updates so a shared package behaves consistently across the team.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/486939" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Quiz</h3>
 <a id="c09-l010"></a>
 <h4>010. Course Quiz</h4>
 <p>Explain how steering, concise context, verification Skills, permission modes, hooks, scheduling and portable plugins support reliable long runs. The earlier saved record shows course completion. No original assessment questions are reproduced here.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-code-in-action/487234" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

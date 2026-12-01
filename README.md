@@ -60,3 +60,8 @@ Source course links are included with every lesson. AI Fluency adaptations credi
 ## Reading on the website
 
 The course navigation opens notes on this website. Each lesson contains its revision explanation. Detailed Markdown notes also have matching HTML reading pages. Original Skilljar links are optional references inside collapsed sections and open in a separate tab.
+
+
+## Direct saved-note navigation
+
+Course and lesson reading links now open the HTML notes included in this pack. They do not open Skilljar. All HTML course-provider links have been replaced with local saved-note destinations, and source URLs remain in the Markdown and manifest for provenance. Download the repository ZIP to read offline.

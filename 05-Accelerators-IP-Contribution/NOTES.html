@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05. Accelerators &amp; IP Contribution | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>05. Accelerators &amp; IP Contribution</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05. Accelerators &amp; IP Contribution | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude certification rapid study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c05-l001">What you will be able to do by the end</a></li><li><a href="#c05-l002">Packaging a working build so the next engagement starts from an asset</a></li><li><a href="#c05-l003">The template that shipped fast and could not be reused</a></li><li><a href="#c05-l004">Checkpoint 1: Fix the broken accelerator template</a></li><li><a href="#c05-l005">Moving an asset from private reuse into shared infrastructure a maintainer accepts</a></li><li><a href="#c05-l006">The pull request a maintainer could not verify</a></li><li><a href="#c05-l007">Checkpoint 2: Choose the contribution channel and the readiness fix</a></li><li><a href="#c05-l008">From business requirements to functional and infrastructure requirements</a></li><li><a href="#c05-l009">Checkpoint 3: extract the requirements</a></li><li><a href="#c05-l010">Systems lifecycle for Claude applications</a></li><li><a href="#c05-l011">Checkpoint 4: place the work in the right phase</a></li><li><a href="#c05-l012">Choosing where a Claude workload runs and versioning what ships</a></li><li><a href="#c05-l013">The deployment that broke when the model alias moved</a></li><li><a href="#c05-l014">Checkpoint 5: Match the deployment platform and version pin to each scenario</a></li><li><a href="#c05-l015">Comparing platforms on latency, compliance, and cost so the choice survives review</a></li><li><a href="#c05-l016">The platform picked on familiarity that failed residency</a></li><li><a href="#c05-l017">Checkpoint 6: Diagnose the platform mismatch from a comparison trace</a></li><li><a href="#c05-l018">Coordinating several Claude deployments with the trust boundaries holding under review</a></li><li><a href="#c05-l019">The seam nobody marked as a boundary</a></li><li><a href="#c05-l020">Checkpoint 7: Complete the multi-component boundary configuration</a></li><li><a href="#c05-l021">Cumulative task: Find all three, explain each, write the correction</a></li><li><a href="#c05-l022">Cumulative task: assemble and verify the corrected deployment</a></li><li><a href="#c05-l023">Key takeaways</a></li><li><a href="#c05-l024">Key terms from this module</a></li></ol></details></section><h1>05. Accelerators &amp; IP Contribution</h1>
 <p>24 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<p><a href="#lessons">Read the saved notes below</a></p>
 <h2>Expanded reference notes</h2>
 <ul>
 <li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude-certification-rapid-study-notes.md</a></li>
@@ -11,104 +11,104 @@
 <a id="c05-l001"></a>
 <h4>001. What you will be able to do by the end</h4>
 <p>Turn a working prototype into an asset another engagement can configure, test and maintain. Treat packaging, documented assumptions, deployment constraints, versioning and trust boundaries as part of the deliverable.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Packaging for Reuse</h3>
 <a id="c05-l002"></a>
 <h4>002. Packaging a working build so the next engagement starts from an asset</h4>
 <p>An accelerator can be an agent template, MCP server or evaluation suite. Separate customer settings from reusable logic and include setup, assumptions, examples, evaluations and operational evidence. Reuse requires more than copying source files.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l003"></a>
 <h4>003. The template that shipped fast and could not be reused</h4>
 <p>Hardcoded customer identifiers, paths or credentials turn a template into a one-off. Surface configuration explicitly and validate it. Test a second realistic configuration to reveal hidden assumptions.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l004"></a>
 <h4>004. Checkpoint 1: Fix the broken accelerator template</h4>
 <p>Replace customer-specific values with named configuration inputs, document defaults and reject missing/invalid values. Keep secrets out of distributed examples. Verify a fresh configuration works without editing core logic.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Contributing Back</h3>
 <a id="c05-l005"></a>
 <h4>005. Moving an asset from private reuse into shared infrastructure a maintainer accepts</h4>
 <p>Choose the proper contribution channel and establish rights/attribution. Provide a reproducible problem, setup, focused change and verification evidence. A maintainer should be able to assess the contribution without access to your private environment.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l006"></a>
 <h4>006. The pull request a maintainer could not verify</h4>
 <p>Works on my machine is insufficient. Include a minimal reproduction, dependencies and meaningful tests or output evidence. Remove private assumptions so the maintainer can independently repeat the check.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l007"></a>
 <h4>007. Checkpoint 2: Choose the contribution channel and the readiness fix</h4>
 <p>Decide whether the asset belongs in an internal package, partner contribution or public repository. Resolve permission, licensing, documentation and verification gaps before submitting. The right destination does not compensate for missing evidence.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Requirements &amp; Lifecycle</h3>
 <a id="c05-l008"></a>
 <h4>008. From business requirements to functional and infrastructure requirements</h4>
 <p>Translate a business objective into observable behavior plus operating constraints. Functional requirements say what the system does; infrastructure constraints include residency, identity, latency and hosting. Make each checkable and connect it to a stakeholder need.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l009"></a>
 <h4>009. Checkpoint 3: extract the requirements</h4>
 <p>For a regulated call-summary application, specify summary fields and absence behavior separately from region, identity and retention constraints. Avoid vague goals such as be secure without an enforceable or verifiable interpretation.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l010"></a>
 <h4>010. Systems lifecycle for Claude applications</h4>
 <p>Requirements inform design, design informs tests, and test evidence gates deployment. Operation adds monitoring, incident handling and controlled updates. Plan ownership and rollback rather than treating launch as the final lifecycle step.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l011"></a>
 <h4>011. Checkpoint 4: place the work in the right phase</h4>
 <p>Decide residency during requirements/design, pin versions during build/release configuration, gate promotion with evaluations and monitor after deployment. Some activities recur across phases; explain the specific decision instead of memorizing a rigid label.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Deployment &amp; Versioning</h3>
 <a id="c05-l012"></a>
 <h4>012. Choosing where a Claude workload runs and versioning what ships</h4>
 <p>Compare the first-party service and supported cloud platforms against customer identity, regional and operational requirements. Pin reproducible versions when supported, evaluate changes before promotion and keep a viable rollback path.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l013"></a>
 <h4>013. The deployment that broke when the model alias moved</h4>
 <p>A moving alias can change behavior without a source-code change. Record the deployed identifier, monitor quality and evaluate deliberate upgrades. Pinning improves change control but does not replace evaluation or observability.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l014"></a>
 <h4>014. Checkpoint 5: Match the deployment platform and version pin to each scenario</h4>
 <p>Match the customer&#x27;s existing cloud, permitted identity and required region, then verify model/version availability there. Choose a reproducible release configuration and test rollback. Familiarity is not evidence that residency requirements are satisfied.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Comparing Platforms</h3>
 <a id="c05-l015"></a>
 <h4>015. Comparing platforms on latency, compliance, and cost so the choice survives review</h4>
 <p>Measure latency from the actual region and include total cost: models, retries, storage, tools, network and operations. Eliminate options failing mandatory constraints before ranking cheaper or faster candidates.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l016"></a>
 <h4>016. The platform picked on familiarity that failed residency</h4>
 <p>A comfortable platform choice may fail a non-negotiable processing-location rule. Capture that rule early and verify service/model region support. Do not infer data residency solely from an organization&#x27;s cloud preference.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l017"></a>
 <h4>017. Checkpoint 6: Diagnose the platform mismatch from a comparison trace</h4>
 <p>Identify the requirement the candidate violates, then select the smallest change that satisfies it. Recheck identity, region, available models and operational implications after switching; a different endpoint name alone proves little.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Trust Boundaries</h3>
 <a id="c05-l018"></a>
 <h4>018. Coordinating several Claude deployments with the trust boundaries holding under review</h4>
 <p>Map components, identities and data flows. Revalidate incoming data at each seam, scope credentials by role and preserve provenance. Two trusted components can still create an unsafe system when their connection grants unintended authority.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l019"></a>
 <h4>019. The seam nobody marked as a boundary</h4>
 <p>Treating one service&#x27;s output as trusted instructions lets untrusted content cross into privileged execution. Validate the handoff, retain data/instruction separation and authorize actions independently of fetched content.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l020"></a>
 <h4>020. Checkpoint 7: Complete the multi-component boundary configuration</h4>
 <p>Apply content validation at the receiving seam and least privilege to the acting identity. Restrict destinations and paths. Permissions on one component do not automatically constrain a more privileged downstream service.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Cumulative Task</h3>
 <a id="c05-l021"></a>
 <h4>021. Cumulative task: Find all three, explain each, write the correction</h4>
 <p>Inspect customer-specific packaging, moving versions and unguarded data seams. Explain each defect&#x27;s consequence and corrective control. A passing demo cannot establish portability, stable releases or safe trust boundaries.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l022"></a>
 <h4>022. Cumulative task: assemble and verify the corrected deployment</h4>
 <p>Parameterize customer values, record tested versions and enforce boundary controls. Validate clean setup, representative evaluations and a harmless end-to-end path. Keep rollback and operational ownership documented.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Key Takeaways</h3>
 <a id="c05-l023"></a>
 <h4>023. Key takeaways</h4>
 <p>Package assumptions, parameterize customer details, provide repeatable evidence, settle contribution rights, derive deployment from requirements, control releases and guard every seam. Reusable assets must survive a second environment and a reviewer.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c05-l024"></a>
 <h4>024. Key terms from this module</h4>
 <p>Accelerator: reusable starting asset. Contribution readiness: rights, documentation and verification. Functional requirement: checkable behavior. Residency: processing-location constraint. Version pin: controlled identifier. Trust boundary: seam needing validation and authorization.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

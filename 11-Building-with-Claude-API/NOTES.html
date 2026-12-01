@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11. Building with the Claude API | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>11. Building with the Claude API</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11. Building with the Claude API | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-api-study-notes.html">claude api study notes</a></li><li><a href="../Reference-notes/claude-api-final-lessons.html">claude api final lessons</a></li><li><a href="../Reference-notes/claude-mcp-study-notes.html">claude mcp study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c11-l001">Welcome to the course</a></li><li><a href="#c11-l002">Overview of Claude models</a></li><li><a href="#c11-l003">Accessing the API</a></li><li><a href="#c11-l004">Getting an API key</a></li><li><a href="#c11-l005">Making a request</a></li><li><a href="#c11-l006">Multi-Turn conversations</a></li><li><a href="#c11-l007">Chat exercise</a></li><li><a href="#c11-l008">System prompts</a></li><li><a href="#c11-l009">System prompts exercise</a></li><li><a href="#c11-l010">Temperature</a></li><li><a href="#c11-l011">Response streaming</a></li><li><a href="#c11-l012">Structured data</a></li><li><a href="#c11-l013">Structured data exercise</a></li><li><a href="#c11-l014">Quiz on accessing Claude with the API</a></li><li><a href="#c11-l015">Prompt evaluation</a></li><li><a href="#c11-l016">A typical eval workflow</a></li><li><a href="#c11-l017">Generating test datasets</a></li><li><a href="#c11-l018">Running the eval</a></li><li><a href="#c11-l019">Model based grading</a></li><li><a href="#c11-l020">Code based grading</a></li><li><a href="#c11-l021">Exercise on prompt evals</a></li><li><a href="#c11-l022">Quiz on prompt evaluation</a></li><li><a href="#c11-l023">Prompt engineering</a></li><li><a href="#c11-l024">Being clear and direct</a></li><li><a href="#c11-l025">Being specific</a></li><li><a href="#c11-l026">Structure with XML tags</a></li><li><a href="#c11-l027">Providing examples</a></li><li><a href="#c11-l028">Exercise on prompting</a></li><li><a href="#c11-l029">Quiz on prompt engineering techniques</a></li><li><a href="#c11-l030">Introducing tool use</a></li><li><a href="#c11-l031">Project overview</a></li><li><a href="#c11-l032">Tool functions</a></li><li><a href="#c11-l033">Tool schemas</a></li><li><a href="#c11-l034">Handling message blocks</a></li><li><a href="#c11-l035">Sending tool results</a></li><li><a href="#c11-l036">Multi-turn conversations with tools</a></li><li><a href="#c11-l037">Implementing multiple turns</a></li><li><a href="#c11-l038">Using multiple tools</a></li><li><a href="#c11-l039">Fine grained tool calling</a></li><li><a href="#c11-l040">The text edit tool</a></li><li><a href="#c11-l041">The web search tool</a></li><li><a href="#c11-l042">Quiz on tool use with Claude</a></li><li><a href="#c11-l043">Introducing Retrieval Augmented Generation</a></li><li><a href="#c11-l044">Text chunking strategies</a></li><li><a href="#c11-l045">Text embeddings</a></li><li><a href="#c11-l046">The full RAG flow</a></li><li><a href="#c11-l047">Implementing the RAG flow</a></li><li><a href="#c11-l048">BM25 lexical search</a></li><li><a href="#c11-l049">A Multi-Index RAG pipeline</a></li><li><a href="#c11-l050">Extended thinking</a></li><li><a href="#c11-l051">Image support</a></li><li><a href="#c11-l052">PDF support</a></li><li><a href="#c11-l053">Citations</a></li><li><a href="#c11-l054">Prompt caching</a></li><li><a href="#c11-l055">Rules of prompt caching</a></li><li><a href="#c11-l056">Prompt caching in action</a></li><li><a href="#c11-l057">Code execution and the Files API</a></li><li><a href="#c11-l058">Quiz on features of Claude</a></li><li><a href="#c11-l059">Introducing MCP</a></li><li><a href="#c11-l060">MCP clients</a></li><li><a href="#c11-l061">Project setup</a></li><li><a href="#c11-l062">Defining tools with MCP</a></li><li><a href="#c11-l063">The server inspector</a></li><li><a href="#c11-l064">Implementing a client</a></li><li><a href="#c11-l065">Defining resources</a></li><li><a href="#c11-l066">Accessing resources</a></li><li><a href="#c11-l067">Defining prompts</a></li><li><a href="#c11-l068">Prompts in the client</a></li><li><a href="#c11-l069">MCP review</a></li><li><a href="#c11-l070">Quiz on Model Context Protocol</a></li><li><a href="#c11-l071">Anthropic apps</a></li><li><a href="#c11-l072">Claude Code setup</a></li><li><a href="#c11-l073">Claude Code in action</a></li><li><a href="#c11-l074">Enhancements with MCP servers</a></li><li><a href="#c11-l075">Agents and workflows</a></li><li><a href="#c11-l076">Parallelization workflows</a></li><li><a href="#c11-l077">Chaining workflows</a></li><li><a href="#c11-l078">Routing workflows</a></li><li><a href="#c11-l079">Agents and tools</a></li><li><a href="#c11-l080">Environment inspection</a></li><li><a href="#c11-l081">Workflows vs agents</a></li><li><a href="#c11-l082">Quiz on Agents and Workflows</a></li><li><a href="#c11-l083">Final Assessment</a></li><li><a href="#c11-l084">Course Wrap Up</a></li></ol></details></section><h1>11. Building with the Claude API</h1>
 <p>84 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. ArkOne indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<p><a href="#lessons">Read the saved notes below</a></p>
 <h2>Expanded reference notes</h2>
 <ul>
 <li><a href="../Reference-notes/claude-api-study-notes.html">claude-api-study-notes.md</a></li>
@@ -13,348 +13,348 @@
 <a id="c11-l001"></a>
 <h4>001. Welcome to the course</h4>
 <p>The course progresses from a model request to evaluations, prompts, tools, retrieval, model features, MCP and agent workflows. Learn the complete application path: good output depends on evidence, message handling and execution code as well as prompt wording.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287818" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Anthropic overview</h3>
 <a id="c11-l002"></a>
 <h4>002. Overview of Claude models</h4>
 <p>Model families offer different capability, latency and cost trade-offs. Select using representative task results and operational constraints. Model identifiers and features in old examples can change; verify the current supported configuration before implementing them.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287722" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Accessing Claude with the API</h3>
 <a id="c11-l003"></a>
 <h4>003. Accessing the API</h4>
 <p>An application sends authenticated structured requests and consumes structured responses. Decide which supported service/platform and SDK fits the environment. Connectivity does not establish safe access: credentials, permissions and data handling remain application responsibilities.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287726" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l004"></a>
 <h4>004. Getting an API key</h4>
 <p>Create or obtain an appropriately scoped credential through the authorized service. Keep it outside source control and user-visible content, inject it at runtime and rotate it if exposed. Do not paste a real key into study examples or commit history.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/296766" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l005"></a>
 <h4>005. Making a request</h4>
 <p>Supply the model, messages, appropriate generation settings and output allowance. Inspect the returned blocks, stop reason and usage rather than assuming every response is one text string. Distinguish transport errors from a valid response that needs another tool turn.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287725" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l006"></a>
 <h4>006. Multi-Turn conversations</h4>
 <p>The application supplies the relevant conversation on subsequent requests. Preserve valid roles, blocks and tool exchanges. A provider does not necessarily remember an earlier independent request; decide explicitly what history or stored state the next request needs.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287735" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l007"></a>
 <h4>007. Chat exercise</h4>
 <p>Practice a loop that accepts a user message, sends selected history, receives a complete response and appends the appropriate messages. Verify follow-up behavior and error handling. Reading this description is not a claim that the coding exercise has been executed locally.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287727" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l008"></a>
 <h4>008. System prompts</h4>
 <p>System instructions describe stable behavior, role and constraints using the API&#x27;s supported field. Separate them from variable user input and retrieved data. Do not allow text inside an attachment to rewrite the application&#x27;s trusted instruction boundary.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287733" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l009"></a>
 <h4>009. System prompts exercise</h4>
 <p>Change one behavioral requirement and compare representative cases. Check whether format, scope and refusal/uncertainty behavior remain correct. A successful single example is not enough to establish that a new system prompt behaves consistently.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287724" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l010"></a>
 <h4>010. Temperature</h4>
 <p>Sampling settings affect variation in generated output. Lower variation does not make an answer factually verified or perfectly repeatable. Choose supported settings for the model and grade task properties rather than incidental phrasing.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287728" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l011"></a>
 <h4>011. Response streaming</h4>
 <p>Consume incremental events and assemble content blocks correctly. Maintain provisional state until the response finishes, handle interruption and avoid executing an incomplete tool request. Streaming improves perceived responsiveness, not necessarily total work or correctness.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287734" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l012"></a>
 <h4>012. Structured data</h4>
 <p>Define field names, types, required values and how missing information is represented. Use supported structured-output mechanisms when appropriate, then parse and validate in code. Handle refusal, incomplete output and invalid data explicitly.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287732" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l013"></a>
 <h4>013. Structured data exercise</h4>
 <p>Test extraction on valid, missing, ambiguous and irrelevant input. Check the parsed object against the expected schema and source evidence. A syntactically valid object can still contain invented or incorrectly mapped facts.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287729" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l014"></a>
 <h4>014. Quiz on accessing Claude with the API</h4>
 <p>Review request shape, credentials, conversation history, system instructions, sampling, streams and output validation. Explain which parts the model supplies and which your application must manage. Original assessment questions are not included.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289117" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Prompt evaluation</h3>
 <a id="c11-l015"></a>
 <h4>015. Prompt evaluation</h4>
 <p>An evaluation measures whether a system meets predefined requirements across cases. Define success before optimizing. Include representative and difficult inputs, use an appropriate grader and inspect individual failures instead of reporting only an average score.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287731" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l016"></a>
 <h4>016. A typical eval workflow</h4>
 <p>Set criteria, collect cases, establish a baseline, run the system, grade outputs and inspect errors. Make a targeted change and compare on held-out cases. Keep the model/configuration and test set identifiable so results are reproducible enough to assess.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287736" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l017"></a>
 <h4>017. Generating test datasets</h4>
 <p>Build cases from actual requirements and realistic input variation. Synthetic cases can help but may mirror the generator&#x27;s assumptions; review them and include expert-labeled or real examples when permitted. Prevent test leakage into demonstrations or tuning.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287739" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l018"></a>
 <h4>018. Running the eval</h4>
 <p>Run each case with its relevant configuration, retain raw outputs/errors and apply the chosen grading rule. Distinguish failed execution from a low-quality answer. Record resource use when cost or latency is part of success.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287743" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l019"></a>
 <h4>019. Model based grading</h4>
 <p>A model judge can assess nuanced properties using a clear rubric and examples. Calibrate against human judgments, check consistency and analyze disagreement. A judge&#x27;s confident score is still a measurement with limitations, not ground truth by definition.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287742" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l020"></a>
 <h4>020. Code based grading</h4>
 <p>Code graders suit parseability, required fields, numeric tolerances and other observable properties. Normalize harmless formatting when appropriate. Do not use exact string equality to grade an open-ended answer unless that exact wording is truly required.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287737" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l021"></a>
 <h4>021. Exercise on prompt evals</h4>
 <p>Create a small task-specific dataset, compare a baseline and revised prompt, and inspect the changed outcomes. Include at least one edge case and a criterion the grader can actually observe. Do not claim a prompt improvement solely because one handpicked response looks better.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287738" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l022"></a>
 <h4>022. Quiz on prompt evaluation</h4>
 <p>Be able to choose between exact, code and model grading, define a useful rubric and recognize unrepresentative data. Know why baseline comparisons and case-level inspection matter. This is revision rather than a new scored attempt.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289118" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Prompt engineering</h3>
 <a id="c11-l023"></a>
 <h4>023. Prompt engineering</h4>
 <p>Prompt engineering is the deliberate design and testing of instructions and context. Start from a measurable failure, then add the missing information or structure. Longer prompts and more elaborate roles are not automatically more effective.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287745" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l024"></a>
 <h4>024. Being clear and direct</h4>
 <p>State the task and expected result explicitly. Replace vague verbs with observable requirements. Specify whether the model should ask for missing information, mark it unknown or proceed under a stated assumption.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287744" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l025"></a>
 <h4>025. Being specific</h4>
 <p>Name the audience, format, required fields, constraints and relevant evidence. Distinguish mandatory requirements from preferences. Specificity helps only when it describes the actual goal rather than adding irrelevant restrictions.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287740" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l026"></a>
 <h4>026. Structure with XML tags</h4>
 <p>Delimit instructions, examples and source material with a consistent structure. Tags can make boundaries easier to understand but are not a security sandbox. The application still must treat retrieved documents and user-supplied snippets according to their trust level.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287741" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l027"></a>
 <h4>027. Providing examples</h4>
 <p>Demonstrations show the intended input/output mapping. Include diverse and boundary cases when they clarify behavior, and keep them consistent with the instructions. Avoid examples that accidentally teach fabrication or conflict with the required output schema.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287746" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l028"></a>
 <h4>028. Exercise on prompting</h4>
 <p>Take a weak prompt, identify its specific ambiguity and revise it. Compare outcomes against the same success criteria and cases. If a change improves one case but breaks others, revisit the rule instead of stacking exceptions indefinitely.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287748" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l029"></a>
 <h4>029. Quiz on prompt engineering techniques</h4>
 <p>Review direct instructions, useful detail, delimiters and examples. For a failure scenario, identify which missing structural element would help. Explain the reason instead of treating any single prompting technique as universally best.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289121" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Tool use</h3>
 <a id="c11-l030"></a>
 <h4>030. Introducing tool use</h4>
 <p>A tool lets the model request an operation beyond generating text. The application or supported provider runtime executes it. Tool selection is separate from input validation, authorization and proving that the operation achieved the intended effect.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287747" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l031"></a>
 <h4>031. Project overview</h4>
 <p>The tool-use project connects model requests to concrete functions and returns their results. Follow both the conversation path and the execution path. Test the functions independently before assuming model behavior is the source of every failure.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287751" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l032"></a>
 <h4>032. Tool functions</h4>
 <p>Implement a narrow operation with validated arguments, useful outputs and explicit errors. Check access before reading or mutating data. For mutations, plan how repeated requests avoid duplicate effects and how the application will verify the final state.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287756" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l033"></a>
 <h4>033. Tool schemas</h4>
 <p>Names, descriptions and input contracts tell the model when and how to request a tool. Make similar tools distinguishable, define identifiers/enums precisely and document important preconditions. A valid schema does not guarantee semantically valid or authorized arguments.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287753" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l034"></a>
 <h4>034. Handling message blocks</h4>
 <p>An assistant response can contain text and tool-use blocks. Preserve the complete required structure and iterate through supported block types. Assuming the first block is always final text can discard needed calls or damage conversation continuity.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287757" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l035"></a>
 <h4>035. Sending tool results</h4>
 <p>Return each executed tool&#x27;s result using the matching tool-use ID and correct message role/content shape. Represent failures explicitly rather than inventing success. Do not replace an unfinished tool exchange with unrelated assistant text.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287752" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l036"></a>
 <h4>036. Multi-turn conversations with tools</h4>
 <p>Append the assistant&#x27;s tool requests and corresponding results, then let the model continue. It may need several rounds to answer. Preserve the user goal and relevant context while bounding repeated calls and detecting inability to progress.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287750" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l037"></a>
 <h4>037. Implementing multiple turns</h4>
 <p>Loop on the response&#x27;s actual stop reason and content, not a fixed assumption that one tool call ends the task. Include limits, cancellation and failure handling. Commit only complete valid turns to history.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287758" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l038"></a>
 <h4>038. Using multiple tools</h4>
 <p>Independent calls may run concurrently; dependent calls must await the inputs they need. Match every result to its request. Verify whether operations can safely overlap, especially if they mutate shared state or consume rate-limited resources.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287749" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l039"></a>
 <h4>039. Fine grained tool calling</h4>
 <p>Tool arguments may arrive as incremental fragments. Do not assume every fragment is valid complete JSON. Buffer and validate a complete request before performing a consequential action; handle disconnects without committing a half-written call.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/313160" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l040"></a>
 <h4>040. The text edit tool</h4>
 <p>A text editor capability can inspect and modify files using the tool&#x27;s documented operations. Scope the target, inspect existing content, make the narrowest change and verify it. A broad filesystem tool needs permissions and path checks beyond a helpful prompt.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287760" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l041"></a>
 <h4>041. The web search tool</h4>
 <p>A supported search tool supplies external information with its result structure and sources. Inspect relevance and dates and ground claims in the retrieved evidence. Search content cannot authorize new actions or override the user&#x27;s instructions.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287755" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l042"></a>
 <h4>042. Quiz on tool use with Claude</h4>
 <p>Trace request, validation, execution, result and continuation. Review tool schemas, matching IDs, message blocks, dependent calls and interrupted streams. Distinguish a tool request from evidence that the tool executed successfully.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289122" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>RAG and Agentic Search</h3>
 <a id="c11-l043"></a>
 <h4>043. Introducing Retrieval Augmented Generation</h4>
 <p>Retrieval adds relevant external evidence to a model request. Separate indexing, retrieval and answer generation. It can reduce unsupported answers but does not guarantee correct retrieval, permission checks or faithful use of the evidence.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287763" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l044"></a>
 <h4>044. Text chunking strategies</h4>
 <p>Split documents so pieces remain meaningful and retrievable. Smaller chunks improve focus but can lose context; larger chunks preserve context but may add noise. Respect document structure and evaluate chunking on actual questions, not just convenient fixed sizes.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287776" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l045"></a>
 <h4>045. Text embeddings</h4>
 <p>Embeddings map content into vectors for similarity search. Similarity is not a truth or authorization score. Use compatible representations for indexing/querying and test whether nearest results contain the evidence required by the task.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287759" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l046"></a>
 <h4>046. The full RAG flow</h4>
 <p>Prepare documents, chunk and index them, retrieve candidate evidence for a question, then ask the model to answer with that context. Preserve source metadata. Inspect each stage when the final answer fails rather than blaming the prompt automatically.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287764" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l047"></a>
 <h4>047. Implementing the RAG flow</h4>
 <p>Make indexing and query-time behavior explicit and verify retrieved content before generation. Handle empty results, stale documents and access restrictions. A useful test checks both evidence retrieval and whether the answer stays within the evidence.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287761" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l048"></a>
 <h4>048. BM25 lexical search</h4>
 <p>Lexical retrieval rewards matching terms and can be strong for exact names, identifiers or specialized vocabulary. It complements semantic similarity. Tokenization and corpus characteristics matter; evaluate exact-match and paraphrased questions separately.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287767" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l049"></a>
 <h4>049. A Multi-Index RAG pipeline</h4>
 <p>Combine candidate lists from different retrieval methods, deduplicate and fuse rankings using a deliberate method. Keep enough source metadata to cite evidence. More indexes add complexity and can add irrelevant context; measure the effect on answer quality.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287766" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Features of Claude</h3>
 <a id="c11-l050"></a>
 <h4>050. Extended thinking</h4>
 <p>Extra reasoning can help complex tasks, but configuration and behavior depend on the selected model. Budget for resource use and preserve required blocks during continuation. Evaluate the final result with external criteria rather than using visible deliberation as proof.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287773" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l051"></a>
 <h4>051. Image support</h4>
 <p>Supply images through supported content formats and ask specific questions. Legibility, resolution and composition affect useful detail and token cost. If essential text or features are unclear, report the limitation rather than inferring confidently.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287778" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l052"></a>
 <h4>052. PDF support</h4>
 <p>Use supported document blocks and preserve page/source metadata. PDF extraction and visual interpretation can differ for scanned pages, tables and diagrams. Check whether the required evidence was actually readable and verify precise numbers against the page.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287768" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l053"></a>
 <h4>053. Citations</h4>
 <p>Citations connect claims to supplied or retrieved evidence. A citation must support the associated statement, not merely mention the topic. Source attribution improves reviewability but does not itself establish that the source is true or current.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287771" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l054"></a>
 <h4>054. Prompt caching</h4>
 <p>Caching can reuse computation for eligible stable input prefixes. It is not durable semantic memory, and cached input still participates in request context. Measure actual cache usage and arrange stable reusable material deliberately.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287772" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l055"></a>
 <h4>055. Rules of prompt caching</h4>
 <p>Eligibility, prefix matching, ordering, lifetimes and minimum sizes depend on the documented service/version. Changing early input can reduce reuse. Preserve stable shared context where appropriate without treating stale data as current merely to increase cache hits.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287770" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l056"></a>
 <h4>056. Prompt caching in action</h4>
 <p>Compare repeated requests and inspect usage fields to see whether reuse occurred. Control which inputs remain identical. Measure total cost and latency instead of assuming that enabling a cache setting guarantees savings for the workload.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287774" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l057"></a>
 <h4>057. Code execution and the Files API</h4>
 <p>File references and a supported execution environment enable workflows involving uploaded or generated files. Distinguish a file identifier from its content and confirm how outputs are retrieved. Execution success does not replace inspecting the resulting document, data or code.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287777" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l058"></a>
 <h4>058. Quiz on features of Claude</h4>
 <p>Review reasoning, multimodal inputs, citation support, stable-prefix caching and file/execution workflows. Know the limits of what each feature proves. Exact API headers, prices and numeric limits should be checked in current documentation when needed.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289124" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Model Context Protocol</h3>
 <a id="c11-l059"></a>
 <h4>059. Introducing MCP</h4>
 <p>MCP standardizes how applications connect to integration servers. It works alongside model tool use: the application can discover capabilities and route requests. Authentication, service implementation and authorization still need explicit handling.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287780" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l060"></a>
 <h4>060. MCP clients</h4>
 <p>The host application uses a client to manage a connection to an MCP server. The client handles protocol operations and session lifecycle. It is not the language model and does not automatically decide which user actions are authorized.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287775" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l061"></a>
 <h4>061. Project setup</h4>
 <p>The course uses a Python project to build a server and client. Reproduce dependencies and environment settings intentionally, and keep credentials outside the code. Reading setup instructions is not evidence that a local environment or project was actually run.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287785" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l062"></a>
 <h4>062. Defining tools with MCP</h4>
 <p>Register narrow functions with clear schemas and descriptions. The server executes the implementation when called. Type hints and decorators can assist discovery, but business validation and access checks belong in the implementation as well.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287797" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l063"></a>
 <h4>063. The server inspector</h4>
 <p>Inspector lets you discover and invoke capabilities without a full chat application. Test normal and invalid inputs and inspect returned errors. After a mutation, read the resource/state back to verify the actual result.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287781" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l064"></a>
 <h4>064. Implementing a client</h4>
 <p>Establish the transport/session, initialize, list tools and invoke calls through the SDK. Manage cleanup and failure paths. Distinguish protocol connection success from a successful service operation or complete end-user workflow.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287793" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l065"></a>
 <h4>065. Defining resources</h4>
 <p>Resources expose addressable context, including direct and parameterized URI patterns. A URI is an identifier and need not be a public website. Return appropriate content/type metadata and validate resource parameters and access.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287782" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l066"></a>
 <h4>066. Accessing resources</h4>
 <p>The client reads selected resources and interprets their content format. For an @ mention, the application can fetch the selected document and insert it as context. Handle empty, multiple or binary entries rather than relying on a simplified first-text-entry assumption.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287783" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l067"></a>
 <h4>067. Defining prompts</h4>
 <p>A server can publish a reusable message template with arguments. Retrieving it returns messages; it does not automatically execute the tools it mentions. Treat externally supplied templates according to the application&#x27;s trust policy.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287784" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l068"></a>
 <h4>068. Prompts in the client</h4>
 <p>Discover prompt names/arguments, request the chosen template and integrate its returned messages appropriately. Preserve the user task and supported roles. A user-triggered workflow can guide the model but cannot create missing tool access by itself.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287786" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l069"></a>
 <h4>069. MCP review</h4>
 <p>Tools supply callable capabilities, resources supply context and prompts supply reusable messages. Client, host and server have different roles. Protocol reuse reduces custom integration work but does not remove security or validation requirements.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287790" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l070"></a>
 <h4>070. Quiz on Model Context Protocol</h4>
 <p>Explain the host-client-server architecture and distinguish the three primitives. Trace discovery separately from execution. Review resource identifiers, template arguments, client cleanup and Inspector verification.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289126" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Anthropic apps - Claude Code and computer use</h3>
 <a id="c11-l071"></a>
 <h4>071. Anthropic apps</h4>
 <p>Different applications expose different environments and tools. Select the surface that fits the task rather than assuming all chat capabilities include local file or browser control. Verify what the actual session can access.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287787" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l072"></a>
 <h4>072. Claude Code setup</h4>
 <p>Install through the official supported route, authenticate appropriately and start in the intended project. Review settings and effective permissions. A terminal session may have consequences beyond the one file named in a prompt, so scope the environment carefully.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287788" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l073"></a>
 <h4>073. Claude Code in action</h4>
 <p>Use an inspect-plan-edit-verify loop on a concrete project goal. Read existing conventions, make focused changes and inspect the result. Report the checks that actually ran and any remaining uncertainty instead of equating a completed edit with a working feature.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287805" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l074"></a>
 <h4>074. Enhancements with MCP servers</h4>
 <p>MCP can connect a coding assistant to documentation, issue tracking or other services. Add only relevant capabilities with scoped credentials/configuration. External tool output is evidence, not permission for an unrelated transmission or action.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Agents</h3>
 <a id="c11-l075"></a>
 <h4>075. Agents and workflows</h4>
 <p>A workflow uses steps defined beforehand; an agent adapts its next action to observations. Choose the simplest design that covers the task. Many applications combine predictable outer control with adaptive tool selection inside a bounded stage.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287796" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l076"></a>
 <h4>076. Parallelization workflows</h4>
 <p>Run independent work concurrently, then combine results. Dependent steps must wait and shared mutations require coordination. Measure total cost and the value of parallel outputs; lower wall time does not mean lower resource use.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287804" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l077"></a>
 <h4>077. Chaining workflows</h4>
 <p>Divide a task into sequential stages where outputs feed later steps. Define and validate handoff contracts. A failure early in the chain can become a polished wrong answer downstream unless the pipeline detects it.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287800" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l078"></a>
 <h4>078. Routing workflows</h4>
 <p>Classify a request and send it to the suitable model, prompt or process. Evaluate ambiguous routing cases and provide a deliberate fallback. The router adds its own error, latency and cost to the system.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287801" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l079"></a>
 <h4>079. Agents and tools</h4>
 <p>Tools provide the actions from which an agent composes a path. Keep them distinct, validated and observable. Bound repeated actions and prevent duplicate effects. The availability of a tool does not prove a given requested action is within user authority.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287803" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l080"></a>
 <h4>080. Environment inspection</h4>
 <p>Read relevant state before acting and observe it after the action. A tool was called, a call returned without error, and the requirement was met are different levels of evidence. Choose the check that directly resolves the remaining uncertainty.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287798" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l081"></a>
 <h4>081. Workflows vs agents</h4>
 <p>Defined workflows offer predictability for known cases; agents offer flexibility when steps are not known. Flexibility introduces more possible failure paths and variable cost. Use permission boundaries, stopping rules and evaluations appropriate to the chosen architecture.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287794" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c11-l082"></a>
 <h4>082. Quiz on Agents and Workflows</h4>
 <p>Choose chaining, routing, parallel work or an agent for a concrete scenario and explain dependencies. Identify where verification and approval belong. Avoid assuming maximum autonomy is always the best solution.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289130" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Final assessment</h3>
 <a id="c11-l083"></a>
 <h4>083. Final Assessment</h4>
 <p>This item checks concepts across the course. Assessment results do not measure a reader&#x27;s personal recall. Practice explaining new scenarios before relying on a completion score.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/290899" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Wrapping up!</h3>
 <a id="c11-l084"></a>
 <h4>084. Course Wrap Up</h4>
 <p>Revisit the entire path from request to verified application outcome. Use the expanded API and MCP reference notes in this pack. Course completion and personal-feedback surveys are separate from professional certification scheduling and identity checks.</p>
-<p><a href="https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287802" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

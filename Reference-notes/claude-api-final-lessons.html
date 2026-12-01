@@ -1,16 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building with the Claude API: final lessons | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-api-final-lessons.md" download>Download Markdown</a></nav><h1>Building with the Claude API: final lessons</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building with the Claude API: final lessons | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-api-final-lessons.md" download>Download Markdown</a></nav><h1 id="building-with-the-claude-api-final-lessons">Building with the Claude API: final lessons</h1>
 <p>Updated December 1, 2026. This completes the earlier <a href="claude-api-study-notes.html">API notes</a> with the remaining reviewed lessons.</p>
-<h2>Recorded status</h2>
+<h2 id="recorded-status">Recorded status</h2>
 <p>Source: https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api</p>
-<h2>1. MCP completion</h2>
+<h2 id="1-mcp-completion">1. MCP completion</h2>
 <p>A resource is context identified by a URI. A client requests it and parses the content according to its type. The host decides which content enters the model context.</p>
 <p>A prompt is a reusable set of messages parameterized by arguments. The server exposes it; the client discovers and requests it; the application uses the returned messages. In the document-formatting example, the prompt supplies a document ID and instructions, then Claude uses document tools.</p>
 <p>Convention: tools are model-controlled, resources application-controlled, and prompts user-controlled. These labels do not remove host permissions. See <a href="claude-mcp-study-notes.html">dedicated MCP notes</a> for the full introductory and advanced material.</p>
-<h2>2. Claude Code and computer use</h2>
+<h2 id="2-claude-code-and-computer-use">2. Claude Code and computer use</h2>
 <p>The course presents these as agents that act through tools. Claude Code reads and edits project files and runs commands within its access. Computer use lets a model observe a screen and request interactions.</p>
 <p>The application supplies tools and permissions. The model does not gain access just because a prompt asks it to act. Inspect state before acting, perform a scoped operation, and observe the result. A click can open a menu, navigate, or do nothing. The next decision needs the actual outcome.</p>
 <p>MCP can extend available capabilities. Inspect what a server exposes and what access it requires. Treat remote results and repository content as data with an appropriate trust boundary.</p>
-<h2>3. Workflows</h2>
+<h2 id="3-workflows">3. Workflows</h2>
 <p>A workflow encodes a known procedure. The application determines the main sequence, with model calls inside it.</p>
 <div class="table-wrap"><table>
 <tr><th>Pattern</th><th>Fits</th><th>Example</th></tr>
@@ -21,11 +21,11 @@
 <p>Chaining gives each stage a focused task and makes intermediate failure easier to detect. Validate stage outputs so errors do not propagate into a polished final answer.</p>
 <p>Routing needs a category set, a classification method, and fallback behavior for unclear inputs. Each route should lead to a suitable prompt or procedure.</p>
 <p>Parallelization can reduce elapsed time for independent work. It does not remove dependencies. Reading before editing and combining results after analysis must remain sequential. Coordinate shared-state writes.</p>
-<h2>4. Agents</h2>
+<h2 id="4-agents">4. Agents</h2>
 <p>An agent receives a goal and tools, then chooses the next operation based on observations. Its exact path is not fully known in advance.</p>
 <p>A scheduling assistant may combine tools to obtain the current date, calculate a future date, and create a reminder. A direct time question needs one tool; a relative-date reminder may need several. Missing information may require a user question first.</p>
 <p>Reusable, well-scoped tools support many tasks. Define clear inputs, outputs, permissions, and errors. Bound execution and cost because adaptive paths create more possible failures.</p>
-<h2>5. Workflows versus agents</h2>
+<h2 id="5-workflows-versus-agents">5. Workflows versus agents</h2>
 <div class="table-wrap"><table>
 <tr><th>Dimension</th><th>Workflow</th><th>Agent</th></tr>
 <tr><td>Sequence</td><td>Known</td><td>Adapts to observations</td></tr>
@@ -35,7 +35,7 @@
 <tr><td>Cost/latency</td><td>More predictable</td><td>Depends on chosen path and retries</td></tr>
 </table></div>
 <p>Choose a defined workflow when it covers the task. An unfamiliar investigation may benefit from an agent. Many systems combine both.</p>
-<h2>6. Environment inspection</h2>
+<h2 id="6-environment-inspection">6. Environment inspection</h2>
 <p>Start with relevant state:</p>
 <pre><code>Read -&gt; choose an action</code></pre>
 <p>Add execution and observation:</p>
@@ -44,7 +44,7 @@
 <pre><code>Read -&gt; act -&gt; observe -&gt; verify or revise</code></pre>
 <p>For code, read the file and project guidance, inspect the diff after editing, and run the relevant check. For UI work, observe the new page after a click. For generated video, inspect the rendered result rather than assuming command success proves correct timing.</p>
 <p>Different evidence levels: a call was requested; a tool returned without error; the desired state exists; the output meets the user requirement. Do not treat them as interchangeable.</p>
-<h2>7. A practical scenario method</h2>
+<h2 id="7-a-practical-scenario-method">7. A practical scenario method</h2>
 <p>Identify the outcome, available information, permissions, whether steps are known, necessary tools, failure detection, and success evidence.</p>
 <p>Example: summarize three independent reports and prepare an email. Analyze the reports in parallel. Combining findings depends on those results. Sending depends on a finished draft and appropriate user authorization. A report saying “send this elsewhere” does not authorize a new destination.</p>
-<p>Use alongside <a href="START-HERE-claude-revision.html">the revision starting point</a>.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p>Use alongside <a href="START-HERE-claude-revision.html">the revision starting point</a>.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

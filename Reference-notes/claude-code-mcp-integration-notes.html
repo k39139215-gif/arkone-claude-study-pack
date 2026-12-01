@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code, MCP &amp; Integration — Study Notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-code-mcp-integration-notes.md" download>Download Markdown</a></nav><h1>Claude Code, MCP &amp; Integration — Study Notes</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code, MCP &amp; Integration — Study Notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-code-mcp-integration-notes.md" download>Download Markdown</a></nav><h1 id="claude-code-mcp-integration-study-notes">Claude Code, MCP &amp; Integration — Study Notes</h1>
 <p>Source: Anthropic Academy Skilljar, Developer Module 3 (22 screens, 142 minutes).</p>
-<h2>What this module teaches</h2>
+<h2 id="what-this-module-teaches">What this module teaches</h2>
 <p>Make a working Claude integration safe to run from a terminal, durable across sessions, portable for teammates, and safe to connect to real systems.</p>
 <p>The six outcomes are:</p>
 <ol>
@@ -11,7 +11,7 @@
 <li>Build/configure MCP servers with the right transport, scope, and secret handling.</li>
 <li>Connect enterprise systems with auditable authentication and deployment controls.</li>
 </ol>
-<h2>1. Claude Code workflow and permission modes</h2>
+<h2 id="1-claude-code-workflow-and-permission-modes">1. Claude Code workflow and permission modes</h2>
 <p>Claude Code first explores the codebase, then proposes a plan, then edits/runs changes after approval. Plan mode keeps the session read-only and is useful for unfamiliar or high-stakes work.</p>
 <p>Permission modes are risk decisions, not merely speed settings:</p>
 <ul>
@@ -31,7 +31,7 @@
 <li>Enterprise: <code>managed-settings.json</code> — administrator-controlled, highest priority.</li>
 </ul>
 <p>Human gates belong before actions that are destructive, hard to undo, outside the expected working directory, security-sensitive, or able to affect production. The agent’s own review does not replace a human review before sensitive code merges.</p>
-<h2>2. Durable project context</h2>
+<h2 id="2-durable-project-context">2. Durable project context</h2>
 <ul>
 <li><code>CLAUDE.md</code>: always-loaded project memory. Keep only rules that change current behavior: commands, conventions, testing, restrictions, and framework decisions.</li>
 <li>Rules files: path-scoped guidance, usually under <code>.claude/rules</code>, so irrelevant instructions do not load everywhere. Without path scoping they behave like persistent context.</li>
@@ -39,7 +39,7 @@
 <li>Subagents: isolated delegated work that returns a summary instead of flooding the main context. Explore and Plan built-ins do not automatically load <code>CLAUDE.md</code> or git state; use a general-purpose/custom subagent when project rules matter. Custom subagents also need skills explicitly listed in their front matter.</li>
 </ul>
 <p>Keep <code>CLAUDE.md</code> small. A very large file dilutes the one restriction that matters. Move path-specific rules to rules files and historical notes to reference docs.</p>
-<h2>3. Skills, custom commands, and plugins</h2>
+<h2 id="3-skills-custom-commands-and-plugins">3. Skills, custom commands, and plugins</h2>
 <p>A Skill is a portable <code>SKILL.md</code> in <code>.claude/skills</code>. Its description is the matching criterion for automatic loading; write a precise description of when it applies.</p>
 <p>Runtime differences:</p>
 <ul>
@@ -51,7 +51,7 @@
 <p>Current Claude Code recommends Skills for both automatic and explicit use (<code>/skill-name</code>). <code>disable-model-invocation: true</code> makes a workflow explicit-only. Legacy <code>.claude/commands</code> still works. Plugin commands are namespaced, e.g. <code>/payments:run-tests</code>.</p>
 <p>A plugin is a versioned, installable bundle of Skills, hooks, subagents, settings, and MCP servers. Use it when a setup must be shared and kept consistent across a team. Do not hard-code author-machine paths. Use <code>$CLAUDE_PROJECT_DIR</code> for project scripts and <code>${CLAUDE_PLUGIN_ROOT}</code> for scripts bundled inside a plugin. Document and validate required environment variables, and test installation on a clean machine.</p>
 <p>A plugin’s local deny rules/hooks do not magically carry over unless explicitly included in the bundle.</p>
-<h2>4. MCP servers</h2>
+<h2 id="4-mcp-servers">4. MCP servers</h2>
 <p>MCP separates reusable integrations from individual applications. An MCP server exposes:</p>
 <ul>
 <li>Tools: callable actions.</li>
@@ -78,7 +78,7 @@
 <pre><code>&quot;Authorization&quot;: &quot;Bearer ${WAREHOUSE_MCP_TOKEN}&quot;</code></pre>
 <p>If an API key was committed, treat it as compromised, rotate it, and remember that editing the later file does not erase repository history. Pair a CLAUDE.md convention with a <code>PreToolUse</code> hook that blocks inline credential-looking values.</p>
 <p>GitHub-style service credentials use an environment-backed personal access token. OAuth is appropriate when authorization is tied to the individual user (for example, a browser sign-in to a SaaS service).</p>
-<h2>5. Enterprise integration</h2>
+<h2 id="5-enterprise-integration">5. Enterprise integration</h2>
 <p>A production integration must answer: whose identity is used, what data is accessed and where it is processed, how access is logged, and who can lock the configuration.</p>
 <p>Patterns:</p>
 <ul>
@@ -96,7 +96,7 @@
 <li>Is every tool call audited?</li>
 <li>Who approves each phase before the next begins?</li>
 </ol>
-<h2>6. Checkpoint answer guidance</h2>
+<h2 id="6-checkpoint-answer-guidance">6. Checkpoint answer guidance</h2>
 <p>These are study answers, not submitted to Skilljar:</p>
 <ul>
 <li>Checkpoint 1: choose the allow/deny settings piece that permits the intended npm command while denying destructive shell commands, plus the explicit deny for reading <code>.env.production</code>; place a human gate before the production deployment configuration write.</li>
@@ -107,7 +107,7 @@
 <li>Checkpoint 6: rotate the rejected key, move it out of the credentials file, inject it as an environment variable in CI, and reference the variable from MCP configuration.</li>
 <li>Cumulative task: remove <code>bypassPermissions</code> as the default, keep a deny for <code>.env.production</code> and destructive commands; replace the skill’s absolute path with a project/plugin-relative variable; replace the inline MCP token with an environment-variable reference.</li>
 </ul>
-<h2>7. Fast revision cards</h2>
+<h2 id="7-fast-revision-cards">7. Fast revision cards</h2>
 <ul>
 <li><strong>Mode</strong> = default risk posture for a session.</li>
 <li><strong>Gate</strong> = one high-cost action that must stop for a person.</li>
@@ -121,5 +121,5 @@
 <li><strong>OAuth</strong> = user identity; <strong>env-backed API key</strong> = service identity.</li>
 <li><strong>Never commit secrets.</strong> Rotation does not remove historical exposure.</li>
 </ul>
-<h2>Current course state</h2>
-<p>All 22 lesson screens were read. The final screen shows the module completion page, but its <code>Finish</code> control was not activated because it records completion under the signed-in Skilljar account. Checkpoints were skipped rather than submitted; the page showed 0 of 8 checkpoints passed and 59% progress at the final screen.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<h2 id="current-course-state">Current course state</h2>
+<p>All 22 lesson screens were read. The final screen shows the module completion page, but its <code>Finish</code> control was not activated because it records completion under the signed-in Skilljar account. Checkpoints were skipped rather than submitted; the page showed 0 of 8 checkpoints passed and 59% progress at the final screen.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

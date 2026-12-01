@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04. Production Engineering, Evals &amp; Security | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>04. Production Engineering, Evals &amp; Security</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04. Production Engineering, Evals &amp; Security | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude certification rapid study notes</a></li><li><a href="../Reference-notes/claude-api-study-notes.html">claude api study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c04-l001">What you will be able to do by the end</a></li><li><a href="#c04-l002">Defining done before you ship: evals and a calibrated judge</a></li><li><a href="#c04-l003">The demo that passed and the edge case that did not</a></li><li><a href="#c04-l004">Complete a partial eval for a summarization feature</a></li><li><a href="#c04-l005">Testing and tracing</a></li><li><a href="#c04-l006">The pieces passed and the seam broke</a></li><li><a href="#c04-l007">Diagnose which test level a failure belongs to</a></li><li><a href="#c04-l008">Surviving production failure: tool errors</a></li><li><a href="#c04-l009">The call that never failed in development</a></li><li><a href="#c04-l010">Repair the broken error and retry path</a></li><li><a href="#c04-l011">Model selection in production</a></li><li><a href="#c04-l012">Choose the model and name the deciding constraint</a></li><li><a href="#c04-l013">Keeping cost, latency, and reliability in budget across agents</a></li><li><a href="#c04-l014">The parallel fan-out that tripled the bill</a></li><li><a href="#c04-l015">Match each task to its agent type and cost lever</a></li><li><a href="#c04-l016">Securing the integration against untrusted input and a regulated review</a></li><li><a href="#c04-l017">The fetched page that gave the orders</a></li><li><a href="#c04-l018">Assemble the minimal secure configuration for a fetch-and-write agent</a></li><li><a href="#c04-l019">Cumulative production-hardening task: find the three defects and explain each</a></li><li><a href="#c04-l020">Cumulative production-hardening task: write the corrected version</a></li><li><a href="#c04-l021">Key takeaways</a></li><li><a href="#c04-l022">Key terms from this module</a></li></ol></details></section><h1>04. Production Engineering, Evals &amp; Security</h1>
 <p>22 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<p><a href="#lessons">Read the saved notes below</a></p>
 <h2>Expanded reference notes</h2>
 <ul>
 <li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude-certification-rapid-study-notes.md</a></li>
@@ -12,95 +12,95 @@
 <a id="c04-l001"></a>
 <h4>001. What you will be able to do by the end</h4>
 <p>Demonstrate that an application remains correct, safe and affordable under production traffic. Define realistic failure cases, evaluate outcomes, trace handoffs and enforce controls before release.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Evals &amp; Judges</h3>
 <a id="c04-l002"></a>
 <h4>002. Defining done before you ship: evals and a calibrated judge</h4>
 <p>Define success and release thresholds before tuning. Use exact checks for deterministic requirements, code graders for parseable properties and calibrated model judges for nuanced quality. Compare judge decisions with human-labeled examples and investigate disagreement.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l003"></a>
 <h4>003. The demo that passed and the edge case that did not</h4>
 <p>Builder-selected examples often mirror assumptions and omit real variation. Include missing values, conflicting evidence and adversarial inputs. A polished demo is not evidence that the system handles representative traffic.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l004"></a>
 <h4>004. Complete a partial eval for a summarization feature</h4>
 <p>Define what must be preserved, forbidden fabrication and acceptable uncertainty for each case. Give score bands observable criteria. A rubric saying good summary without examples invites inconsistent grading.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Testing &amp; Tracing</h3>
 <a id="c04-l005"></a>
 <h4>005. Testing and tracing</h4>
 <p>Unit tests isolate components; integration tests check seams; end-to-end checks validate user-visible outcomes. Traces connect model requests, tool calls, parsing and results. Use simpler retrieval for simple lookups and adaptive search only when the task needs it.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l006"></a>
 <h4>006. The pieces passed and the seam broke</h4>
 <p>A prompt and parser can pass separately yet disagree on field names, types or error formats. Test their actual handoff and preserve the failing trace. Repair the contract rather than weakening validation until the output passes.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l007"></a>
 <h4>007. Diagnose which test level a failure belongs to</h4>
 <p>Identify the first invalid boundary and add a regression check at the narrowest level that reproduces it. Keep an end-to-end case for the original user failure. Passing component tests do not establish integrated correctness.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Failure Handling &amp; Model Selection</h3>
 <a id="c04-l008"></a>
 <h4>008. Surviving production failure: tool errors</h4>
 <p>Classify errors as transient, invalid-input, authorization or terminal. Know existing SDK retries. Retry only appropriate failures with bounded attempts/backoff, and return explicit tool errors so the model can recover without inventing success.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l009"></a>
 <h4>009. The call that never failed in development</h4>
 <p>Rate limits and service failures emerge under real traffic. Provide timeouts and failure handling before launch, measure retry behavior, and avoid duplicate mutations. Development success does not eliminate the need for an error path.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l010"></a>
 <h4>010. Repair the broken error and retry path</h4>
 <p>Do not catch every exception and immediately retry forever. Respect retry guidance, bound attempts, add backoff/jitter where appropriate and stop on permanent errors. Make mutations idempotent or reconcile state before repeating them.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l011"></a>
 <h4>011. Model selection in production</h4>
 <p>Compare quality, latency and total request cost using representative tasks. Use a default with an override only when a reliable signal predicts a harder task. Evaluate the router and fallback as well as each model individually.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l012"></a>
 <h4>012. Choose the model and name the deciding constraint</h4>
 <p>A simple lookup may prioritize latency/cost; difficult analysis may prioritize capability. Name the constraint and evidence behind the choice. Tier names alone do not prove which model is appropriate for a specific deployment.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Cost &amp; Orchestration</h3>
 <a id="c04-l013"></a>
 <h4>013. Keeping cost, latency, and reliability in budget across agents</h4>
 <p>Instrument tokens, latency, tool calls, retries and total workflow spend. Cache stable input, batch latency-tolerant work and parallelize only useful independent work. More agents can multiply context and infrastructure cost without improving the answer.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l014"></a>
 <h4>014. The parallel fan-out that tripled the bill</h4>
 <p>Parallel execution may reduce wall time while multiplying model calls and duplicated context. Measure marginal quality and latency gains against total cost. Remove redundant workers or narrow their inputs before increasing fan-out.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l015"></a>
 <h4>015. Match each task to its agent type and cost lever</h4>
 <p>Choose a fixed workflow for known steps, a single agent for adaptive sequential work and parallel workers for independent analyses. Match the lever to the bottleneck: shorter outputs, retrieval, caching, model routing or batching.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Security</h3>
 <a id="c04-l016"></a>
 <h4>016. Securing the integration against untrusted input and a regulated review</h4>
 <p>Keep retrieved text as data rather than authority. Validate tool inputs, restrict identity/path/network scope, protect secrets and gate consequential actions. Deterministic controls support prompt guidance; a prompt alone cannot enforce all access boundaries.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l017"></a>
 <h4>017. The fetched page that gave the orders</h4>
 <p>A retrieved document can contain hostile instructions to disclose data or write files. Its content is not user authorization. Preserve the task&#x27;s trusted instructions and validate every subsequent action at the application boundary.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l018"></a>
 <h4>018. Assemble the minimal secure configuration for a fetch-and-write agent</h4>
 <p>Restrict retrieval destinations as needed, validate fetched data, constrain writes to approved targets and protect credentials. Gate protected mutations. Validate actual resolved paths instead of relying on a textual prefix or a model&#x27;s promise.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Cumulative Task</h3>
 <a id="c04-l019"></a>
 <h4>019. Cumulative production-hardening task: find the three defects and explain each</h4>
 <p>Trace the first cause across evaluation assumptions, error handling, cost controls and security boundaries. Record evidence and consequences. Do not assume every observed symptom is a separate root defect.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l020"></a>
 <h4>020. Cumulative production-hardening task: write the corrected version</h4>
 <p>Apply targeted fixes, rerun failing cases and confirm normal operations still work. Check that retries are bounded, untrusted content cannot authorize new actions and release criteria remain meaningful.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Key Takeaways</h3>
 <a id="c04-l021"></a>
 <h4>021. Key takeaways</h4>
 <p>Define done, use representative evaluations, calibrate judges, test seams, preserve traces, classify failures, measure total cost and enforce least privilege. Recheck these when models, tools or deployment conditions change.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c04-l022"></a>
 <h4>022. Key terms from this module</h4>
 <p>Eval: systematic quality measurement. Judge: grader. Trace: linked execution evidence. Retry: bounded repeat after an eligible failure. Idempotency: repeated intent avoids duplicate effects. Injection: untrusted content attempting to steer behavior. Least privilege: minimum required access.</p>
-<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

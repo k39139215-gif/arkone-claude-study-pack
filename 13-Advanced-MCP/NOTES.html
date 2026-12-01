@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>13. Model Context Protocol: Advanced Topics | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>13. Model Context Protocol: Advanced Topics</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>13. Model Context Protocol: Advanced Topics | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}.saved-notes{padding:18px 22px;background:#e9eee7;border-radius:6px;margin:22px 0}.saved-notes h2{margin-top:0;border:0;padding:0}.saved-notes summary{cursor:pointer}article h4{scroll-margin-top:24px}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><section class="saved-notes" id="lessons"><h2>Your saved notes for this course</h2><p>The lesson explanations below and these expanded offline notes are stored in this study pack.</p><ul><li><a href="../Reference-notes/claude-mcp-study-notes.html">claude mcp study notes</a></li></ul><details><summary>Choose a lesson</summary><ol><li><a href="#c13-l001">Let&#x27;s get started!</a></li><li><a href="#c13-l002">Sampling</a></li><li><a href="#c13-l003">Sampling walkthrough</a></li><li><a href="#c13-l004">Log and progress notifications</a></li><li><a href="#c13-l005">Notifications walkthrough</a></li><li><a href="#c13-l006">Roots</a></li><li><a href="#c13-l007">Roots walkthrough</a></li><li><a href="#c13-l008">JSON message types</a></li><li><a href="#c13-l009">The STDIO transport</a></li><li><a href="#c13-l010">The StreamableHTTP transport</a></li><li><a href="#c13-l011">StreamableHTTP in depth</a></li><li><a href="#c13-l012">State and the StreamableHTTP transport</a></li><li><a href="#c13-l013">Assessment on MCP concepts</a></li><li><a href="#c13-l014">Wrapping up</a></li></ol></details></section><h1>13. Model Context Protocol: Advanced Topics</h1>
 <p>14 listed lessons/screens.</p>
 <p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<p><a href="#lessons">Read the saved notes below</a></p>
 <h2>Expanded reference notes</h2>
 <ul>
 <li><a href="../Reference-notes/claude-mcp-study-notes.html">claude-mcp-study-notes.md</a></li>
@@ -11,59 +11,59 @@
 <a id="c13-l001"></a>
 <h4>001. Let&#x27;s get started!</h4>
 <p>Advanced topics extend the basic capability model with sampling, notifications, roots and transport behavior. Keep protocol concepts distinct from specific Python SDK flags and versions. A local demo does not establish identical behavior under remote deployment.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296349" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Core MCP features</h3>
 <a id="c13-l002"></a>
 <h4>002. Sampling</h4>
 <p>A server can request that the connected client perform model generation. The client owns the model access and decides how to handle the request. Sampling is not unlimited access to the client&#x27;s credentials or a bypass of client policy.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296288" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l003"></a>
 <h4>003. Sampling walkthrough</h4>
 <p>The example server sends a generation request; a client callback translates messages to its model API and returns the supported result shape. Preserve roles/content and handle failures. Exact helper names and supported options depend on the SDK version.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295172" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l004"></a>
 <h4>004. Log and progress notifications</h4>
 <p>Logs communicate diagnostic events; progress communicates intermediate advancement. Notifications do not require matching result messages. Neither a started log nor a completed progress count independently proves the requested output is correct.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296284" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l005"></a>
 <h4>005. Notifications walkthrough</h4>
 <p>Wire the client handlers that display logs/progress, associate updates with the relevant call and still await the final result. The course separates session logging callbacks from per-call progress callbacks. Inspect disconnect and error behavior as well as happy-path updates.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/291036" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l006"></a>
 <h4>006. Roots</h4>
 <p>Roots tell a server about relevant filesystem scope. They describe available locations but are not automatically an operating-system sandbox. The server must enforce path access before reading, writing or resolving files.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296289" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l007"></a>
 <h4>007. Roots walkthrough</h4>
 <p>The example uses root URIs and client/server roots requests. Resolve and validate paths before access, accounting for traversal and links. A textual starts-with check can confuse similarly named folders and should not be treated as complete containment enforcement.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295839" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Transports and communication</h3>
 <a id="c13-l008"></a>
 <h4>008. JSON message types</h4>
 <p>Requests have identifiers and receive matching results/errors. Notifications are one-way updates without matching responses. Initialization exchanges protocol/capability information before ordinary use. MCP supports communication in both directions subject to supported capabilities.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296290" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l009"></a>
 <h4>009. The STDIO transport</h4>
 <p>A local client starts a subprocess server and exchanges protocol messages over standard input/output. Keep incidental logging out of protocol stdout. Process startup success is different from successful initialization and a valid service response.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296291" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l010"></a>
 <h4>010. The StreamableHTTP transport</h4>
 <p>HTTP supports remotely hosted servers and the protocol&#x27;s supported response/streaming patterns. Add appropriate authentication and deployment controls. A remote service needs explicit session and connection handling; it is not simply a local process moved to another machine.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296287" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l011"></a>
 <h4>011. StreamableHTTP in depth</h4>
 <p>Established HTTP response streams can carry server messages, avoiding an assumption that the server can freely call an unknown client URL. Distinguish POST responses, event streams and request IDs. Verify the actual protocol/SDK version rather than generalizing a lesson&#x27;s routing details.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296286" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l012"></a>
 <h4>012. State and the StreamableHTTP transport</h4>
 <p>Stateful sessions may need coordination across replicas. Stateless operation can simplify scaling but affect demonstrated server-initiated behavior. SDK flags governing JSON/streaming/session state are implementation-specific; test the deployment mode and features you intend to use.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296285" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <h3>Assessment and next steps</h3>
 <a id="c13-l013"></a>
 <h4>013. Assessment on MCP concepts</h4>
 <p>Explain sampling, notifications, roots, JSON messages and local/remote transport trade-offs. The earlier saved record reports a 10/10 assistant-submitted result with the survey still outstanding. A score does not replace your own scenario practice.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296301" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+
 <a id="c13-l014"></a>
 <h4>014. Wrapping up</h4>
 <p>Combine protocol understanding with authentication, path validation, observability and realistic transport tests. Use the expanded MCP notes for diagrams and walkthrough details. The final professional certification remains separate from these course items.</p>
-<p><a href="https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296350" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+<p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>

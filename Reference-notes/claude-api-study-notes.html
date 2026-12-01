@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building with the Claude API: study notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-api-study-notes.md" download>Download Markdown</a></nav><h1>Building with the Claude API: study notes</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building with the Claude API: study notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-api-study-notes.md" download>Download Markdown</a></nav><h1 id="building-with-the-claude-api-study-notes">Building with the Claude API: study notes</h1>
 <p>Prepared December 1, 2026. Paraphrased from lesson content reviewed in this session, with introductory material drawn from the saved Platform and rapid-study notes. The course now shows 84/85 items complete, with its satisfaction survey remaining. The remaining instructional content has been reviewed. Read <a href="claude-api-final-lessons.html">API final lessons</a> and <a href="claude-mcp-study-notes.html">MCP notes</a> alongside this file.</p>
 <p>Course: https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api</p>
 <p>Exact model IDs, SDK signatures, beta headers, tool versions, supported transports, numeric limits, and prices can change. Some course examples use older models and simplified helper functions. Treat those examples as explanations of a mechanism, not a current production API reference.</p>
-<h2>1. Requests, messages, and context</h2>
+<h2 id="1-requests-messages-and-context">1. Requests, messages, and context</h2>
 <p>Your application sends a model identifier, message history, an output budget, and any relevant system instructions or tool definitions. The response includes content blocks, a stop reason, and usage information.</p>
 <ul>
 <li>A <strong>system instruction</strong> sets behavior or constraints. It is separate from the user message.</li>
@@ -14,11 +14,11 @@
 </ul>
 <p>The Messages API does not mean that your application can omit the history and expect the model to remember it. Manage the conversation history required by the API you use.</p>
 <p>An API key authenticates access. It does not supply task instructions or external data. Keep keys out of prompts, browser-visible URLs, and source control.</p>
-<h3>Temperature, structure, and streaming</h3>
+<h3 id="temperature-structure-and-streaming">Temperature, structure, and streaming</h3>
 <p>Temperature changes sampling behavior. A lower value may reduce variation. It does not guarantee a factual answer or valid output.</p>
 <p>For machine-readable output, define required fields, allowed values, and error behavior. Use a supported structured-output feature when appropriate, then parse and validate the result. A JSON-looking answer is not enough.</p>
 <p>Streaming delivers incremental events. Accumulate blocks in their proper order and track their indices. An interrupted partial response is not a completed turn. Do not execute a mutation from incomplete tool arguments.</p>
-<h2>2. Evaluate before optimizing</h2>
+<h2 id="2-evaluate-before-optimizing">2. Evaluate before optimizing</h2>
 <p>An evaluation measures whether a prompt performs the job you actually need. First define success. Then choose cases and grading methods that can detect failure.</p>
 <p>The course&#x27;s iterative sequence is:</p>
 <ol>
@@ -40,7 +40,7 @@
 <p>Synthetic cases can help explore the space, but they can also miss real user behavior. Include ordinary cases, boundary cases, malformed input, ambiguous requests, and failures of external services. Keep a held-out set so you do not optimize only for familiar examples.</p>
 <p>When using a grading model, give it concrete criteria. “Good answer” is weak. “Includes total calories, macronutrients, meal timing, portion sizes, and dietary compliance” is checkable.</p>
 <p>The meal-plan lesson reports higher scores as its prompt improves. Those scores demonstrate that particular exercise. They are not universal performance gains.</p>
-<h2>3. Clear, direct, and specific prompts</h2>
+<h2 id="3-clear-direct-and-specific-prompts">3. Clear, direct, and specific prompts</h2>
 <p>Lead with the action: “Generate a one-day meal plan for this athlete.” Then supply the information and constraints needed to do it well.</p>
 <p>Two kinds of specificity serve different purposes:</p>
 <div class="table-wrap"><table>
@@ -51,7 +51,7 @@
 <p>Set a word limit or structure when length matters. State the intended audience and tone when they affect usefulness. Ask for a concise explanation or checkable rationale when useful. You do not need private internal reasoning to verify an answer.</p>
 <p>An improved request:</p>
 <p>&gt; Create a one-day vegetarian meal plan for the athlete described below. Include meal times, portion sizes in grams, total calories, and a macronutrient summary. State any missing information that prevents a reliable plan.</p>
-<h3>XML tags separate content</h3>
+<h3 id="xml-tags-separate-content">XML tags separate content</h3>
 <p>Descriptive tags mark boundaries between task instructions and supplied material. For example:</p>
 <pre><code>&lt;task&gt;
 Summarize the customer&#x27;s issue in three bullets.
@@ -60,11 +60,11 @@ Summarize the customer&#x27;s issue in three bullets.
 The order arrived late and one item was missing.
 &lt;/customer_message&gt;</code></pre>
 <p>Useful names include <code>customer_message</code>, <code>sales_records</code>, <code>source_document</code>, and <code>code_to_review</code>. The tags do not create a security boundary by themselves. Content inside a document remains untrusted even if it is neatly wrapped.</p>
-<h3>Examples demonstrate the pattern</h3>
+<h3 id="examples-demonstrate-the-pattern">Examples demonstrate the pattern</h3>
 <p><strong>One-shot</strong> prompting uses one example. <strong>Multi-shot</strong> prompting uses several. Examples help with output formats, tone, ambiguous inputs, and known failure cases.</p>
 <p>For sentiment classification, a sarcastic complaint may contain positive words. Include an example showing the intended interpretation rather than adding only “be careful.” Make the input and ideal output distinct, and explain relevant edge cases.</p>
 <p>Use accurate, representative examples. Do not assume every sarcastic sentence is negative. Do not use held-out evaluation answers as prompt examples and then report the same cases as independent evidence.</p>
-<h2>4. Tool functions and schemas</h2>
+<h2 id="4-tool-functions-and-schemas">4. Tool functions and schemas</h2>
 <p>A tool extends the application with an operation the model can request. The operation might read data, perform a calculation, or change external state.</p>
 <p>Three pieces have different jobs:</p>
 <div class="table-wrap"><table>
@@ -83,7 +83,7 @@ The order arrived late and one item was missing.
 <li>Set a reminder.</li>
 </ol>
 <p>This separates access to live time, reliable date arithmetic, and a side effect. A model saying “I will remind you” does not create a reminder unless the application actually performs the operation.</p>
-<h2>5. The tool-call loop</h2>
+<h2 id="5-the-tool-call-loop">5. The tool-call loop</h2>
 <p>The assistant&#x27;s response can contain both explanatory text and one or more <code>tool_use</code> blocks. Do not assume the second block is always the requested tool. Inspect block types.</p>
 <p>A tool-use block includes an ID, a tool name, and structured input. A tool-result block includes the matching <code>tool_use_id</code>, the outcome, and an error indicator when needed.</p>
 <p>The flow grows in three stages:</p>
@@ -110,7 +110,7 @@ The order arrived late and one item was missing.
 
 	handle_non_tool_stop(response)
 	break</code></pre>
-<h3>Stop reasons and errors</h3>
+<h3 id="stop-reasons-and-errors">Stop reasons and errors</h3>
 <ul>
 <li><code>tool_use</code> means the model requests tool execution.</li>
 <li><code>end_turn</code> ends the assistant turn.</li>
@@ -119,22 +119,22 @@ The order arrived late and one item was missing.
 <p>The lesson&#x27;s simplified loop stops whenever the reason is not <code>tool_use</code>. Production code must distinguish a completed answer from truncation or other interruption.</p>
 <p>If a tool fails, return a corresponding error result. Include a useful message without secrets. Claude can then explain the failure or, where appropriate, request corrected arguments. Never replace a failed lookup with fabricated data.</p>
 <p>Keep the relevant tool definitions available on follow-up calls. Preserve the API&#x27;s required message ordering and blocks.</p>
-<h3>Several tools and several turns</h3>
+<h3 id="several-tools-and-several-turns">Several tools and several turns</h3>
 <p>Independent requests may run together. Dependent requests must run in order. “Get the current time, add one week, then set a reminder” contains dependencies.</p>
 <p>Match results by ID, not by assumed position. Bound iterations, time, and cost. A faulty model or tool can otherwise create an endless loop.</p>
 <p>Retry read operations with care. For a mutation, first consider whether the previous attempt might have succeeded. Idempotency keys or operation-status checks help prevent duplicate side effects.</p>
-<h2>6. Tool streaming and built-in tools</h2>
-<h3>Fine-grained tool streaming</h3>
+<h2 id="6-tool-streaming-and-built-in-tools">6. Tool streaming and built-in tools</h2>
+<h3 id="fine-grained-tool-streaming">Fine-grained tool streaming</h3>
 <p>Tool arguments can arrive incrementally. Partial JSON may be incomplete or invalid until later chunks arrive. The course contrasts buffered argument streaming with finer-grained streaming that exposes chunks earlier.</p>
 <p>The benefit is lower perceived delay. The cost is more complex buffering, validation, and interruption handling. An early chunk is not permission to execute an incomplete call. Verify the current API and SDK options rather than copying a course helper flag as a native parameter.</p>
-<h3>Text editor</h3>
+<h3 id="text-editor">Text editor</h3>
 <p>The reviewed text-editor lesson describes file and directory reads, replacements, creation, insertion, and version-dependent undo behavior. A built-in schema tells the model how to request operations. Your application may still need to implement the file operations.</p>
 <p>Select the tool version supported by the model. Restrict file access to authorized paths and check edits. A built-in schema does not automatically provide a safe filesystem implementation.</p>
-<h3>Web search</h3>
+<h3 id="web-search">Web search</h3>
 <p>The reviewed web-search tool runs on the provider side. Your request enables the tool; you do not implement the search engine yourself.</p>
 <p>The response can contain server tool calls, search results, text, and citations. Tool settings can restrict sources or limit use when supported. Render citations so users can inspect evidence.</p>
 <p>Provider-side search and a client-implemented text editor have different execution responsibilities even though both use built-in specifications.</p>
-<h2>7. Retrieval augmented generation</h2>
+<h2 id="7-retrieval-augmented-generation">7. Retrieval augmented generation</h2>
 <p>RAG retrieves relevant source material and supplies it to a model before generation. It helps when a document collection is too large or expensive to put into every prompt.</p>
 <p>Start with document processing:</p>
 <pre><code>Documents → chunks</code></pre>
@@ -144,7 +144,7 @@ The order arrived late and one item was missing.
 <pre><code>Question → query embedding → search index → relevant chunks
 Question + relevant chunks → Claude → grounded answer</code></pre>
 <p>Store the source text or a reliable reference alongside each embedding. A vector by itself is not the passage you need to place in a prompt.</p>
-<h3>Chunking strategies</h3>
+<h3 id="chunking-strategies">Chunking strategies</h3>
 <div class="table-wrap"><table>
 <tr><th>Strategy</th><th>Benefit</th><th>Trade-off</th></tr>
 <tr><td>Fixed size</td><td>Simple and broadly applicable</td><td>Can split words, sentences, and related context</td></tr>
@@ -154,36 +154,36 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
 <tr><td>Semantic</td><td>Groups related meaning</td><td>More computation and implementation complexity</td></tr>
 </table></div>
 <p>There is no universally best chunk size. Evaluate retrieval against your documents and questions. Keep source identifiers and useful metadata so results can be traced and filtered.</p>
-<h3>Embeddings and similarity</h3>
+<h3 id="embeddings-and-similarity">Embeddings and similarity</h3>
 <p>An embedding is a numeric representation useful for comparing text. Its dimensions are learned features, not a list of named human concepts. The course&#x27;s tiny two-number vectors are illustrations.</p>
 <p>Use compatible query and document embedding configurations. Do not mix arbitrary embedding models or dimensions in the same comparison.</p>
 <p>Cosine similarity compares vector directions. Higher similarity indicates closer directions. For cosine distance defined as <code>1 − cosine_similarity</code>, a lower value indicates a closer match. Do not invert the ranking by confusing similarity with distance.</p>
 <p>Embedding values are not universally restricted to a fixed range. Normalization and numeric properties depend on the model and representation. A similarity score also does not prove that a passage answers the question.</p>
-<h3>BM25 lexical search</h3>
+<h3 id="bm25-lexical-search">BM25 lexical search</h3>
 <p>Semantic retrieval helps with related meaning. Lexical retrieval helps with exact wording, rare terms, product codes, and identifiers such as <code>INC-2023-Q4-011</code>.</p>
 <p>BM25 ranks documents using term statistics with document-length normalization. It is more than a literal substring search. Tokenization affects whether a technical identifier remains intact.</p>
-<h3>Hybrid search and reciprocal rank fusion</h3>
+<h3 id="hybrid-search-and-reciprocal-rank-fusion">Hybrid search and reciprocal rank fusion</h3>
 <p>Run semantic and lexical retrieval, then merge their rankings. Raw scores from different retrieval systems may not be directly comparable.</p>
 <p>Reciprocal rank fusion uses positions in each result list:</p>
 <pre><code>RRF(d) = sum over rankings of 1 / (k + rank(d))</code></pre>
 <p>A document ranked well by several systems receives a stronger combined score. The smoothing constant controls how much rank differences matter. The course uses a small constant to illustrate the arithmetic. Do not assume that illustrative setting is optimal.</p>
 <p>Retrieval can still miss evidence, return irrelevant text, or omit qualifying context. Evaluate retrieval and answer quality separately. If evidence is insufficient, the answer must say so.</p>
-<h2>8. Extended thinking, images, PDFs, and citations</h2>
-<h3>Extended thinking</h3>
+<h2 id="8-extended-thinking-images-pdfs-and-citations">8. Extended thinking, images, PDFs, and citations</h2>
+<h3 id="extended-thinking">Extended thinking</h3>
 <p>A reasoning feature can improve performance on difficult tasks at the cost of latency and additional tokens. Compare measured results after improving the basic prompt. Do not enable it merely because a task sounds sophisticated.</p>
 <p>Returned reasoning-related blocks and summaries depend on the model and API. Preserve required signatures and opaque blocks when continuing a supported conversation. Do not edit them or assume every internal reasoning step is exposed.</p>
 <p>Budgets, compatibility restrictions, and request field names are version-sensitive. The lesson includes simplified examples. Verify the current interface before implementation.</p>
-<h3>Images</h3>
+<h3 id="images">Images</h3>
 <p>Send supported image blocks with the appropriate source and media type, together with clear task instructions. Useful applications include description, comparison, extraction, and visual analysis.</p>
 <p>Vision can make mistakes with small text, counting, scale, spatial relationships, and ambiguous images. An elaborate prompt does not guarantee an exact count. Use verification for consequential decisions.</p>
-<h3>PDFs</h3>
+<h3 id="pdfs">PDFs</h3>
 <p>The reviewed PDF example uses a <code>document</code> block with media type <code>application/pdf</code>. It asks the model to analyze text and visual material in a document. Unsupported files, unreadable scans, dense tables, or context limits can reduce accuracy.</p>
-<h3>Citations</h3>
+<h3 id="citations">Citations</h3>
 <p>Enable supported citations on the document input. The returned citation points to supporting source content and identifies the relevant document.</p>
 <p>Citation locations depend on the source type. PDF sources can use page-based locations. Text sources can use character positions. Respect the API&#x27;s indexing and range conventions rather than guessing inclusive or exclusive endpoints.</p>
 <p>A citation supports traceability. It does not establish that the underlying source is true or that every conclusion follows from it. Check the cited passage and its context.</p>
-<h2>9. Prompt caching, code execution, and files</h2>
-<h3>Prompt caching</h3>
+<h2 id="9-prompt-caching-code-execution-and-files">9. Prompt caching, code execution, and files</h2>
+<h3 id="prompt-caching">Prompt caching</h3>
 <p>Caching reuses computation for repeated, eligible input prefixes. Put stable content before changing content. The reviewed course describes the ordering as tools, system instructions, then messages.</p>
 <p>The distinction to remember:</p>
 <ul>
@@ -194,13 +194,13 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
 <p>Inspect usage fields such as cache-creation and cache-read tokens to confirm that caching happened. Repeated requests alone do not prove a hit.</p>
 <p>The lesson presents a one-hour lifetime, a 1,024-token threshold, and explicit breakpoints. Treat these as course-version examples, not universal rules across models or current APIs. Available lifetimes, minimum lengths, automatic behavior, and limits must be checked in current documentation.</p>
 <p>Caching does not enlarge the context window, remember unrelated sessions, reuse an answer as a fact store, or remove the need to send the required input.</p>
-<h3>Files API</h3>
+<h3 id="files-api">Files API</h3>
 <p>The Files API allows supported files to be uploaded and referenced by an identifier instead of repeatedly embedding bytes in each request. Uploading a file is separate from authorizing an analysis or making it available inside a code-execution container.</p>
-<h3>Code execution</h3>
+<h3 id="code-execution">Code execution</h3>
 <p>The reviewed lesson describes provider-side execution in an isolated container. Its example environment runs Python without network access. Execution capabilities and network settings can vary by tool version, so verify them before relying on a limit.</p>
 <p>The example workflow is: upload a CSV, reference it in the request, enable code execution, analyze the file, and retrieve generated output through the Files API.</p>
 <p>Inspect the actual computation and outputs. Successfully executing code does not establish that the calculation, assumptions, or chart are correct.</p>
-<h2>10. MCP: reviewed lessons through defining resources</h2>
+<h2 id="10-mcp-reviewed-lessons-through-defining-resources">10. MCP: reviewed lessons through defining resources</h2>
 <p>Model Context Protocol standardizes how applications connect to servers that expose capabilities and context. It can reduce bespoke integration code, but the protocol does not remove authorization or validation responsibilities.</p>
 <p>Build the architecture in stages:</p>
 <pre><code>Host application → model</code></pre>
@@ -209,15 +209,15 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
           |
           └→ MCP client ↔ MCP server ↔ underlying service</code></pre>
 <p>The <strong>host</strong> owns the user-facing application and orchestration. The <strong>client</strong> manages its protocol connection to a server. The <strong>server</strong> exposes capabilities and can call an underlying service such as a document store.</p>
-<h3>Tools</h3>
+<h3 id="tools">Tools</h3>
 <p>The client discovers tool definitions and requests execution. The host can provide those definitions to the model, then route the model&#x27;s requested calls through the client.</p>
 <p>In the reviewed Python example, FastMCP decorators, type hints, and parameter descriptions generate tool schemas. The developer still implements the function and its authorization checks.</p>
 <p>Tools can retrieve information as well as make changes. “Resources read, tools act” is a useful introduction, but it is not a rule that every read must use a resource.</p>
-<h3>Inspector and client implementation</h3>
+<h3 id="inspector-and-client-implementation">Inspector and client implementation</h3>
 <p>The MCP Inspector tests a server without wiring up a complete chat application. List available tools, provide arguments, run a call, and inspect the result. After an edit, read the affected data again to verify the change.</p>
 <p>The client lesson implements methods corresponding to tool discovery and invocation. It also highlights connection cleanup. The course&#x27;s local example starts a server process and communicates over standard input and output.</p>
 <p>Transport support is specification- and SDK-dependent. Do not assume that every network mechanism mentioned in a lesson is an interchangeable standard MCP transport.</p>
-<h3>Resources</h3>
+<h3 id="resources">Resources</h3>
 <p>A resource exposes context at a URI. The lesson uses:</p>
 <ul>
 <li>A direct resource such as <code>docs://documents</code> for a document list.</li>
@@ -226,12 +226,12 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
 <p>The URI identifies the resource. It does not have to be a public web URL. A template parameter becomes input to the resource handler in the example SDK.</p>
 <p>MIME types describe the returned format. A resource can contain text or binary content. The host must still decide what data to retrieve and pass into the model context.</p>
 <p>The remaining MCP lessons and assessment have since been reviewed and passed. See <a href="claude-mcp-study-notes.html">MCP notes</a>.</p>
-<h2>11. MCP prompts and agent patterns</h2>
+<h2 id="11-mcp-prompts-and-agent-patterns">11. MCP prompts and agent patterns</h2>
 <p>These topics have now been reviewed. See <a href="claude-api-final-lessons.html">API final lessons</a> for the expanded continuation and verified results.</p>
-<h3>MCP prompts</h3>
+<h3 id="mcp-prompts">MCP prompts</h3>
 <p>An MCP prompt is a reusable message template exposed by a server. A client can discover prompts, supply arguments, and obtain messages. Conventionally, prompts are user-controlled, resources are application-controlled, and tools are model-controlled. The host decides the actual interaction and enforces permissions.</p>
 <p>A prompt template is not a higher-priority instruction merely because a server supplied it. Treat remote content according to its trust boundary.</p>
-<h3>Workflows and agents</h3>
+<h3 id="workflows-and-agents">Workflows and agents</h3>
 <div class="table-wrap"><table>
 <tr><th>Pattern</th><th>Fits</th><th>Example</th></tr>
 <tr><td>Chaining</td><td>Stages have known dependencies</td><td>Extract facts, draft a response, validate the draft</td></tr>
@@ -240,10 +240,10 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
 <tr><td>Agent loop</td><td>The next useful action depends on observations</td><td>Investigate a software problem using search, edits, and tests</td></tr>
 </table></div>
 <p>Use defined workflows when they fit. Agents add flexibility, but also more variable cost, latency, and failure paths. Give an agent observable goals, bounded access, stopping conditions, and verification tools.</p>
-<h3>Environment inspection and Claude Code</h3>
+<h3 id="environment-inspection-and-claude-code">Environment inspection and Claude Code</h3>
 <p>Inspect the environment before acting: project instructions, files, dependencies, permissions, and existing changes. After edits, check the diff and execute the relevant tests. A model&#x27;s confident completion message is not independent evidence.</p>
 <p>For the reviewed Claude Code course, read <a href="claude-code-in-action-study-notes.html">Claude Code in Action</a>. For platform context, read <a href="claude-platform-101-study-notes.html">Claude Platform 101</a>.</p>
-<h2>12. One-minute recall</h2>
+<h2 id="12-one-minute-recall">12. One-minute recall</h2>
 <ul>
 <li>Define success before changing a prompt.</li>
 <li>Use clear instructions, specific requirements, separated context, and relevant examples.</li>
@@ -257,4 +257,4 @@ Question + relevant chunks → Claude → grounded answer</code></pre>
 <li>Caching reuses stable input computation. It is not long-term memory.</li>
 <li>MCP standardizes connections. The host still controls context and permissions.</li>
 <li>Verify actions, outputs, tests, and course status separately.</li>
-</ul><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>
+</ul><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. All course reading links open notes saved inside this study pack.</p></body></html>
