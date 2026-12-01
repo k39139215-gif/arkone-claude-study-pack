@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>03. Claude Code, MCP &amp; Integration | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>03. Claude Code, MCP &amp; Integration</h1>
+<p>21 listed lessons/screens.</p>
+<p><strong>Source basis:</strong> The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers. Earlier expanded integration notes describe a 22-screen version and unfinished checkpoints; that is not identical to the current 21-screen ArkOne outline.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<h2>Expanded reference notes</h2>
+<ul>
+<li><a href="../Reference-notes/claude-code-mcp-integration-notes.html">claude-code-mcp-integration-notes.md</a></li>
+<li><a href="../Reference-notes/claude-code-in-action-study-notes.html">claude-code-in-action-study-notes.md</a></li>
+<li><a href="../Reference-notes/claude-mcp-study-notes.html">claude-mcp-study-notes.md</a></li>
+</ul>
+<h2>Lesson-by-lesson revision</h2>
+<h3>Module Introduction</h3>
+<a id="c03-l001"></a>
+<h4>001. What you will be able to do by the end</h4>
+<p>Separate permission defaults, project guidance, reusable procedures, lifecycle enforcement and external integrations. Configure a team environment whose behavior is portable and inspectable rather than dependent on one developer&#x27;s machine.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Permission Modes &amp; Human Gates</h3>
+<a id="c03-l002"></a>
+<h4>002. Claude Code agent loop, permission modes, settings, and where a human gate goes</h4>
+<p>The loop gathers context, acts and verifies. Permission mode sets the default posture; a gate stops a particular consequential action. Match oversight to harm and recovery cost, and inspect the effective settings instead of assuming the nearest configuration wins.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l003"></a>
+<h4>003. The bypass mode that removed the one prompt that mattered</h4>
+<p>Removing routine prompts may also remove the stop before destructive behavior. Broad bypass is a risk decision. Keep scoped access, deny rules and action-level approval where consequences justify them.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l004"></a>
+<h4>004. Checkpoint 1: assemble the settings file and place the human gate</h4>
+<p>Allow intended edits/builds, protect secrets and destructive operations, and gate production changes before execution. Validate configuration syntax and effective behavior with safe examples. A fast configuration is not automatically an appropriate one.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Durable Project Context</h3>
+<a id="c03-l005"></a>
+<h4>005. Durable project context with CLAUDE.md, rules files, hooks, and subagents</h4>
+<p>CLAUDE.md gives concise persistent conventions. Scoped rules apply to relevant paths. Hooks enforce code checks at lifecycle points. Subagents perform bounded work in separate contexts; explicitly provide their needed instructions, tools and skill configuration.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l006"></a>
+<h4>006. The CLAUDE.md that kept growing until the rules stopped landing</h4>
+<p>Long instruction files consume context and obscure critical requirements. Keep recurring conventions concise, move narrow material to references or scoped rules, and implement hard restrictions in code. Repeated text is not stronger enforcement.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l007"></a>
+<h4>007. Checkpoint 2: drag the correct value</h4>
+<p>A pre-tool hook can reject a protected action before it executes. Inspect tool input, validate paths and return the prescribed blocking result with a useful reason. Test legitimate operations too; naive path matching can be overbroad or bypassed accidentally.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Packaging Workflows</h3>
+<a id="c03-l008"></a>
+<h4>008. Packaging a workflow as a plugin: skills, custom commands, and marketplace install</h4>
+<p>Skills package task instructions; commands expose explicit entry points; plugins distribute versioned bundles of skills, hooks, agents and configuration. Filesystem discovery differs from API/runtime attachment. Confirm how each destination loads the procedure and its dependencies.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l009"></a>
+<h4>009. Checkpoint 3: place the skill in the right runtime</h4>
+<p>A local skill folder is not automatically accessible to an API request. Configure supported filesystem sources or uploaded packages for the target runtime. Verify both instruction loading and availability of the tools/scripts the skill expects.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l010"></a>
+<h4>010. The plugin that installed on your machine and failed on everyone else’s</h4>
+<p>Hardcoded local paths and undeclared dependencies make a package nonportable. Use documented project/plugin roots, include assets and declare inputs. A clean installation reveals assumptions hidden in the author&#x27;s environment.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l011"></a>
+<h4>011. Checkpoint 4: fix the broken plugin definition</h4>
+<p>Replace author-specific absolute paths with supported project/plugin-relative references. Include scripts and validate from another working directory. A syntactically valid definition can still fail at runtime if its assets are absent.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>MCP Servers</h3>
+<a id="c03-l012"></a>
+<h4>012. Building and configuring an MCP server: transport, scope, and the GitHub server</h4>
+<p>MCP exposes tools, resources and prompts. Choose local subprocess versus hosted HTTP transport separately from personal, project or managed configuration scope. Shared configuration should describe the connection without committing secrets.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l013"></a>
+<h4>013. The API key that traveled with the configuration file into the repository</h4>
+<p>Revoke/rotate exposed credentials, inject future secrets through an appropriate mechanism and assess history/log exposure. Removing a key from the newest file does not erase the earlier disclosure.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l014"></a>
+<h4>014. Checkpoint 5: match transport and scope to each deployment scenario</h4>
+<p>A personal local database fits a local process and personal scope. A hosted team service fits HTTP with shared project configuration. Organization-wide mandatory services may require managed settings. Transport location and configuration audience are separate choices.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Enterprise Integration</h3>
+<a id="c03-l015"></a>
+<h4>015. Connecting Claude to enterprise systems and authenticating it securely</h4>
+<p>Decide whether calls use user or service identity. Grant minimum privileges, separate secrets, log appropriate activity and honor data-processing constraints. Connector availability does not grant authority to transmit its data to another destination.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l016"></a>
+<h4>016. The OAuth connection that worked in staging and failed in production</h4>
+<p>Compare production redirect registration, client identity, scopes and credentials. Environments often differ. A successful staging authorization does not validate production wiring or justify expanding permissions broadly.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l017"></a>
+<h4>017. Checkpoint 6: diagnose the authentication failure from a trace</h4>
+<p>Locate whether login, token exchange, token validation or service authorization failed. Repair the specific redirect, audience, expiry, scope or revoked-key issue. Avoid permission changes unrelated to the observed failure.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Cumulative Integration Task</h3>
+<a id="c03-l018"></a>
+<h4>018. Cumulative integration task: checkpoint</h4>
+<p>Examine permission settings, package paths and MCP secret configuration independently. Explain the runtime effect of each defect instead of just identifying its filename.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l019"></a>
+<h4>019. Cumulative integration task: assembly</h4>
+<p>Build the smallest configuration that permits intended work, finds portable assets and injects secrets safely. Validate syntax, test a harmless connection and confirm protected actions remain blocked.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Key Takeaways</h3>
+<a id="c03-l020"></a>
+<h4>020. Seven key takeaways</h4>
+<p>Match oversight to risk, keep guidance focused, enforce hard rules, isolate delegated work, package portable procedures, choose MCP transport/scope separately and use scoped enterprise identity. Verify the resulting environment rather than trusting configuration intent.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c03-l021"></a>
+<h4>021. Key terms from this module</h4>
+<p>Mode: default oversight. Gate: approval for a specific action. Hook: lifecycle code. Skill: reusable procedure. Plugin: distributable bundle. MCP: integration protocol. OAuth: delegated authorization. Scope: where configuration/access applies.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>01. MSO Foundations | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>01. MSO Foundations</h1>
+<p>8 listed lessons/screens.</p>
+<p><strong>Source basis:</strong> The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<h2>Expanded reference notes</h2>
+<ul>
+<li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude-certification-rapid-study-notes.md</a></li>
+</ul>
+<h2>Lesson-by-lesson revision</h2>
+<h3>Orientation</h3>
+<a id="c01-l001"></a>
+<h4>001. What you will be able to do by the end</h4>
+<p>Learn to predict how tokens, context, sampling, model choice, examples and request patterns affect a Claude application. Describe the mechanism behind a result instead of memorizing a configuration name.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>How LLMs Behave</h3>
+<a id="c01-l002"></a>
+<h4>002. How LLMs behave: tokens, context, sampling, non-determinism</h4>
+<p>Tokens are processing units, not necessarily words. Instructions, history, tool definitions/results and the response compete for a finite context budget. Sampling causes output variation; grade required behavior rather than incidental wording. Inspect whether the output stopped normally or was truncated.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Models &amp; Reasoning</h3>
+<a id="c01-l003"></a>
+<h4>003. Model options and reasoning modes</h4>
+<p>Model choice balances quality, latency and cost. Extra reasoning is a separate decision and may add resource use without helping a simple task. Compare candidates on representative cases. Verify current identifiers and supported reasoning settings before implementing course examples.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Prompting Modes</h3>
+<a id="c01-l004"></a>
+<h4>004. Prompting modes: zero-shot, one-shot, multi-shot</h4>
+<p>Zero-shot gives instructions without demonstrations. One-shot gives one example; multi-shot provides several. Examples clarify format and ambiguous cases but cost tokens. Conflicting examples or examples covering only easy inputs can teach an unintended pattern.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Technical Substrate</h3>
+<a id="c01-l005"></a>
+<h4>005. The technical substrate: SDKs, REST, streaming, async</h4>
+<p>REST sends structured HTTP requests; SDKs wrap request construction and response handling. Streaming delivers incremental events. Async overlaps waiting, while a batch facility schedules independent jobs for later results. A sequential loop of ordinary requests is not automatically batch processing.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Module Wrap-up</h3>
+<a id="c01-l006"></a>
+<h4>006. Module quiz</h4>
+<p>Review tokens versus words, context versus durable memory, model versus reasoning mode, and streaming versus batching. The original scored questions are not reproduced here, and this package does not submit an assessment for you.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c01-l007"></a>
+<h4>007. Exercise: predict the behavior</h4>
+<p>Practice predicting four outcomes: crowded context loses room for useful evidence; an output limit may truncate an answer; generation variation makes exact-text tests brittle; independent overnight jobs may suit batches. Explain the cause of each choice.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c01-l008"></a>
+<h4>008. Recap: five takeaways</h4>
+<p>Budget tokens, inspect stop reasons, expect variability, choose model and reasoning settings separately, and match the access pattern to the workload. Fluent output still needs factual or functional verification.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

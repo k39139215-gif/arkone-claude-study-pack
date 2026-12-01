@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>02. Production-Grade Prompting, Agents &amp; Tool Use | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>02. Production-Grade Prompting, Agents &amp; Tool Use</h1>
+<p>28 listed lessons/screens.</p>
+<p><strong>Source basis:</strong> The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<h2>Expanded reference notes</h2>
+<ul>
+<li><a href="../Reference-notes/claude-api-study-notes.html">claude-api-study-notes.md</a></li>
+<li><a href="../Reference-notes/claude-api-final-lessons.html">claude-api-final-lessons.md</a></li>
+<li><a href="../Reference-notes/claude-certification-rapid-study-notes.html">claude-certification-rapid-study-notes.md</a></li>
+</ul>
+<h2>Lesson-by-lesson revision</h2>
+<h3>Orientation</h3>
+<a id="c02-l001"></a>
+<h4>001. What you will be able to do by the end</h4>
+<p>Move from interactive prompting to an application that handles real input, tool calls, interrupted streams, growing context and failures. Define success and failure behavior before adding more capabilities.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Prompting Craft</h3>
+<a id="c02-l002"></a>
+<h4>002. System prompts, XML, few-shot, and output constraints</h4>
+<p>Separate instructions from task data. Specify required fields, permitted values and behavior when information is absent. Delimiters clarify boundaries; examples demonstrate patterns. Parse and validate structured output in code: JSON-looking text alone does not establish that the contract was met.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l003"></a>
+<h4>003. The prompt that grew longer instead of better</h4>
+<p>More prose does not fix an unspecified requirement. Diagnose the exact failure, add the missing constraint and rerun representative cases. For a classifier, explicit allowed labels and an ambiguous-case rule may matter more than another paragraph of background.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l004"></a>
+<h4>004. Checkpoint 1 · Fix the broken prompt</h4>
+<p>Look for a missing schema, source restriction, required field or absence rule. Add the smallest precise instruction that fixes the observed defect. Test missing and adversarial inputs as well as a valid example. This is revision guidance, not the official checkpoint answer.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Extended Thinking</h3>
+<a id="c02-l005"></a>
+<h4>005. Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly</h4>
+<p>Use additional reasoning when measured quality gains justify latency and token cost. Settings depend on the model/API version. Preserve required returned thinking blocks and signatures unchanged across continued tool-use turns; a reasoning summary is not independent evidence of correctness.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l006"></a>
+<h4>006. Checkpoint 2 · Decide when extended thinking earns its cost</h4>
+<p>A simple lookup may not need more reasoning; a difficult multi-constraint analysis might. Decide using evaluations and workload constraints. When continuing a tool exchange, preserve the API-required message structure rather than editing or stripping returned blocks.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Tool-use and Schema Design</h3>
+<a id="c02-l007"></a>
+<h4>007. Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns</h4>
+<p>Application code executes tools. Give each tool a distinct purpose, selection criteria, typed inputs and useful errors. Keep the complete assistant tool-use message, execute authorized requests, and return results with matching tool-use IDs before asking the model to continue.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l008"></a>
+<h4>008. The description that sent Claude to the wrong tool</h4>
+<p>Valid schemas can still overlap semantically. Explain the boundary: search finds candidates, while lookup requires a known identifier. Test ambiguous and boundary requests instead of assuming happy-path validation proves correct tool selection.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l009"></a>
+<h4>009. Checkpoint 3 · Spot and fix the schema bug</h4>
+<p>Inspect roles, content-block shapes, matching IDs and ordering. A tool result must use the API&#x27;s prescribed result structure and refer to an existing tool request. An unrelated assistant text reply does not complete the tool exchange.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Streaming Responses</h3>
+<a id="c02-l010"></a>
+<h4>010. Streaming responses and handling partial output without corrupting state</h4>
+<p>Assemble blocks by their indices and accumulate argument fragments. Keep provisional buffers separate from committed history. Only act on complete valid arguments; a stream that started successfully can still disconnect before producing a usable message.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l011"></a>
+<h4>011. The stream that left a half-written tool call in the history</h4>
+<p>Saving an unfinished tool-use block corrupts the following request. On interruption, retain the last complete history and discard or explicitly recover the partial turn. Do not execute a mutation using incomplete JSON.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l012"></a>
+<h4>012. Checkpoint 4 · Repair the broken stream handler</h4>
+<p>Commit conversation history only after successful message completion. Handle disconnects, cancellation and malformed fragments. A useful verification case disconnects midway through tool arguments and confirms that neither execution nor history commitment occurs.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Context Engineering</h3>
+<a id="c02-l013"></a>
+<h4>013. Model selection and keeping multi-turn sessions in budget</h4>
+<p>Measure real token usage, especially tool results. Keep relevant history, retrieve targeted evidence and summarize carefully. Persist durable state outside the prompt when appropriate. Caching reuses computation on stable input; it neither creates memory nor removes context consumption.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l014"></a>
+<h4>014. The session that ran fine in development, then hit a ceiling in production</h4>
+<p>Production tool outputs may dwarf development fixtures. Find the first source of unexpected growth, then paginate, filter fields or summarize with evidence preserved. A larger context window can postpone rather than repair unbounded accumulation.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l015"></a>
+<h4>015. Checkpoint 5 · Diagnose the context failure</h4>
+<p>Trace input size by turn and source. Distinguish oversized results, repeated context and irrelevant history. Repair the cause and verify that required evidence remains available; indiscriminate truncation can hide the very fact needed for a correct decision.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Agent Construction</h3>
+<a id="c02-l016"></a>
+<h4>016. Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop</h4>
+<p>Prefer defined steps when they suffice. An agent chooses subsequent actions from observations. Decide whether your application, an SDK or a managed runtime owns the loop. Bound permissions, iterations and cost, and gate consequential operations before execution.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l017"></a>
+<h4>017. The agent that edited a production file</h4>
+<p>A tool safe in a scratch folder can damage a live folder when granted broader write scope. Enforce allowed targets and review protected changes. A prompt saying to be careful is not equivalent to an enforced boundary.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l018"></a>
+<h4>018. Checkpoint 6 · Complete the agent wiring</h4>
+<p>Describe the update tool precisely, validate identity/record/change, and place approval before the protected write. Read back the resulting state. A successful function return proves less than confirmation that the intended record was changed correctly.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Agent Memory</h3>
+<a id="c02-l019"></a>
+<h4>019. Choosing the right scope for state that survives sessions</h4>
+<p>Context supports the current request; external storage retains selected state across sessions; stateless tasks use explicit inputs. Give durable facts ownership and update rules. CLAUDE.md stores project guidance, while Skills provide task procedures loaded when relevant.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l020"></a>
+<h4>020. The agent that filled the window on session four</h4>
+<p>Replaying every event on every request creates cumulative growth. Persist structured state outside the conversation and retrieve relevant entries. A long successful development chat does not prove sustainable memory management across production sessions.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l021"></a>
+<h4>021. Checkpoint 7 · Choose the right memory pattern</h4>
+<p>Use stateless processing for independent transformations, current context for short collaborative work, and scoped external storage for durable facts. Do not retain sensitive or irrelevant material just because storage is available.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Cumulative Debug Task</h3>
+<a id="c02-l022"></a>
+<h4>022. Cumulative debug task · Identify each bug</h4>
+<p>Inspect tool/schema contracts, stream assembly, context growth and memory scope separately. For each defect, identify observed behavior, first cause and a discriminating verification case. Do not infer that fixing one layer repairs the others.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l023"></a>
+<h4>023. Cumulative debug task · Write the corrected version</h4>
+<p>Repair message structure, commit only complete streams, bound tool-output growth and persist durable state at the right scope. Rerun failing and normal cases. These are study steps, not a claim that the course coding project was executed.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Multimodal and Batch Ingestion</h3>
+<a id="c02-l024"></a>
+<h4>024. Images, PDFs, and high-volume processing</h4>
+<p>Select inline data, a supported URL or a file reference for the input. Images and PDFs use appropriate content blocks. Repeated files may benefit from upload/reuse. Independent requests with relaxed latency can suit batches; confirm supported formats and limits.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l025"></a>
+<h4>025. The batch job that was not actually a batch</h4>
+<p>A sequential loop against the ordinary API remains ordinary request traffic. A supported batch service provides deferred execution and per-item results. Track item identifiers and failures, and avoid retrying already successful work blindly.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l026"></a>
+<h4>026. Checkpoint 8 · Select the right input encoding for each scenario</h4>
+<p>A small one-off image can fit an inline route. A reusable large file may suit supported file storage. Many independent, latency-tolerant jobs may fit batches. Choose according to documented support, reuse, size and turnaround requirements.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Module Wrap-up</h3>
+<a id="c02-l027"></a>
+<h4>027. Eight takeaways, one per enabling objective</h4>
+<p>Specify prompts, use reasoning deliberately, distinguish tools, assemble streams safely, manage context, bound agents, scope memory and select ingestion patterns. Evaluate the application across these boundaries rather than testing the prompt alone.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c02-l028"></a>
+<h4>028. Key terms from this module</h4>
+<p>SDK: client library. Schema: input contract. Agent loop: repeated choice, action and observation. Context: request working input. Memory: retained state. Stream: incremental delivery. Batch: deferred independent jobs. Human gate: approval before a protected action.</p>
+<p><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

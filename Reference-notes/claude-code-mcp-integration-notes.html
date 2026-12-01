@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code, MCP &amp; Integration — Study Notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-code-mcp-integration-notes.md" download>Download Markdown</a></nav><h1>Claude Code, MCP &amp; Integration — Study Notes</h1>
+<p>Source: Anthropic Academy Skilljar, Developer Module 3 (22 screens, 142 minutes).</p>
+<h2>What this module teaches</h2>
+<p>Make a working Claude integration safe to run from a terminal, durable across sessions, portable for teammates, and safe to connect to real systems.</p>
+<p>The six outcomes are:</p>
+<ol>
+<li>Use the explore → plan → code loop and choose a permission mode that matches risk.</li>
+<li>Treat AI code review as findings to verify, with a human gate where mistakes are costly.</li>
+<li>Configure durable context with <code>CLAUDE.md</code>, rules files, hooks, and subagents.</li>
+<li>Package workflows as Skills, custom commands, or plugins.</li>
+<li>Build/configure MCP servers with the right transport, scope, and secret handling.</li>
+<li>Connect enterprise systems with auditable authentication and deployment controls.</li>
+</ol>
+<h2>1. Claude Code workflow and permission modes</h2>
+<p>Claude Code first explores the codebase, then proposes a plan, then edits/runs changes after approval. Plan mode keeps the session read-only and is useful for unfamiliar or high-stakes work.</p>
+<p>Permission modes are risk decisions, not merely speed settings:</p>
+<ul>
+<li><code>default</code>: reads are allowed; edits and shell commands prompt. Safest baseline.</li>
+<li><code>acceptEdits</code>: edits are auto-approved, but commands still need review depending on the command/classifier.</li>
+<li><code>plan</code>: exploration only until released.</li>
+<li><code>auto</code>: classifier-gated automation; fewer prompts while retaining protections.</li>
+<li><code>dontAsk</code>: suppresses normal prompts; use carefully.</li>
+<li><code>bypassPermissions</code>: removes confirmation prompts and the protected-path guard. It can let a broad pattern or script touch unintended files.</li>
+</ul>
+<p>A deny rule wins over an allow rule. Enterprise-managed deny rules cannot be overridden by project or user settings.</p>
+<p>Settings scopes:</p>
+<ul>
+<li>User: <code>~/.claude/settings.json</code> — all projects on the machine.</li>
+<li>Project: <code>.claude/settings.json</code> — committed team rules.</li>
+<li>Local project: <code>.claude/settings.local.json</code> — personal, git-ignored overrides.</li>
+<li>Enterprise: <code>managed-settings.json</code> — administrator-controlled, highest priority.</li>
+</ul>
+<p>Human gates belong before actions that are destructive, hard to undo, outside the expected working directory, security-sensitive, or able to affect production. The agent’s own review does not replace a human review before sensitive code merges.</p>
+<h2>2. Durable project context</h2>
+<ul>
+<li><code>CLAUDE.md</code>: always-loaded project memory. Keep only rules that change current behavior: commands, conventions, testing, restrictions, and framework decisions.</li>
+<li>Rules files: path-scoped guidance, usually under <code>.claude/rules</code>, so irrelevant instructions do not load everywhere. Without path scoping they behave like persistent context.</li>
+<li>Hooks: deterministic lifecycle enforcement (<code>PreToolUse</code>, <code>PostToolUse</code>, etc.). A hook can inspect a tool call and exit with code 2 to block it. Use hooks for hard guardrails and audit logging.</li>
+<li>Subagents: isolated delegated work that returns a summary instead of flooding the main context. Explore and Plan built-ins do not automatically load <code>CLAUDE.md</code> or git state; use a general-purpose/custom subagent when project rules matter. Custom subagents also need skills explicitly listed in their front matter.</li>
+</ul>
+<p>Keep <code>CLAUDE.md</code> small. A very large file dilutes the one restriction that matters. Move path-specific rules to rules files and historical notes to reference docs.</p>
+<h2>3. Skills, custom commands, and plugins</h2>
+<p>A Skill is a portable <code>SKILL.md</code> in <code>.claude/skills</code>. Its description is the matching criterion for automatic loading; write a precise description of when it applies.</p>
+<p>Runtime differences:</p>
+<ul>
+<li>Claude Code: discovers filesystem Skills and runs them in the terminal under permission/deny rules.</li>
+<li>Messages API: use the code-execution and Skills beta headers; do not assume local files or local tools exist.</li>
+<li>Agent SDK: explicitly configure filesystem sources with <code>settingSources</code>; do not rely on an assumed default.</li>
+<li>Anthropic managed agents: define the agent resource, use the managed-agents beta header, and write the Skill without local-machine assumptions.</li>
+</ul>
+<p>Current Claude Code recommends Skills for both automatic and explicit use (<code>/skill-name</code>). <code>disable-model-invocation: true</code> makes a workflow explicit-only. Legacy <code>.claude/commands</code> still works. Plugin commands are namespaced, e.g. <code>/payments:run-tests</code>.</p>
+<p>A plugin is a versioned, installable bundle of Skills, hooks, subagents, settings, and MCP servers. Use it when a setup must be shared and kept consistent across a team. Do not hard-code author-machine paths. Use <code>$CLAUDE_PROJECT_DIR</code> for project scripts and <code>${CLAUDE_PLUGIN_ROOT}</code> for scripts bundled inside a plugin. Document and validate required environment variables, and test installation on a clean machine.</p>
+<p>A plugin’s local deny rules/hooks do not magically carry over unless explicitly included in the bundle.</p>
+<h2>4. MCP servers</h2>
+<p>MCP separates reusable integrations from individual applications. An MCP server exposes:</p>
+<ul>
+<li>Tools: callable actions.</li>
+<li>Resources: read-only data fetched by address and placed into context.</li>
+<li>Prompts: reusable prompt templates with arguments.</li>
+</ul>
+<p>Transport and scope are separate decisions:</p>
+<ul>
+<li><code>stdio</code>: process runs on the local machine; use for personal local tools.</li>
+<li>HTTP: remote/shared service; use for team or enterprise servers.</li>
+<li>Local scope: personal configuration.</li>
+<li>Project scope: shared through <code>.mcp.json</code>.</li>
+<li>Enterprise scope: administrator-managed settings.</li>
+</ul>
+<p>Decision table:</p>
+<div class="table-wrap"><table>
+<tr><th>Scenario</th><th>Transport + scope</th></tr>
+<tr><td>Local SQLite tool used only by you</td><td><code>stdio</code> + Local</td></tr>
+<tr><td>Team code-search service hosted remotely</td><td>HTTP + Project (<code>.mcp.json</code>)</td></tr>
+<tr><td>One-week personal experiment</td><td><code>stdio</code> or HTTP + Local</td></tr>
+<tr><td>Organization-wide security scanner</td><td>HTTP + Enterprise (managed settings)</td></tr>
+</table></div>
+<p>Secrets never belong inline in committed <code>.mcp.json</code>. Use environment variables, for example:</p>
+<pre><code>&quot;Authorization&quot;: &quot;Bearer ${WAREHOUSE_MCP_TOKEN}&quot;</code></pre>
+<p>If an API key was committed, treat it as compromised, rotate it, and remember that editing the later file does not erase repository history. Pair a CLAUDE.md convention with a <code>PreToolUse</code> hook that blocks inline credential-looking values.</p>
+<p>GitHub-style service credentials use an environment-backed personal access token. OAuth is appropriate when authorization is tied to the individual user (for example, a browser sign-in to a SaaS service).</p>
+<h2>5. Enterprise integration</h2>
+<p>A production integration must answer: whose identity is used, what data is accessed and where it is processed, how access is logged, and who can lock the configuration.</p>
+<p>Patterns:</p>
+<ul>
+<li>Remote service with user identity: OAuth; provider issues/stores the token.</li>
+<li>Remote service with service identity: API key in an environment variable; never commit it.</li>
+<li>Local filesystem/database: filesystem permissions and deny rules; usually no credential.</li>
+<li>Audit: <code>PostToolUse</code> hook logs tool calls and parameters.</li>
+<li>Configuration lock: enterprise-managed settings.</li>
+<li>Data residency: region-specific endpoint and deployment controls.</li>
+</ul>
+<p>OAuth redirect URIs are registered per host and often per environment. A staging success does not prove production is configured. Add production redirect URIs and check whether separate staging/production OAuth app registrations are required.</p>
+<p>For legacy modernization, start with three questions:</p>
+<ol>
+<li>What is the blast radius and what downstream systems depend on the code?</li>
+<li>Is every tool call audited?</li>
+<li>Who approves each phase before the next begins?</li>
+</ol>
+<h2>6. Checkpoint answer guidance</h2>
+<p>These are study answers, not submitted to Skilljar:</p>
+<ul>
+<li>Checkpoint 1: choose the allow/deny settings piece that permits the intended npm command while denying destructive shell commands, plus the explicit deny for reading <code>.env.production</code>; place a human gate before the production deployment configuration write.</li>
+<li>Checkpoint 2: <code>PreToolUse</code> plus a script that reads the tool call, blocks <code>.env.production</code>, writes the reason to stderr, and exits 2.</li>
+<li>Checkpoint 3: Claude Code → <code>.claude/skills/SKILL.md</code> with matching description; Messages API → code-execution/Skills beta headers and no local assumptions; Agent SDK → explicit <code>settingSources</code>; managed agents → agent resource plus managed-agents beta header and no local assumptions.</li>
+<li>Checkpoint 4: defect is the author’s absolute path; fix it with <code>$CLAUDE_PROJECT_DIR</code> (or the plugin root variable for bundled files).</li>
+<li>Checkpoint 5: local SQLite = <code>stdio + Local</code>; team remote code search = <code>HTTP + Project</code>; personal experiment = <code>stdio or HTTP + Local</code>; organization-wide scanner = <code>HTTP + Enterprise</code>.</li>
+<li>Checkpoint 6: rotate the rejected key, move it out of the credentials file, inject it as an environment variable in CI, and reference the variable from MCP configuration.</li>
+<li>Cumulative task: remove <code>bypassPermissions</code> as the default, keep a deny for <code>.env.production</code> and destructive commands; replace the skill’s absolute path with a project/plugin-relative variable; replace the inline MCP token with an environment-variable reference.</li>
+</ul>
+<h2>7. Fast revision cards</h2>
+<ul>
+<li><strong>Mode</strong> = default risk posture for a session.</li>
+<li><strong>Gate</strong> = one high-cost action that must stop for a person.</li>
+<li><strong>CLAUDE.md</strong> = always-on project memory.</li>
+<li><strong>Rules file</strong> = scoped guidance.</li>
+<li><strong>Hook</strong> = deterministic enforcement/audit.</li>
+<li><strong>Subagent</strong> = isolated task context.</li>
+<li><strong>Skill</strong> = on-demand portable workflow.</li>
+<li><strong>Plugin</strong> = versioned shareable bundle.</li>
+<li><strong>stdio</strong> = local process; <strong>HTTP</strong> = remote/shared service.</li>
+<li><strong>OAuth</strong> = user identity; <strong>env-backed API key</strong> = service identity.</li>
+<li><strong>Never commit secrets.</strong> Rotation does not remove historical exposure.</li>
+</ul>
+<h2>Current course state</h2>
+<p>All 22 lesson screens were read. The final screen shows the module completion page, but its <code>Finish</code> control was not activated because it records completion under the signed-in Skilljar account. Checkpoints were skipped rather than submitted; the page showed 0 of 8 checkpoints passed and 59% progress at the final screen.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

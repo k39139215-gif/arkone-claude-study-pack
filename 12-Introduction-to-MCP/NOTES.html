@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>12. Introduction to Model Context Protocol | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>12. Introduction to Model Context Protocol</h1>
+<p>13 listed lessons/screens.</p>
+<p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<h2>Expanded reference notes</h2>
+<ul>
+<li><a href="../Reference-notes/claude-mcp-study-notes.html">claude-mcp-study-notes.md</a></li>
+<li><a href="../Reference-notes/claude-api-study-notes.html">claude-api-study-notes.md</a></li>
+</ul>
+<h2>Lesson-by-lesson revision</h2>
+<h3>Introduction</h3>
+<a id="c12-l001"></a>
+<h4>001. Welcome to the course</h4>
+<p>The course builds a Python MCP server/client and introduces tools, resources and prompts. Keep the conceptual protocol separate from a particular SDK helper. Examples explain the mechanism and may omit production validation and error handling.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l002"></a>
+<h4>002. Introducing MCP</h4>
+<p>MCP provides a shared protocol for applications and integration servers. A reusable server can expose a service to multiple hosts. It complements model tool use but does not grant service permissions or implement the underlying operation automatically.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296689" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l003"></a>
+<h4>003. MCP clients</h4>
+<p>A client manages a server connection on behalf of the host application. The host owns orchestration and the user experience; the server exposes capabilities/context. Distinguish the connection lifecycle from the model conversation and service authorization.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296690" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Hands-on with MCP servers</h3>
+<a id="c12-l004"></a>
+<h4>004. Project setup</h4>
+<p>Prepare the example server/client dependencies and environment, then test a minimal connection. Use supported versions intentionally and protect secrets. This study package does not claim that the coding project was executed locally.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l005"></a>
+<h4>005. Defining tools with MCP</h4>
+<p>Register a function with a clear description and typed parameters. The server handler performs the operation when requested. Validate identifiers, arguments and permissions; decorators and generated schemas are useful but do not replace business rules.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296697" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l006"></a>
+<h4>006. The server inspector</h4>
+<p>Use Inspector to discover capabilities, supply arguments and inspect results/errors without building a whole chat interface. Include invalid-input tests. After an edit, read the document again rather than trusting a success string alone.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Connecting with MCP clients</h3>
+<a id="c12-l007"></a>
+<h4>007. Implementing a client</h4>
+<p>Establish transport/session, initialize and expose discovery/call operations to the application. Keep cleanup reliable and handle connection failures. A convenience wrapper is application design, not a separate actor that replaces the host.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296696" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l008"></a>
+<h4>008. Defining resources</h4>
+<p>Expose context through direct or templated URIs and appropriate content metadata. A resource is conventionally application-controlled context. Check access and parameters; a read-only resource can still disclose data if authorization is wrong.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l009"></a>
+<h4>009. Accessing resources</h4>
+<p>Read selected resources and interpret their returned content types. An application can prefetch a document chosen by a user and supply it as context. Production clients should handle multiple/empty/binary entries rather than assuming one text result.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l010"></a>
+<h4>010. Defining prompts</h4>
+<p>Publish reusable message templates with arguments. A prompt can guide a familiar workflow but retrieving it does not execute the tools mentioned inside it. External prompt content does not automatically outrank the application&#x27;s trusted instructions.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296698" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l011"></a>
+<h4>011. Prompts in the client</h4>
+<p>List available templates, request the selected prompt with validated arguments and incorporate supported returned messages. Preserve the original user task and distinguish a template&#x27;s suggestions from actual tool results.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Assessment and wrap Up</h3>
+<a id="c12-l012"></a>
+<h4>012. Final assessment on MCP</h4>
+<p>Review host/client/server roles, discovery versus execution and tools/resources/prompts. The earlier record reports a 7/7 assistant-submitted result with a satisfaction survey left. This package does not contain the original scored questions or a new submission.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c12-l013"></a>
+<h4>013. MCP review</h4>
+<p>Recall: tools provide capabilities, resources provide context and prompts provide reusable messages. Inspector tests the server; the host still handles orchestration and policy. Check the actual result after any operation that changes state.</p>
+<p><a href="https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

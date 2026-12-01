@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>08. Claude Platform 101 | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="NOTES.md" download>Download Markdown</a></nav><h1>08. Claude Platform 101</h1>
+<p>14 listed lessons/screens.</p>
+<p><strong>Source basis:</strong> The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101" target="_blank" rel="noopener noreferrer">Official course/module</a></p>
+<h2>Expanded reference notes</h2>
+<ul>
+<li><a href="../Reference-notes/claude-platform-101-study-notes.html">claude-platform-101-study-notes.md</a></li>
+<li><a href="../Reference-notes/claude-api-study-notes.html">claude-api-study-notes.md</a></li>
+</ul>
+<h2>Lesson-by-lesson revision</h2>
+<h3>What is the Claude Platform?</h3>
+<a id="c08-l001"></a>
+<h4>001. What is the Claude Platform?</h4>
+<p>The platform lets application code send structured model requests and handle responses. Your application controls the inputs, model configuration and available capabilities. It remains responsible for identity, state, validation, error handling and the user experience.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486250" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l002"></a>
+<h4>002. Your first API call</h4>
+<p>Authenticate with an appropriate credential, send a valid request and inspect the returned content, usage and stop reason. Keep keys out of prompts and source control. A small successful call verifies connectivity, not every later tool or production path.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486251" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l003"></a>
+<h4>003. Choosing the right model</h4>
+<p>Compare task quality, latency and total cost on representative examples. Extra capability may help complex work but be unnecessary for simple transformations. Record the chosen version and verify current supported identifiers when implementing the lesson.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486252" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Teaching your Agent</h3>
+<a id="c08-l004"></a>
+<h4>004. The agent loop explained</h4>
+<p>A model chooses an action, the runtime executes it and observations return for the next decision. Repeat until the goal is met or an explicit limit/error stops the task. Bound iterations and cost, and define success using external evidence where possible.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486254" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l005"></a>
+<h4>005. What is tool use?</h4>
+<p>Tools are capabilities described to the model. For client tools, your code validates and executes requests and sends back results linked to their IDs. Model-requested arguments are untrusted inputs and do not themselves establish authority to perform a protected operation.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486255" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l006"></a>
+<h4>006. What is thinking?</h4>
+<p>Additional reasoning can help difficult tasks but costs time and resources. Evaluate whether it improves your workload and use model-supported configuration. Preserve required response blocks during continuation; neither a confident explanation nor more reasoning guarantees a correct answer.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486256" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Extending your Agent</h3>
+<a id="c08-l007"></a>
+<h4>007. Built-in tools</h4>
+<p>Some supported tools run on the provider side; custom client tools run in your application. Declaring a tool is different from implementing its runner. Check the actual execution owner, permitted data destinations, result format and error behavior.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486258" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l008"></a>
+<h4>008. Skills</h4>
+<p>A Skill supplies a reusable procedure and assets in a supported runtime. Uploading or attaching it is not the same as putting a folder on your own computer. Confirm current API/runtime support and make its dependencies explicit.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486259" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l009"></a>
+<h4>009. MCP</h4>
+<p>MCP standardizes communication with integration servers exposing tools, resources and prompts. It reduces duplicated service-specific wiring but does not remove authorization or validation. Tool execution, reusable instructions and integration transport solve different parts of the system.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486260" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l010"></a>
+<h4>010. Context management</h4>
+<p>The request contains finite working context: instructions, history, tools, results and evidence. Monitor growth, retrieve relevant portions and preserve important facts when summarizing. A long context window does not justify accumulating every old result indefinitely.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486261" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Managed Agents</h3>
+<a id="c08-l011"></a>
+<h4>011. What are managed agents?</h4>
+<p>A managed runtime can own infrastructure for agent execution and sessions. Distinguish what it operates from what you still define: goals, tools, access, application behavior and evaluations. Availability and API details are version-sensitive; use current official documentation before deployment.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486263" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<a id="c08-l012"></a>
+<h4>012. Building your first managed agent</h4>
+<p>Specify the agent, environment and permitted capabilities, run a bounded task and inspect its outputs/events. Compare its operational fit with a hand-written loop. Managed execution does not transfer responsibility for sensitive actions or proving that the result meets the task.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486264" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Building with Claude Code</h3>
+<a id="c08-l013"></a>
+<h4>013. Building with Claude Code</h4>
+<p>Use a coding assistant to inspect the project, complete the integration and run checks. Supply real API contracts and protect credentials. Review the resulting diff and test failure paths; a generated integration is not production-ready merely because it compiles.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486266" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p>
+<h3>Quiz</h3>
+<a id="c08-l014"></a>
+<h4>014. Claude Platform 101 Quiz</h4>
+<p>Review requests/responses, model choice, the loop, tools, reasoning, Skills, MCP, context and managed execution. The earlier saved record contains completion evidence. These summaries do not reproduce an official question bank.</p>
+<p><a href="https://anthropic-partners.skilljar.com/claude-platform-101/486268" target="_blank" rel="noopener noreferrer">Source lesson/module</a></p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

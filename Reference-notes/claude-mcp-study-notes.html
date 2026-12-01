@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCP: introductory and advanced revision notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-mcp-study-notes.md" download>Download Markdown</a></nav><h1>MCP: introductory and advanced revision notes</h1>
+<p>Prepared December 1, 2026 from the lessons and interactive walkthroughs reviewed in this session. Paraphrased for revision. SDK and transport examples describe the course implementation, rather than a guarantee about every version.</p>
+<h2>Recorded results</h2>
+<div class="table-wrap"><table>
+<tr><th>Course</th><th>Progress</th><th>Assessment</th><th>Remaining</th></tr>
+<tr><td>Introduction to Model Context Protocol</td><td>13/14 (92%)</td><td>7/7, 100%</td><td>Satisfaction survey</td></tr>
+<tr><td>Model Context Protocol: Advanced Topics</td><td>14/15 (93%)</td><td>10/10, 100%</td><td>Survey</td></tr>
+</table></div>
+<p>The assistant submitted these assessments. Their scores do not measure your personal understanding. Page checkmarks do not establish that a video was watched to the end or a coding exercise was run. Neither course has a newly confirmed completion certificate yet.</p>
+<p>Course sources:</p>
+<ul>
+<li>https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol</li>
+<li>https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics</li>
+</ul>
+<h2>1. What MCP solves</h2>
+<p>An application may need GitHub, a document store, or another external service. Without a reusable integration, its developer writes tool descriptions, schemas, API functions, and result conversion. An MCP server packages those capabilities behind a common protocol so different clients can discover and use them.</p>
+<p>MCP standardizes the connection. Tool use is how the model requests a capability. They work together. MCP does not remove authentication, input validation, authorization, or the need to implement the actual operation.</p>
+<h2>2. Understand the architecture in stages</h2>
+<p>First the application talks to a model:</p>
+<pre><code>User -&gt; application -&gt; model</code></pre>
+<p>Add a connection to a capability server:</p>
+<pre><code>Application -&gt; MCP client -&gt; MCP server</code></pre>
+<p>Now the application supplies discovered tools to the model and routes requested calls:</p>
+<pre><code>User -&gt; application &lt;-&gt; model
+             |
+             +-&gt; MCP client &lt;-&gt; MCP server &lt;-&gt; underlying service</code></pre>
+<p>The host owns the application and orchestration. The client manages a protocol connection. The server exposes capabilities and context. The underlying service might be GitHub or a local document store.</p>
+<p>The course&#x27;s Python client uses a convenience wrapper around an SDK ClientSession. The wrapper is an application design choice that helps manage connection use and cleanup.</p>
+<h2>3. The three server primitives</h2>
+<div class="table-wrap"><table>
+<tr><th>Primitive</th><th>Conventional controller</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>Tool</td><td>Model</td><td>Callable capability</td><td>Look up an order or edit a document</td></tr>
+<tr><td>Resource</td><td>Application</td><td>Addressable context/data</td><td>Fetch a document chosen with an @ mention</td></tr>
+<tr><td>Prompt</td><td>User</td><td>Reusable message workflow</td><td>Start a document-summary command</td></tr>
+</table></div>
+<p>Choose by interaction pattern. Tools may read as well as write. Retrieving a prompt returns messages; it does not automatically execute all the actions mentioned in those messages. The host still enforces permissions.</p>
+<h2>4. Tool flow</h2>
+<ol>
+<li>Application discovers available tools through its MCP client.</li>
+<li>It gives relevant tool definitions and the user&#x27;s question to the model.</li>
+<li>The model requests a tool call.</li>
+<li>Application validates the call and sends it through the client.</li>
+<li>Server executes its implementation, possibly calling an external service.</li>
+<li>Result travels back to the application.</li>
+<li>Application gives the result to the model, which answers or requests another call.</li>
+</ol>
+<p>Discovery: ListToolsRequest -&gt; ListToolsResult. Execution: CallToolRequest -&gt; CallToolResult.</p>
+<p>The Python course uses FastMCP decorators, type hints, and parameter descriptions to generate schemas. The function body implements the operation. A decorator does not grant access or validate business rules by itself.</p>
+<h2>5. Inspector and verification</h2>
+<p>The course starts Inspector with <code>mcp dev mcp_server.py</code>, sometimes prefixed by <code>uv run</code>. It tests a server without first building a full chat application.</p>
+<p>Connect, list tools, choose one, enter arguments, run it, and inspect the returned data/error state. Test invalid IDs and missing values too. After an edit, read the document again to verify the changed state. Inspector also shows resources, resource templates, and prompt previews.</p>
+<p>The client implementation exposes list_tools and call_tool through the session. Manage resource cleanup when connections end or fail.</p>
+<h2>6. Resources</h2>
+<p>A URI identifies context. It need not be a public web URL.</p>
+<div class="table-wrap"><table>
+<tr><th>Kind</th><th>Example</th><th>Purpose</th></tr>
+<tr><td>Direct/static</td><td><code>docs://documents</code></td><td>List document names</td></tr>
+<tr><td>Templated</td><td><code>docs://documents/{doc_id}</code></td><td>Fetch a particular document</td></tr>
+</table></div>
+<p>The SDK maps template parameters to handler arguments in the course example. A response contains content and metadata such as a MIME type. Parse JSON text as JSON; plain text can stay text. Production code must also handle empty responses, multiple entries, binary content, and errors. Reading only the first entry is the lesson&#x27;s simplified example.</p>
+<p>The @ mention feature uses resources twice: populate autocomplete with available documents, then fetch the selected document and include its content in the model request. The model does not need an extra tool call for context the application already fetched.</p>
+<h2>7. Prompts</h2>
+<p>An MCP prompt is a reusable set of messages with arguments. The server exposes it, the client lists and requests it, and the host uses the returned messages in a conversation.</p>
+<p>The /format example accepts a document ID and returns tested formatting instructions. Claude can then use the document tools to read and edit the document. A prompt is useful for consistency and reuse; it remains external content rather than automatically becoming a trusted system instruction.</p>
+<h2>8. Sampling</h2>
+<p>A research server has gathered information and wants a model-generated summary. It could hold its own model credentials and pay for each call. Sampling lets it ask the connected client to perform the generation instead.</p>
+<pre><code>Server -&gt; sampling request -&gt; client</code></pre>
+<p>The client calls the model:</p>
+<pre><code>Server -&gt; sampling request -&gt; client -&gt; model</code></pre>
+<p>The result returns:</p>
+<pre><code>Server &lt;- sampling result &lt;- client &lt;- model</code></pre>
+<p>The course uses ctx.session.create_message on the server. The client registers a sampling callback on ClientSession. That callback converts MCP message structures to the model SDK&#x27;s format, generates text, and returns a CreateMessageResult. The server may return that text, use it inside a workflow, or request another generation.</p>
+<p>The server requests generation; the client controls and performs it. Client support, authorization, and limits still matter. Sampling is not unlimited model access.</p>
+<h2>9. Logs and progress</h2>
+<p>A long operation should remain observable. Context methods let the server emit info, warning, debug, or error logs and report progress against a total.</p>
+<div class="table-wrap"><table>
+<tr><th>Data</th><th>Client wiring in the course</th></tr>
+<tr><td>Logs</td><td>Logging callback passed to ClientSession</td></tr>
+<tr><td>Progress</td><td>Progress callback passed to the particular call_tool invocation</td></tr>
+</table></div>
+<p>The client decides how to display it: terminal messages, progress bars, or UI updates. A progress notification does not equal a final result. A log saying an operation started does not prove it succeeded.</p>
+<h2>10. Roots and access enforcement</h2>
+<p>Roots describe available file locations. They help the server and model find a short filename within an approved scope. The walkthrough converts user-provided paths into Root objects using file:// URIs. A client callback returns a ListRootsResult when requested. The server accesses it through ctx.session.list_roots().</p>
+<p>Roots are not an automatic operating-system sandbox. The lesson&#x27;s SDK does not enforce every file access. The server must check allowed paths before all relevant read, list, write, and conversion operations. Defining allowed scope and enforcing it are separate steps.</p>
+<p>For real implementations, resolve paths and apply proper containment checks. A naive text-prefix check can confuse similarly named directories or miss traversal and links.</p>
+<h2>11. JSON messages and handshake</h2>
+<p>MCP is bidirectional. Both sides can initiate requests subject to supported capabilities.</p>
+<div class="table-wrap"><table>
+<tr><th>Kind</th><th>Examples</th><th>Response</th></tr>
+<tr><td>Request/result</td><td>Tool call, resource read, prompt listing, sampling</td><td>Matching result or error</td></tr>
+<tr><td>Notification</td><td>Progress, log, list changed</td><td>No matching result</td></tr>
+</table></div>
+<p>Normal initialization taught in the course:</p>
+<pre><code>Client: Initialize Request
+Server: Initialize Result
+Client: Initialized Notification</code></pre>
+<p>Exchange capabilities before ordinary operations. The specification defines messages; language SDKs implement them.</p>
+<h2>12. STDIO and remote transport</h2>
+<div class="table-wrap"><table>
+<tr><th>Transport</th><th>Deployment pattern</th><th>Channel</th></tr>
+<tr><td>STDIO</td><td>Local client starts a subprocess server</td><td>Client writes server stdin; server writes stdout</td></tr>
+<tr><td>Streamable HTTP</td><td>Remotely hosted server</td><td>HTTP requests and supported streaming responses</td></tr>
+</table></div>
+<p>STDIO is convenient locally. Keep incidental logs separate from protocol output. HTTP clients can contact a known server URL, while a server cannot normally initiate arbitrary requests to an unknown client URL. Server-Sent Events can carry server messages through an established HTTP response.</p>
+<p>The course demonstrates a stateful Streamable HTTP implementation with a session ID, a long-lived SSE pathway, and responses associated with tool calls. Exact event routing and session behavior depend on implementation/version.</p>
+<h2>13. State, flags, and scaling</h2>
+<div class="table-wrap"><table>
+<tr><th>Course setting</th><th>Main effect taught</th><th>Trade-off</th></tr>
+<tr><td>stateless_http=True</td><td>Avoid per-client session state</td><td>Some server-initiated features are unavailable in the demonstrated setup</td></tr>
+<tr><td>json_response=True</td><td>Final JSON rather than streaming a POST response</td><td>No intermediate events on that response stream</td></tr>
+</table></div>
+<p>With load balancing, related requests may reach different server instances. Maintaining server-to-client communication then needs coordination. Stateless operation simplifies scaling if the application can accept its feature limits.</p>
+<p>Test the actual remote configuration used in production. Success over local STDIO does not prove identical HTTP behavior. Do not generalize exact flag behavior across all SDK versions.</p>
+<h2>14. Scenario revision</h2>
+<div class="table-wrap"><table>
+<tr><th>Situation</th><th>Choose</th><th>Reason</th></tr>
+<tr><td>Model needs an order lookup</td><td>Tool</td><td>Callable capability</td></tr>
+<tr><td>User chooses a file with @</td><td>Resource</td><td>Application loads context</td></tr>
+<tr><td>User clicks a predefined summary command</td><td>Prompt</td><td>Reusable user-triggered workflow</td></tr>
+<tr><td>Server needs generated text without its own model key</td><td>Sampling</td><td>Client performs the model request</td></tr>
+<tr><td>Research takes a minute</td><td>Logs/progress</td><td>Intermediate visibility</td></tr>
+<tr><td>User gives only a short filename</td><td>Roots plus directory tools</td><td>Scoped discovery</td></tr>
+<tr><td>Reject a path outside allowed folders</td><td>Server-side validation</td><td>Roots alone do not enforce access</td></tr>
+<tr><td>Test server without full application</td><td>Inspector</td><td>Direct invocation and inspection</td></tr>
+<tr><td>Local subprocess integration</td><td>STDIO</td><td>Process streams</td></tr>
+<tr><td>Works locally but fails remotely</td><td>Check transport configuration</td><td>State/streaming changes can affect features</td></tr>
+</table></div>
+<p>Recall: tools give capabilities; resources give context; prompts give reusable workflows; sampling asks the client for generation; roots describe file scope; validation enforces it.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

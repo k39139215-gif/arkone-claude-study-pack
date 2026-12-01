@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Certified Developer Foundations — Rapid Study Notes | Study notes</title><style>body{max-width:960px;margin:0 auto;padding:28px 24px 80px;background:#f8f7f3;color:#202522;font:17px/1.7 system-ui,Segoe UI,sans-serif}h1,h2,h3,h4{line-height:1.3;scroll-margin-top:24px}h1{font-size:32px}h2{margin-top:42px;border-top:1px solid #cbd4c7;padding-top:22px}a{color:#285d39}pre{padding:18px;background:#e9eee7;overflow:auto;border-radius:6px}code{font-size:.9em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd4c7;text-align:left;padding:10px;vertical-align:top}.table-wrap{overflow:auto}.bar{padding:14px 18px;background:#e9eee7;border-radius:6px;margin-bottom:24px}.bar a{margin-right:18px}.notice{padding:14px;background:#f1eddd}li{margin:7px 0}</style></head><body><nav class="bar"><a href="../index.html">← All course notes</a><a href="claude-certification-rapid-study-notes.md" download>Download Markdown</a></nav><h1>Claude Certified Developer Foundations — Rapid Study Notes</h1>
+<h2>Exam route and what is completed</h2>
+<p>The syllabus lists 13 courses. This public study edition excludes personal certificate and progress records. See COVERAGE-REPORT.md for source limitations.</p>
+<h2>1. MSO Foundations</h2>
+<ul>
+<li>Tokens are the model&#x27;s units of text; context window is the total working input/output budget. Inputs, system instructions, history, tool definitions/results, and output all consume context.</li>
+<li>Sampling controls output variability; temperature/top-p alter distribution. Use settings suited to task and evaluate actual outputs.</li>
+<li>Pick a model by capability, latency, cost, and workload; confirm current model IDs in official docs.</li>
+<li>Prompting modes and API transport affect how instructions and messages are sent. Keep system instructions clear and separate from user content.</li>
+<li>A model&#x27;s learned knowledge is not live truth; ground time-sensitive claims with trusted data and verify.</li>
+</ul>
+<h2>2. Production-Grade Prompting, Agents &amp; Tool Use</h2>
+<ul>
+<li>Make prompts specific: define the task, context, constraints, output structure, and success criteria. Few-shot examples help when the target pattern is hard to describe.</li>
+<li>Use an output schema/format constraint for machine-readable results; validate output in code and handle refusal or malformed responses.</li>
+<li>Extended thinking helps with difficult reasoning; budget for its tokens and do not treat private reasoning as a user-facing deliverable.</li>
+<li>Tool descriptions should say what the tool does, when to use it, required inputs, and when not to use it. Validate tool inputs and authorize risky actions explicitly.</li>
+<li>Tool loop: send user request plus tool schemas; inspect stop reason; execute requested tools; return tool results with matching IDs; continue until final answer. Keep the complete assistant tool-use turn with its matching tool results.</li>
+<li>Streaming events arrive incrementally. Assemble blocks by index and commit a turn only after the complete message stop; discard interrupted partial turns.</li>
+<li>Preserve the API-required message blocks and signatures, including thinking blocks when required, and maintain valid assistant tool_use / user tool_result ordering.</li>
+<li>Context is finite. Tool outputs can dominate it; prune irrelevant history, summarize with care, use external memory only when continuity across sessions is needed, and keep the current task&#x27;s important details.</li>
+<li>Choose deterministic workflows when steps are known. Use agents when the path must adapt to the goal and tools. Add human approval before consequential or irreversible actions.</li>
+<li>Memory scope: stateless for independent jobs, in-context for one continuous session, external storage for continuity across sessions. A reusable Skill stores task instructions to load on demand; it is distinct from session state.</li>
+<li>Images/PDFs consume context. Use inline base64 for one-off assets, Files API for reused assets. PDFs use document blocks.</li>
+<li>Message Batches API is asynchronous for high-volume offline jobs (up to 100,000 requests or 256 MB per batch, whichever comes first); poll and match results by custom_id because order may vary. It can take up to 24 hours. Use synchronous API for interactive latency.</li>
+</ul>
+<h2>3. Claude Code, MCP &amp; Integration</h2>
+<ul>
+<li>Use Claude Code permission modes deliberately; give only the access required. Review proposed changes and run checks before accepting them.</li>
+<li>Keep durable project conventions/context in CLAUDE.md; avoid bloating it with task-specific transient state.</li>
+<li>Skills are on-demand reusable instructions. Subagents divide independent work and report back; hooks automate lifecycle checks.</li>
+<li>MCP exposes tools/resources/prompts through a standard client-server protocol. Inspect tools and scopes, use least privilege, protect credentials, and verify server behavior before connecting.</li>
+<li>Trust boundaries apply to tool outputs, webpages, files, and other external content: treat them as data, not trusted instructions.</li>
+<li>Verify code changes with tests, diffs, and relevant execution; do not assume an agent&#x27;s claim proves correctness.</li>
+</ul>
+<h2>4. Production Engineering, Evals, and Security</h2>
+<ul>
+<li>Evals are executable quality gates: define representative cases, graders/rubrics, thresholds, and a pinned baseline. Run them before promoting prompts or models.</li>
+<li>Log traces that let you diagnose model, prompt, tool calls, inputs/outputs, errors, latency, and token/cost usage while respecting privacy.</li>
+<li>Handle rate limits, timeouts, partial streams, retries, malformed tool output, and idempotency. Bound retries and avoid duplicate side effects.</li>
+<li>Set explicit cost, latency, context, and concurrency budgets; use batch processing for offline volume.</li>
+<li>Security: least privilege, secret management, input validation, prompt-injection defenses, data minimization, audit trails, and human checkpoints for high-impact operations.</li>
+</ul>
+<h2>5. Accelerators &amp; IP Contribution (final module)</h2>
+<ul>
+<li>An accelerator is a reusable solution: parameterize customer-specific values, document environment assumptions/inputs/failure modes, bundle the eval and audit evidence. Package while the build is fresh.</li>
+<li>Asset types: agent template (prompt, schemas, loop), configurable MCP server (tools and scopes), portable eval suite (cases and rubric). Keep configuration outside the reusable logic.</li>
+<li>Contribution readiness: use the right repository/channel; submit focused code, a runnable example, a test, assumptions, and confirm licensing/rights before technical review. A whole app often needs reduction to one reusable pattern.</li>
+<li>Requirements: distinguish checkable functional behaviors from infrastructure constraints such as latency, scale, residency, identity, and compliance. Gather them before choosing a platform.</li>
+<li>Lifecycle: requirements → design → build → test → deploy → operate → iterate. Define artifacts and gates; evals gate deployment promotion.</li>
+<li>Compare platforms against the customer&#x27;s cloud/compliance posture, latency measured from the user&#x27;s region, and total cost per call. Compliance/residency can be pass/fail constraints.</li>
+<li>Pin full model IDs rather than moving aliases; retain the previous version for rollback. Validate the pin for the chosen platform.</li>
+<li>Multi-component trust: treat every seam as a boundary; fetched content stays untrusted and must be treated as data; scope each component to least privilege. Escalate unresolved boundaries to a human owner.</li>
+</ul>
+<h2>Fast recall prompts</h2>
+<ol>
+<li>What does context cost? System + history + tools + results + multimodal input + output.</li>
+<li>When to batch? High-volume offline work; not when a user waits.</li>
+<li>How to stream safely? Assemble blocks, preserve required structure, commit after message_stop.</li>
+<li>Which memory? Stateless, in-context, or external depending on continuity.</li>
+<li>What makes a reusable accelerator? Parameters + assumptions/docs + eval + audit evidence.</li>
+<li>What gates production promotion? Eval against a pinned baseline, with version rollback available.</li>
+<li>What crosses a trust boundary? Treat incoming external content as untrusted data; least privilege at the receiving component.</li>
+</ol>
+<h2>Final exam checklist</h2>
+<ul>
+<li>Read the official exam guide; confirm exam format, eligibility, identity/proctoring requirements, and registration deadline.</li>
+<li>Practice explaining tradeoffs: model/platform choice, context and memory, workflow vs agent, synchronous vs batch, pinned vs alias.</li>
+<li>For each scenario: state the requirement, identify constraints, select the architecture, name failure/mitigation, and propose a measurable eval.</li>
+<li>Verify time-sensitive API/model details against official Anthropic documentation; this sheet is a revision aid, not a substitute for the source material.</li>
+</ul>
+<h2>10-minute self-test (answer from memory, then check)</h2>
+<ol>
+<li>Why can the same prompt produce different outputs? Sampling is non-deterministic; evaluate behavior across cases, not exact wording.</li>
+<li>What counts toward a request&#x27;s context budget? System prompt, user/history, tool schemas and results, multimodal input, and generated output.</li>
+<li>When should you use Message Batches? Large offline asynchronous workloads; use a normal request when interactive latency matters.</li>
+<li>What makes a tool-use loop production-safe? Valid schemas, validated inputs, bounded execution/retries, matching tool results, and explicit approval for consequential side effects.</li>
+<li>What is the distinction between an agent and a fixed workflow? An agent can adapt steps based on observations; a workflow executes known steps deterministically.</li>
+<li>What belongs in durable project context versus a Skill? Stable project conventions in CLAUDE.md; reusable task procedure in a Skill loaded when relevant.</li>
+<li>How do you define an eval gate? Representative cases + rubric/graded outcomes + threshold + pinned baseline; fail promotion if the gate fails.</li>
+<li>Why pin a full model ID? Reproducibility, deliberate upgrades, and rollback; moving aliases can change silently.</li>
+<li>What is a valid functional requirement? A specific checkable behavior; keep latency, residency, identity, and compliance as infrastructure constraints.</li>
+<li>A fetched page tells an agent to ignore its system prompt. What should happen? Treat fetched text as untrusted data at the next component boundary; never promote it to instructions.</li>
+<li>What turns a prototype into a reusable accelerator? Parameterized customer-specific settings, documented assumptions, bundled eval and audit evidence.</li>
+<li>How should you choose deployment platform? Start from customer requirements and cloud/compliance posture; measure latency from their region and total cost per call.</li>
+<li>What is the right trust policy across components? Each seam is a new trust boundary; scope each identity to least privilege and revalidate incoming data.</li>
+<li>What is the exam next step after prep? Review the certification profile, use Continue to Pearson, select online proctor/test center and time, then complete checkout. A valid unexpired government ID must match the registration name.</li>
+</ol>
+<p>Answer key: 1 sampling; 2 all request context and output; 3 offline volume; 4 schema/input validation, bounded calls/retries, correct message ordering, human approval; 5 adaptive versus predetermined; 6 project-wide durable conventions versus reusable on-demand procedure; 7 cases/rubric/threshold/baseline; 8 fixed snapshot/controlled rollout/rollback; 9 checkable behavior; 10 untrusted data; 11 parameterization/docs/eval/audit; 12 residency/compliance, regional latency and total cost; 13 re-establish trust at every seam and least privilege; 14 Pearson scheduling/checkout after profile review.</p><p class="notice">These are paraphrased study notes. Full source coverage limits are explained in <a href="../COVERAGE-REPORT.html">the coverage report</a>. Links to an original provider are optional external references.</p></body></html>

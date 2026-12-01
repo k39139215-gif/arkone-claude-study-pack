@@ -2,7 +2,7 @@
 
 Unofficial study adaptation covering the captured 13-course ArkOne syllabus. Not affiliated with or endorsed by ArkOne or Anthropic.
 
-- [Open the live preview](https://k39139215-gif.github.io/arkone-claude-study-pack/)
+- [Read the notes online](https://k39139215-gif.github.io/arkone-claude-study-pack/)
 - [Download all notes and files](https://github.com/k39139215-gif/arkone-claude-study-pack/archive/refs/heads/main.zip)
 - [Read the source and coverage limitations](COVERAGE-REPORT.md)
 
@@ -55,3 +55,8 @@ Personal certificate links and learner progress records are excluded. Earlier lo
 ## Attribution
 
 Source course links are included with every lesson. AI Fluency adaptations credit Rick Dakan, Joseph Feller and Anthropic; the inspected source pages identify CC BY-NC-SA 4.0. This repository makes no ownership claim over third-party course material.
+
+
+## Reading on the website
+
+The course navigation opens notes on this website. Each lesson contains its revision explanation. Detailed Markdown notes also have matching HTML reading pages. Original Skilljar links are optional references inside collapsed sections and open in a separate tab.
