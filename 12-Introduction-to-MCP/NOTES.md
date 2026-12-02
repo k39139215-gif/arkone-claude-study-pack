@@ -30,21 +30,21 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c12-l001"></a>
 #### 001. Welcome to the course
 
-The course builds a Python MCP server/client and introduces tools, resources and prompts. Keep the conceptual protocol separate from a particular SDK helper. Examples explain the mechanism and may omit production validation and error handling.
+The course builds a Python MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) and client (software that manages a connection to a server) and introduces tools, resources (in MCP, data the application can read as context) and prompts. Separate the shared protocol (agreed rules for how systems exchange messages) from the particular SDK (a package of ready-made programming helpers for working with a service) helpers used in the example. Teaching examples explain how the connection works; they may omit the validation, access checks and error handling needed for a production (the live environment used for real work or real users) application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756)
 
 <a id="c12-l002"></a>
 #### 002. Introducing MCP
 
-MCP provides a shared protocol for applications and integration servers. A reusable server can expose a service to multiple hosts. It complements model tool use but does not grant service permissions or implement the underlying operation automatically.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) is a shared protocol (agreed rules for how systems exchange messages) for applications and servers (software that offers operations or information to connected clients) that connect to services. One reusable server can work with several host (the user-facing application coordinating an MCP-based task) applications. MCP complements model tool use (the model requesting an operation and receiving its result). It does not automatically implement the underlying action or give a caller permission (rules controlling which actions or data can be accessed) to use a service just because the connection works.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296689)
 
 <a id="c12-l003"></a>
 #### 003. MCP clients
 
-A client manages a server connection on behalf of the host application. The host owns orchestration and the user experience; the server exposes capabilities/context. Distinguish the connection lifecycle from the model conversation and service authorization.
+An MCP (Model Context Protocol, a shared way for applications to connect to tools and data) client (software that manages a connection to a server) manages a server (software that offers operations or information to connected clients) connection for the host (the user-facing application coordinating an MCP-based task) application. The host coordinates the task and user experience. The server offers actions and information. Keep the connection lifecycle (the opening, use and closing of a related connection session), model conversation and service authorization (checking whether a caller may perform a particular action) separate. They interact, but completing one does not prove the others are correctly configured.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296690)
 
@@ -65,21 +65,21 @@ No. Fix the tool or its data access first, then test the full model loop.
 <a id="c12-l004"></a>
 #### 004. Project setup
 
-Prepare the example server/client dependencies and environment, then test a minimal connection. Use supported versions intentionally and protect secrets. This study package does not claim that the coding project was executed locally.
+Prepare the example's Python packages and environment, then test a minimal server (software that offers operations or information to connected clients)-client (software that manages a connection to a server) connection. Choose supported versions deliberately and protect secret (a private access value such as a password, API key or access token) credentials (keys or other proofs used to establish identity or access). The notes describe the project rather than claiming it ran locally. If you reproduce (repeat the setup and steps to check the result) it, check both that the connection starts and that the intended operation returns the expected result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694)
 
 <a id="c12-l005"></a>
 #### 005. Defining tools with MCP
 
-Register a function with a clear description and typed parameters. The server handler performs the operation when requested. Validate identifiers, arguments and permissions; decorators and generated schemas are useful but do not replace business rules.
+Register a function with a useful description and typed parameters (the kind of value, such as text, a number or true/false). The server (software that offers operations or information to connected clients)'s handler (code responsible for responding to a particular event or request) performs the action when requested. Validate IDs, arguments (input values passed to a function, tool or message template) and permissions (rules controlling which actions or data can be accessed) in the implementation. Decorators (a Python marker that adds behavior or registers a function with a framework) and generated schemas (rules describing data fields, types and required values) can make a function easier to expose, but they do not know every business rule or access restriction your service requires.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296697)
 
 <a id="c12-l006"></a>
 #### 006. The server inspector
 
-Use Inspector to discover capabilities, supply arguments and inspect results/errors without building a whole chat interface. Include invalid-input tests. After an edit, read the document again rather than trusting a success string alone.
+Use MCP Inspector (a tool for connecting to an MCP server and trying its capabilities directly) to discover (asking a connected server what capabilities it offers) capabilities (operations or kinds of interaction a system supports), provide arguments (input values passed to a function, tool or message template) and inspect results or errors without building a chat interface first. Test invalid input too. After changing a document, read it again. A success string tells you what the tool reports; inspecting the document tells you whether the requested change actually happened. Server means software that offers operations or information to connected clients (software that manages a connection to a server).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693)
 
@@ -100,35 +100,35 @@ The host decides how to use its messages in the conversation and still governs a
 <a id="c12-l007"></a>
 #### 007. Implementing a client
 
-Establish transport/session, initialize and expose discovery/call operations to the application. Keep cleanup reliable and handle connection failures. A convenience wrapper is application design, not a separate actor that replaces the host.
+Open the transport (the communication channel carrying protocol messages) and session, initialize the connection and provide operations for discovering and calling capabilities (operations or kinds of interaction a system supports). Close resources reliably and handle failed connections. A helper class can organize this code, but it does not become a new actor that replaces the host (the user-facing application coordinating an MCP-based task)'s responsibility for the task, access rules or user experience. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296696)
 
 <a id="c12-l008"></a>
 #### 008. Defining resources
 
-Expose context through direct or templated URIs and appropriate content metadata. A resource is conventionally application-controlled context. Check access and parameters; a read-only resource can still disclose data if authorization is wrong.
+Expose documents or other context (the instructions and information available to the model for its current response) through direct or templated URIs (identifiers for resources; they need not be public web addresses), with information describing the content. Resources are conventionally controlled by the application. Check parameters (input values passed to a function, tool or message template) and access before returning them. A read-only function can still expose private data if it lets the wrong caller read a protected resource.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699)
 
 <a id="c12-l009"></a>
 #### 009. Accessing resources
 
-Read selected resources and interpret their returned content types. An application can prefetch a document chosen by a user and supply it as context. Production clients should handle multiple/empty/binary entries rather than assuming one text result.
+Read the chosen resource and interpret the returned content types. An application can fetch a user-selected document before asking the model to work on it. Real clients (software that manages a connection to a server) should handle empty results, several entries and binary data (file content represented as bytes rather than ordinary readable text) where supported. Do not assume the simplified example of one text result covers every response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695)
 
 <a id="c12-l010"></a>
 #### 010. Defining prompts
 
-Publish reusable message templates with arguments. A prompt can guide a familiar workflow but retrieving it does not execute the tools mentioned inside it. External prompt content does not automatically outrank the application's trusted instructions.
+Publish reusable message templates (a reusable starting structure filled with task-specific values) that accept arguments (input values passed to a function, tool or message template). A prompt can guide a familiar task, but fetching it does not run the tools mentioned inside it. External prompt text does not automatically outrank trusted application instructions. The host (the user-facing application coordinating an MCP-based task) still decides how to use it and checks permission (rules controlling which actions or data can be accessed) before any action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296698)
 
 <a id="c12-l011"></a>
 #### 011. Prompts in the client
 
-List available templates, request the selected prompt with validated arguments and incorporate supported returned messages. Preserve the original user task and distinguish a template's suggestions from actual tool results.
+List available templates (a reusable starting structure filled with task-specific values), validate the selected prompt's arguments (input values passed to a function, tool or message template), fetch it and add its returned messages using supported roles. Preserve the user's original task. Distinguish the template's suggested steps from actual tool results. A template saying 'the record is updated' is not evidence that an update occurred. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692)
 
@@ -149,14 +149,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP
 
-Review host/client/server roles, discovery versus execution and tools/resources/prompts. The earlier record reports a 7/7 assistant-submitted result with a satisfaction survey left. This package does not contain the original scored questions or a new submission.
+Review host (the user-facing application coordinating an MCP-based task), client (software that manages a connection to a server) and server (software that offers operations or information to connected clients) roles; discovery (asking a connected server what capabilities it offers) versus execution; and tools, resources (in MCP, data the application can read as context) and prompts. Earlier records report an assistant-submitted 7/7 result and a remaining satisfaction survey. That is a historical record, not evidence of your independent understanding. These notes contain neither the original scored questions nor a new submission.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196)
 
 <a id="c12-l013"></a>
 #### 013. MCP review
 
-Recall: tools provide capabilities, resources provide context and prompts provide reusable messages. Inspector tests the server; the host still handles orchestration and policy. Check the actual result after any operation that changes state.
+Tools perform actions, resources (in MCP, data the application can read as context) supply context (the instructions and information available to the model for its current response) and prompts supply reusable messages. Inspector (a tool for connecting to an MCP server and trying its capabilities directly) helps test a server (software that offers operations or information to connected clients) directly; the host (the user-facing application coordinating an MCP-based task) still coordinates the larger task and policy. After an operation changes data, check the actual result. A successful server test does not automatically prove that the full agent (an AI system that chooses actions and checks their results toward a goal) workflow (an organized sequence of steps for doing a task) is correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691)
 

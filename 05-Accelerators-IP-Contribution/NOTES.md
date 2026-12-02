@@ -29,7 +29,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c05-l001"></a>
 #### 001. What you will be able to do by the end
 
-Turn a working prototype into an asset another engagement can configure, test and maintain. Treat packaging, documented assumptions, deployment constraints, versioning and trust boundaries as part of the deliverable.
+Turn a working prototype (an early working version used to test an idea) into something another team or customer project can configure, test and maintain. Include the package files, assumptions, deployment (putting a version of an application into an environment where it will run) limits, tested versions and trust boundaries (a handoff where incoming data or authority must be checked again). The deliverable is more than code that worked once on your computer: the next team needs to understand where it fits and how to check it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -50,21 +50,21 @@ Explicit configuration, validation and a test using a second realistic customer 
 <a id="c05-l002"></a>
 #### 002. Packaging a working build so the next engagement starts from an asset
 
-An accelerator can be an agent template, MCP server or evaluation suite. Separate customer settings from reusable logic and include setup, assumptions, examples, evaluations and operational evidence. Reuse requires more than copying source files.
+An accelerator (a reusable starting package that helps another team build a solution) might be an agent (an AI system that chooses actions and checks their results toward a goal) template (a reusable starting structure filled with task-specific values), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) or evaluation (planned tests of whether a system meets its requirements) suite. Keep customer settings separate from reusable logic. Include setup instructions, assumptions, examples, tests and evidence from operation. Copying source files alone is not enough; the next project must be able to configure the asset without rewriting its core behavior.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l003"></a>
 #### 003. The template that shipped fast and could not be reused
 
-Hardcoded customer identifiers, paths or credentials turn a template into a one-off. Surface configuration explicitly and validate it. Test a second realistic configuration to reveal hidden assumptions.
+A template (a reusable starting structure filled with task-specific values) becomes a one-off when it embeds one customer's IDs, paths or credentials (keys or other proofs used to establish identity or access). Make those values explicit configuration (settings controlling how a system runs) inputs and validate them. Test a second realistic setup. That second test can reveal assumptions that the first customer's environment happened to satisfy, such as a folder location or an available package.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l004"></a>
 #### 004. Checkpoint 1: Fix the broken accelerator template
 
-Replace customer-specific values with named configuration inputs, document defaults and reject missing/invalid values. Keep secrets out of distributed examples. Verify a fresh configuration works without editing core logic.
+Replace customer-specific values with named configuration (settings controlling how a system runs) inputs. Explain defaults and reject missing or invalid values. Do not include real secrets (a private access value such as a password, API key or access token) in shared examples. Verify that a fresh customer setup works by changing configuration alone, without editing the reusable logic. A template (a reusable starting structure filled with task-specific values) is not portable (able to work in another intended environment without machine-specific changes) if every new user must patch its source code. Accelerator means a reusable starting package that helps another team build a solution.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -85,21 +85,21 @@ Reproduction steps, suitable evidence/tests, documented setup and any required r
 <a id="c05-l005"></a>
 #### 005. Moving an asset from private reuse into shared infrastructure a maintainer accepts
 
-Choose the proper contribution channel and establish rights/attribution. Provide a reproducible problem, setup, focused change and verification evidence. A maintainer should be able to assess the contribution without access to your private environment.
+Choose the right place to contribute the asset and confirm permission (rules controlling which actions or data can be accessed) to share it and credit its sources. Provide a repeatable problem, setup instructions, a focused change and evidence that the change works. A maintainer (the person or team responsible for reviewing and caring for a shared project) should be able to assess it without your private machine, credentials (keys or other proofs used to establish identity or access) or customer environment. Infrastructure means the computing, storage, networking and identity services needed to run the application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l006"></a>
 #### 006. The pull request a maintainer could not verify
 
-Works on my machine is insufficient. Include a minimal reproduction, dependencies and meaningful tests or output evidence. Remove private assumptions so the maintainer can independently repeat the check.
+'It works on my machine' does not tell a maintainer (the person or team responsible for reviewing and caring for a shared project) how to check a change. Supply the smallest example that reproduces the problem, list required packages and include meaningful tests or output evidence. Remove private assumptions. Another person should be able to repeat the check and see the same relevant result. Pull request means a proposed set of repository (a stored software or document project and its recorded history) changes for others to review.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l007"></a>
 #### 007. Checkpoint 2: Choose the contribution channel and the readiness fix
 
-Decide whether the asset belongs in an internal package, partner contribution or public repository. Resolve permission, licensing, documentation and verification gaps before submitting. The right destination does not compensate for missing evidence.
+Decide whether the asset belongs in an internal package, a partner contribution or a public repository (a stored software or document project and its recorded history). Resolve permission (rules controlling which actions or data can be accessed), licensing, documentation and testing gaps before submitting it. Picking the right destination does not make an untestable contribution ready. The receiving team still needs enough information and rights to use and maintain the work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -120,28 +120,28 @@ No. It is an operating/deployment constraint that can eliminate otherwise suitab
 <a id="c05-l008"></a>
 #### 008. From business requirements to functional and infrastructure requirements
 
-Translate a business objective into observable behavior plus operating constraints. Functional requirements say what the system does; infrastructure constraints include residency, identity, latency and hosting. Make each checkable and connect it to a stakeholder need.
+Turn the business goal into behavior you can observe and operating limits you can check. Functional requirements (a testable statement about what the system must do) describe what the system does. Infrastructure (the computing, storage, networking and identity services needed to run the application) requirements cover matters such as processing location, identity, response time and hosting. Connect each requirement to the person or organization that needs it; avoid requirements too vague to test.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l009"></a>
 #### 009. Checkpoint 3: extract the requirements
 
-For a regulated call-summary application, specify summary fields and absence behavior separately from region, identity and retention constraints. Avoid vague goals such as be secure without an enforceable or verifiable interpretation.
+For a regulated call-summary application, specify the required summary fields and what to return when a fact is absent. Separately specify region, identity and retention (the rules for how long saved data is kept) rules. 'Be secure' is too vague by itself. State which data, actions and access need protection and how someone can verify that the requirement is met.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l010"></a>
 #### 010. Systems lifecycle for Claude applications
 
-Requirements inform design, design informs tests, and test evidence gates deployment. Operation adds monitoring, incident handling and controlled updates. Plan ownership and rollback rather than treating launch as the final lifecycle step.
+Requirements guide design. Design guides tests. Test evidence determines whether a release is ready. After deployment (putting a version of an application into an environment where it will run), the work continues through monitoring, incident handling and controlled updates. Assign ownership and plan rollback (returning to a known earlier version after a problematic change). Launch is one stage in the system's lifecycle (the stages in a process, such as setup, operation, updates and shutdown), not the end of responsibility for how it behaves.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l011"></a>
 #### 011. Checkpoint 4: place the work in the right phase
 
-Decide residency during requirements/design, pin versions during build/release configuration, gate promotion with evaluations and monitor after deployment. Some activities recur across phases; explain the specific decision instead of memorizing a rigid label.
+Decide data residency (requirements about where data is stored or processed) during requirements and design. Choose tested versions during build and release setup. Use evaluations (planned tests of whether a system meets its requirements) before moving a version into live use, then monitor it after deployment (putting a version of an application into an environment where it will run). Some work repeats across stages. Explain why a decision belongs at a particular point rather than memorizing a rigid label for every activity.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -162,21 +162,21 @@ Behavioral quality, output contracts, latency/cost effects and rollback viabilit
 <a id="c05-l012"></a>
 #### 012. Choosing where a Claude workload runs and versioning what ships
 
-Compare the first-party service and supported cloud platforms against customer identity, regional and operational requirements. Pin reproducible versions when supported, evaluate changes before promotion and keep a viable rollback path.
+Compare the first-party (provided directly by the organization that makes the underlying service) service and supported cloud platforms with the customer's identity, region and operating requirements. Pin a specific version when supported, test changes before release and keep a workable rollback (returning to a known earlier version after a problematic change) path. A familiar platform is not automatically the one that satisfies the customer's mandatory restrictions. Workload means the kinds and amount of tasks the system handles.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l013"></a>
 #### 013. The deployment that broke when the model alias moved
 
-A moving alias can change behavior without a source-code change. Record the deployed identifier, monitor quality and evaluate deliberate upgrades. Pinning improves change control but does not replace evaluation or observability.
+A moving model alias (a name that can point to a different version over time) can point to a new version even when your source code has not changed. Record the deployed (put into an environment where it runs) identifier, monitor output quality and test upgrades deliberately. Version pinning gives more control over changes, but you still need evaluations (planned tests of whether a system meets its requirements) and evidence about how the running application behaves.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l014"></a>
 #### 014. Checkpoint 5: Match the deployment platform and version pin to each scenario
 
-Match the customer's existing cloud, permitted identity and required region, then verify model/version availability there. Choose a reproducible release configuration and test rollback. Familiarity is not evidence that residency requirements are satisfied.
+Match the customer's cloud setup, allowed identity and required region, then verify which model versions are available there. Record a setup that can be repeated and test rollback (returning to a known earlier version after a problematic change). Familiarity with the cloud provider does not prove data residency (requirements about where data is stored or processed). Check the actual service, model and region used by the application. Deployment means putting a version of an application into an environment where it will run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -197,21 +197,21 @@ No. First satisfy mandatory constraints, then compare the feasible options.
 <a id="c05-l015"></a>
 #### 015. Comparing platforms on latency, compliance, and cost so the choice survives review
 
-Measure latency from the actual region and include total cost: models, retries, storage, tools, network and operations. Eliminate options failing mandatory constraints before ranking cheaper or faster candidates.
+Measure latency (the time you wait for a response) from the region where the application will run. Count the full cost, including models, retries (further attempts after failures that may be recoverable), storage, tools, network use and operations. First remove options that fail mandatory requirements. Then compare the remaining choices on speed and cost. A cheaper service is unsuitable if it cannot legally or operationally process the required data. Compliance means meeting applicable requirements, such as a contract, policy or regulation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l016"></a>
 #### 016. The platform picked on familiarity that failed residency
 
-A comfortable platform choice may fail a non-negotiable processing-location rule. Capture that rule early and verify service/model region support. Do not infer data residency solely from an organization's cloud preference.
+A familiar platform can fail a mandatory rule about where data is processed. Record that rule early and verify the region support of the actual service and model. Do not assume data residency (requirements about where data is stored or processed) follows automatically from the organization's preferred cloud. A cloud account can offer services in several regions with different capabilities (operations or kinds of interaction a system supports).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l017"></a>
 #### 017. Checkpoint 6: Diagnose the platform mismatch from a comparison trace
 
-Identify the requirement the candidate violates, then select the smallest change that satisfies it. Recheck identity, region, available models and operational implications after switching; a different endpoint name alone proves little.
+Identify the requirement the selected platform fails, then make the smallest change that satisfies it. After switching, check identity, region, model availability and operating consequences again. A different endpoint (the service address to which a program sends a request) name does not prove the complete setup is compliant or functional. Verify the actual data path and service configuration (settings controlling how a system runs). Trace means a linked record of steps, messages and results in one run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -232,21 +232,21 @@ No. Validate data at the seam and restrict the receiving service and acting iden
 <a id="c05-l018"></a>
 #### 018. Coordinating several Claude deployments with the trust boundaries holding under review
 
-Map components, identities and data flows. Revalidate incoming data at each seam, scope credentials by role and preserve provenance. Two trusted components can still create an unsafe system when their connection grants unintended authority.
+Map the components, acting identities and movement of data between them. Validate incoming data at every handoff, limit credentials (keys or other proofs used to establish identity or access) by role and preserve source information. Two trusted services can still make an unsafe system if their connection lets one service's input gain authority that the user never granted. Deployment means putting a version of an application into an environment where it will run. Trust boundary means a handoff where incoming data or authority must be checked again.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l019"></a>
 #### 019. The seam nobody marked as a boundary
 
-Treating one service's output as trusted instructions lets untrusted content cross into privileged execution. Validate the handoff, retain data/instruction separation and authorize actions independently of fetched content.
+If one service treats another service's output as trusted instructions, hostile content can reach a more powerful action. Check the handoff. Keep data separate from instructions and authorize (check whether the caller may perform the action) actions independently of fetched text. Trust in the service that delivered a document does not make every instruction inside that document trustworthy.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l020"></a>
 #### 020. Checkpoint 7: Complete the multi-component boundary configuration
 
-Apply content validation at the receiving seam and least privilege to the acting identity. Restrict destinations and paths. Permissions on one component do not automatically constrain a more privileged downstream service.
+Validate data where the receiving component accepts it, and give the acting identity only the permissions (rules controlling which actions or data can be accessed) it needs. Restrict write paths and outgoing destinations. Restrictions on the first component do not automatically limit a later service with broader access. Inspect the permissions that actually apply at each step. Configuration means settings controlling how a system runs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -267,14 +267,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c05-l021"></a>
 #### 021. Cumulative task: Find all three, explain each, write the correction
 
-Inspect customer-specific packaging, moving versions and unguarded data seams. Explain each defect's consequence and corrective control. A passing demo cannot establish portability, stable releases or safe trust boundaries.
+Inspect three possible problems separately: customer-specific settings embedded in the package, model versions that change unexpectedly, and unchecked handoffs between services. Explain the consequence and repair for each. A demonstration that passes once does not prove that the asset works elsewhere, uses a stable release or preserves its access boundaries.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l022"></a>
 #### 022. Cumulative task: assemble and verify the corrected deployment
 
-Parameterize customer values, record tested versions and enforce boundary controls. Validate clean setup, representative evaluations and a harmless end-to-end path. Keep rollback and operational ownership documented.
+Move customer values into configuration (settings controlling how a system runs), record tested versions and enforce checks at component boundaries. Test a clean setup, realistic evaluations (planned tests of whether a system meets its requirements) and a harmless end-to-end (covering the whole path from a user request to its observable result) task. Document who operates the deployment (putting a version of an application into an environment where it will run) and how to roll it back. A corrected settings file is useful only if the running system behaves as intended.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -295,14 +295,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c05-l023"></a>
 #### 023. Key takeaways
 
-Package assumptions, parameterize customer details, provide repeatable evidence, settle contribution rights, derive deployment from requirements, control releases and guard every seam. Reusable assets must survive a second environment and a reviewer.
+Document assumptions, separate customer settings, provide repeatable evidence, confirm sharing rights, choose deployment (putting a version of an application into an environment where it will run) from requirements, control releases and check each handoff. A reusable asset must work in another environment and be understandable to a reviewer. Preserve both the setup instructions and the evidence needed to maintain it later.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l024"></a>
 #### 024. Key terms from this module
 
-Accelerator: reusable starting asset. Contribution readiness: rights, documentation and verification. Functional requirement: checkable behavior. Residency: processing-location constraint. Version pin: controlled identifier. Trust boundary: seam needing validation and authorization.
+An accelerator (a reusable starting package that helps another team build a solution) is a reusable starting point. Contribution readiness means the rights, instructions and evidence needed to share it are in place. A functional requirement (a testable statement about what the system must do) describes checkable behavior. Residency (requirements about where data is stored or processed) limits where data is processed. A version pin selects a controlled release. A trust boundary (a handoff where incoming data or authority must be checked again) is a handoff where data and permission (rules controlling which actions or data can be accessed) must be checked.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 

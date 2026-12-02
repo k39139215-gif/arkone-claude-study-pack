@@ -30,21 +30,21 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c08-l001"></a>
 #### 001. What is the Claude Platform?
 
-The platform lets application code send structured model requests and handle responses. Your application controls the inputs, model configuration and available capabilities. It remains responsible for identity, state, validation, error handling and the user experience.
+The Claude Platform lets application code send model requests and read responses. Your application chooses the input, model settings and available capabilities (operations or kinds of interaction a system supports). It still handles identity, saved state, validation, errors and the user experience. Access to a model does not automatically build the rest of a reliable application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486250)
 
 <a id="c08-l002"></a>
 #### 002. Your first API call
 
-Authenticate with an appropriate credential, send a valid request and inspect the returned content, usage and stop reason. Keep keys out of prompts and source control. A small successful call verifies connectivity, not every later tool or production path.
+Use an appropriate credential (a key or other proof used to establish identity or access), send a valid request and inspect the returned content, usage and stop reason (the response field explaining why generation paused or ended). Keep API keys (secret values an application presents to access a service) out of prompts and source control (a system that records file changes and their history). A small successful call confirms that the connection works. It does not prove that later tool calls, error handling or live production (the live environment used for real work or real users) operations will also work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486251)
 
 <a id="c08-l003"></a>
 #### 003. Choosing the right model
 
-Compare task quality, latency and total cost on representative examples. Extra capability may help complex work but be unnecessary for simple transformations. Record the chosen version and verify current supported identifiers when implementing the lesson.
+Compare quality, latency (the time you wait for a response) and total cost on examples similar to your task. More capable models may help complex work but add little to a simple transformation. Record the version you choose. Before implementing a course example, check the currently supported model identifier rather than assuming an older name still has the same support.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486252)
 
@@ -65,21 +65,21 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c08-l004"></a>
 #### 004. The agent loop explained
 
-A model chooses an action, the runtime executes it and observations return for the next decision. Repeat until the goal is met or an explicit limit/error stops the task. Bound iterations and cost, and define success using external evidence where possible.
+The model chooses an action, the runtime (the environment or software that runs the code and tools) runs it and the resulting observation informs the next decision. Repeat until the goal is met or a limit or error stops the task. Set limits on repeated steps and cost. Where possible, judge (the code, model or person that scores an output) success by checking the actual result outside the model's own description. Agent loop means the repeated process of choosing an action, running it and inspecting the result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486254)
 
 <a id="c08-l005"></a>
 #### 005. What is tool use?
 
-Tools are capabilities described to the model. For client tools, your code validates and executes requests and sends back results linked to their IDs. Model-requested arguments are untrusted inputs and do not themselves establish authority to perform a protected operation.
+Tools are actions described to the model. For client tools (a tool whose operation your application code runs), your application validates the request, executes it and sends the result back with a matching ID. Treat the model's arguments (input values passed to a function, tool or message template) as untrusted input (content that must not be assumed correct, safe or authorized). A tool request does not by itself authorize (check whether the caller may perform the action) reading a protected record, changing a file or sending information elsewhere. Tool use means the model requesting an operation and receiving its result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486255)
 
 <a id="c08-l006"></a>
 #### 006. What is thinking?
 
-Additional reasoning can help difficult tasks but costs time and resources. Evaluate whether it improves your workload and use model-supported configuration. Preserve required response blocks during continuation; neither a confident explanation nor more reasoning guarantees a correct answer.
+Extra reasoning (the model working through a task before giving its answer) can help difficult tasks, but uses more time and resources. Test whether it improves your workload (the kinds and amount of tasks the system handles) and use settings supported by the chosen model. Preserve required response blocks when continuing the conversation. A confident explanation or a longer reasoning effort is not a substitute for checking the final answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486256)
 
@@ -100,28 +100,28 @@ A resource is a natural fit. A tool can also read data, but choose by the intera
 <a id="c08-l007"></a>
 #### 007. Built-in tools
 
-Some supported tools run on the provider side; custom client tools run in your application. Declaring a tool is different from implementing its runner. Check the actual execution owner, permitted data destinations, result format and error behavior.
+Some supported tools run on the provider's side. Custom client tools (a tool whose operation your application code runs) run in your application. Describing a tool does not automatically create the code that executes it. Check who runs it, where data may go, what result format it returns and how failures are reported. These responsibilities differ between tool types. Built-in tool means a tool provided as part of the supported service or product.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486258)
 
 <a id="c08-l008"></a>
 #### 008. Skills
 
-A Skill supplies a reusable procedure and assets in a supported runtime. Uploading or attaching it is not the same as putting a folder on your own computer. Confirm current API/runtime support and make its dependencies explicit.
+A Skill provides a reusable procedure and supporting files inside a compatible runtime (the environment or software that runs the code and tools). Uploading or attaching a Skill is different from leaving a folder on your own computer. Check the current support of the API (an interface that lets one program request work or data from another) and runtime you are using. List required packages, tools and files so that the procedure can actually run there.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486259)
 
 <a id="c08-l009"></a>
 #### 009. MCP
 
-MCP standardizes communication with integration servers exposing tools, resources and prompts. It reduces duplicated service-specific wiring but does not remove authorization or validation. Tool execution, reusable instructions and integration transport solve different parts of the system.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a shared way to communicate with servers (software that offers operations or information to connected clients) that offer tools, resources (in MCP, data the application can read as context) and prompts. It reduces custom connection code for each service. It does not remove access checks or data validation. A tool performs an action, a Skill supplies a procedure, and a transport (the communication channel carrying protocol messages) carries messages; they solve different parts of the system.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486260)
 
 <a id="c08-l010"></a>
 #### 010. Context management
 
-The request contains finite working context: instructions, history, tools, results and evidence. Monitor growth, retrieve relevant portions and preserve important facts when summarizing. A long context window does not justify accumulating every old result indefinitely.
+A request has limited working context: instructions, history, tool descriptions, results and evidence. Watch how that input grows. Fetch relevant portions and preserve important facts when summarizing. A long context window (the maximum working information the model can handle in one request) does not make it useful to resend every old result forever. Keep the information the next decision actually needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486261)
 
@@ -142,14 +142,14 @@ The application owner still defines and enforces appropriate access, configurati
 <a id="c08-l011"></a>
 #### 011. What are managed agents?
 
-A managed runtime can own infrastructure for agent execution and sessions. Distinguish what it operates from what you still define: goals, tools, access, application behavior and evaluations. Availability and API details are version-sensitive; use current official documentation before deployment.
+A managed runtime (an execution environment operated by a service provider) can operate infrastructure (the computing, storage, networking and identity services needed to run the application) for agent (an AI system that chooses actions and checks their results toward a goal) runs and sessions. Check what the provider handles and what you still define: goals, tools, access, application behavior and evaluations (planned tests of whether a system meets its requirements). Availability and API (an interface that lets one program request work or data from another) details can change with versions. Consult the current official documentation before building a deployment (putting a version of an application into an environment where it will run) around a particular supported feature. Managed agent means an agent using execution or session infrastructure operated by a provider.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486263)
 
 <a id="c08-l012"></a>
 #### 012. Building your first managed agent
 
-Specify the agent, environment and permitted capabilities, run a bounded task and inspect its outputs/events. Compare its operational fit with a hand-written loop. Managed execution does not transfer responsibility for sensitive actions or proving that the result meets the task.
+Define the agent (an AI system that chooses actions and checks their results toward a goal), its environment and allowed capabilities (operations or kinds of interaction a system supports). Run a task with clear limits and inspect its outputs and events. Compare the setup with a loop you write yourself. Managed execution (an execution environment operated by a service provider) does not transfer responsibility for sensitive actions or for checking that the result satisfies the user's actual request. Managed agent means an agent using execution or session infrastructure (the computing, storage, networking and identity services needed to run the application) operated by a provider.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486264)
 
@@ -170,7 +170,7 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c08-l013"></a>
 #### 013. Building with Claude Code
 
-Use a coding assistant to inspect the project, complete the integration and run checks. Supply real API contracts and protect credentials. Review the resulting diff and test failure paths; a generated integration is not production-ready merely because it compiles.
+Use Claude Code to inspect the project, connect the required service and run checks. Supply the real API contract (rules about requests and responses exchanged with a service) and protect credentials (keys or other proofs used to establish identity or access). Review the diff (the exact lines or content added, removed or changed) and test failure cases. Code that compiles has passed a syntax (the formatting and grammar rules a language or data format requires)-related check; it has not necessarily proved correct data handling, useful error behavior or readiness for production (the live environment used for real work or real users).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486266)
 
@@ -191,7 +191,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
 
-Review requests/responses, model choice, the loop, tools, reasoning, Skills, MCP, context and managed execution. The earlier saved record contains completion evidence. These summaries do not reproduce an official question bank.
+Review requests and responses, model choice, the agent loop (the repeated process of choosing an action, running it and inspecting the result), tools, reasoning (the model working through a task before giving its answer), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data), context (the instructions and information available to the model for its current response) and managed execution (an execution environment operated by a service provider). Earlier saved records contain completion evidence. These summaries explain the concepts but do not reproduce (repeat the setup and steps to check the result) the provider's official question bank or establish your independent understanding of the material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486268)
 

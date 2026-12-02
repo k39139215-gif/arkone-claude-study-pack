@@ -1,0 +1,2419 @@
+{
+  "lesson_count": 280,
+  "course_count": 13,
+  "topic_sections": 94,
+  "rewritten_lesson_copies": 1120,
+  "term_explanations": 5705,
+  "distinct_terms_explained": 229,
+  "html_pages": {
+    "01-MSO-Foundations/NOTES.html": {
+      "lessons": 8,
+      "annotated_passages": 10
+    },
+    "02-Production-Grade-Prompting-Agents-Tool-Use/NOTES.html": {
+      "lessons": 28,
+      "annotated_passages": 17
+    },
+    "03-Claude-Code-MCP-Integration/NOTES.html": {
+      "lessons": 21,
+      "annotated_passages": 16
+    },
+    "04-Production-Engineering-Evals-Security/NOTES.html": {
+      "lessons": 22,
+      "annotated_passages": 16
+    },
+    "05-Accelerators-IP-Contribution/NOTES.html": {
+      "lessons": 24,
+      "annotated_passages": 13
+    },
+    "06-Claude-101/NOTES.html": {
+      "lessons": 14,
+      "annotated_passages": 5
+    },
+    "07-Claude-Code-101/NOTES.html": {
+      "lessons": 13,
+      "annotated_passages": 11
+    },
+    "08-Claude-Platform-101/NOTES.html": {
+      "lessons": 14,
+      "annotated_passages": 14
+    },
+    "09-Claude-Code-in-Action/NOTES.html": {
+      "lessons": 10,
+      "annotated_passages": 7
+    },
+    "10-AI-Fluency/NOTES.html": {
+      "lessons": 15,
+      "annotated_passages": 13
+    },
+    "11-Building-with-Claude-API/NOTES.html": {
+      "lessons": 84,
+      "annotated_passages": 21
+    },
+    "12-Introduction-to-MCP/NOTES.html": {
+      "lessons": 13,
+      "annotated_passages": 6
+    },
+    "13-Advanced-MCP/NOTES.html": {
+      "lessons": 14,
+      "annotated_passages": 9
+    },
+    "ALL-LESSONS.html": {
+      "lessons": 280,
+      "annotated_passages": 158
+    },
+    "COVERAGE-REPORT.html": {},
+    "EXAM-AREAS-AND-DAY.html": {
+      "annotated_passages": 9
+    },
+    "ILLUSTRATIONS.html": {
+      "annotated_passages": 261
+    },
+    "index.html": {
+      "lessons": 280,
+      "annotated_passages": 158
+    },
+    "README.html": {},
+    "Reference-notes/claude-101-study-notes.html": {
+      "annotated_passages": 49
+    },
+    "Reference-notes/claude-api-final-lessons.html": {
+      "annotated_passages": 36
+    },
+    "Reference-notes/claude-api-study-notes.html": {
+      "annotated_passages": 115
+    },
+    "Reference-notes/claude-certification-rapid-study-notes.html": {
+      "annotated_passages": 67
+    },
+    "Reference-notes/claude-code-in-action-study-notes.html": {
+      "annotated_passages": 56
+    },
+    "Reference-notes/claude-code-mcp-integration-notes.html": {
+      "annotated_passages": 75
+    },
+    "Reference-notes/claude-course-progress.html": {},
+    "Reference-notes/claude-mcp-study-notes.html": {
+      "annotated_passages": 81
+    },
+    "Reference-notes/claude-platform-101-study-notes.html": {
+      "annotated_passages": 77
+    },
+    "Reference-notes/FINISH-LINE-and-study-order.html": {},
+    "Reference-notes/START-HERE-claude-revision.html": {
+      "annotated_passages": 55
+    },
+    "START-HERE.html": {
+      "lessons": 280,
+      "annotated_passages": 158
+    }
+  },
+  "markdown_reference_passages": 438,
+  "broken_local_links": [],
+  "code_and_scripts_preserved": true,
+  "diagrams_preserved": 148,
+  "editorial_scope": "Plain-language explanation of existing notes; no new source-reading or completion claims",
+  "terms": [
+    {
+      "term": "Context window",
+      "meaning": "the maximum working information the model can handle in one request",
+      "aliases": [
+        "context window",
+        "context windows"
+      ]
+    },
+    {
+      "term": "Context budget",
+      "meaning": "the amount of working space available for the input and response",
+      "aliases": [
+        "context budget",
+        "context budgets"
+      ]
+    },
+    {
+      "term": "Context",
+      "meaning": "the instructions and information available to the model for its current response",
+      "aliases": [
+        "context"
+      ]
+    },
+    {
+      "term": "Token",
+      "meaning": "a small unit of text or other input that the model processes",
+      "aliases": [
+        "tokens",
+        "token"
+      ]
+    },
+    {
+      "term": "Sampling",
+      "meaning": "choosing among possible next tokens, which can produce different wording",
+      "aliases": [
+        "sampling"
+      ]
+    },
+    {
+      "term": "Non-determinism",
+      "meaning": "the possibility of different outputs from repeated runs with the same input",
+      "aliases": [
+        "non-determinism",
+        "nondeterminism",
+        "non-deterministic"
+      ]
+    },
+    {
+      "term": "Temperature",
+      "meaning": "a setting that influences how varied the model's token choices are",
+      "aliases": [
+        "temperature"
+      ]
+    },
+    {
+      "term": "Model",
+      "meaning": "the trained AI system that generates a response",
+      "aliases": [
+        "models",
+        "model"
+      ]
+    },
+    {
+      "term": "Reasoning",
+      "meaning": "the model working through a task before giving its answer",
+      "aliases": [
+        "reasoning"
+      ]
+    },
+    {
+      "term": "Extended thinking",
+      "meaning": "additional model reasoning for a task, which can use more time and tokens",
+      "aliases": [
+        "extended thinking"
+      ]
+    },
+    {
+      "term": "Latency",
+      "meaning": "the time you wait for a response",
+      "aliases": [
+        "latency"
+      ]
+    },
+    {
+      "term": "Throughput",
+      "meaning": "how much work a system finishes in a given time",
+      "aliases": [
+        "throughput"
+      ]
+    },
+    {
+      "term": "Workload",
+      "meaning": "the kinds and amount of tasks the system handles",
+      "aliases": [
+        "workload",
+        "workloads"
+      ]
+    },
+    {
+      "term": "Inference",
+      "meaning": "producing a response with a trained model; in an argument, drawing a conclusion from evidence",
+      "aliases": [
+        "inference"
+      ]
+    },
+    {
+      "term": "Configuration",
+      "meaning": "the settings that control how a system runs",
+      "aliases": [
+        "configuration",
+        "configurations",
+        "config"
+      ]
+    },
+    {
+      "term": "Identifier",
+      "meaning": "a name or value used to distinguish one item from another",
+      "aliases": [
+        "identifiers",
+        "identifier",
+        "IDs",
+        "ID"
+      ]
+    },
+    {
+      "term": "Output budget",
+      "meaning": "the limit on how much the model may generate for its response",
+      "aliases": [
+        "output budget",
+        "output allowance"
+      ]
+    },
+    {
+      "term": "Stop reason",
+      "meaning": "the response field explaining why generation paused or ended",
+      "aliases": [
+        "stop reasons",
+        "stop reason"
+      ]
+    },
+    {
+      "term": "Truncation",
+      "meaning": "cutting off content before it is complete",
+      "aliases": [
+        "truncation",
+        "truncate",
+        "truncated"
+      ]
+    },
+    {
+      "term": "Zero-shot",
+      "meaning": "giving instructions without a worked example",
+      "aliases": [
+        "zero-shot"
+      ]
+    },
+    {
+      "term": "One-shot",
+      "meaning": "giving one worked example along with the instructions",
+      "aliases": [
+        "one-shot"
+      ]
+    },
+    {
+      "term": "Multi-shot",
+      "meaning": "giving several worked examples along with the instructions",
+      "aliases": [
+        "multi-shot",
+        "few-shot"
+      ]
+    },
+    {
+      "term": "Prompt",
+      "meaning": "the instructions and input you give an AI system for a task",
+      "aliases": [
+        "prompt",
+        "prompts"
+      ]
+    },
+    {
+      "term": "Prompt engineering",
+      "meaning": "designing and testing the instructions and information given to a model",
+      "aliases": [
+        "prompt engineering"
+      ]
+    },
+    {
+      "term": "System instruction",
+      "meaning": "an application-supplied instruction about the model's behavior or rules",
+      "aliases": [
+        "system instructions",
+        "system instruction",
+        "system prompt",
+        "system prompts"
+      ]
+    },
+    {
+      "term": "Delimiter",
+      "meaning": "a marker showing where one part of the input starts or ends",
+      "aliases": [
+        "delimiters",
+        "delimiter"
+      ]
+    },
+    {
+      "term": "XML",
+      "meaning": "a markup format that uses named tags to label sections of content",
+      "aliases": [
+        "XML"
+      ]
+    },
+    {
+      "term": "Schema",
+      "meaning": "rules describing data fields, types and required values",
+      "aliases": [
+        "schemas",
+        "schema"
+      ]
+    },
+    {
+      "term": "Field",
+      "meaning": "a named place for a value, such as order_id in an order record",
+      "aliases": [
+        "fields",
+        "field"
+      ]
+    },
+    {
+      "term": "Data type",
+      "meaning": "the kind of value, such as text, a number or true/false",
+      "aliases": [
+        "data types",
+        "data type",
+        "typed inputs",
+        "typed parameters"
+      ]
+    },
+    {
+      "term": "Enum",
+      "meaning": "a value that must come from a specified list of allowed choices",
+      "aliases": [
+        "enums",
+        "enum"
+      ]
+    },
+    {
+      "term": "JSON",
+      "meaning": "a common text format for data made of named fields, lists and values",
+      "aliases": [
+        "JSON"
+      ]
+    },
+    {
+      "term": "Structured output",
+      "meaning": "a response arranged in a required data format",
+      "aliases": [
+        "structured outputs",
+        "structured output",
+        "structured data"
+      ]
+    },
+    {
+      "term": "Parse",
+      "meaning": "read data according to a format so code can use its parts",
+      "aliases": [
+        "parse",
+        "parsing",
+        "parseable",
+        "parseability"
+      ]
+    },
+    {
+      "term": "Parser",
+      "meaning": "code that reads a data format and extracts its parts",
+      "aliases": [
+        "parser",
+        "parsers"
+      ]
+    },
+    {
+      "term": "Validation",
+      "meaning": "checking that input or output meets stated rules",
+      "aliases": [
+        "validation",
+        "validate",
+        "validating",
+        "validated"
+      ]
+    },
+    {
+      "term": "Input contract",
+      "meaning": "the rules for the values a component accepts",
+      "aliases": [
+        "input contract",
+        "input contracts",
+        "output contract",
+        "output contracts",
+        "handoff contract",
+        "handoff contracts",
+        "API contract",
+        "API contracts"
+      ]
+    },
+    {
+      "term": "Constraint",
+      "meaning": "a requirement or limit the result must respect",
+      "aliases": [
+        "constraints",
+        "constraint"
+      ]
+    },
+    {
+      "term": "Classifier",
+      "meaning": "a system that puts an input into one of the allowed categories",
+      "aliases": [
+        "classifier",
+        "classify",
+        "classification"
+      ]
+    },
+    {
+      "term": "Ambiguity",
+      "meaning": "information that can reasonably be understood in more than one way",
+      "aliases": [
+        "ambiguity",
+        "ambiguous"
+      ]
+    },
+    {
+      "term": "Fabrication",
+      "meaning": "an invented statement presented as though it were supported",
+      "aliases": [
+        "fabrication",
+        "fabricate"
+      ]
+    },
+    {
+      "term": "Hallucination",
+      "meaning": "an AI-generated claim that is wrong or unsupported but may sound convincing",
+      "aliases": [
+        "hallucinations",
+        "hallucination",
+        "hallucinate"
+      ]
+    },
+    {
+      "term": "API",
+      "meaning": "an interface that lets one program request work or data from another",
+      "aliases": [
+        "API",
+        "APIs"
+      ]
+    },
+    {
+      "term": "SDK",
+      "meaning": "a package of ready-made programming helpers for working with a service",
+      "aliases": [
+        "SDK",
+        "SDKs"
+      ]
+    },
+    {
+      "term": "Client library",
+      "meaning": "ready-made code an application uses to communicate with a service",
+      "aliases": [
+        "client library",
+        "client libraries"
+      ]
+    },
+    {
+      "term": "REST",
+      "meaning": "an approach to web APIs that commonly uses HTTP to access or change resources",
+      "aliases": [
+        "REST"
+      ]
+    },
+    {
+      "term": "HTTP",
+      "meaning": "the communication protocol commonly used by websites and web APIs",
+      "aliases": [
+        "HTTP",
+        "HTTPS"
+      ]
+    },
+    {
+      "term": "Request",
+      "meaning": "a message asking a service to do work or return information",
+      "aliases": [
+        "requests",
+        "request"
+      ]
+    },
+    {
+      "term": "Response",
+      "meaning": "the information a service sends back after a request",
+      "aliases": [
+        "responses",
+        "response"
+      ]
+    },
+    {
+      "term": "Content block",
+      "meaning": "one typed part of a message, such as text, an image or a tool request",
+      "aliases": [
+        "content blocks",
+        "content block"
+      ]
+    },
+    {
+      "term": "Message role",
+      "meaning": "the label indicating who a message comes from, such as user or assistant",
+      "aliases": [
+        "message roles",
+        "message role",
+        "roles"
+      ]
+    },
+    {
+      "term": "Tool",
+      "meaning": "an operation, such as a lookup or file edit, that the model can request",
+      "aliases": [
+        "tools",
+        "tool"
+      ]
+    },
+    {
+      "term": "Tool use",
+      "meaning": "the model requesting an operation and receiving its result",
+      "aliases": [
+        "tool use",
+        "tool-use"
+      ]
+    },
+    {
+      "term": "Tool runner",
+      "meaning": "application code that actually performs a requested tool operation",
+      "aliases": [
+        "tool runner",
+        "runner"
+      ]
+    },
+    {
+      "term": "Tool argument",
+      "meaning": "a value supplied to a tool, such as an order ID",
+      "aliases": [
+        "tool arguments",
+        "tool argument",
+        "arguments",
+        "argument",
+        "parameters",
+        "parameter"
+      ]
+    },
+    {
+      "term": "Tool-use ID",
+      "meaning": "the label used to match a tool request to its result",
+      "aliases": [
+        "tool-use IDs",
+        "tool-use ID",
+        "tool-use_id",
+        "tool_use_id"
+      ]
+    },
+    {
+      "term": "Client tool",
+      "meaning": "a tool whose operation your application code runs",
+      "aliases": [
+        "client tools",
+        "client tool"
+      ]
+    },
+    {
+      "term": "Built-in tool",
+      "meaning": "a tool provided as part of the supported service or product",
+      "aliases": [
+        "built-in tools",
+        "built-in tool"
+      ]
+    },
+    {
+      "term": "Execution",
+      "meaning": "actually running code or carrying out an operation",
+      "aliases": [
+        "execution",
+        "execute",
+        "executes",
+        "executed"
+      ]
+    },
+    {
+      "term": "Runtime",
+      "meaning": "the environment or software that runs the code and tools",
+      "aliases": [
+        "runtime",
+        "runtimes"
+      ]
+    },
+    {
+      "term": "Managed runtime",
+      "meaning": "an execution environment operated by a service provider",
+      "aliases": [
+        "managed runtime",
+        "managed execution"
+      ]
+    },
+    {
+      "term": "Managed agent",
+      "meaning": "an agent using execution or session infrastructure operated by a provider",
+      "aliases": [
+        "managed agents",
+        "managed agent"
+      ]
+    },
+    {
+      "term": "Streaming",
+      "meaning": "delivering output in pieces as it becomes available",
+      "aliases": [
+        "streaming",
+        "streamed",
+        "stream"
+      ]
+    },
+    {
+      "term": "Fragment",
+      "meaning": "an incomplete piece of a message or value",
+      "aliases": [
+        "fragments",
+        "fragment"
+      ]
+    },
+    {
+      "term": "Buffer",
+      "meaning": "temporary storage holding incoming data until it is ready to use",
+      "aliases": [
+        "buffers",
+        "buffer"
+      ]
+    },
+    {
+      "term": "Index",
+      "meaning": "a position label, or a prepared search structure when discussing retrieval",
+      "aliases": [
+        "indices",
+        "index"
+      ]
+    },
+    {
+      "term": "Async",
+      "meaning": "letting a program do other work while an operation waits",
+      "aliases": [
+        "async",
+        "asynchronous"
+      ]
+    },
+    {
+      "term": "Batching",
+      "meaning": "submitting independent jobs for processing later, with a result for each job",
+      "aliases": [
+        "batching",
+        "batch processing",
+        "batch job",
+        "batch jobs",
+        "batches"
+      ]
+    },
+    {
+      "term": "Concurrency",
+      "meaning": "making progress on several operations during the same period",
+      "aliases": [
+        "concurrency",
+        "concurrent",
+        "concurrently"
+      ]
+    },
+    {
+      "term": "Parallelization",
+      "meaning": "running independent pieces of work at the same time",
+      "aliases": [
+        "parallelization",
+        "parallelize",
+        "parallel work",
+        "parallel workers"
+      ]
+    },
+    {
+      "term": "Sequential",
+      "meaning": "happening one step after another",
+      "aliases": [
+        "sequential",
+        "sequentially"
+      ]
+    },
+    {
+      "term": "Dependency",
+      "meaning": "a package, file, service or earlier result required for something to work",
+      "aliases": [
+        "dependencies",
+        "dependency",
+        "dependent"
+      ]
+    },
+    {
+      "term": "Agent",
+      "meaning": "an AI-driven system that chooses actions, uses tools and observes results toward a goal",
+      "aliases": [
+        "agents",
+        "agent"
+      ]
+    },
+    {
+      "term": "Agent loop",
+      "meaning": "the repeated process of choosing an action, running it and inspecting the result",
+      "aliases": [
+        "agent loop",
+        "agent loops"
+      ]
+    },
+    {
+      "term": "Iteration",
+      "meaning": "one repeat of a process",
+      "aliases": [
+        "iterations",
+        "iteration"
+      ]
+    },
+    {
+      "term": "Workflow",
+      "meaning": "an organized sequence of steps for doing a task",
+      "aliases": [
+        "workflows",
+        "workflow"
+      ]
+    },
+    {
+      "term": "Orchestration",
+      "meaning": "coordinating which tasks and tools run, in what order and with what limits",
+      "aliases": [
+        "orchestration",
+        "orchestrates"
+      ]
+    },
+    {
+      "term": "Human gate",
+      "meaning": "a pause for human approval before a specific protected action",
+      "aliases": [
+        "human gate",
+        "human gates",
+        "human-in-the-loop",
+        "approval gate",
+        "approval gates"
+      ]
+    },
+    {
+      "term": "Mutation",
+      "meaning": "an operation that changes saved data, files or another external state",
+      "aliases": [
+        "mutations",
+        "mutation",
+        "mutate",
+        "mutating"
+      ]
+    },
+    {
+      "term": "Side effect",
+      "meaning": "a change outside the generated answer, such as writing a file or sending a message",
+      "aliases": [
+        "side effects",
+        "side effect"
+      ]
+    },
+    {
+      "term": "Idempotency",
+      "meaning": "designing a repeated request so it does not create an extra unintended effect",
+      "aliases": [
+        "idempotency",
+        "idempotent"
+      ]
+    },
+    {
+      "term": "State",
+      "meaning": "information the application keeps about its current or previous work",
+      "aliases": [
+        "state"
+      ]
+    },
+    {
+      "term": "Stateless",
+      "meaning": "processing a request from supplied inputs without relying on saved session state",
+      "aliases": [
+        "stateless"
+      ]
+    },
+    {
+      "term": "Stateful",
+      "meaning": "keeping session information that later requests rely on",
+      "aliases": [
+        "stateful"
+      ]
+    },
+    {
+      "term": "Memory",
+      "meaning": "selected information saved for use beyond the current exchange",
+      "aliases": [
+        "memory"
+      ]
+    },
+    {
+      "term": "Durable",
+      "meaning": "kept beyond the current session or process",
+      "aliases": [
+        "durable",
+        "persistent",
+        "persist",
+        "persisted"
+      ]
+    },
+    {
+      "term": "External storage",
+      "meaning": "a database, file or other store outside the model request",
+      "aliases": [
+        "external storage"
+      ]
+    },
+    {
+      "term": "Session",
+      "meaning": "a related period of interaction with a particular conversation or connection",
+      "aliases": [
+        "sessions",
+        "session"
+      ]
+    },
+    {
+      "term": "Compaction",
+      "meaning": "replacing a long conversation with a shorter summary to free working space",
+      "aliases": [
+        "compaction",
+        "compact"
+      ]
+    },
+    {
+      "term": "Pagination",
+      "meaning": "returning a long result in smaller pages instead of all at once",
+      "aliases": [
+        "pagination",
+        "paginate"
+      ]
+    },
+    {
+      "term": "Prompt caching",
+      "meaning": "reusing processing work for an eligible unchanged beginning of the input",
+      "aliases": [
+        "prompt caching",
+        "caching",
+        "cache"
+      ]
+    },
+    {
+      "term": "Prefix",
+      "meaning": "the beginning of a sequence, such as the first part of a model request",
+      "aliases": [
+        "prefix",
+        "prefixes"
+      ]
+    },
+    {
+      "term": "Permission",
+      "meaning": "an enforced rule about which actions or data an identity can access",
+      "aliases": [
+        "permissions",
+        "permission"
+      ]
+    },
+    {
+      "term": "Permission mode",
+      "meaning": "the session's default approach to allowing actions or asking for approval",
+      "aliases": [
+        "permission modes",
+        "permission mode",
+        "mode"
+      ]
+    },
+    {
+      "term": "Bypass mode",
+      "meaning": "a mode that removes some ordinary permission prompts or checks",
+      "aliases": [
+        "bypass mode",
+        "bypass"
+      ]
+    },
+    {
+      "term": "Scope",
+      "meaning": "the people, files, actions or settings a rule applies to",
+      "aliases": [
+        "scopes",
+        "scope",
+        "scoped"
+      ]
+    },
+    {
+      "term": "Autonomy",
+      "meaning": "how independently the system may choose or carry out actions",
+      "aliases": [
+        "autonomy",
+        "autonomous"
+      ]
+    },
+    {
+      "term": "CLAUDE.md",
+      "meaning": "a Markdown file containing project guidance for Claude Code",
+      "aliases": [
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "term": "Markdown",
+      "meaning": "a plain-text document format using marks such as # for headings",
+      "aliases": [
+        "Markdown"
+      ]
+    },
+    {
+      "term": "Hook",
+      "meaning": "code that runs at a named event, such as before or after a tool action",
+      "aliases": [
+        "hooks",
+        "hook"
+      ]
+    },
+    {
+      "term": "Lifecycle",
+      "meaning": "the stages in a process, such as setup, operation, updates and shutdown",
+      "aliases": [
+        "lifecycle",
+        "lifecycles"
+      ]
+    },
+    {
+      "term": "Subagent",
+      "meaning": "a separate AI worker handling a limited task and returning its findings",
+      "aliases": [
+        "subagents",
+        "subagent"
+      ]
+    },
+    {
+      "term": "Skill",
+      "meaning": "a reusable set of task instructions and supporting files",
+      "aliases": [
+        "Skills",
+        "Skill",
+        "skills",
+        "skill"
+      ]
+    },
+    {
+      "term": "Plugin",
+      "meaning": "a distributable package of related capabilities, instructions or settings",
+      "aliases": [
+        "plugins",
+        "plugin"
+      ]
+    },
+    {
+      "term": "Portable",
+      "meaning": "able to work in another intended environment without machine-specific changes",
+      "aliases": [
+        "portable",
+        "portability"
+      ]
+    },
+    {
+      "term": "Hardcoded",
+      "meaning": "written as a fixed value in code instead of supplied through settings or input",
+      "aliases": [
+        "hardcoded",
+        "hard-coded"
+      ]
+    },
+    {
+      "term": "Working directory",
+      "meaning": "the folder a running program treats as its current location",
+      "aliases": [
+        "working directories",
+        "working directory"
+      ]
+    },
+    {
+      "term": "Absolute path",
+      "meaning": "a complete file location starting from a filesystem root",
+      "aliases": [
+        "absolute paths",
+        "absolute path"
+      ]
+    },
+    {
+      "term": "Relative path",
+      "meaning": "a file location described from another folder, such as the project folder",
+      "aliases": [
+        "relative paths",
+        "relative path",
+        "plugin-relative",
+        "project-relative"
+      ]
+    },
+    {
+      "term": "Codebase",
+      "meaning": "the collection of source files making up a software project",
+      "aliases": [
+        "codebase",
+        "codebases"
+      ]
+    },
+    {
+      "term": "Terminal",
+      "meaning": "a text-based interface for entering commands",
+      "aliases": [
+        "terminal",
+        "terminals"
+      ]
+    },
+    {
+      "term": "Diff",
+      "meaning": "the exact lines or content added, removed or changed",
+      "aliases": [
+        "diff",
+        "diffs"
+      ]
+    },
+    {
+      "term": "Commit",
+      "meaning": "a saved version-control record of a set of changes",
+      "aliases": [
+        "commits",
+        "commit",
+        "committing"
+      ]
+    },
+    {
+      "term": "Version control",
+      "meaning": "a system that records file changes and their history",
+      "aliases": [
+        "version control",
+        "source control"
+      ]
+    },
+    {
+      "term": "Repository",
+      "meaning": "a stored software or document project and its recorded history",
+      "aliases": [
+        "repository",
+        "repositories",
+        "repo"
+      ]
+    },
+    {
+      "term": "Stack",
+      "meaning": "the main languages, libraries and services used by a project",
+      "aliases": [
+        "stack"
+      ]
+    },
+    {
+      "term": "Sandbox",
+      "meaning": "an enforced isolated environment that restricts what code can access or change",
+      "aliases": [
+        "sandbox"
+      ]
+    },
+    {
+      "term": "Compile",
+      "meaning": "translate or check source code as required before it can run",
+      "aliases": [
+        "compile",
+        "compiles"
+      ]
+    },
+    {
+      "term": "Syntax",
+      "meaning": "the formatting and grammar rules a language or data format requires",
+      "aliases": [
+        "syntax",
+        "syntactically"
+      ]
+    },
+    {
+      "term": "Headless",
+      "meaning": "running without an interactive window or person supplying each step",
+      "aliases": [
+        "headless"
+      ]
+    },
+    {
+      "term": "GitHub Actions",
+      "meaning": "GitHub's system for running configured automated jobs in a repository",
+      "aliases": [
+        "GitHub Actions",
+        "GitHub Action"
+      ]
+    },
+    {
+      "term": "Scheduler",
+      "meaning": "the system that starts a job at a specified time or trigger",
+      "aliases": [
+        "scheduler",
+        "scheduling"
+      ]
+    },
+    {
+      "term": "Trigger",
+      "meaning": "the event or condition that starts an action",
+      "aliases": [
+        "trigger",
+        "triggers"
+      ]
+    },
+    {
+      "term": "MCP",
+      "meaning": "Model Context Protocol, a shared way for applications to connect to tools and data",
+      "aliases": [
+        "MCP",
+        "Model Context Protocol"
+      ]
+    },
+    {
+      "term": "Protocol",
+      "meaning": "agreed rules for how systems exchange messages",
+      "aliases": [
+        "protocol",
+        "protocols"
+      ]
+    },
+    {
+      "term": "Host",
+      "meaning": "the user-facing application coordinating an MCP-based task",
+      "aliases": [
+        "host",
+        "hosts"
+      ]
+    },
+    {
+      "term": "Client",
+      "meaning": "the software that starts or manages a connection to a server",
+      "aliases": [
+        "clients",
+        "client"
+      ]
+    },
+    {
+      "term": "Server",
+      "meaning": "software that offers operations or information to connected clients",
+      "aliases": [
+        "servers",
+        "server"
+      ]
+    },
+    {
+      "term": "Capability",
+      "meaning": "an operation or kind of interaction a system supports",
+      "aliases": [
+        "capabilities",
+        "capability"
+      ]
+    },
+    {
+      "term": "Discovery",
+      "meaning": "asking a connected server what capabilities it offers",
+      "aliases": [
+        "discovery",
+        "discover"
+      ]
+    },
+    {
+      "term": "Resource",
+      "meaning": "in MCP, a document or other data the application can read as context",
+      "aliases": [
+        "resources",
+        "resource"
+      ]
+    },
+    {
+      "term": "Primitive",
+      "meaning": "one of a protocol's basic building blocks",
+      "aliases": [
+        "primitives",
+        "primitive"
+      ]
+    },
+    {
+      "term": "URI",
+      "meaning": "an identifier for a resource; it need not be a public web address",
+      "aliases": [
+        "URIs",
+        "URI"
+      ]
+    },
+    {
+      "term": "URL",
+      "meaning": "the address used to locate a page or other reachable resource",
+      "aliases": [
+        "URLs",
+        "URL"
+      ]
+    },
+    {
+      "term": "Metadata",
+      "meaning": "information describing content, such as its source, page or file type",
+      "aliases": [
+        "metadata"
+      ]
+    },
+    {
+      "term": "MCP Inspector",
+      "meaning": "a tool for connecting to an MCP server and trying its capabilities directly",
+      "aliases": [
+        "MCP Inspector",
+        "Inspector"
+      ]
+    },
+    {
+      "term": "Transport",
+      "meaning": "the communication channel carrying protocol messages",
+      "aliases": [
+        "transports",
+        "transport"
+      ]
+    },
+    {
+      "term": "Subprocess",
+      "meaning": "a separate program started and managed by another program",
+      "aliases": [
+        "subprocess",
+        "subprocesses"
+      ]
+    },
+    {
+      "term": "STDIO",
+      "meaning": "communication through a program's standard input and standard output streams",
+      "aliases": [
+        "STDIO",
+        "standard input/output"
+      ]
+    },
+    {
+      "term": "Stdout",
+      "meaning": "the standard output channel a program writes to",
+      "aliases": [
+        "stdout",
+        "standard output"
+      ]
+    },
+    {
+      "term": "Streamable HTTP",
+      "meaning": "the MCP transport for exchanging messages with a hosted server over HTTP",
+      "aliases": [
+        "StreamableHTTP",
+        "Streamable HTTP"
+      ]
+    },
+    {
+      "term": "Endpoint",
+      "meaning": "the service address to which a program sends a request",
+      "aliases": [
+        "endpoints",
+        "endpoint"
+      ]
+    },
+    {
+      "term": "Initialization",
+      "meaning": "the opening setup exchange that prepares a connection for ordinary operations",
+      "aliases": [
+        "initialization",
+        "initialize"
+      ]
+    },
+    {
+      "term": "Session lifecycle",
+      "meaning": "the opening, use and closing of a related connection session",
+      "aliases": [
+        "session lifecycle",
+        "connection lifecycle"
+      ]
+    },
+    {
+      "term": "Callback",
+      "meaning": "a function another part of the program calls when an event or request occurs",
+      "aliases": [
+        "callbacks",
+        "callback"
+      ]
+    },
+    {
+      "term": "Handler",
+      "meaning": "code responsible for responding to a particular event or request",
+      "aliases": [
+        "handlers",
+        "handler"
+      ]
+    },
+    {
+      "term": "Decorator",
+      "meaning": "a Python marker that adds behavior or registers a function with a framework",
+      "aliases": [
+        "decorators",
+        "decorator"
+      ]
+    },
+    {
+      "term": "Type hint",
+      "meaning": "a code annotation describing the kind of value a function expects or returns",
+      "aliases": [
+        "type hints",
+        "type hint"
+      ]
+    },
+    {
+      "term": "Template",
+      "meaning": "a reusable starting structure filled with task-specific values",
+      "aliases": [
+        "templates",
+        "template"
+      ]
+    },
+    {
+      "term": "Notification",
+      "meaning": "a one-way message that does not require a matching response",
+      "aliases": [
+        "notifications",
+        "notification"
+      ]
+    },
+    {
+      "term": "Roots",
+      "meaning": "MCP client-supplied locations describing relevant filesystem scope",
+      "aliases": [
+        "roots",
+        "root URIs"
+      ]
+    },
+    {
+      "term": "Path traversal",
+      "meaning": "using path components such as .. to try to reach outside the intended folder",
+      "aliases": [
+        "path traversal",
+        "traversal"
+      ]
+    },
+    {
+      "term": "Filesystem link",
+      "meaning": "a filesystem entry that points to another path",
+      "aliases": [
+        "filesystem links",
+        "filesystem link",
+        "symlink",
+        "symlinks"
+      ]
+    },
+    {
+      "term": "Replica",
+      "meaning": "another running instance of the same service",
+      "aliases": [
+        "replicas",
+        "replica"
+      ]
+    },
+    {
+      "term": "Load balancer",
+      "meaning": "a service that distributes requests among running instances",
+      "aliases": [
+        "load balancer"
+      ]
+    },
+    {
+      "term": "POST",
+      "meaning": "an HTTP request method used to send data to a service",
+      "aliases": [
+        "POST"
+      ]
+    },
+    {
+      "term": "JSON-RPC",
+      "meaning": "a message format using JSON requests, results, errors and notifications",
+      "aliases": [
+        "JSON-RPC",
+        "JSON RPC"
+      ]
+    },
+    {
+      "term": "Authentication",
+      "meaning": "checking who a caller is",
+      "aliases": [
+        "authentication",
+        "authenticate",
+        "authenticating"
+      ]
+    },
+    {
+      "term": "Authorization",
+      "meaning": "checking whether a caller may perform a particular action",
+      "aliases": [
+        "authorization",
+        "authorize",
+        "authorized"
+      ]
+    },
+    {
+      "term": "Credential",
+      "meaning": "a secret or token used to prove identity or access",
+      "aliases": [
+        "credentials",
+        "credential"
+      ]
+    },
+    {
+      "term": "API key",
+      "meaning": "a secret value an application presents to access a service",
+      "aliases": [
+        "API keys",
+        "API key"
+      ]
+    },
+    {
+      "term": "Access token",
+      "meaning": "a value presented to a service to represent a granted access right",
+      "aliases": [
+        "access tokens",
+        "access token"
+      ]
+    },
+    {
+      "term": "OAuth",
+      "meaning": "a system for granting an application limited access without sharing the user's password",
+      "aliases": [
+        "OAuth"
+      ]
+    },
+    {
+      "term": "Scope (OAuth)",
+      "meaning": "the permissions requested or granted in an authorization exchange",
+      "aliases": [
+        "OAuth scopes",
+        "token scope"
+      ]
+    },
+    {
+      "term": "Redirect",
+      "meaning": "sending the browser to another address, often as part of sign-in",
+      "aliases": [
+        "redirects",
+        "redirect"
+      ]
+    },
+    {
+      "term": "Audience",
+      "meaning": "for an access token, the service the token is intended for",
+      "aliases": [
+        "token audience",
+        "intended audience"
+      ]
+    },
+    {
+      "term": "Expiry",
+      "meaning": "the time after which a credential or token is no longer valid",
+      "aliases": [
+        "expiry",
+        "expiration"
+      ]
+    },
+    {
+      "term": "Revoke",
+      "meaning": "withdraw a credential's validity or permission",
+      "aliases": [
+        "revoke",
+        "revoked",
+        "revocation"
+      ]
+    },
+    {
+      "term": "Rotate",
+      "meaning": "replace a secret credential and retire the old one",
+      "aliases": [
+        "rotate",
+        "rotation",
+        "rotated"
+      ]
+    },
+    {
+      "term": "Least privilege",
+      "meaning": "giving an identity only the access needed for its task",
+      "aliases": [
+        "least privilege"
+      ]
+    },
+    {
+      "term": "Service identity",
+      "meaning": "an account or identity representing an application rather than an individual person",
+      "aliases": [
+        "service identity",
+        "service identities"
+      ]
+    },
+    {
+      "term": "Secret",
+      "meaning": "a private access value such as a password, API key or access token",
+      "aliases": [
+        "secrets",
+        "secret"
+      ]
+    },
+    {
+      "term": "Prompt injection",
+      "meaning": "untrusted content trying to change the model's instructions or actions",
+      "aliases": [
+        "prompt injection",
+        "injection"
+      ]
+    },
+    {
+      "term": "Trust boundary",
+      "meaning": "a handoff where incoming data or authority must be checked again",
+      "aliases": [
+        "trust boundaries",
+        "trust boundary"
+      ]
+    },
+    {
+      "term": "Untrusted input",
+      "meaning": "content that must not be assumed correct, safe or authorized",
+      "aliases": [
+        "untrusted input",
+        "untrusted inputs",
+        "untrusted content"
+      ]
+    },
+    {
+      "term": "Adversarial input",
+      "meaning": "input deliberately designed to cause a mistake or bypass a rule",
+      "aliases": [
+        "adversarial inputs",
+        "adversarial input",
+        "adversarial"
+      ]
+    },
+    {
+      "term": "Data residency",
+      "meaning": "requirements about where data is stored or processed",
+      "aliases": [
+        "data residency",
+        "residency"
+      ]
+    },
+    {
+      "term": "Retention",
+      "meaning": "the rules for how long saved data is kept",
+      "aliases": [
+        "retention"
+      ]
+    },
+    {
+      "term": "Compliance",
+      "meaning": "meeting applicable requirements, such as a contract, policy or regulation",
+      "aliases": [
+        "compliance"
+      ]
+    },
+    {
+      "term": "Audit log",
+      "meaning": "a record of actions used to review who did what and when",
+      "aliases": [
+        "audit logs",
+        "audit log",
+        "audit logging"
+      ]
+    },
+    {
+      "term": "Eval",
+      "meaning": "a planned test measuring how well a system meets stated requirements",
+      "aliases": [
+        "evals",
+        "eval",
+        "evaluations",
+        "evaluation"
+      ]
+    },
+    {
+      "term": "Rubric",
+      "meaning": "a clear set of rules for assigning a quality score",
+      "aliases": [
+        "rubrics",
+        "rubric"
+      ]
+    },
+    {
+      "term": "Grader",
+      "meaning": "the code, model or person that scores an output",
+      "aliases": [
+        "graders",
+        "grader",
+        "judge",
+        "judges"
+      ]
+    },
+    {
+      "term": "Calibration",
+      "meaning": "checking and adjusting a measurement against trusted examples",
+      "aliases": [
+        "calibration",
+        "calibrate",
+        "calibrated"
+      ]
+    },
+    {
+      "term": "Baseline",
+      "meaning": "the starting result used to judge whether a later change helped",
+      "aliases": [
+        "baseline"
+      ]
+    },
+    {
+      "term": "Dataset",
+      "meaning": "a collection of examples used for training, testing or analysis",
+      "aliases": [
+        "datasets",
+        "dataset",
+        "test set"
+      ]
+    },
+    {
+      "term": "Held-out",
+      "meaning": "kept separate from the examples used to develop or adjust the system",
+      "aliases": [
+        "held-out",
+        "holdout"
+      ]
+    },
+    {
+      "term": "Test leakage",
+      "meaning": "using test answers during development so later scores no longer provide an independent check",
+      "aliases": [
+        "test leakage",
+        "leakage"
+      ]
+    },
+    {
+      "term": "Synthetic",
+      "meaning": "created artificially rather than collected directly from real use",
+      "aliases": [
+        "synthetic"
+      ]
+    },
+    {
+      "term": "Representative",
+      "meaning": "similar enough to real use to make a test result useful",
+      "aliases": [
+        "representative"
+      ]
+    },
+    {
+      "term": "Edge case",
+      "meaning": "an unusual or boundary situation that ordinary examples may miss",
+      "aliases": [
+        "edge cases",
+        "edge case",
+        "boundary cases",
+        "boundary case"
+      ]
+    },
+    {
+      "term": "Happy path",
+      "meaning": "the ordinary successful case with no errors or unexpected input",
+      "aliases": [
+        "happy-path",
+        "happy path"
+      ]
+    },
+    {
+      "term": "Deterministic",
+      "meaning": "following a fixed rule rather than relying on a model's varying judgment",
+      "aliases": [
+        "deterministic"
+      ]
+    },
+    {
+      "term": "Unit test",
+      "meaning": "a check of one small part in isolation",
+      "aliases": [
+        "unit tests",
+        "unit test"
+      ]
+    },
+    {
+      "term": "Integration test",
+      "meaning": "a check of how connected parts work together",
+      "aliases": [
+        "integration tests",
+        "integration test"
+      ]
+    },
+    {
+      "term": "End-to-end",
+      "meaning": "covering the whole path from a user request to its observable result",
+      "aliases": [
+        "end-to-end"
+      ]
+    },
+    {
+      "term": "Regression test",
+      "meaning": "a check that a known problem stays fixed after later changes",
+      "aliases": [
+        "regression test",
+        "regression check",
+        "regression"
+      ]
+    },
+    {
+      "term": "Trace",
+      "meaning": "a linked record of steps, messages and results in one run",
+      "aliases": [
+        "traces",
+        "trace"
+      ]
+    },
+    {
+      "term": "Observability",
+      "meaning": "being able to inspect behavior through useful logs, measurements and traces",
+      "aliases": [
+        "observability",
+        "observable"
+      ]
+    },
+    {
+      "term": "Instrumentation",
+      "meaning": "adding measurements or records so behavior can be inspected",
+      "aliases": [
+        "instrumentation",
+        "instrument"
+      ]
+    },
+    {
+      "term": "Retry",
+      "meaning": "repeat a request after a failure that may be recoverable",
+      "aliases": [
+        "retries",
+        "retry",
+        "retrying"
+      ]
+    },
+    {
+      "term": "Backoff",
+      "meaning": "waiting longer between repeated attempts instead of retrying immediately",
+      "aliases": [
+        "backoff"
+      ]
+    },
+    {
+      "term": "Jitter",
+      "meaning": "small random differences in retry delays to avoid many clients retrying together",
+      "aliases": [
+        "jitter"
+      ]
+    },
+    {
+      "term": "Rate limit",
+      "meaning": "a service's restriction on how many requests or tokens may be used in a period",
+      "aliases": [
+        "rate limits",
+        "rate limit",
+        "rate-limited"
+      ]
+    },
+    {
+      "term": "Timeout",
+      "meaning": "a limit on how long an operation may wait before being treated as unfinished or failed",
+      "aliases": [
+        "timeouts",
+        "timeout"
+      ]
+    },
+    {
+      "term": "Transient",
+      "meaning": "temporary and potentially recoverable after waiting or retrying",
+      "aliases": [
+        "transient"
+      ]
+    },
+    {
+      "term": "Terminal error",
+      "meaning": "a failure for which this operation cannot simply continue or retry successfully",
+      "aliases": [
+        "terminal errors",
+        "terminal error",
+        "permanent errors"
+      ]
+    },
+    {
+      "term": "Exception",
+      "meaning": "a program's signal that an error or unusual condition occurred",
+      "aliases": [
+        "exceptions",
+        "exception"
+      ]
+    },
+    {
+      "term": "Fallback",
+      "meaning": "the planned alternative when the first choice fails or is unsuitable",
+      "aliases": [
+        "fallback",
+        "fallbacks"
+      ]
+    },
+    {
+      "term": "Reconcile",
+      "meaning": "check actual saved results before deciding how to recover or repeat an operation",
+      "aliases": [
+        "reconcile",
+        "reconciliation"
+      ]
+    },
+    {
+      "term": "Fan-out",
+      "meaning": "sending work to several workers or requests from one starting point",
+      "aliases": [
+        "fan-out"
+      ]
+    },
+    {
+      "term": "Bottleneck",
+      "meaning": "the part that most limits the whole system's speed or capacity",
+      "aliases": [
+        "bottleneck"
+      ]
+    },
+    {
+      "term": "Wall time",
+      "meaning": "the real elapsed time from starting to finishing",
+      "aliases": [
+        "wall time"
+      ]
+    },
+    {
+      "term": "Accelerator",
+      "meaning": "a reusable starting package that helps another team build a solution",
+      "aliases": [
+        "accelerators",
+        "accelerator"
+      ]
+    },
+    {
+      "term": "IP",
+      "meaning": "intellectual property, meaning rights associated with creations such as code or written material",
+      "aliases": [
+        "IP",
+        "intellectual property"
+      ]
+    },
+    {
+      "term": "Asset",
+      "meaning": "a useful reusable item, such as code, a template or a set of tests",
+      "aliases": [
+        "assets",
+        "asset"
+      ]
+    },
+    {
+      "term": "Prototype",
+      "meaning": "an early working version used to test an idea",
+      "aliases": [
+        "prototypes",
+        "prototype"
+      ]
+    },
+    {
+      "term": "Parameterize",
+      "meaning": "replace fixed project-specific values with named inputs or settings",
+      "aliases": [
+        "parameterize",
+        "parameterized",
+        "parameterizing"
+      ]
+    },
+    {
+      "term": "Maintainer",
+      "meaning": "the person or team responsible for reviewing and caring for a shared project",
+      "aliases": [
+        "maintainers",
+        "maintainer"
+      ]
+    },
+    {
+      "term": "Pull request",
+      "meaning": "a proposed set of repository changes for others to review",
+      "aliases": [
+        "pull requests",
+        "pull request"
+      ]
+    },
+    {
+      "term": "Reproduction",
+      "meaning": "the smallest repeatable example that shows a problem",
+      "aliases": [
+        "reproducible",
+        "reproduction",
+        "reproduce"
+      ]
+    },
+    {
+      "term": "Attribution",
+      "meaning": "credit identifying the creator or source of material",
+      "aliases": [
+        "attribution"
+      ]
+    },
+    {
+      "term": "License",
+      "meaning": "the terms stating how material may be used, shared or changed",
+      "aliases": [
+        "licensing",
+        "license",
+        "licence"
+      ]
+    },
+    {
+      "term": "Functional requirement",
+      "meaning": "a testable statement about what the system must do",
+      "aliases": [
+        "functional requirements",
+        "functional requirement"
+      ]
+    },
+    {
+      "term": "Infrastructure",
+      "meaning": "the computing, storage, networking and identity services needed to run the application",
+      "aliases": [
+        "infrastructure"
+      ]
+    },
+    {
+      "term": "Deployment",
+      "meaning": "putting a version of an application into an environment where it will run",
+      "aliases": [
+        "deployments",
+        "deployment",
+        "deploy",
+        "deployed"
+      ]
+    },
+    {
+      "term": "Production",
+      "meaning": "the live environment used for real work or real users",
+      "aliases": [
+        "production"
+      ]
+    },
+    {
+      "term": "Staging",
+      "meaning": "a test environment used to check a release before live use",
+      "aliases": [
+        "staging"
+      ]
+    },
+    {
+      "term": "Rollback",
+      "meaning": "returning to a known earlier version after a problematic change",
+      "aliases": [
+        "rollback"
+      ]
+    },
+    {
+      "term": "Version pin",
+      "meaning": "selecting a specific version rather than a name that can move to a newer one",
+      "aliases": [
+        "version pin",
+        "version pins",
+        "pinning",
+        "pin versions",
+        "pin"
+      ]
+    },
+    {
+      "term": "Alias",
+      "meaning": "a name that can point to a different version over time",
+      "aliases": [
+        "aliases",
+        "alias"
+      ]
+    },
+    {
+      "term": "Promotion",
+      "meaning": "moving an approved version into the next environment or live release",
+      "aliases": [
+        "promotion",
+        "promote"
+      ]
+    },
+    {
+      "term": "First-party",
+      "meaning": "provided directly by the organization that makes the underlying service",
+      "aliases": [
+        "first-party"
+      ]
+    },
+    {
+      "term": "Provenance",
+      "meaning": "the recorded source and history of information",
+      "aliases": [
+        "provenance"
+      ]
+    },
+    {
+      "term": "Artifact",
+      "meaning": "a substantial output kept as a separate document, code file or interactive item",
+      "aliases": [
+        "artifacts",
+        "artifact"
+      ]
+    },
+    {
+      "term": "Connector",
+      "meaning": "an integration that gives an application supported access to another service",
+      "aliases": [
+        "connectors",
+        "connector"
+      ]
+    },
+    {
+      "term": "Enterprise search",
+      "meaning": "search across an organization's connected internal information sources",
+      "aliases": [
+        "enterprise search"
+      ]
+    },
+    {
+      "term": "Synthesis",
+      "meaning": "combining information from several sources into a reasoned account",
+      "aliases": [
+        "synthesis",
+        "synthesize"
+      ]
+    },
+    {
+      "term": "Automation",
+      "meaning": "having AI or software carry out a specified task",
+      "aliases": [
+        "automation"
+      ]
+    },
+    {
+      "term": "Augmentation",
+      "meaning": "using AI as a partner to support your own thinking or work",
+      "aliases": [
+        "augmentation"
+      ]
+    },
+    {
+      "term": "Agency",
+      "meaning": "allowing AI to choose or perform actions toward a goal within stated limits",
+      "aliases": [
+        "agency"
+      ]
+    },
+    {
+      "term": "Delegation",
+      "meaning": "deciding which work to give AI, keep yourself or do together",
+      "aliases": [
+        "delegation",
+        "delegate",
+        "delegated"
+      ]
+    },
+    {
+      "term": "Description",
+      "meaning": "in the 4D framework, communicating the result and working interaction you want",
+      "aliases": [
+        "description"
+      ]
+    },
+    {
+      "term": "Discernment",
+      "meaning": "judging the result, visible method and usefulness of the interaction",
+      "aliases": [
+        "discernment"
+      ]
+    },
+    {
+      "term": "Diligence",
+      "meaning": "taking responsibility for the systems, disclosure and work you use or share",
+      "aliases": [
+        "diligence"
+      ]
+    },
+    {
+      "term": "4Ds",
+      "meaning": "Delegation, Description, Discernment and Diligence: four connected AI collaboration skills",
+      "aliases": [
+        "4Ds",
+        "4D framework",
+        "four competencies"
+      ]
+    },
+    {
+      "term": "Transparency",
+      "meaning": "being clear about AI's contribution and relevant limits of the work",
+      "aliases": [
+        "transparency"
+      ]
+    },
+    {
+      "term": "Competency",
+      "meaning": "an ability you can develop and demonstrate through practice",
+      "aliases": [
+        "competencies",
+        "competency"
+      ]
+    },
+    {
+      "term": "Architecture",
+      "meaning": "the overall design and connections among a system's parts",
+      "aliases": [
+        "architectures",
+        "architecture"
+      ]
+    },
+    {
+      "term": "RAG",
+      "meaning": "retrieval-augmented generation: finding relevant evidence before asking the model to answer",
+      "aliases": [
+        "RAG",
+        "Retrieval Augmented Generation",
+        "retrieval-augmented generation"
+      ]
+    },
+    {
+      "term": "Retrieval",
+      "meaning": "finding and fetching relevant information",
+      "aliases": [
+        "retrieval",
+        "retrieve",
+        "retrieved"
+      ]
+    },
+    {
+      "term": "Indexing",
+      "meaning": "preparing documents or data so a search method can find them",
+      "aliases": [
+        "indexing"
+      ]
+    },
+    {
+      "term": "Chunking",
+      "meaning": "splitting a document into smaller meaningful pieces for search or processing",
+      "aliases": [
+        "chunking",
+        "chunks",
+        "chunk"
+      ]
+    },
+    {
+      "term": "Embedding",
+      "meaning": "a list of numbers representing content for comparisons such as similarity search",
+      "aliases": [
+        "embeddings",
+        "embedding"
+      ]
+    },
+    {
+      "term": "Vector",
+      "meaning": "an ordered list of numbers",
+      "aliases": [
+        "vectors",
+        "vector"
+      ]
+    },
+    {
+      "term": "Semantic search",
+      "meaning": "search based on similarity of meaning rather than only exact words",
+      "aliases": [
+        "semantic search",
+        "semantic similarity"
+      ]
+    },
+    {
+      "term": "Lexical search",
+      "meaning": "search based on matching words or terms",
+      "aliases": [
+        "lexical search",
+        "lexical retrieval"
+      ]
+    },
+    {
+      "term": "BM25",
+      "meaning": "a method for ranking documents using matches between query words and document words",
+      "aliases": [
+        "BM25"
+      ]
+    },
+    {
+      "term": "Hybrid search",
+      "meaning": "combining different search methods, often word matching and meaning-based search",
+      "aliases": [
+        "hybrid search",
+        "hybrid retrieval"
+      ]
+    },
+    {
+      "term": "Reciprocal rank fusion",
+      "meaning": "a method that combines ranked search lists using each result's position",
+      "aliases": [
+        "reciprocal rank fusion",
+        "RRF"
+      ]
+    },
+    {
+      "term": "Deduplicate",
+      "meaning": "remove repeated copies of the same item",
+      "aliases": [
+        "deduplicate",
+        "deduplication"
+      ]
+    },
+    {
+      "term": "Corpus",
+      "meaning": "the collection of documents being searched or analyzed",
+      "aliases": [
+        "corpus",
+        "corpora"
+      ]
+    },
+    {
+      "term": "Tokenization",
+      "meaning": "splitting input into the units used by a model or search method",
+      "aliases": [
+        "tokenization"
+      ]
+    },
+    {
+      "term": "Query",
+      "meaning": "the question or search input used to retrieve information",
+      "aliases": [
+        "queries",
+        "query"
+      ]
+    },
+    {
+      "term": "Multimodal",
+      "meaning": "using more than one kind of input, such as text, images and documents",
+      "aliases": [
+        "multimodal"
+      ]
+    },
+    {
+      "term": "Inline input",
+      "meaning": "data included directly in a request rather than referred to through a separate stored file",
+      "aliases": [
+        "inline data",
+        "inline input",
+        "inline"
+      ]
+    },
+    {
+      "term": "Binary data",
+      "meaning": "file content represented as bytes rather than ordinary readable text",
+      "aliases": [
+        "binary entries",
+        "binary data",
+        "binary"
+      ]
+    },
+    {
+      "term": "PDF",
+      "meaning": "a document format that preserves page layout",
+      "aliases": [
+        "PDFs",
+        "PDF"
+      ]
+    },
+    {
+      "term": "Citation",
+      "meaning": "a pointer connecting a claim to its supporting source",
+      "aliases": [
+        "citations",
+        "citation"
+      ]
+    },
+    {
+      "term": "Files API",
+      "meaning": "a service interface for working with uploaded or generated files",
+      "aliases": [
+        "Files API"
+      ]
+    },
+    {
+      "term": "Chaining",
+      "meaning": "passing the result of one step into the next step",
+      "aliases": [
+        "chaining"
+      ]
+    },
+    {
+      "term": "Routing",
+      "meaning": "choosing which model, tool or process should handle a request",
+      "aliases": [
+        "routing",
+        "router"
+      ]
+    },
+    {
+      "term": "Prefetch",
+      "meaning": "fetch information before the next step asks for it",
+      "aliases": [
+        "prefetch",
+        "prefetching"
+      ]
+    },
+    {
+      "term": "Semantics",
+      "meaning": "the meaning of data or instructions rather than just their written format",
+      "aliases": [
+        "semantically",
+        "semantics"
+      ]
+    },
+    {
+      "term": "Asset packaging",
+      "meaning": "including the files, settings and instructions another team needs to reuse work",
+      "aliases": [
+        "packaging"
+      ]
+    },
+    {
+      "term": "Boundary",
+      "meaning": "a limit or handoff where rules or responsibilities change",
+      "aliases": [
+        "boundaries",
+        "boundary"
+      ]
+    },
+    {
+      "term": "Verification",
+      "meaning": "checking evidence that the actual result meets the requirement",
+      "aliases": [
+        "verification",
+        "verify",
+        "verified"
+      ]
+    },
+    {
+      "term": "Integration",
+      "meaning": "a connection that lets separate systems work together",
+      "aliases": [
+        "integrations",
+        "integration"
+      ]
+    },
+    {
+      "term": "Reusability",
+      "meaning": "being useful for another intended task or team without rebuilding the core",
+      "aliases": [
+        "reuse",
+        "reusable"
+      ]
+    },
+    {
+      "term": "Learned patterns",
+      "meaning": "relationships picked up during model training, which do not guarantee factual truth",
+      "aliases": [
+        "learned patterns"
+      ]
+    },
+    {
+      "term": "Generation",
+      "meaning": "producing model output from its input",
+      "aliases": [
+        "generation"
+      ]
+    },
+    {
+      "term": "Training",
+      "meaning": "the process used to adjust a model from examples before it is used to answer",
+      "aliases": [
+        "training"
+      ]
+    },
+    {
+      "term": "Ground truth",
+      "meaning": "a trusted reference answer used to check a result",
+      "aliases": [
+        "ground truth"
+      ]
+    },
+    {
+      "term": "Grounding",
+      "meaning": "connecting an answer to actual supporting evidence",
+      "aliases": [
+        "grounding",
+        "ground claims",
+        "grounded"
+      ]
+    }
+  ],
+  "distinct_surface_terms": 359,
+  "grammar_corrections": 411,
+  "ordinary_word_false_matches_removed": 4,
+  "editorial_review": "Reviewed point-of-use definitions for grammar and topic-specific meaning; retained course titles, code, source boundaries and reading controls."
+}

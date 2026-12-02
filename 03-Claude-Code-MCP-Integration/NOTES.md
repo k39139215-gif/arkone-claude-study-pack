@@ -31,7 +31,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c03-l001"></a>
 #### 001. What you will be able to do by the end
 
-Separate permission defaults, project guidance, reusable procedures, lifecycle enforcement and external integrations. Configure a team environment whose behavior is portable and inspectable rather than dependent on one developer's machine.
+Learn the separate jobs of permission (rules controlling which actions or data can be accessed) defaults, project instructions, reusable procedures, hooks (code that runs at a named event, such as before or after a tool action) and external connections. Build a team setup that works beyond one developer's computer. Another person should be able to inspect the settings, understand the allowed actions and repeat the setup without depending on hidden local files or assumptions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -52,21 +52,21 @@ No. Read restrictions and credential boundaries must remain independently enforc
 <a id="c03-l002"></a>
 #### 002. Claude Code agent loop, permission modes, settings, and where a human gate goes
 
-The loop gathers context, acts and verifies. Permission mode sets the default posture; a gate stops a particular consequential action. Match oversight to harm and recovery cost, and inspect the effective settings instead of assuming the nearest configuration wins.
+The agent loop (the repeated process of choosing an action, running it and inspecting the result) gathers information, acts and checks the result. A permission (rules controlling which actions or data can be accessed) mode sets the default level of oversight; a human gate (a pause for human approval before a specific protected action) stops one specific action for approval. Match oversight to possible harm and recovery effort. Inspect the settings that actually apply instead of assuming that the nearest settings file always takes priority.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l003"></a>
 #### 003. The bypass mode that removed the one prompt that mattered
 
-Removing routine prompts may also remove the stop before destructive behavior. Broad bypass is a risk decision. Keep scoped access, deny rules and action-level approval where consequences justify them.
+Removing routine approval prompts can also remove the stop before a destructive action. Choosing bypass mode (a mode that removes some ordinary permission prompts or checks) therefore changes risk, not just convenience. Keep access limited to the task, preserve deny rules and require action-level approval where the consequences call for it. Check the resulting behavior with harmless examples.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l004"></a>
 #### 004. Checkpoint 1: assemble the settings file and place the human gate
 
-Allow intended edits/builds, protect secrets and destructive operations, and gate production changes before execution. Validate configuration syntax and effective behavior with safe examples. A fast configuration is not automatically an appropriate one.
+Allow the intended edits and builds while protecting secrets (a private access value such as a password, API key or access token), destructive actions and live production (the live environment used for real work or real users) changes. Put approval before the protected operation runs. Check the settings file's syntax (the formatting and grammar rules a language or data format requires) and test the permissions (rules controlling which actions or data can be accessed) that actually take effect. Fewer interruptions do not by themselves make a configuration (settings controlling how a system runs) suitable for the task. Human gate means a pause for human approval before a specific protected action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -87,21 +87,21 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c03-l005"></a>
 #### 005. Durable project context with CLAUDE.md, rules files, hooks, and subagents
 
-CLAUDE.md gives concise persistent conventions. Scoped rules apply to relevant paths. Hooks enforce code checks at lifecycle points. Subagents perform bounded work in separate contexts; explicitly provide their needed instructions, tools and skill configuration.
+CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds short, lasting project guidance. Scoped rules apply to particular files or folders. Hooks (code that runs at a named event, such as before or after a tool action) run code at specific events. Subagents (a separate AI worker handling a limited task and returning its findings) work on limited tasks in separate contexts. Give each subagent the instructions, tools and Skill (a reusable set of task instructions and supporting files) setup it needs; do not assume that a separate worker automatically receives everything available to the main session. Context means the instructions and information available to the model for its current response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l006"></a>
 #### 006. The CLAUDE.md that kept growing until the rules stopped landing
 
-Long instruction files consume context and obscure critical requirements. Keep recurring conventions concise, move narrow material to references or scoped rules, and implement hard restrictions in code. Repeated text is not stronger enforcement.
+A long instruction file uses context (the instructions and information available to the model for its current response) and can hide the most important rules among less relevant details. Keep repeated project guidance short. Move narrow information to a reference or scoped rule. Put restrictions that must always hold into permissions (rules controlling which actions or data can be accessed) or code. Repeating a rule in prose does not make it an enforced block. CLAUDE.md means a Markdown (a plain-text document format using marks such as # for headings) file containing project guidance for Claude Code.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l007"></a>
 #### 007. Checkpoint 2: drag the correct value
 
-A pre-tool hook can reject a protected action before it executes. Inspect tool input, validate paths and return the prescribed blocking result with a useful reason. Test legitimate operations too; naive path matching can be overbroad or bypassed accidentally.
+A pre-tool hook (code that runs at a named event, such as before or after a tool action) can stop a protected action before it runs. Inspect the tool's input, check the actual target path and return the documented blocking result with a useful reason. Test allowed actions as well as forbidden ones. A simple text match can block too much or miss a path that reaches the protected location another way.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -122,28 +122,28 @@ It refers to the author's machine. Use an appropriate project or bundle-relative
 <a id="c03-l008"></a>
 #### 008. Packaging a workflow as a plugin: skills, custom commands, and marketplace install
 
-Skills package task instructions; commands expose explicit entry points; plugins distribute versioned bundles of skills, hooks, agents and configuration. Filesystem discovery differs from API/runtime attachment. Confirm how each destination loads the procedure and its dependencies.
+Skills package procedures and supporting material. Commands give users a direct way to start a procedure. Plugins (a distributable package of related capabilities, instructions or settings) distribute versioned collections of Skills, hooks (code that runs at a named event, such as before or after a tool action), agents (an AI system that chooses actions and checks their results toward a goal) and settings. A local folder and an API (an interface that lets one program request work or data from another) attachment load differently. Check how the target runtime (the environment or software that runs the code and tools) finds the procedure and whether its required files, tools and packages are available there. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l009"></a>
 #### 009. Checkpoint 3: place the skill in the right runtime
 
-A local skill folder is not automatically accessible to an API request. Configure supported filesystem sources or uploaded packages for the target runtime. Verify both instruction loading and availability of the tools/scripts the skill expects.
+A Skill (a reusable set of task instructions and supporting files) folder on your computer is not automatically available to a model API (an interface that lets one program request work or data from another) request. Use the file sources or uploaded packages supported by the target runtime (the environment or software that runs the code and tools). Check two things separately: whether the instructions loaded, and whether the tools or scripts those instructions expect can actually run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l010"></a>
 #### 010. The plugin that installed on your machine and failed on everyone else’s
 
-Hardcoded local paths and undeclared dependencies make a package nonportable. Use documented project/plugin roots, include assets and declare inputs. A clean installation reveals assumptions hidden in the author's environment.
+A plugin (a distributable package of related capabilities, instructions or settings) can work only on its author's machine if it contains absolute local paths or depends on undeclared software. Use supported project or plugin roots, include the required files and declare setup inputs. Test a clean installation to reveal assumptions that were hidden by the author's existing environment.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l011"></a>
 #### 011. Checkpoint 4: fix the broken plugin definition
 
-Replace author-specific absolute paths with supported project/plugin-relative references. Include scripts and validate from another working directory. A syntactically valid definition can still fail at runtime if its assets are absent.
+Replace paths tied to the author's machine with supported paths relative to the project or plugin (a distributable package of related capabilities, instructions or settings). Include the scripts the package references. Test from another working directory (the folder a running program treats as its current location). A settings file can have valid syntax (the formatting and grammar rules a language or data format requires) and still fail when it runs because an expected file or dependency is missing.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -164,21 +164,21 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c03-l012"></a>
 #### 012. Building and configuring an MCP server: transport, scope, and the GitHub server
 
-MCP exposes tools, resources and prompts. Choose local subprocess versus hosted HTTP transport separately from personal, project or managed configuration scope. Shared configuration should describe the connection without committing secrets.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) lets a server (software that offers operations or information to connected clients) offer tools, resources (in MCP, data the application can read as context) and prompts to an application. Choose how to connect—through a local subprocess (a separate program started and managed by another program) or a hosted HTTP (the communication protocol commonly used by websites and web APIs) service—separately from who receives the configuration (settings controlling how a system runs). Settings may be personal, shared with a project or managed by an organization. Shared files should describe the connection without containing secret (a private access value such as a password, API key or access token) credentials (keys or other proofs used to establish identity or access). Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l013"></a>
 #### 013. The API key that traveled with the configuration file into the repository
 
-Revoke/rotate exposed credentials, inject future secrets through an appropriate mechanism and assess history/log exposure. Removing a key from the newest file does not erase the earlier disclosure.
+If a key is exposed, revoke (withdraw a credential's validity or permission) or rotate (replace an exposed key and disable the old one) it and check whether it also appeared in logs or earlier versions of files. Supply future secrets (a private access value such as a password, API key or access token) through an appropriate protected mechanism. Deleting the key from the newest file does not remove the earlier disclosure or make the exposed credential (a key or other proof used to establish identity or access) safe to keep using. API key means a secret value an application presents to access a service. Configuration means settings controlling how a system runs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l014"></a>
 #### 014. Checkpoint 5: match transport and scope to each deployment scenario
 
-A personal local database fits a local process and personal scope. A hosted team service fits HTTP with shared project configuration. Organization-wide mandatory services may require managed settings. Transport location and configuration audience are separate choices.
+A personal local database may fit a local process with personal settings. A team service may fit hosted HTTP (the communication protocol commonly used by websites and web APIs) with shared project settings. An organization-wide required service may need managed settings. Connection method and configuration (settings controlling how a system runs) audience are different decisions. Match both to the situation instead of treating 'local' as a complete access policy. Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages. Deployment means putting a version of an application into an environment where it will run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -199,21 +199,21 @@ Check the exact registered production redirect URI, app configuration and token/
 <a id="c03-l015"></a>
 #### 015. Connecting Claude to enterprise systems and authenticating it securely
 
-Decide whether calls use user or service identity. Grant minimum privileges, separate secrets, log appropriate activity and honor data-processing constraints. Connector availability does not grant authority to transmit its data to another destination.
+Decide whether a connection acts as the user or as a service identity (an account or identity representing an application rather than an individual person). Give that identity only the access the task needs. Keep secrets (a private access value such as a password, API key or access token) separate, record appropriate activity and respect data-processing restrictions. Having a connector (an integration that gives an application supported access to another service) to a service does not authorize (check whether the caller may perform the action) sending its information somewhere else or making an unrelated change. Authentication means checking who the caller is.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l016"></a>
 #### 016. The OAuth connection that worked in staging and failed in production
 
-Compare production redirect registration, client identity, scopes and credentials. Environments often differ. A successful staging authorization does not validate production wiring or justify expanding permissions broadly.
+A connection that works in staging (a test environment used to check a release before live use) can fail in production (the live environment used for real work or real users) because the registered redirect (sending the browser to another address, often as part of sign-in), client identity, scopes or credentials (keys or other proofs used to establish identity or access) differ. Compare those settings with the observed failure. A successful test login does not prove the live setup is correct. Do not solve an unexplained authentication (checking who a caller is) problem by granting much broader permissions (rules controlling which actions or data can be accessed). OAuth means a system for granting an application limited access without sharing the user's password.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l017"></a>
 #### 017. Checkpoint 6: diagnose the authentication failure from a trace
 
-Locate whether login, token exchange, token validation or service authorization failed. Repair the specific redirect, audience, expiry, scope or revoked-key issue. Avoid permission changes unrelated to the observed failure.
+Locate the failed step: login, token (a small piece of text or other input processed by a model) exchange, token validation or the service's permission (rules controlling which actions or data can be accessed) check. Then check the relevant redirect (sending the browser to another address, often as part of sign-in), intended token audience (for an access token, the service the token is intended for), expiry (the time after which a credential or token is no longer valid), scope or revoked (disabled so it no longer grants access) credential (a key or other proof used to establish identity or access). Fix the observed cause. Avoid unrelated permission changes that hide the error while creating wider access than the task requires. Authentication means checking who a caller is. Trace means a linked record of steps, messages and results in one run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -234,14 +234,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c03-l018"></a>
 #### 018. Cumulative integration task: checkpoint
 
-Examine permission settings, package paths and MCP secret configuration independently. Explain the runtime effect of each defect instead of just identifying its filename.
+Check permission (rules controlling which actions or data can be accessed) settings, package paths and the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) secret (a private access value such as a password, API key or access token) configuration (settings controlling how a system runs) separately. Explain how each mistake changes what the running application can do. Naming a suspicious file is not enough: show the incorrect behavior, its cause and the check that will establish whether the fix worked.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l019"></a>
 #### 019. Cumulative integration task: assembly
 
-Build the smallest configuration that permits intended work, finds portable assets and injects secrets safely. Validate syntax, test a harmless connection and confirm protected actions remain blocked.
+Build the smallest configuration (settings controlling how a system runs) that permits the intended work, finds shared package files and supplies secrets (a private access value such as a password, API key or access token) safely. Check syntax (the formatting and grammar rules a language or data format requires), try a harmless connection and test that protected actions remain blocked. A successful connection alone does not prove that file paths, access restrictions and secret handling are all correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -262,14 +262,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c03-l020"></a>
 #### 020. Seven key takeaways
 
-Match oversight to risk, keep guidance focused, enforce hard rules, isolate delegated work, package portable procedures, choose MCP transport/scope separately and use scoped enterprise identity. Verify the resulting environment rather than trusting configuration intent.
+Match oversight to risk. Keep instructions focused, enforce hard rules, separate delegated (deciding which work to give AI, keep yourself or do together) work, package portable (able to work in another intended environment without machine-specific changes) procedures, choose MCP (Model Context Protocol, a shared way for applications to connect to tools and data) connection method and configuration (settings controlling how a system runs) scope separately, and limit service identity (an account or identity representing an application rather than an individual person) access. Inspect the resulting environment and test its behavior. The intent written in a settings file is not proof that those settings took effect.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l021"></a>
 #### 021. Key terms from this module
 
-Mode: default oversight. Gate: approval for a specific action. Hook: lifecycle code. Skill: reusable procedure. Plugin: distributable bundle. MCP: integration protocol. OAuth: delegated authorization. Scope: where configuration/access applies.
+A mode sets default oversight. A gate asks approval for one action. A hook (code that runs at a named event, such as before or after a tool action) runs code at an event. A Skill supplies a reusable procedure. A plugin (a distributable package of related capabilities, instructions or settings) distributes related components. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) is a shared connection protocol (agreed rules for how systems exchange messages). OAuth (a system for granting an application limited access without sharing the user's password) supports delegated (deciding which work to give AI, keep yourself or do together) authorization (checking whether a caller may perform a particular action). Scope describes where settings or access apply; the exact meaning depends on which kind of scope the lesson discusses.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 

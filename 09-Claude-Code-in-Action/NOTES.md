@@ -30,7 +30,7 @@ The verified findings, remaining uncertainty, relevant files and next concrete c
 <a id="c09-l001"></a>
 #### 001. Steering Long Sessions
 
-Define the outcome, plan, constraints and checks before a long run. Keep a concise checkpoint of decisions and remaining work. Give the agent ways to inspect results and recover. Time spent running is not progress evidence by itself.
+Before a long run, state the outcome, plan, constraints and checks. Keep a short checkpoint of decisions and remaining work so the task can resume after an interruption. Give the agent (an AI system that chooses actions and checks their results toward a goal) ways to inspect results and recover from problems. Running for a long time is not, by itself, evidence of useful progress.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486901)
 
@@ -51,28 +51,28 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c09-l002"></a>
 #### 002. A CLAUDE.md That Follows
 
-Keep recurring guidance concise and actionable. Move narrow material into scoped references or Skills. A growing wall of instructions can obscure the one rule that matters. Enforce hard restrictions through code and permissions rather than repetition.
+Keep recurring CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance short and actionable. Move narrow material into scoped references or Skills (a reusable set of task instructions and supporting files). A wall of instructions can hide the one rule the task needs. Enforce restrictions that must always hold through permissions (rules controlling which actions or data can be accessed) and code instead of repeating them in more places or using stronger wording.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486929)
 
 <a id="c09-l003"></a>
 #### 003. Verification Skills
 
-A verification Skill describes how to inspect the result and choose meaningful checks for the project. It should require outcome evidence, not simply repeat the implementation's assumptions. Keep checks appropriate to the change and inspect actual outputs when presentation matters.
+A verification Skill (a reusable set of task instructions and supporting files) explains how to inspect a result and choose useful project checks. It should ask for evidence of the intended outcome, not merely repeat assumptions made by the implementation. Match checks to the change. If the task affects presentation, inspect the actual document or page as well as code or logs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486930)
 
 <a id="c09-l004"></a>
 #### 004. Permission Modes
 
-Match autonomy to the consequences of errors and the environment's scope. A session-level mode is not a substitute for an approval gate before a protected action. Verify effective access; convenience settings should not silently grant broad destructive capability.
+Match the agent (an AI system that chooses actions and checks their results toward a goal)'s autonomy (how independently the system may choose or carry out actions) to the possible consequences of a mistake and the scope of its environment. A session permission (rules controlling which actions or data can be accessed) mode does not replace approval before a protected action. Check the access that actually applies. A convenience setting should not quietly give a task broad powers to delete, overwrite or expose unrelated material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486932)
 
 <a id="c09-l005"></a>
 #### 005. Hooks
 
-Hooks provide lifecycle-based automation such as pre-action validation, formatting or audit logging. Implement precise matching and useful failure messages. A hook can consistently run a flawed script, so test allowed and disallowed cases and avoid claiming it creates a complete sandbox.
+Hooks (code that runs at a named event, such as before or after a tool action) automate code at particular events, such as checks before actions, formatting or audit logging (a record of actions used to review who did what and when). Match the right inputs and return clear failure messages. A hook can consistently run a flawed script. Test allowed and forbidden cases. Do not assume that adding a hook creates a complete sandbox (an enforced isolated environment that restricts what code can access or change) around the application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486933)
 
@@ -93,14 +93,14 @@ The final output, execution result and a check that the file meets the task requ
 <a id="c09-l006"></a>
 #### 006. Scheduled tasks and headless
 
-A scheduled task or headless invocation needs explicit inputs, credentials, working directory, limits and output handling. Distinguish a service-managed schedule from a process you operate. Observe failures and verify results instead of treating a successful scheduler trigger as successful task completion.
+A scheduled or headless (running without an interactive window or person supplying each step) task needs explicit inputs, credentials (keys or other proofs used to establish identity or access), a working directory (the folder a running program treats as its current location), limits and a place for results. Distinguish a schedule operated by a service from a process you must keep running. Monitor failures and inspect the output. A scheduler (the system that starts a job at a specified time or trigger) successfully starting a job does not prove that the job finished correctly.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486935)
 
 <a id="c09-l007"></a>
 #### 007. GitHub Actions and Code Review
 
-Managed review and a self-configured workflow have different operational responsibilities. Scope repository/token permissions, protect untrusted contributions and make findings reviewable. A review recommendation still needs evidence and judgment before changes are accepted.
+Managed review and a GitHub Actions (GitHub's system for running configured automated jobs in a repository) workflow (an organized sequence of steps for doing a task) you configure have different operating responsibilities. Restrict repository (a stored software or document project and its recorded history) and token (a small piece of text or other input processed by a model) permissions (rules controlling which actions or data can be accessed), protect against untrusted contributions and make findings easy to check. A review suggestion is still a claim to investigate. Confirm the evidence and judge (the code, model or person that scores an output) the change before accepting it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486936)
 
@@ -121,14 +121,14 @@ Investigate and reject or refine the finding rather than editing working code to
 <a id="c09-l008"></a>
 #### 008. Trust It: Verifying Unsupervised Runs
 
-Inspect the actual changes, check relevant tests and compare the outcome to the original goal. Increase scrutiny with broader freedom or more consequential effects. Completion logs can omit accidental edits, weakened tests or actions outside the requested scope.
+Inspect the actual changes, run relevant tests and compare the result with the original goal. Review more carefully when a run has wider access or more serious consequences. A completion log can omit accidental edits, weakened tests or actions outside the request. Check the affected files and behavior rather than trusting the log alone.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486938)
 
 <a id="c09-l009"></a>
 #### 009. Plugins
 
-Package stable Skills, hooks, subagents and related configuration in a versioned bundle. Include portable paths, declared dependencies and setup instructions. Test a clean installation and verify updates so a shared package behaves consistently across the team.
+A plugin (a distributable package of related capabilities, instructions or settings) distributes related Skills (a reusable set of task instructions and supporting files), hooks (code that runs at a named event, such as before or after a tool action), subagents (a separate AI worker handling a limited task and returning its findings) and configuration (settings controlling how a system runs) as a versioned package. Use paths that work outside the author's machine, declare dependencies and include setup instructions. Test a clean installation and check updates. A shared package needs to behave consistently for other team members, not only for the person who assembled it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486939)
 
@@ -149,7 +149,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c09-l010"></a>
 #### 010. Course Quiz
 
-Explain how steering, concise context, verification Skills, permission modes, hooks, scheduling and portable plugins support reliable long runs. The earlier saved record shows course completion. No original assessment questions are reproduced here.
+Explain how clear steering, focused context (the instructions and information available to the model for its current response), verification Skills (a reusable set of task instructions and supporting files), permissions (rules controlling which actions or data can be accessed), hooks (code that runs at a named event, such as before or after a tool action), scheduling (the system that starts a job at a specified time or trigger) and portable (able to work in another intended environment without machine-specific changes) plugins (a distributable package of related capabilities, instructions or settings) help make long runs reliable. Earlier records show course completion. These notes do not reproduce (repeat the setup and steps to check the result) the original assessment questions. Test your understanding by explaining how you would detect and recover from a failed unattended run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/487234)
 

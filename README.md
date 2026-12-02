@@ -82,3 +82,8 @@ Use the theme button in the top-right corner on any reading page. Your choice is
 ## Focus a diagram
 
 Click a diagram or its zoom link to enlarge it in the current page with a blurred backdrop. Use +, minus, and Fit to adjust its size. Escape, the close button, or a click outside dismisses the viewer and restores focus. The viewer works in both themes and is included in the offline files.
+
+
+## Plain-English reading edition
+
+All 280 lesson explanations were rewritten for a beginner, keeping technical names and explaining specialist vocabulary beside its use. Expanded HTML and Markdown references also include local term explanations. Course titles, lesson titles, source boundaries, code samples, diagrams, light/dark controls and same-page diagram focus are preserved. Earlier lesson wording is retained in the syllabus manifest for editorial comparison. The typography and spacing were refined within the existing handbook layout.

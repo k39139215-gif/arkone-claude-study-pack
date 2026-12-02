@@ -30,14 +30,14 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c07-l001"></a>
 #### 001. What is Claude Code?
 
-Claude Code operates on a codebase using tools to inspect files, edit them and run commands. It can act on the environment, so a request should define the goal, scope and success criteria. Its context is finite, permissions matter, and its changes still require review.
+Claude Code works on a codebase (the collection of source files making up a software project) with tools: operations that read files, edit them and run commands. Because it can change the environment, state the goal, allowed scope and success criteria. Its context (the instructions and information available to the model for its current response) is limited and its permissions (rules controlling which actions or data can be accessed) matter. Review the actual changes before treating a completed run as a correct solution.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469788)
 
 <a id="c07-l002"></a>
 #### 002. How Claude Code works
 
-The loop gathers context, takes an action, observes the result and verifies whether the goal is met. It can repeat or change approach using tool feedback. You can steer the work, but a successful command is weaker evidence than a verified user-visible outcome.
+Claude Code gathers information, takes an action, observes the result and checks whether the goal is met. It can repeat the loop or change its approach based on tool feedback. You can steer the work. A command returning without an error is weaker evidence than checking that the requested feature now works.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469789)
 
@@ -58,14 +58,14 @@ It determines the project and file scope the session works with; the wrong folde
 <a id="c07-l003"></a>
 #### 003. Installing Claude Code
 
-The course describes terminal, editor, desktop and web options. Install from the official supported source, then open the intended project and authenticate appropriately. Installation and update behavior vary by platform/package. Confirm the working folder: it affects the files the session can inspect and change.
+The course describes terminal, editor, desktop and web options. Install through the official supported route, open the intended project and sign in appropriately. Installation and updates differ across platforms and packages. Check the working directory (the folder a running program treats as its current location) before starting: it affects which files the session can inspect and change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469790)
 
 <a id="c07-l004"></a>
 #### 004. Your first prompt
 
-Describe the desired behavior, scope, constraints and how to check success. The lesson shows choosing a permission mode and using Plan Mode for exploration before implementation. Shortcuts and available modes depend on version; inspect the active mode rather than assuming the default.
+A prompt is the request and instructions you give Claude. Describe the behavior you want, the files or actions it may use, the limits it must respect and how to check success. The lesson shows choosing a permission (rules controlling which actions or data can be accessed) mode and using Plan Mode to explore before editing. Available modes and shortcuts depend on version. Check the active mode rather than assuming that the session uses the default you expect.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469791)
 
@@ -86,21 +86,21 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c07-l005"></a>
 #### 005. The explore → plan → code → commit workflow
 
-Explore the relevant files and dependencies, plan the smallest reliable change, implement it, then inspect the diff and run meaningful checks. Review before committing. The planning stage is a useful place to correct assumptions before they become edits across the project.
+Explore relevant files and dependencies, plan a focused change, write the code, then inspect the diff (the exact lines or content added, removed or changed) and run useful checks. Review before making a commit (a saved version-control record of a set of changes). Planning is a chance to correct a wrong assumption before it spreads into edits across the project. A commit records a change; it does not prove the change is correct. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469792)
 
 <a id="c07-l006"></a>
 #### 006. Context management
 
-Messages, file reads, command outputs and tool interactions consume context. The lesson uses /context to inspect usage, /compact to summarize ongoing work and /clear for a fresh task. Compaction can lose details, so preserve critical decisions in appropriate project records and avoid loading irrelevant output.
+Messages, file reads, command output and tool interactions all use context (the instructions and information available to the model for its current response). The lesson uses /context to inspect usage, /compact to summarize ongoing work and /clear to begin a new task. Summaries can lose details. Save important decisions in appropriate project records and avoid loading large amounts of irrelevant output.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469793)
 
 <a id="c07-l007"></a>
 #### 007. Code review
 
-Inspect the actual diff, not only the completion summary. Look for unrequested changes, weakened tests, unnecessary dependencies and hardcoded settings. A fresh-context reviewer can help, but verify its findings. Sort findings into fix now, investigate and defer; require evidence after a fix.
+Inspect the diff (the exact lines or content added, removed or changed) itself, not only the assistant's summary. Look for changes you did not request, weakened tests, unnecessary dependencies and settings tied to one machine. A reviewer with a fresh context (the instructions and information available to the model for its current response) can help, but check its findings. Separate fixes needed now from issues needing investigation or later work, and verify accepted fixes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469794)
 
@@ -121,35 +121,35 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c07-l008"></a>
 #### 008. The CLAUDE.md file
 
-CLAUDE.md supplies persistent project guidance such as the stack, commands and conventions. Keep it short and useful, share team-level guidance in version control and separate personal preferences. Add recurring corrections; put enforceable restrictions in permissions or hooks rather than prose alone.
+CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds lasting project guidance such as the stack (the main languages, libraries and services used by a project), common commands and team conventions. Keep it short and useful. Share team guidance through version control (a system that records file changes and their history) and keep personal preferences separate. Add recurring corrections, but put restrictions that must always hold into permissions (rules controlling which actions or data can be accessed) or hooks (code that runs at a named event, such as before or after a tool action) rather than relying on prose alone.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469795)
 
 <a id="c07-l009"></a>
 #### 009. Subagents
 
-Subagents handle bounded work in separate contexts and return findings to the main task. This can reduce exploratory clutter and overlap independent work. Give a clear output contract and appropriate access. Separate context does not guarantee a correct review; check the evidence it returns.
+Subagents (a separate AI worker handling a limited task and returning its findings) work on limited tasks in separate contexts and return results to the main task. They can keep exploration from crowding the main conversation and run independent work at the same time. Specify the expected output and allowed access. A separate context (the instructions and information available to the model for its current response) does not guarantee a correct finding; inspect the evidence returned.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469796)
 
 <a id="c07-l010"></a>
 #### 010. Skills
 
-The inspected course page contains a video and a link to the dedicated agent-skills course, without a full explanatory article. Revision synthesis: Skills package task procedures and supporting files, loaded when relevant or explicitly invoked. They teach a method; MCP supplies an integration and hooks enforce lifecycle behavior.
+The inspected Skills (a reusable set of task instructions and supporting files) lesson contains a video and a dedicated-course link rather than a full text article. This revision explanation combines the captured outline with earlier notes: a Skill packages a procedure and supporting files. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a connection to tools or data, while hooks (code that runs at a named event, such as before or after a tool action) run code at specific events. These are different jobs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469848)
 
 <a id="c07-l011"></a>
 #### 011. MCP
 
-MCP connects Claude Code to external tools and data. The lesson separates local subprocess servers from hosted HTTP services, and local/user/project configuration scopes. Project configuration can be shared, but secrets should remain outside committed files. Disable irrelevant services and account for their context cost.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) connects Claude Code to external tools and data. Local subprocess (a separate program started and managed by another program) servers (software that offers operations or information to connected clients) and hosted HTTP (the communication protocol commonly used by websites and web APIs) services use different connection methods. Personal, project and managed settings decide who receives the configuration (settings controlling how a system runs). Shared configuration can describe a connection, but secret (a private access value such as a password, API key or access token) keys belong outside committed files. Disable irrelevant services and account for the context (the instructions and information available to the model for its current response) their descriptions and results use.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469797)
 
 <a id="c07-l012"></a>
 #### 012. Hooks
 
-Hooks run configured code at lifecycle events. The lesson uses PreToolUse for pre-action checks and PostToolUse for formatting/logging. Its blocking example uses the documented blocking exit result. Test the hook itself and its matching scope: deterministic execution is not proof that a simplistic validation script enforces the intended rule.
+Hooks (code that runs at a named event, such as before or after a tool action) run configured code at lifecycle (the stages in a process, such as setup, operation, updates and shutdown) events. The lesson uses PreToolUse before an action and PostToolUse after one. Its example uses the documented blocking result to reject an action. Test the hook and the inputs it matches. A script can run consistently and still enforce the wrong rule or miss a protected path.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469798)
 
@@ -170,7 +170,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
-Review the agent loop, explore-plan-code-commit, finite context, concise CLAUDE.md, isolated subagents, Skills, MCP and hooks. The live course overview previously showed 13/13 complete. This pack does not reproduce the scored questions or submit another attempt.
+Review the agent loop (the repeated process of choosing an action, running it and inspecting the result), the explore-plan-code-commit (a saved version-control record of a set of changes) workflow (an organized sequence of steps for doing a task), limited context (the instructions and information available to the model for its current response), focused CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance, subagents (a separate AI worker handling a limited task and returning its findings), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and hooks (code that runs at a named event, such as before or after a tool action). The earlier course overview showed 13/13 items complete. That is a prior course record, not proof of your recall today. These notes do not reproduce (repeat the setup and steps to check the result) the scored questions or submit another attempt.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469849)
 

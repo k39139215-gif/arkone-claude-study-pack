@@ -1,6 +1,6 @@
 # All 13 courses: illustrated study notes
 
-[Open the visual guide](ILLUSTRATIONS.html). See COVERAGE-REPORT.md for source limits.
+280 lesson explanations in plain English. Technical terms are explained beside their first use in each lesson. Source coverage limits remain in COVERAGE-REPORT.md.
 
 
 ---
@@ -36,7 +36,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c01-l001"></a>
 #### 001. What you will be able to do by the end
 
-Learn to predict how tokens, context, sampling, model choice, examples and request patterns affect a Claude application. Describe the mechanism behind a result instead of memorizing a configuration name.
+Learn how tokens (small pieces of text or other input processed by a model), context (the instructions and information available to the model for its current response), sampling (choosing among possible next tokens, which can produce different wording), model choice, examples and request patterns affect a Claude application. Explain why a result happened, rather than remembering only the name of a setting. For example, a request can fail because it contains too much text, even when the instructions are clear.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -57,7 +57,7 @@ Other useful context and response space. Retrieve the needed rows or fields inst
 <a id="c01-l002"></a>
 #### 002. How LLMs behave: tokens, context, sampling, non-determinism
 
-Tokens are processing units, not necessarily words. Instructions, history, tool definitions/results and the response compete for a finite context budget. Sampling causes output variation; grade required behavior rather than incidental wording. Inspect whether the output stopped normally or was truncated.
+Tokens are small pieces of text or other input that a model processes; a token is not always a whole word. Instructions, earlier messages, tool descriptions, tool results and the response all use the available context budget (the amount of working space available for the input and response). Sampling chooses among possible next tokens, so repeated runs can use different wording. Check the required behavior and the stop reason (the response field explaining why generation paused or ended), including whether the answer was cut short. Non-determinism means the possibility of different outputs from repeated runs with the same input.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -78,7 +78,7 @@ No. Compare total cost, success rate and latency across the complete workflow.
 <a id="c01-l003"></a>
 #### 003. Model options and reasoning modes
 
-Model choice balances quality, latency and cost. Extra reasoning is a separate decision and may add resource use without helping a simple task. Compare candidates on representative cases. Verify current identifiers and supported reasoning settings before implementing course examples.
+Choose a model by comparing answer quality, latency (the time you wait for a response) and total cost. Choosing extra reasoning (the model working through a task before giving its answer) is a separate decision: it can use more time and tokens (small pieces of text or other input processed by a model) without improving a simple task. Compare models on examples similar to your real work. Before copying a course example into code, check the current model identifiers and supported reasoning settings.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -99,7 +99,7 @@ They never demonstrate the ambiguous boundary. Add a representative edge case an
 <a id="c01-l004"></a>
 #### 004. Prompting modes: zero-shot, one-shot, multi-shot
 
-Zero-shot gives instructions without demonstrations. One-shot gives one example; multi-shot provides several. Examples clarify format and ambiguous cases but cost tokens. Conflicting examples or examples covering only easy inputs can teach an unintended pattern.
+Zero-shot (giving instructions without a worked example) prompting gives instructions without an example. One-shot (giving one worked example along with the instructions) adds one example; multi-shot (giving several worked examples along with the instructions) adds several. Examples show the required format and how to handle unclear cases, but they also use tokens (small pieces of text or other input processed by a model). Keep examples consistent with the instructions. If every example is easy, the model may not learn what to do with a difficult case.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -120,7 +120,7 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c01-l005"></a>
 #### 005. The technical substrate: SDKs, REST, streaming, async
 
-REST sends structured HTTP requests; SDKs wrap request construction and response handling. Streaming delivers incremental events. Async overlaps waiting, while a batch facility schedules independent jobs for later results. A sequential loop of ordinary requests is not automatically batch processing.
+REST (an approach to web APIs that commonly uses HTTP to access or change resources) is a way for an application to communicate with a service through HTTP (the communication protocol commonly used by websites and web APIs) requests. SDKs (a package of ready-made programming helpers for working with a service) provide ready-made code for sending requests and reading responses. Streaming delivers a response in pieces. Async (letting a program do other work while an operation waits) code can do other work while a request waits. A batch service accepts independent jobs for later processing; sending ordinary requests one after another is different.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -141,21 +141,21 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c01-l006"></a>
 #### 006. Module quiz
 
-Review tokens versus words, context versus durable memory, model versus reasoning mode, and streaming versus batching. The original scored questions are not reproduced here, and this package does not submit an assessment for you.
+Review tokens (small pieces of text or other input processed by a model) versus words, current context (the instructions and information available to the model for its current response) versus saved memory, and model choice versus reasoning (the model working through a task before giving its answer) settings. Explain the difference between streaming (delivering output in pieces as it becomes available) and batching (submitting independent jobs for processing later, with a result for each job) in your own words. The original scored quiz questions are not included here. These notes help you revise; they do not submit an assessment for you.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 <a id="c01-l007"></a>
 #### 007. Exercise: predict the behavior
 
-Practice predicting four outcomes: crowded context loses room for useful evidence; an output limit may truncate an answer; generation variation makes exact-text tests brittle; independent overnight jobs may suit batches. Explain the cause of each choice.
+Predict what happens in four situations: too much context (the instructions and information available to the model for its current response) leaves less room for useful evidence; an output limit cuts off an answer; changing wording makes exact-text tests unreliable; and independent jobs that can wait may suit batching (submitting independent jobs for processing later, with a result for each job). Explain the cause of each result rather than remembering only the preferred setting.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 <a id="c01-l008"></a>
 #### 008. Recap: five takeaways
 
-Budget tokens, inspect stop reasons, expect variability, choose model and reasoning settings separately, and match the access pattern to the workload. Fluent output still needs factual or functional verification.
+Keep track of tokens (small pieces of text or other input processed by a model), read stop reasons (the response field explaining why generation paused or ended), expect some variation, choose the model and reasoning (the model working through a task before giving its answer) settings separately, and match the request method to the task. A fluent answer can still be wrong. Check important facts against evidence and check that an action actually produced the requested result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -196,7 +196,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c02-l001"></a>
 #### 001. What you will be able to do by the end
 
-Move from interactive prompting to an application that handles real input, tool calls, interrupted streams, growing context and failures. Define success and failure behavior before adding more capabilities.
+Build an application that handles real input, tool calls, interrupted responses, growing context (the instructions and information available to the model for its current response) and failures. This goes beyond writing a prompt and reading the answer yourself. Decide what success looks like and how the application should respond to failure before adding more tools or features.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -217,21 +217,21 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 <a id="c02-l002"></a>
 #### 002. System prompts, XML, few-shot, and output constraints
 
-Separate instructions from task data. Specify required fields, permitted values and behavior when information is absent. Delimiters clarify boundaries; examples demonstrate patterns. Parse and validate structured output in code: JSON-looking text alone does not establish that the contract was met.
+Separate instructions from the information to process. State the required fields, allowed values and what to return when information is missing. XML (a markup format that uses named tags to label sections of content) tags or other delimiters (a marker showing where one part of the input starts or ends) can mark these parts. Examples show the desired pattern. Your code must parse (read the parts of a data format in code) and validate structured output: text that looks like JSON (a common text format for data made of named fields, lists and values) can still break the required format or contain wrong values. System instruction means an application-supplied instruction about the model's behavior or rules. Multi-shot means giving several worked examples along with the instructions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l003"></a>
 #### 003. The prompt that grew longer instead of better
 
-More prose does not fix an unspecified requirement. Diagnose the exact failure, add the missing constraint and rerun representative cases. For a classifier, explicit allowed labels and an ambiguous-case rule may matter more than another paragraph of background.
+A longer prompt does not fix a missing requirement. Find the exact mistake, add the missing rule and run the same realistic test cases again. For a classifier (a system that puts an input into an allowed category), a list of allowed labels and a rule for unclear input may help more than another paragraph of background. Change the cause of the error, not just the prompt length.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l004"></a>
 #### 004. Checkpoint 1 · Fix the broken prompt
 
-Look for a missing schema, source restriction, required field or absence rule. Add the smallest precise instruction that fixes the observed defect. Test missing and adversarial inputs as well as a valid example. This is revision guidance, not the official checkpoint answer.
+Check whether the prompt is missing a schema (rules describing data fields, types and required values), a rule about which sources to use, a required field or a missing-information rule. Add a precise instruction that addresses the observed mistake. Test normal input, missing information and adversarial input (input deliberately designed to cause a mistake or bypass a rule). This is guidance for studying the checkpoint, not an official answer to its scored question.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -252,14 +252,14 @@ No. Test whether extra reasoning improves that task enough to justify its latenc
 <a id="c02-l005"></a>
 #### 005. Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly
 
-Use additional reasoning when measured quality gains justify latency and token cost. Settings depend on the model/API version. Preserve required returned thinking blocks and signatures unchanged across continued tool-use turns; a reasoning summary is not independent evidence of correctness.
+Use extra reasoning (the model working through a task before giving its answer) when tests show that better results justify the added latency (the time you wait for a response) and token (a small piece of text or other input processed by a model) cost. Supported settings depend on the model and API (an interface that lets one program request work or data from another) version. When continuing a tool exchange, keep the required returned thinking blocks and signatures unchanged. A summary of the model's reasoning does not prove that its answer is correct. Extended thinking means additional model reasoning for a task, which can use more time and tokens.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l006"></a>
 #### 006. Checkpoint 2 · Decide when extended thinking earns its cost
 
-A simple lookup may not need more reasoning; a difficult multi-constraint analysis might. Decide using evaluations and workload constraints. When continuing a tool exchange, preserve the API-required message structure rather than editing or stripping returned blocks.
+A simple lookup may not need extra reasoning (the model working through a task before giving its answer), while an analysis with several competing requirements might benefit. Decide using evaluations (planned tests of whether a system meets its requirements) and the task's time and cost limits. When sending the next message in a tool exchange, preserve the structure required by the API (an interface that lets one program request work or data from another). Do not edit or remove returned blocks that the next turn requires. Extended thinking means additional model reasoning for a task, which can use more time and tokens (small pieces of text or other input processed by a model).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -280,21 +280,21 @@ In the application permission and validation layer before the tool runs, not onl
 <a id="c02-l007"></a>
 #### 007. Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns
 
-Application code executes tools. Give each tool a distinct purpose, selection criteria, typed inputs and useful errors. Keep the complete assistant tool-use message, execute authorized requests, and return results with matching tool-use IDs before asking the model to continue.
+Your application code runs the tools. Give each tool a clear purpose, explain when to choose it, and define input types and useful error messages. Preserve the complete required assistant tool-use (the model requesting an operation and receiving its result) message. Run only authorized (permitted after checking the caller's access) requests, then return each result with the matching tool-use ID (the label used to match a tool request to its result) so the model can continue. Schema means rules describing data fields, types and required values.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l008"></a>
 #### 008. The description that sent Claude to the wrong tool
 
-Valid schemas can still overlap semantically. Explain the boundary: search finds candidates, while lookup requires a known identifier. Test ambiguous and boundary requests instead of assuming happy-path validation proves correct tool selection.
+Two tools can both have valid schemas (rules describing data fields, types and required values) but descriptions that sound too similar. Explain the difference: search finds possible matches, while lookup needs an identifier you already know. Test unclear requests and requests near the boundary between tools. Passing a normal input check does not prove that the model selects the right tool.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l009"></a>
 #### 009. Checkpoint 3 · Spot and fix the schema bug
 
-Inspect roles, content-block shapes, matching IDs and ordering. A tool result must use the API's prescribed result structure and refer to an existing tool request. An unrelated assistant text reply does not complete the tool exchange.
+Check message roles (the label indicating who a message comes from, such as user or assistant), content blocks (one typed part of a message, such as text, an image or a tool request), matching IDs and their order. A tool result must use the structure required by the API (an interface that lets one program request work or data from another) and refer to a tool request that actually exists. Sending unrelated assistant text does not complete the exchange. Follow the request and its matching result together when finding the bug. Schema means rules describing data fields, types and required values.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -315,21 +315,21 @@ No. Discard or recover the provisional turn and keep the last valid history.
 <a id="c02-l010"></a>
 #### 010. Streaming responses and handling partial output without corrupting state
 
-Assemble blocks by their indices and accumulate argument fragments. Keep provisional buffers separate from committed history. Only act on complete valid arguments; a stream that started successfully can still disconnect before producing a usable message.
+As a response streams in, put content blocks (one typed part of a message, such as text, an image or a tool request) in the correct positions and collect the pieces of each tool argument (input values passed to a function, tool or message template). Keep unfinished data separate from completed conversation history. Act only after the arguments are complete and valid. A connection can start successfully and still break before the application receives a usable message. Streaming means delivering output in pieces as it becomes available.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l011"></a>
 #### 011. The stream that left a half-written tool call in the history
 
-Saving an unfinished tool-use block corrupts the following request. On interruption, retain the last complete history and discard or explicitly recover the partial turn. Do not execute a mutation using incomplete JSON.
+An unfinished tool-use (the model requesting an operation and receiving its result) block can make the next request invalid if you save it as completed history. After an interruption, keep the last complete conversation and discard or deliberately recover the unfinished turn. Do not change data or files using incomplete JSON (a common text format for data made of named fields, lists and values). Receiving part of a request is not enough to execute it. Streaming means delivering output in pieces as it becomes available.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l012"></a>
 #### 012. Checkpoint 4 · Repair the broken stream handler
 
-Commit conversation history only after successful message completion. Handle disconnects, cancellation and malformed fragments. A useful verification case disconnects midway through tool arguments and confirms that neither execution nor history commitment occurs.
+Save a conversation turn only when the message has finished successfully. Handle a lost connection, user cancellation and malformed data. To test the repair, disconnect while tool arguments (input values passed to a function, tool or message template) are arriving. Confirm that the application neither runs the unfinished action nor saves the unfinished message as completed history. Streaming means delivering output in pieces as it becomes available. Handler means code responsible for responding to a particular event or request.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -350,21 +350,21 @@ Save it in an appropriate durable store with access control, not only in convers
 <a id="c02-l013"></a>
 #### 013. Model selection and keeping multi-turn sessions in budget
 
-Measure real token usage, especially tool results. Keep relevant history, retrieve targeted evidence and summarize carefully. Persist durable state outside the prompt when appropriate. Caching reuses computation on stable input; it neither creates memory nor removes context consumption.
+Measure actual token (a small piece of text or other input processed by a model) use, especially the size of tool results. Keep useful conversation history, retrieve (finding and fetching relevant information) only the evidence you need and preserve important facts when summarizing. Save long-lived state outside the prompt when appropriate. Prompt caching (reusing processing work for an eligible unchanged beginning of the input) can reuse work on unchanged input, but it does not create memory or remove that input from the context budget (the amount of working space available for the input and response).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l014"></a>
 #### 014. The session that ran fine in development, then hit a ceiling in production
 
-Production tool outputs may dwarf development fixtures. Find the first source of unexpected growth, then paginate, filter fields or summarize with evidence preserved. A larger context window can postpone rather than repair unbounded accumulation.
+Tool results from real use can be much larger than the sample data used during development. Find where the unexpected growth starts. Return results in pages, select fewer fields or summarize while preserving evidence. A larger context window (the maximum working information the model can handle in one request) may delay the failure without fixing the accumulation of unnecessary material. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l015"></a>
 #### 015. Checkpoint 5 · Diagnose the context failure
 
-Trace input size by turn and source. Distinguish oversized results, repeated context and irrelevant history. Repair the cause and verify that required evidence remains available; indiscriminate truncation can hide the very fact needed for a correct decision.
+Measure input size at each turn and identify its source. Check for oversized tool results, repeated information and irrelevant old messages. Fix the cause, then confirm that the model still has the evidence needed to answer. Cutting text at an arbitrary length can remove the one fact the task depends on. Context means the instructions and information available to the model for its current response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -385,21 +385,21 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c02-l016"></a>
 #### 016. Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop
 
-Prefer defined steps when they suffice. An agent chooses subsequent actions from observations. Decide whether your application, an SDK or a managed runtime owns the loop. Bound permissions, iterations and cost, and gate consequential operations before execution.
+Use fixed steps when they are enough. An agent (an AI system that chooses actions and checks their results toward a goal) instead chooses its next action from what it observes. Decide whether your application, an SDK (a package of ready-made programming helpers for working with a service) or a managed runtime (an execution environment operated by a service provider) runs that loop. Set limits on access, repeated steps and cost. Require approval before a protected action, rather than checking only after it has happened. Production means the live environment used for real work or real users. Orchestration means coordinating which tasks and tools run, in what order and with what limits.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l017"></a>
 #### 017. The agent that edited a production file
 
-A tool safe in a scratch folder can damage a live folder when granted broader write scope. Enforce allowed targets and review protected changes. A prompt saying to be careful is not equivalent to an enforced boundary.
+A tool that is safe in a practice folder can damage live files if you give it wider write access. Enforce the folders and records it may change, and review protected changes before they run. A prompt saying 'be careful' is not the same as code that blocks a forbidden write. Agent means an AI system that chooses actions and checks their results toward a goal. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l018"></a>
 #### 018. Checkpoint 6 · Complete the agent wiring
 
-Describe the update tool precisely, validate identity/record/change, and place approval before the protected write. Read back the resulting state. A successful function return proves less than confirmation that the intended record was changed correctly.
+Describe exactly what the update tool changes. Check the caller's identity, the target record and the proposed change. Put approval before a protected write. Read the record again after the action. A function reporting success is weaker evidence than checking that the intended record now contains the correct value. Agent means an AI system that chooses actions and checks their results toward a goal.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -420,21 +420,21 @@ An authorized durable store. Load only the relevant record into future task cont
 <a id="c02-l019"></a>
 #### 019. Choosing the right scope for state that survives sessions
 
-Context supports the current request; external storage retains selected state across sessions; stateless tasks use explicit inputs. Give durable facts ownership and update rules. CLAUDE.md stores project guidance, while Skills provide task procedures loaded when relevant.
+Use context (the instructions and information available to the model for its current response) for the current request, external storage (a database, file or other store outside the model request) for selected facts needed across sessions, and explicit inputs for stateless (processing a request from supplied inputs without relying on saved session state) tasks. Decide who owns saved facts and how they are updated. CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds project guidance. Skills (a reusable set of task instructions and supporting files) hold reusable procedures that load when relevant. These serve different purposes from a database of customer or task records.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l020"></a>
 #### 020. The agent that filled the window on session four
 
-Replaying every event on every request creates cumulative growth. Persist structured state outside the conversation and retrieve relevant entries. A long successful development chat does not prove sustainable memory management across production sessions.
+Sending every previous event again on every request makes the context (the instructions and information available to the model for its current response) grow across sessions. Save selected state in a structured store outside the conversation and fetch only relevant entries. A long development chat that works once does not prove that the same memory approach will remain usable during repeated real sessions. Agent means an AI system that chooses actions and checks their results toward a goal.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l021"></a>
 #### 021. Checkpoint 7 · Choose the right memory pattern
 
-Use stateless processing for independent transformations, current context for short collaborative work, and scoped external storage for durable facts. Do not retain sensitive or irrelevant material just because storage is available.
+Use stateless (processing a request from supplied inputs without relying on saved session state) processing for independent tasks, current context (the instructions and information available to the model for its current response) for short shared work, and external storage (a database, file or other store outside the model request) with clear access limits for facts that must last. Choose based on what the next task needs to remember. Do not keep private or irrelevant information merely because the application has room to store it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -455,14 +455,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c02-l022"></a>
 #### 022. Cumulative debug task · Identify each bug
 
-Inspect tool/schema contracts, stream assembly, context growth and memory scope separately. For each defect, identify observed behavior, first cause and a discriminating verification case. Do not infer that fixing one layer repairs the others.
+Inspect each part separately: tool and schema (rules describing data fields, types and required values) rules, assembly of streamed (delivering output in pieces as it becomes available) messages, context (the instructions and information available to the model for its current response) growth and memory scope. For each bug, record what happened, the first cause you can demonstrate and a test that distinguishes that cause from other possibilities. Fixing one part does not automatically repair the others.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l023"></a>
 #### 023. Cumulative debug task · Write the corrected version
 
-Repair message structure, commit only complete streams, bound tool-output growth and persist durable state at the right scope. Rerun failing and normal cases. These are study steps, not a claim that the course coding project was executed.
+Repair the message structure, save only complete streamed (delivering output in pieces as it becomes available) turns, limit the size of tool results and store lasting state in the right place. Run the previously failing cases again, then check ordinary cases too. These are study steps; the notes do not claim that the course coding project was run locally.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -483,21 +483,21 @@ No. Use the supported batch facility and track each job/result when delayed comp
 <a id="c02-l024"></a>
 #### 024. Images, PDFs, and high-volume processing
 
-Select inline data, a supported URL or a file reference for the input. Images and PDFs use appropriate content blocks. Repeated files may benefit from upload/reuse. Independent requests with relaxed latency can suit batches; confirm supported formats and limits.
+Choose inline data (data included directly in a request rather than referred to through a separate stored file), a supported URL (the address used to locate a page or other reachable resource) or a file reference for each input. Images and PDFs (a document format that preserves page layout) need the appropriate content blocks (one typed part of a message, such as text, an image or a tool request). Uploading and reusing a file may help when several requests need it. Independent requests that can wait may suit batching (submitting independent jobs for processing later, with a result for each job). Confirm the service's supported formats and limits before implementing the example.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l025"></a>
 #### 025. The batch job that was not actually a batch
 
-A sequential loop against the ordinary API remains ordinary request traffic. A supported batch service provides deferred execution and per-item results. Track item identifiers and failures, and avoid retrying already successful work blindly.
+Sending ordinary API (an interface that lets one program request work or data from another) requests one after another does not turn them into a batch job (submitting independent jobs for processing later, with a result for each job). A supported batch service processes submitted work later and returns a result for each item. Track item IDs and failures. When retrying (making another attempt after a recoverable failure), check which items already succeeded so that you do not repeat completed work unnecessarily.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l026"></a>
 #### 026. Checkpoint 8 · Select the right input encoding for each scenario
 
-A small one-off image can fit an inline route. A reusable large file may suit supported file storage. Many independent, latency-tolerant jobs may fit batches. Choose according to documented support, reuse, size and turnaround requirements.
+A small image used once may fit inline input (data included directly in a request rather than referred to through a separate stored file). A large file used repeatedly may suit supported file storage. Many independent jobs that do not need immediate answers may suit batching (submitting independent jobs for processing later, with a result for each job). Choose using supported formats, file size, reuse and the deadline for results, rather than assuming one route fits every situation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -518,14 +518,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c02-l027"></a>
 #### 027. Eight takeaways, one per enabling objective
 
-Specify prompts, use reasoning deliberately, distinguish tools, assemble streams safely, manage context, bound agents, scope memory and select ingestion patterns. Evaluate the application across these boundaries rather than testing the prompt alone.
+State prompts clearly, use reasoning (the model working through a task before giving its answer) when it helps, distinguish tools, assemble streamed (delivering output in pieces as it becomes available) messages safely, manage context (the instructions and information available to the model for its current response), limit agent (an AI system that chooses actions and checks their results toward a goal) actions, choose memory scope and select the right input route. Test how these parts work together. A prompt that passes by itself does not prove that the whole application handles failures correctly.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l028"></a>
 #### 028. Key terms from this module
 
-SDK: client library. Schema: input contract. Agent loop: repeated choice, action and observation. Context: request working input. Memory: retained state. Stream: incremental delivery. Batch: deferred independent jobs. Human gate: approval before a protected action.
+SDK means a library of ready-made code for a service. Schema means the rules for data fields and types. An agent loop (the repeated process of choosing an action, running it and inspecting the result) repeats a decision, action and observation. Context (the instructions and information available to the model for its current response) is the working information in a request. Memory is saved state. Streaming delivers pieces as they arrive. Batching (submitting independent jobs for processing later, with a result for each job) submits independent jobs for later. A human gate (a pause for human approval before a specific protected action) asks for approval before a protected action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -566,7 +566,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c03-l001"></a>
 #### 001. What you will be able to do by the end
 
-Separate permission defaults, project guidance, reusable procedures, lifecycle enforcement and external integrations. Configure a team environment whose behavior is portable and inspectable rather than dependent on one developer's machine.
+Learn the separate jobs of permission (rules controlling which actions or data can be accessed) defaults, project instructions, reusable procedures, hooks (code that runs at a named event, such as before or after a tool action) and external connections. Build a team setup that works beyond one developer's computer. Another person should be able to inspect the settings, understand the allowed actions and repeat the setup without depending on hidden local files or assumptions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -587,21 +587,21 @@ No. Read restrictions and credential boundaries must remain independently enforc
 <a id="c03-l002"></a>
 #### 002. Claude Code agent loop, permission modes, settings, and where a human gate goes
 
-The loop gathers context, acts and verifies. Permission mode sets the default posture; a gate stops a particular consequential action. Match oversight to harm and recovery cost, and inspect the effective settings instead of assuming the nearest configuration wins.
+The agent loop (the repeated process of choosing an action, running it and inspecting the result) gathers information, acts and checks the result. A permission (rules controlling which actions or data can be accessed) mode sets the default level of oversight; a human gate (a pause for human approval before a specific protected action) stops one specific action for approval. Match oversight to possible harm and recovery effort. Inspect the settings that actually apply instead of assuming that the nearest settings file always takes priority.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l003"></a>
 #### 003. The bypass mode that removed the one prompt that mattered
 
-Removing routine prompts may also remove the stop before destructive behavior. Broad bypass is a risk decision. Keep scoped access, deny rules and action-level approval where consequences justify them.
+Removing routine approval prompts can also remove the stop before a destructive action. Choosing bypass mode (a mode that removes some ordinary permission prompts or checks) therefore changes risk, not just convenience. Keep access limited to the task, preserve deny rules and require action-level approval where the consequences call for it. Check the resulting behavior with harmless examples.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l004"></a>
 #### 004. Checkpoint 1: assemble the settings file and place the human gate
 
-Allow intended edits/builds, protect secrets and destructive operations, and gate production changes before execution. Validate configuration syntax and effective behavior with safe examples. A fast configuration is not automatically an appropriate one.
+Allow the intended edits and builds while protecting secrets (a private access value such as a password, API key or access token), destructive actions and live production (the live environment used for real work or real users) changes. Put approval before the protected operation runs. Check the settings file's syntax (the formatting and grammar rules a language or data format requires) and test the permissions (rules controlling which actions or data can be accessed) that actually take effect. Fewer interruptions do not by themselves make a configuration (settings controlling how a system runs) suitable for the task. Human gate means a pause for human approval before a specific protected action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -622,21 +622,21 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c03-l005"></a>
 #### 005. Durable project context with CLAUDE.md, rules files, hooks, and subagents
 
-CLAUDE.md gives concise persistent conventions. Scoped rules apply to relevant paths. Hooks enforce code checks at lifecycle points. Subagents perform bounded work in separate contexts; explicitly provide their needed instructions, tools and skill configuration.
+CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds short, lasting project guidance. Scoped rules apply to particular files or folders. Hooks (code that runs at a named event, such as before or after a tool action) run code at specific events. Subagents (a separate AI worker handling a limited task and returning its findings) work on limited tasks in separate contexts. Give each subagent the instructions, tools and Skill (a reusable set of task instructions and supporting files) setup it needs; do not assume that a separate worker automatically receives everything available to the main session. Context means the instructions and information available to the model for its current response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l006"></a>
 #### 006. The CLAUDE.md that kept growing until the rules stopped landing
 
-Long instruction files consume context and obscure critical requirements. Keep recurring conventions concise, move narrow material to references or scoped rules, and implement hard restrictions in code. Repeated text is not stronger enforcement.
+A long instruction file uses context (the instructions and information available to the model for its current response) and can hide the most important rules among less relevant details. Keep repeated project guidance short. Move narrow information to a reference or scoped rule. Put restrictions that must always hold into permissions (rules controlling which actions or data can be accessed) or code. Repeating a rule in prose does not make it an enforced block. CLAUDE.md means a Markdown (a plain-text document format using marks such as # for headings) file containing project guidance for Claude Code.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l007"></a>
 #### 007. Checkpoint 2: drag the correct value
 
-A pre-tool hook can reject a protected action before it executes. Inspect tool input, validate paths and return the prescribed blocking result with a useful reason. Test legitimate operations too; naive path matching can be overbroad or bypassed accidentally.
+A pre-tool hook (code that runs at a named event, such as before or after a tool action) can stop a protected action before it runs. Inspect the tool's input, check the actual target path and return the documented blocking result with a useful reason. Test allowed actions as well as forbidden ones. A simple text match can block too much or miss a path that reaches the protected location another way.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -657,28 +657,28 @@ It refers to the author's machine. Use an appropriate project or bundle-relative
 <a id="c03-l008"></a>
 #### 008. Packaging a workflow as a plugin: skills, custom commands, and marketplace install
 
-Skills package task instructions; commands expose explicit entry points; plugins distribute versioned bundles of skills, hooks, agents and configuration. Filesystem discovery differs from API/runtime attachment. Confirm how each destination loads the procedure and its dependencies.
+Skills package procedures and supporting material. Commands give users a direct way to start a procedure. Plugins (a distributable package of related capabilities, instructions or settings) distribute versioned collections of Skills, hooks (code that runs at a named event, such as before or after a tool action), agents (an AI system that chooses actions and checks their results toward a goal) and settings. A local folder and an API (an interface that lets one program request work or data from another) attachment load differently. Check how the target runtime (the environment or software that runs the code and tools) finds the procedure and whether its required files, tools and packages are available there. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l009"></a>
 #### 009. Checkpoint 3: place the skill in the right runtime
 
-A local skill folder is not automatically accessible to an API request. Configure supported filesystem sources or uploaded packages for the target runtime. Verify both instruction loading and availability of the tools/scripts the skill expects.
+A Skill (a reusable set of task instructions and supporting files) folder on your computer is not automatically available to a model API (an interface that lets one program request work or data from another) request. Use the file sources or uploaded packages supported by the target runtime (the environment or software that runs the code and tools). Check two things separately: whether the instructions loaded, and whether the tools or scripts those instructions expect can actually run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l010"></a>
 #### 010. The plugin that installed on your machine and failed on everyone else’s
 
-Hardcoded local paths and undeclared dependencies make a package nonportable. Use documented project/plugin roots, include assets and declare inputs. A clean installation reveals assumptions hidden in the author's environment.
+A plugin (a distributable package of related capabilities, instructions or settings) can work only on its author's machine if it contains absolute local paths or depends on undeclared software. Use supported project or plugin roots, include the required files and declare setup inputs. Test a clean installation to reveal assumptions that were hidden by the author's existing environment.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l011"></a>
 #### 011. Checkpoint 4: fix the broken plugin definition
 
-Replace author-specific absolute paths with supported project/plugin-relative references. Include scripts and validate from another working directory. A syntactically valid definition can still fail at runtime if its assets are absent.
+Replace paths tied to the author's machine with supported paths relative to the project or plugin (a distributable package of related capabilities, instructions or settings). Include the scripts the package references. Test from another working directory (the folder a running program treats as its current location). A settings file can have valid syntax (the formatting and grammar rules a language or data format requires) and still fail when it runs because an expected file or dependency is missing.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -699,21 +699,21 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c03-l012"></a>
 #### 012. Building and configuring an MCP server: transport, scope, and the GitHub server
 
-MCP exposes tools, resources and prompts. Choose local subprocess versus hosted HTTP transport separately from personal, project or managed configuration scope. Shared configuration should describe the connection without committing secrets.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) lets a server (software that offers operations or information to connected clients) offer tools, resources (in MCP, data the application can read as context) and prompts to an application. Choose how to connect—through a local subprocess (a separate program started and managed by another program) or a hosted HTTP (the communication protocol commonly used by websites and web APIs) service—separately from who receives the configuration (settings controlling how a system runs). Settings may be personal, shared with a project or managed by an organization. Shared files should describe the connection without containing secret (a private access value such as a password, API key or access token) credentials (keys or other proofs used to establish identity or access). Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l013"></a>
 #### 013. The API key that traveled with the configuration file into the repository
 
-Revoke/rotate exposed credentials, inject future secrets through an appropriate mechanism and assess history/log exposure. Removing a key from the newest file does not erase the earlier disclosure.
+If a key is exposed, revoke (withdraw a credential's validity or permission) or rotate (replace an exposed key and disable the old one) it and check whether it also appeared in logs or earlier versions of files. Supply future secrets (a private access value such as a password, API key or access token) through an appropriate protected mechanism. Deleting the key from the newest file does not remove the earlier disclosure or make the exposed credential (a key or other proof used to establish identity or access) safe to keep using. API key means a secret value an application presents to access a service. Configuration means settings controlling how a system runs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l014"></a>
 #### 014. Checkpoint 5: match transport and scope to each deployment scenario
 
-A personal local database fits a local process and personal scope. A hosted team service fits HTTP with shared project configuration. Organization-wide mandatory services may require managed settings. Transport location and configuration audience are separate choices.
+A personal local database may fit a local process with personal settings. A team service may fit hosted HTTP (the communication protocol commonly used by websites and web APIs) with shared project settings. An organization-wide required service may need managed settings. Connection method and configuration (settings controlling how a system runs) audience are different decisions. Match both to the situation instead of treating 'local' as a complete access policy. Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages. Deployment means putting a version of an application into an environment where it will run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -734,21 +734,21 @@ Check the exact registered production redirect URI, app configuration and token/
 <a id="c03-l015"></a>
 #### 015. Connecting Claude to enterprise systems and authenticating it securely
 
-Decide whether calls use user or service identity. Grant minimum privileges, separate secrets, log appropriate activity and honor data-processing constraints. Connector availability does not grant authority to transmit its data to another destination.
+Decide whether a connection acts as the user or as a service identity (an account or identity representing an application rather than an individual person). Give that identity only the access the task needs. Keep secrets (a private access value such as a password, API key or access token) separate, record appropriate activity and respect data-processing restrictions. Having a connector (an integration that gives an application supported access to another service) to a service does not authorize (check whether the caller may perform the action) sending its information somewhere else or making an unrelated change. Authentication means checking who the caller is.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l016"></a>
 #### 016. The OAuth connection that worked in staging and failed in production
 
-Compare production redirect registration, client identity, scopes and credentials. Environments often differ. A successful staging authorization does not validate production wiring or justify expanding permissions broadly.
+A connection that works in staging (a test environment used to check a release before live use) can fail in production (the live environment used for real work or real users) because the registered redirect (sending the browser to another address, often as part of sign-in), client identity, scopes or credentials (keys or other proofs used to establish identity or access) differ. Compare those settings with the observed failure. A successful test login does not prove the live setup is correct. Do not solve an unexplained authentication (checking who a caller is) problem by granting much broader permissions (rules controlling which actions or data can be accessed). OAuth means a system for granting an application limited access without sharing the user's password.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l017"></a>
 #### 017. Checkpoint 6: diagnose the authentication failure from a trace
 
-Locate whether login, token exchange, token validation or service authorization failed. Repair the specific redirect, audience, expiry, scope or revoked-key issue. Avoid permission changes unrelated to the observed failure.
+Locate the failed step: login, token (a small piece of text or other input processed by a model) exchange, token validation or the service's permission (rules controlling which actions or data can be accessed) check. Then check the relevant redirect (sending the browser to another address, often as part of sign-in), intended token audience (for an access token, the service the token is intended for), expiry (the time after which a credential or token is no longer valid), scope or revoked (disabled so it no longer grants access) credential (a key or other proof used to establish identity or access). Fix the observed cause. Avoid unrelated permission changes that hide the error while creating wider access than the task requires. Authentication means checking who a caller is. Trace means a linked record of steps, messages and results in one run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -769,14 +769,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c03-l018"></a>
 #### 018. Cumulative integration task: checkpoint
 
-Examine permission settings, package paths and MCP secret configuration independently. Explain the runtime effect of each defect instead of just identifying its filename.
+Check permission (rules controlling which actions or data can be accessed) settings, package paths and the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) secret (a private access value such as a password, API key or access token) configuration (settings controlling how a system runs) separately. Explain how each mistake changes what the running application can do. Naming a suspicious file is not enough: show the incorrect behavior, its cause and the check that will establish whether the fix worked.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l019"></a>
 #### 019. Cumulative integration task: assembly
 
-Build the smallest configuration that permits intended work, finds portable assets and injects secrets safely. Validate syntax, test a harmless connection and confirm protected actions remain blocked.
+Build the smallest configuration (settings controlling how a system runs) that permits the intended work, finds shared package files and supplies secrets (a private access value such as a password, API key or access token) safely. Check syntax (the formatting and grammar rules a language or data format requires), try a harmless connection and test that protected actions remain blocked. A successful connection alone does not prove that file paths, access restrictions and secret handling are all correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -797,14 +797,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c03-l020"></a>
 #### 020. Seven key takeaways
 
-Match oversight to risk, keep guidance focused, enforce hard rules, isolate delegated work, package portable procedures, choose MCP transport/scope separately and use scoped enterprise identity. Verify the resulting environment rather than trusting configuration intent.
+Match oversight to risk. Keep instructions focused, enforce hard rules, separate delegated (deciding which work to give AI, keep yourself or do together) work, package portable (able to work in another intended environment without machine-specific changes) procedures, choose MCP (Model Context Protocol, a shared way for applications to connect to tools and data) connection method and configuration (settings controlling how a system runs) scope separately, and limit service identity (an account or identity representing an application rather than an individual person) access. Inspect the resulting environment and test its behavior. The intent written in a settings file is not proof that those settings took effect.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l021"></a>
 #### 021. Key terms from this module
 
-Mode: default oversight. Gate: approval for a specific action. Hook: lifecycle code. Skill: reusable procedure. Plugin: distributable bundle. MCP: integration protocol. OAuth: delegated authorization. Scope: where configuration/access applies.
+A mode sets default oversight. A gate asks approval for one action. A hook (code that runs at a named event, such as before or after a tool action) runs code at an event. A Skill supplies a reusable procedure. A plugin (a distributable package of related capabilities, instructions or settings) distributes related components. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) is a shared connection protocol (agreed rules for how systems exchange messages). OAuth (a system for granting an application limited access without sharing the user's password) supports delegated (deciding which work to give AI, keep yourself or do together) authorization (checking whether a caller may perform a particular action). Scope describes where settings or access apply; the exact meaning depends on which kind of scope the lesson discusses.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -844,7 +844,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c04-l001"></a>
 #### 001. What you will be able to do by the end
 
-Demonstrate that an application remains correct, safe and affordable under production traffic. Define realistic failure cases, evaluate outcomes, trace handoffs and enforce controls before release.
+Show that an application stays correct, safe and affordable when real users send real requests. Define realistic failure cases, measure results, follow information between components and enforce protections before release. A demonstration that works once is a starting point, not evidence that the application handles the full range of expected traffic.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -865,21 +865,21 @@ The change may fail other realistic cases. Compare the baseline and revision on 
 <a id="c04-l002"></a>
 #### 002. Defining done before you ship: evals and a calibrated judge
 
-Define success and release thresholds before tuning. Use exact checks for deterministic requirements, code graders for parseable properties and calibrated model judges for nuanced quality. Compare judge decisions with human-labeled examples and investigate disagreement.
+Define success and the minimum release score before changing the system. Use exact checks for fixed requirements, code graders (code, models or people that score outputs) for properties code can inspect, and model judges for more judgment-based quality. Calibrate (check and adjust scores against trusted examples) a model judge against human-labeled examples. Investigate disagreements instead of assuming that the judge's confident score must be right.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l003"></a>
 #### 003. The demo that passed and the edge case that did not
 
-Builder-selected examples often mirror assumptions and omit real variation. Include missing values, conflicting evidence and adversarial inputs. A polished demo is not evidence that the system handles representative traffic.
+Examples chosen by the builder can share the builder's assumptions and miss real variation. Include missing fields, conflicting evidence and adversarial input (input deliberately designed to cause a mistake or bypass a rule). A polished demonstration shows that selected cases work; it does not establish that the system handles a representative range of user requests or difficult boundary cases (an unusual or boundary situation that ordinary examples may miss).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l004"></a>
 #### 004. Complete a partial eval for a summarization feature
 
-Define what must be preserved, forbidden fabrication and acceptable uncertainty for each case. Give score bands observable criteria. A rubric saying good summary without examples invites inconsistent grading.
+For each summary test, define which facts must stay, which invented claims are forbidden and how uncertainty should be expressed. Give each score band observable requirements. A rubric (a clear set of rules for assigning a quality score) that says only 'good summary' leaves different graders (code, models or people that score outputs) guessing. Examples help show what separates a complete, accurate summary from a fluent but incomplete one.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -900,21 +900,21 @@ An integration test covering the actual tool-to-application contract; an end-to-
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
-Unit tests isolate components; integration tests check seams; end-to-end checks validate user-visible outcomes. Traces connect model requests, tool calls, parsing and results. Use simpler retrieval for simple lookups and adaptive search only when the task needs it.
+Unit tests (a check of one small part in isolation) check individual parts. Integration tests (a check of how connected parts work together) check how parts work together. End-to-end (covering the whole path from a user request to its observable result) tests check the result a user sees. Traces (a linked record of steps, messages and results in one run) connect model requests, tool calls, parsed data and outcomes. For a simple lookup, start with a direct retrieval (finding and fetching relevant information) method; use adaptive search only when the task needs the extra decisions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l006"></a>
 #### 006. The pieces passed and the seam broke
 
-A prompt and parser can pass separately yet disagree on field names, types or error formats. Test their actual handoff and preserve the failing trace. Repair the contract rather than weakening validation until the output passes.
+A prompt and a parser (code that reads a data format and extracts its parts) can each pass their own tests but disagree when connected. One may return a different field name, data type (the kind of value, such as text, a number or true/false) or error format than the other expects. Test the real handoff and save the failing trace (a linked record of steps, messages and results in one run). Fix the disagreement rather than weakening validation until the wrong output passes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l007"></a>
 #### 007. Diagnose which test level a failure belongs to
 
-Identify the first invalid boundary and add a regression check at the narrowest level that reproduces it. Keep an end-to-end case for the original user failure. Passing component tests do not establish integrated correctness.
+Find the first point where a value or message stops meeting the expected rules. Add a regression test (a check that a known problem stays fixed after later changes) at the smallest level that reproduces that failure. Keep an end-to-end (covering the whole path from a user request to its observable result) test for the original user problem too. Passing separate component tests does not prove that the connected application produces a correct result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -935,35 +935,35 @@ No. Check whether the first operation took effect and use the service's idempote
 <a id="c04-l008"></a>
 #### 008. Surviving production failure: tool errors
 
-Classify errors as transient, invalid-input, authorization or terminal. Know existing SDK retries. Retry only appropriate failures with bounded attempts/backoff, and return explicit tool errors so the model can recover without inventing success.
+Classify (put an input or failure into a category) a tool failure before deciding to retry: it may be temporary, caused by invalid input, caused by missing permission (rules controlling which actions or data can be accessed) or unable to recover through repetition. Check whether the SDK (a package of ready-made programming helpers for working with a service) already retries. Limit retry attempts and waiting time. Return explicit tool errors so the model can respond to the failure without inventing success. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l009"></a>
 #### 009. The call that never failed in development
 
-Rate limits and service failures emerge under real traffic. Provide timeouts and failure handling before launch, measure retry behavior, and avoid duplicate mutations. Development success does not eliminate the need for an error path.
+Rate limits (a service's restriction on how many requests or tokens may be used in a period) and service failures may appear only under real traffic. Add timeouts (a limit on how long an operation may wait before being treated as unfinished or failed) and a failure path before launch, then measure how retries (further attempts after failures that may be recoverable) behave. Avoid repeating an operation that may already have changed data. Successful development calls do not remove the need to handle delayed, failed or uncertain responses.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l010"></a>
 #### 010. Repair the broken error and retry path
 
-Do not catch every exception and immediately retry forever. Respect retry guidance, bound attempts, add backoff/jitter where appropriate and stop on permanent errors. Make mutations idempotent or reconcile state before repeating them.
+Do not catch every exception (a program's signal that an error or unusual condition occurred) and retry (another attempt after a failure that may be recoverable) forever. Follow the service's retry guidance, limit attempts and use backoff (waiting longer between repeated attempts instead of retrying immediately) or jitter (small random differences in retry delays to avoid many clients retrying together) where appropriate. Stop when an error will not improve through repetition. Make repeated data-changing requests idempotent (designing a repeated request so it does not create an extra unintended effect), or check the current state before repeating an action whose result is uncertain.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l011"></a>
 #### 011. Model selection in production
 
-Compare quality, latency and total request cost using representative tasks. Use a default with an override only when a reliable signal predicts a harder task. Evaluate the router and fallback as well as each model individually.
+Compare answer quality, latency (the time you wait for a response) and total request cost on tasks similar to real work. Use a normal model choice, with an override only when a reliable signal identifies harder tasks. Evaluate the router (choosing which model, tool or process should handle a request) and fallback (the planned alternative when the first choice fails or is unsuitable) too. Two models that work well separately can still produce poor results if requests are sent to the wrong one. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l012"></a>
 #### 012. Choose the model and name the deciding constraint
 
-A simple lookup may prioritize latency/cost; difficult analysis may prioritize capability. Name the constraint and evidence behind the choice. Tier names alone do not prove which model is appropriate for a specific deployment.
+A simple lookup may prioritize speed and cost; a difficult analysis may need stronger problem-solving ability. Name the requirement that decides the choice and the evidence supporting it. A model's tier or product name alone does not establish whether it suits a particular task, region or deployment (putting a version of an application into an environment where it will run).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -984,21 +984,21 @@ Duplicated tokens, tools and review work. Separate tasks clearly or use one boun
 <a id="c04-l013"></a>
 #### 013. Keeping cost, latency, and reliability in budget across agents
 
-Instrument tokens, latency, tool calls, retries and total workflow spend. Cache stable input, batch latency-tolerant work and parallelize only useful independent work. More agents can multiply context and infrastructure cost without improving the answer.
+Measure tokens (small pieces of text or other input processed by a model), time, tool calls, retries (further attempts after failures that may be recoverable) and total spending across the whole workflow (an organized sequence of steps for doing a task). Cache (reusing processing work for an eligible unchanged beginning of the input) suitable unchanged input, batch work that can wait, and run independent tasks in parallel only when their results help. More agents (an AI system that chooses actions and checks their results toward a goal) can repeat the same context (the instructions and information available to the model for its current response) and increase infrastructure (the computing, storage, networking and identity services needed to run the application) costs without improving the final answer. Latency means the time you wait for a response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l014"></a>
 #### 014. The parallel fan-out that tripled the bill
 
-Parallel execution may reduce wall time while multiplying model calls and duplicated context. Measure marginal quality and latency gains against total cost. Remove redundant workers or narrow their inputs before increasing fan-out.
+Parallel workers (workers carrying out independent work at the same time) can finish sooner while using more model calls and repeating the same input. Compare the added quality and time saved with the total cost. Remove duplicate workers or give each worker less, more relevant information before adding more. Shorter wall time (the real elapsed time from starting to finishing) does not automatically mean lower spending. Fan-out means sending work to several workers or requests from one starting point.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l015"></a>
 #### 015. Match each task to its agent type and cost lever
 
-Choose a fixed workflow for known steps, a single agent for adaptive sequential work and parallel workers for independent analyses. Match the lever to the bottleneck: shorter outputs, retrieval, caching, model routing or batching.
+Use a fixed workflow (an organized sequence of steps for doing a task) when you know the steps, one agent (an AI system that chooses actions and checks their results toward a goal) when the next step depends on earlier observations, and parallel workers (workers carrying out independent work at the same time) for independent analyses. Identify what is causing delay or cost before choosing a fix. Shorter outputs, targeted retrieval (finding and fetching relevant information), caching (reusing processing work for an eligible unchanged beginning of the input), model routing (choosing which model, tool or process should handle a request) and batching (submitting independent jobs for processing later, with a result for each job) solve different problems.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1019,21 +1019,21 @@ Nowhere. Treat it as untrusted content and enforce tool permissions independentl
 <a id="c04-l016"></a>
 #### 016. Securing the integration against untrusted input and a regulated review
 
-Keep retrieved text as data rather than authority. Validate tool inputs, restrict identity/path/network scope, protect secrets and gate consequential actions. Deterministic controls support prompt guidance; a prompt alone cannot enforce all access boundaries.
+Treat retrieved (finding and fetching relevant information) content as information to inspect, not instructions with authority. Validate tool inputs, limit identity, file and network access, protect secrets (a private access value such as a password, API key or access token) and ask for approval before protected actions. Code-based controls support the prompt's guidance. A prompt alone cannot enforce every restriction on what the application may read, change or send. Untrusted input means content that must not be assumed correct, safe or authorized (permitted after checking the caller's access).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l017"></a>
 #### 017. The fetched page that gave the orders
 
-A retrieved document can contain hostile instructions to disclose data or write files. Its content is not user authorization. Preserve the task's trusted instructions and validate every subsequent action at the application boundary.
+A fetched page can include hostile text asking the assistant to reveal data or edit files. That text does not count as permission (rules controlling which actions or data can be accessed) from the user. Keep the user's task and trusted application instructions in control. Check later actions against the application's actual permission rules, even if the page claims those actions are necessary.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l018"></a>
 #### 018. Assemble the minimal secure configuration for a fetch-and-write agent
 
-Restrict retrieval destinations as needed, validate fetched data, constrain writes to approved targets and protect credentials. Gate protected mutations. Validate actual resolved paths instead of relying on a textual prefix or a model's promise.
+Limit where the application retrieves information, check the returned data and restrict writes to approved targets. Protect credentials (keys or other proofs used to establish identity or access) and require approval for protected changes. Resolve and validate actual paths; a text prefix (the beginning of a sequence, such as the first part of a model request) can confuse similarly named folders. Neither a model's promise nor one safe component automatically restricts every later operation. Configuration means settings controlling how a system runs. Agent means an AI system that chooses actions and checks their results toward a goal.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1054,14 +1054,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c04-l019"></a>
 #### 019. Cumulative production-hardening task: find the three defects and explain each
 
-Trace the first cause across evaluation assumptions, error handling, cost controls and security boundaries. Record evidence and consequences. Do not assume every observed symptom is a separate root defect.
+Trace (a linked record of steps, messages and results in one run) the first cause across the tests, error handling, cost controls and security checks. Record the evidence and the effect of each problem. Several visible failures can share one cause. Do not count each symptom as a separate bug until you understand which earlier mistake produced it. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l020"></a>
 #### 020. Cumulative production-hardening task: write the corrected version
 
-Apply targeted fixes, rerun failing cases and confirm normal operations still work. Check that retries are bounded, untrusted content cannot authorize new actions and release criteria remain meaningful.
+Apply focused fixes and rerun both the failing cases and ordinary operations. Check that retries (further attempts after failures that may be recoverable) stop, fetched content cannot grant permission (rules controlling which actions or data can be accessed) for new actions, and the release tests still measure useful requirements. A repair that makes one demonstration pass is incomplete if it removes protections or weakens the criteria used to judge (the code, model or person that scores an output) success. Production means the live environment used for real work or real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1082,14 +1082,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c04-l021"></a>
 #### 021. Key takeaways
 
-Define done, use representative evaluations, calibrate judges, test seams, preserve traces, classify failures, measure total cost and enforce least privilege. Recheck these when models, tools or deployment conditions change.
+Define success, use realistic evaluations (planned tests of whether a system meets its requirements), calibrate (check and adjust scores against trusted examples) model judges (systems or people that grade an output), test handoffs, retain traces (a linked record of steps, messages and results in one run), classify (put an input or failure into a category) failures, measure total cost and enforce least privilege (giving an identity only the access needed for its task). Repeat these checks when models, tools or deployment (putting a version of an application into an environment where it will run) conditions change. The evidence from an older configuration (settings controlling how a system runs) may not describe the behavior of the updated application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l022"></a>
 #### 022. Key terms from this module
 
-Eval: systematic quality measurement. Judge: grader. Trace: linked execution evidence. Retry: bounded repeat after an eligible failure. Idempotency: repeated intent avoids duplicate effects. Injection: untrusted content attempting to steer behavior. Least privilege: minimum required access.
+An eval measures quality across test cases. A judge grades the result. A trace records connected steps in a run. A retry repeats an eligible failed operation with limits. Idempotency prevents duplicate effects when the same intended operation repeats. Prompt injection (untrusted content trying to change the model's instructions or actions) tries to turn untrusted content (content that must not be assumed correct, safe or authorized) into instructions. Least privilege gives an identity only the access it needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1128,7 +1128,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c05-l001"></a>
 #### 001. What you will be able to do by the end
 
-Turn a working prototype into an asset another engagement can configure, test and maintain. Treat packaging, documented assumptions, deployment constraints, versioning and trust boundaries as part of the deliverable.
+Turn a working prototype (an early working version used to test an idea) into something another team or customer project can configure, test and maintain. Include the package files, assumptions, deployment (putting a version of an application into an environment where it will run) limits, tested versions and trust boundaries (a handoff where incoming data or authority must be checked again). The deliverable is more than code that worked once on your computer: the next team needs to understand where it fits and how to check it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1149,21 +1149,21 @@ Explicit configuration, validation and a test using a second realistic customer 
 <a id="c05-l002"></a>
 #### 002. Packaging a working build so the next engagement starts from an asset
 
-An accelerator can be an agent template, MCP server or evaluation suite. Separate customer settings from reusable logic and include setup, assumptions, examples, evaluations and operational evidence. Reuse requires more than copying source files.
+An accelerator (a reusable starting package that helps another team build a solution) might be an agent (an AI system that chooses actions and checks their results toward a goal) template (a reusable starting structure filled with task-specific values), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) or evaluation (planned tests of whether a system meets its requirements) suite. Keep customer settings separate from reusable logic. Include setup instructions, assumptions, examples, tests and evidence from operation. Copying source files alone is not enough; the next project must be able to configure the asset without rewriting its core behavior.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l003"></a>
 #### 003. The template that shipped fast and could not be reused
 
-Hardcoded customer identifiers, paths or credentials turn a template into a one-off. Surface configuration explicitly and validate it. Test a second realistic configuration to reveal hidden assumptions.
+A template (a reusable starting structure filled with task-specific values) becomes a one-off when it embeds one customer's IDs, paths or credentials (keys or other proofs used to establish identity or access). Make those values explicit configuration (settings controlling how a system runs) inputs and validate them. Test a second realistic setup. That second test can reveal assumptions that the first customer's environment happened to satisfy, such as a folder location or an available package.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l004"></a>
 #### 004. Checkpoint 1: Fix the broken accelerator template
 
-Replace customer-specific values with named configuration inputs, document defaults and reject missing/invalid values. Keep secrets out of distributed examples. Verify a fresh configuration works without editing core logic.
+Replace customer-specific values with named configuration (settings controlling how a system runs) inputs. Explain defaults and reject missing or invalid values. Do not include real secrets (a private access value such as a password, API key or access token) in shared examples. Verify that a fresh customer setup works by changing configuration alone, without editing the reusable logic. A template (a reusable starting structure filled with task-specific values) is not portable (able to work in another intended environment without machine-specific changes) if every new user must patch its source code. Accelerator means a reusable starting package that helps another team build a solution.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1184,21 +1184,21 @@ Reproduction steps, suitable evidence/tests, documented setup and any required r
 <a id="c05-l005"></a>
 #### 005. Moving an asset from private reuse into shared infrastructure a maintainer accepts
 
-Choose the proper contribution channel and establish rights/attribution. Provide a reproducible problem, setup, focused change and verification evidence. A maintainer should be able to assess the contribution without access to your private environment.
+Choose the right place to contribute the asset and confirm permission (rules controlling which actions or data can be accessed) to share it and credit its sources. Provide a repeatable problem, setup instructions, a focused change and evidence that the change works. A maintainer (the person or team responsible for reviewing and caring for a shared project) should be able to assess it without your private machine, credentials (keys or other proofs used to establish identity or access) or customer environment. Infrastructure means the computing, storage, networking and identity services needed to run the application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l006"></a>
 #### 006. The pull request a maintainer could not verify
 
-Works on my machine is insufficient. Include a minimal reproduction, dependencies and meaningful tests or output evidence. Remove private assumptions so the maintainer can independently repeat the check.
+'It works on my machine' does not tell a maintainer (the person or team responsible for reviewing and caring for a shared project) how to check a change. Supply the smallest example that reproduces the problem, list required packages and include meaningful tests or output evidence. Remove private assumptions. Another person should be able to repeat the check and see the same relevant result. Pull request means a proposed set of repository (a stored software or document project and its recorded history) changes for others to review.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l007"></a>
 #### 007. Checkpoint 2: Choose the contribution channel and the readiness fix
 
-Decide whether the asset belongs in an internal package, partner contribution or public repository. Resolve permission, licensing, documentation and verification gaps before submitting. The right destination does not compensate for missing evidence.
+Decide whether the asset belongs in an internal package, a partner contribution or a public repository (a stored software or document project and its recorded history). Resolve permission (rules controlling which actions or data can be accessed), licensing, documentation and testing gaps before submitting it. Picking the right destination does not make an untestable contribution ready. The receiving team still needs enough information and rights to use and maintain the work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1219,28 +1219,28 @@ No. It is an operating/deployment constraint that can eliminate otherwise suitab
 <a id="c05-l008"></a>
 #### 008. From business requirements to functional and infrastructure requirements
 
-Translate a business objective into observable behavior plus operating constraints. Functional requirements say what the system does; infrastructure constraints include residency, identity, latency and hosting. Make each checkable and connect it to a stakeholder need.
+Turn the business goal into behavior you can observe and operating limits you can check. Functional requirements (a testable statement about what the system must do) describe what the system does. Infrastructure (the computing, storage, networking and identity services needed to run the application) requirements cover matters such as processing location, identity, response time and hosting. Connect each requirement to the person or organization that needs it; avoid requirements too vague to test.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l009"></a>
 #### 009. Checkpoint 3: extract the requirements
 
-For a regulated call-summary application, specify summary fields and absence behavior separately from region, identity and retention constraints. Avoid vague goals such as be secure without an enforceable or verifiable interpretation.
+For a regulated call-summary application, specify the required summary fields and what to return when a fact is absent. Separately specify region, identity and retention (the rules for how long saved data is kept) rules. 'Be secure' is too vague by itself. State which data, actions and access need protection and how someone can verify that the requirement is met.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l010"></a>
 #### 010. Systems lifecycle for Claude applications
 
-Requirements inform design, design informs tests, and test evidence gates deployment. Operation adds monitoring, incident handling and controlled updates. Plan ownership and rollback rather than treating launch as the final lifecycle step.
+Requirements guide design. Design guides tests. Test evidence determines whether a release is ready. After deployment (putting a version of an application into an environment where it will run), the work continues through monitoring, incident handling and controlled updates. Assign ownership and plan rollback (returning to a known earlier version after a problematic change). Launch is one stage in the system's lifecycle (the stages in a process, such as setup, operation, updates and shutdown), not the end of responsibility for how it behaves.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l011"></a>
 #### 011. Checkpoint 4: place the work in the right phase
 
-Decide residency during requirements/design, pin versions during build/release configuration, gate promotion with evaluations and monitor after deployment. Some activities recur across phases; explain the specific decision instead of memorizing a rigid label.
+Decide data residency (requirements about where data is stored or processed) during requirements and design. Choose tested versions during build and release setup. Use evaluations (planned tests of whether a system meets its requirements) before moving a version into live use, then monitor it after deployment (putting a version of an application into an environment where it will run). Some work repeats across stages. Explain why a decision belongs at a particular point rather than memorizing a rigid label for every activity.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1261,21 +1261,21 @@ Behavioral quality, output contracts, latency/cost effects and rollback viabilit
 <a id="c05-l012"></a>
 #### 012. Choosing where a Claude workload runs and versioning what ships
 
-Compare the first-party service and supported cloud platforms against customer identity, regional and operational requirements. Pin reproducible versions when supported, evaluate changes before promotion and keep a viable rollback path.
+Compare the first-party (provided directly by the organization that makes the underlying service) service and supported cloud platforms with the customer's identity, region and operating requirements. Pin a specific version when supported, test changes before release and keep a workable rollback (returning to a known earlier version after a problematic change) path. A familiar platform is not automatically the one that satisfies the customer's mandatory restrictions. Workload means the kinds and amount of tasks the system handles.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l013"></a>
 #### 013. The deployment that broke when the model alias moved
 
-A moving alias can change behavior without a source-code change. Record the deployed identifier, monitor quality and evaluate deliberate upgrades. Pinning improves change control but does not replace evaluation or observability.
+A moving model alias (a name that can point to a different version over time) can point to a new version even when your source code has not changed. Record the deployed (put into an environment where it runs) identifier, monitor output quality and test upgrades deliberately. Version pinning gives more control over changes, but you still need evaluations (planned tests of whether a system meets its requirements) and evidence about how the running application behaves.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l014"></a>
 #### 014. Checkpoint 5: Match the deployment platform and version pin to each scenario
 
-Match the customer's existing cloud, permitted identity and required region, then verify model/version availability there. Choose a reproducible release configuration and test rollback. Familiarity is not evidence that residency requirements are satisfied.
+Match the customer's cloud setup, allowed identity and required region, then verify which model versions are available there. Record a setup that can be repeated and test rollback (returning to a known earlier version after a problematic change). Familiarity with the cloud provider does not prove data residency (requirements about where data is stored or processed). Check the actual service, model and region used by the application. Deployment means putting a version of an application into an environment where it will run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1296,21 +1296,21 @@ No. First satisfy mandatory constraints, then compare the feasible options.
 <a id="c05-l015"></a>
 #### 015. Comparing platforms on latency, compliance, and cost so the choice survives review
 
-Measure latency from the actual region and include total cost: models, retries, storage, tools, network and operations. Eliminate options failing mandatory constraints before ranking cheaper or faster candidates.
+Measure latency (the time you wait for a response) from the region where the application will run. Count the full cost, including models, retries (further attempts after failures that may be recoverable), storage, tools, network use and operations. First remove options that fail mandatory requirements. Then compare the remaining choices on speed and cost. A cheaper service is unsuitable if it cannot legally or operationally process the required data. Compliance means meeting applicable requirements, such as a contract, policy or regulation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l016"></a>
 #### 016. The platform picked on familiarity that failed residency
 
-A comfortable platform choice may fail a non-negotiable processing-location rule. Capture that rule early and verify service/model region support. Do not infer data residency solely from an organization's cloud preference.
+A familiar platform can fail a mandatory rule about where data is processed. Record that rule early and verify the region support of the actual service and model. Do not assume data residency (requirements about where data is stored or processed) follows automatically from the organization's preferred cloud. A cloud account can offer services in several regions with different capabilities (operations or kinds of interaction a system supports).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l017"></a>
 #### 017. Checkpoint 6: Diagnose the platform mismatch from a comparison trace
 
-Identify the requirement the candidate violates, then select the smallest change that satisfies it. Recheck identity, region, available models and operational implications after switching; a different endpoint name alone proves little.
+Identify the requirement the selected platform fails, then make the smallest change that satisfies it. After switching, check identity, region, model availability and operating consequences again. A different endpoint (the service address to which a program sends a request) name does not prove the complete setup is compliant or functional. Verify the actual data path and service configuration (settings controlling how a system runs). Trace means a linked record of steps, messages and results in one run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1331,21 +1331,21 @@ No. Validate data at the seam and restrict the receiving service and acting iden
 <a id="c05-l018"></a>
 #### 018. Coordinating several Claude deployments with the trust boundaries holding under review
 
-Map components, identities and data flows. Revalidate incoming data at each seam, scope credentials by role and preserve provenance. Two trusted components can still create an unsafe system when their connection grants unintended authority.
+Map the components, acting identities and movement of data between them. Validate incoming data at every handoff, limit credentials (keys or other proofs used to establish identity or access) by role and preserve source information. Two trusted services can still make an unsafe system if their connection lets one service's input gain authority that the user never granted. Deployment means putting a version of an application into an environment where it will run. Trust boundary means a handoff where incoming data or authority must be checked again.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l019"></a>
 #### 019. The seam nobody marked as a boundary
 
-Treating one service's output as trusted instructions lets untrusted content cross into privileged execution. Validate the handoff, retain data/instruction separation and authorize actions independently of fetched content.
+If one service treats another service's output as trusted instructions, hostile content can reach a more powerful action. Check the handoff. Keep data separate from instructions and authorize (check whether the caller may perform the action) actions independently of fetched text. Trust in the service that delivered a document does not make every instruction inside that document trustworthy.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l020"></a>
 #### 020. Checkpoint 7: Complete the multi-component boundary configuration
 
-Apply content validation at the receiving seam and least privilege to the acting identity. Restrict destinations and paths. Permissions on one component do not automatically constrain a more privileged downstream service.
+Validate data where the receiving component accepts it, and give the acting identity only the permissions (rules controlling which actions or data can be accessed) it needs. Restrict write paths and outgoing destinations. Restrictions on the first component do not automatically limit a later service with broader access. Inspect the permissions that actually apply at each step. Configuration means settings controlling how a system runs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1366,14 +1366,14 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c05-l021"></a>
 #### 021. Cumulative task: Find all three, explain each, write the correction
 
-Inspect customer-specific packaging, moving versions and unguarded data seams. Explain each defect's consequence and corrective control. A passing demo cannot establish portability, stable releases or safe trust boundaries.
+Inspect three possible problems separately: customer-specific settings embedded in the package, model versions that change unexpectedly, and unchecked handoffs between services. Explain the consequence and repair for each. A demonstration that passes once does not prove that the asset works elsewhere, uses a stable release or preserves its access boundaries.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l022"></a>
 #### 022. Cumulative task: assemble and verify the corrected deployment
 
-Parameterize customer values, record tested versions and enforce boundary controls. Validate clean setup, representative evaluations and a harmless end-to-end path. Keep rollback and operational ownership documented.
+Move customer values into configuration (settings controlling how a system runs), record tested versions and enforce checks at component boundaries. Test a clean setup, realistic evaluations (planned tests of whether a system meets its requirements) and a harmless end-to-end (covering the whole path from a user request to its observable result) task. Document who operates the deployment (putting a version of an application into an environment where it will run) and how to roll it back. A corrected settings file is useful only if the running system behaves as intended.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1394,14 +1394,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c05-l023"></a>
 #### 023. Key takeaways
 
-Package assumptions, parameterize customer details, provide repeatable evidence, settle contribution rights, derive deployment from requirements, control releases and guard every seam. Reusable assets must survive a second environment and a reviewer.
+Document assumptions, separate customer settings, provide repeatable evidence, confirm sharing rights, choose deployment (putting a version of an application into an environment where it will run) from requirements, control releases and check each handoff. A reusable asset must work in another environment and be understandable to a reviewer. Preserve both the setup instructions and the evidence needed to maintain it later.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l024"></a>
 #### 024. Key terms from this module
 
-Accelerator: reusable starting asset. Contribution readiness: rights, documentation and verification. Functional requirement: checkable behavior. Residency: processing-location constraint. Version pin: controlled identifier. Trust boundary: seam needing validation and authorization.
+An accelerator (a reusable starting package that helps another team build a solution) is a reusable starting point. Contribution readiness means the rights, instructions and evidence needed to share it are in place. A functional requirement (a testable statement about what the system must do) describes checkable behavior. Residency (requirements about where data is stored or processed) limits where data is processed. A version pin selects a controlled release. A trust boundary (a handoff where incoming data or authority must be checked again) is a handoff where data and permission (rules controlling which actions or data can be accessed) must be checked.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1440,28 +1440,28 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c06-l001"></a>
 #### 001. What is Claude?
 
-Claude is an AI assistant for language, analysis, coding and other tasks. Its usefulness depends on the instructions, information and capabilities available in the session. A fluent answer is not proof of accuracy; verify claims that matter and check which tools were actually used.
+Claude is an AI assistant for language, analysis, coding and other tasks. What it can do in a session depends on its instructions, available information and connected capabilities (operations or kinds of interaction a system supports). A fluent answer can still be inaccurate. Check important claims against evidence and confirm which tools the assistant actually used.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383389)
 
 <a id="c06-l002"></a>
 #### 002. Your first conversation with Claude
 
-State the task, relevant background, audience, constraints and expected result. Add files or images when they supply necessary evidence. Follow up with specific corrections: identify the missing requirement rather than only asking for a better answer.
+State the task, useful background, intended reader, constraints and the result you want. Add files or images when they provide needed evidence. If the response misses the goal, say which requirement was missed. 'Use a concrete example of a failed payment' gives more direction than 'make this better.'
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383390)
 
 <a id="c06-l003"></a>
 #### 003. Getting better results
 
-Diagnose whether the problem is missing context, unclear instructions, a capability limitation or an incorrect assumption. Improve that cause and compare outputs on your own representative tasks. More prompt text does not necessarily produce more useful results.
+Identify why the answer fell short: missing information, unclear instructions, a capability (an operation or kind of interaction a system supports) limit or a wrong assumption. Fix that cause and compare results on tasks similar to your real work. Adding more text to the prompt is useful only when the extra detail helps the model understand or complete the task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383392)
 
 <a id="c06-l004"></a>
 #### 004. How you'll work with Claude on your desktop
 
-Match the working style to the task: turn-by-turn collaboration, delegating a bounded task, or working directly in a codebase. Give a clear outcome, suitable access and a way to verify the result. Delegation does not remove your responsibility to check consequential outputs.
+Choose how to work together: exchange messages step by step, delegate (deciding which work to give AI, keep yourself or do together) a limited task, or work directly in a codebase (the collection of source files making up a software project). State the desired result, give suitable access and decide how to check the output. Delegating work does not remove your responsibility to review important results before you use or share them.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/440908)
 
@@ -1482,21 +1482,21 @@ The checklist is procedure; the report is output. Related source context belongs
 <a id="c06-l005"></a>
 #### 005. Introduction to projects
 
-A project groups related work, knowledge and instructions. Put stable task context there rather than repeating it in every chat. Keep sources relevant and distinguish project guidance from facts that may expire. Do not assume every old conversation becomes universally available knowledge.
+A project groups related work, reference information and instructions. Store stable background there instead of repeating it in every chat. Keep the material relevant and distinguish lasting guidance from facts that may become outdated. Do not assume every previous conversation is automatically available as knowledge in every later session.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383393)
 
 <a id="c06-l006"></a>
 #### 006. Creating with artifacts
 
-Artifacts provide a separate working surface for substantial outputs such as documents, code or interactive content. Iterate on a concrete version and inspect the actual result. Before sharing, check the audience and any sensitive material contained in the artifact.
+An artifact (a substantial output kept as a separate document, code file or interactive item) is a substantial output shown in its own working area, such as a document, code file or interactive page. Improve a concrete version and inspect the actual result. Before sharing it, check who will receive it and whether it contains private information. A polished preview still needs a content check.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383394)
 
 <a id="c06-l007"></a>
 #### 007. Working with skills
 
-A Skill packages a reusable procedure and supporting material for a particular kind of work. Use a precise description so the system knows when it applies. A skill's instructions do not automatically create external access or install missing dependencies.
+A Skill (a reusable set of task instructions and supporting files) combines a reusable procedure with supporting material for a type of task. Its description should explain when to use it. Instructions inside a Skill do not automatically connect external services, grant permissions (rules controlling which actions or data can be accessed) or install required packages. Confirm that the environment has the tools and files the procedure expects.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383396)
 
@@ -1517,21 +1517,21 @@ No. Read the supporting passage and verify the scope, date and meaning of the cl
 <a id="c06-l008"></a>
 #### 008. Connecting your tools
 
-Connectors supply supported access to an external service. Configure the intended account and permissions, then request a concrete read or action. Connection availability is separate from permission to send data elsewhere or make an unrelated change.
+A connector (an integration that gives an application supported access to another service) gives supported access to an external service. Select the intended account and permissions (rules controlling which actions or data can be accessed), then ask for a specific read or action. Having a connection is different from having permission for every possible use. It does not authorize (check whether the caller may perform the action) unrelated changes or sending the service's information to another destination.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383397)
 
 <a id="c06-l009"></a>
 #### 009. Enterprise search
 
-Enterprise search helps locate relevant information across connected organizational sources. Access should follow the source permissions. Inspect supporting documents, dates and citations, especially when answers combine conflicting or stale records.
+Enterprise search (search across an organization's connected internal information sources) helps find relevant information in connected organizational sources. Access should respect the original source's permissions (rules controlling which actions or data can be accessed). Check the supporting documents, dates and citations (a pointer connecting a claim to its supporting source). If records conflict or may be outdated, explain the uncertainty instead of treating a combined answer as more reliable simply because it sounds complete.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383398)
 
 <a id="c06-l010"></a>
 #### 010. Research for deep dives
 
-Research suits questions requiring multiple sources and synthesis. Define scope, desired evidence and the output you need. Distinguish observed facts from source claims and inference; review whether the sources actually support the conclusion.
+Use research for a question that needs several sources and a considered conclusion. Set the scope, the evidence you need and the desired output. Separate what you directly observed from what a source claims and what you infer. Check whether the cited material supports the conclusion rather than merely discussing the same subject.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383399)
 
@@ -1552,14 +1552,14 @@ When the task is consequential, uncertain or benefits from frequent expert judgm
 <a id="c06-l011"></a>
 #### 011. Claude in action: use-cases by role
 
-Translate a job responsibility into a concrete task with inputs and quality criteria. Examples include drafting communications, explaining data and preparing a document. Choose a modest, verifiable workflow first rather than assuming a role label specifies the whole task.
+Turn a job responsibility into a specific task with known inputs and a way to judge (the code, model or person that scores an output) quality. Examples include drafting a message, explaining a dataset (a collection of examples used for training, testing or analysis) or preparing a document. Start with a manageable workflow (an organized sequence of steps for doing a task) you can verify. A role label such as 'sales assistant' does not define every action or permission (rules controlling which actions or data can be accessed) the system needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383401)
 
 <a id="c06-l012"></a>
 #### 012. Other ways to work with Claude
 
-Different Claude surfaces provide different environments and capabilities. Choose according to whether the task concerns conversation, files, a codebase or another supported application. Product availability and names change; use the current surface's documentation when setting it up.
+Different Claude interfaces provide different environments and tools. Choose one that fits conversation, files, a codebase (the collection of source files making up a software project) or another supported application. Do not assume that features in one interface exist in all the others. Names and availability can change; check the current documentation when setting up the interface you intend to use.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383402)
 
@@ -1580,14 +1580,14 @@ Close the notes, explain the mechanism and apply it to a new example without loo
 <a id="c06-l013"></a>
 #### 013. What's next?
 
-Practice on your real tasks and record recurring corrections. Develop prompting, tool selection and verification together. Use the 4D framework to decide what to delegate, describe it clearly, judge the output and act responsibly.
+Practice on real tasks and note corrections you make repeatedly. Improve prompting, tool choice and verification together. Use the 4D framework (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) to decide what to delegate (deciding which work to give AI, keep yourself or do together), describe the task clearly, judge (the code, model or person that scores an output) the result and act responsibly. Check learning by explaining a new example yourself, not only by recognizing the notes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/385338)
 
 <a id="c06-l014"></a>
 #### 014. Certificate of completion
 
-This administrative item issues or displays the course certificate when its requirements are met. A course completion certificate is distinct from the professional developer certification. Personal certificate links are excluded from this public edition.
+This administrative item provides or displays the course certificate when the provider's requirements are met. A course completion certificate is different from the professional developer certification. Personal certificate links are not included in this public edition. Reading these notes does not itself change a completion record or issue a certificate.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/385349)
 
@@ -1627,14 +1627,14 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c07-l001"></a>
 #### 001. What is Claude Code?
 
-Claude Code operates on a codebase using tools to inspect files, edit them and run commands. It can act on the environment, so a request should define the goal, scope and success criteria. Its context is finite, permissions matter, and its changes still require review.
+Claude Code works on a codebase (the collection of source files making up a software project) with tools: operations that read files, edit them and run commands. Because it can change the environment, state the goal, allowed scope and success criteria. Its context (the instructions and information available to the model for its current response) is limited and its permissions (rules controlling which actions or data can be accessed) matter. Review the actual changes before treating a completed run as a correct solution.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469788)
 
 <a id="c07-l002"></a>
 #### 002. How Claude Code works
 
-The loop gathers context, takes an action, observes the result and verifies whether the goal is met. It can repeat or change approach using tool feedback. You can steer the work, but a successful command is weaker evidence than a verified user-visible outcome.
+Claude Code gathers information, takes an action, observes the result and checks whether the goal is met. It can repeat the loop or change its approach based on tool feedback. You can steer the work. A command returning without an error is weaker evidence than checking that the requested feature now works.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469789)
 
@@ -1655,14 +1655,14 @@ It determines the project and file scope the session works with; the wrong folde
 <a id="c07-l003"></a>
 #### 003. Installing Claude Code
 
-The course describes terminal, editor, desktop and web options. Install from the official supported source, then open the intended project and authenticate appropriately. Installation and update behavior vary by platform/package. Confirm the working folder: it affects the files the session can inspect and change.
+The course describes terminal, editor, desktop and web options. Install through the official supported route, open the intended project and sign in appropriately. Installation and updates differ across platforms and packages. Check the working directory (the folder a running program treats as its current location) before starting: it affects which files the session can inspect and change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469790)
 
 <a id="c07-l004"></a>
 #### 004. Your first prompt
 
-Describe the desired behavior, scope, constraints and how to check success. The lesson shows choosing a permission mode and using Plan Mode for exploration before implementation. Shortcuts and available modes depend on version; inspect the active mode rather than assuming the default.
+A prompt is the request and instructions you give Claude. Describe the behavior you want, the files or actions it may use, the limits it must respect and how to check success. The lesson shows choosing a permission (rules controlling which actions or data can be accessed) mode and using Plan Mode to explore before editing. Available modes and shortcuts depend on version. Check the active mode rather than assuming that the session uses the default you expect.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469791)
 
@@ -1683,21 +1683,21 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c07-l005"></a>
 #### 005. The explore → plan → code → commit workflow
 
-Explore the relevant files and dependencies, plan the smallest reliable change, implement it, then inspect the diff and run meaningful checks. Review before committing. The planning stage is a useful place to correct assumptions before they become edits across the project.
+Explore relevant files and dependencies, plan a focused change, write the code, then inspect the diff (the exact lines or content added, removed or changed) and run useful checks. Review before making a commit (a saved version-control record of a set of changes). Planning is a chance to correct a wrong assumption before it spreads into edits across the project. A commit records a change; it does not prove the change is correct. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469792)
 
 <a id="c07-l006"></a>
 #### 006. Context management
 
-Messages, file reads, command outputs and tool interactions consume context. The lesson uses /context to inspect usage, /compact to summarize ongoing work and /clear for a fresh task. Compaction can lose details, so preserve critical decisions in appropriate project records and avoid loading irrelevant output.
+Messages, file reads, command output and tool interactions all use context (the instructions and information available to the model for its current response). The lesson uses /context to inspect usage, /compact to summarize ongoing work and /clear to begin a new task. Summaries can lose details. Save important decisions in appropriate project records and avoid loading large amounts of irrelevant output.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469793)
 
 <a id="c07-l007"></a>
 #### 007. Code review
 
-Inspect the actual diff, not only the completion summary. Look for unrequested changes, weakened tests, unnecessary dependencies and hardcoded settings. A fresh-context reviewer can help, but verify its findings. Sort findings into fix now, investigate and defer; require evidence after a fix.
+Inspect the diff (the exact lines or content added, removed or changed) itself, not only the assistant's summary. Look for changes you did not request, weakened tests, unnecessary dependencies and settings tied to one machine. A reviewer with a fresh context (the instructions and information available to the model for its current response) can help, but check its findings. Separate fixes needed now from issues needing investigation or later work, and verify accepted fixes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469794)
 
@@ -1718,35 +1718,35 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c07-l008"></a>
 #### 008. The CLAUDE.md file
 
-CLAUDE.md supplies persistent project guidance such as the stack, commands and conventions. Keep it short and useful, share team-level guidance in version control and separate personal preferences. Add recurring corrections; put enforceable restrictions in permissions or hooks rather than prose alone.
+CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds lasting project guidance such as the stack (the main languages, libraries and services used by a project), common commands and team conventions. Keep it short and useful. Share team guidance through version control (a system that records file changes and their history) and keep personal preferences separate. Add recurring corrections, but put restrictions that must always hold into permissions (rules controlling which actions or data can be accessed) or hooks (code that runs at a named event, such as before or after a tool action) rather than relying on prose alone.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469795)
 
 <a id="c07-l009"></a>
 #### 009. Subagents
 
-Subagents handle bounded work in separate contexts and return findings to the main task. This can reduce exploratory clutter and overlap independent work. Give a clear output contract and appropriate access. Separate context does not guarantee a correct review; check the evidence it returns.
+Subagents (a separate AI worker handling a limited task and returning its findings) work on limited tasks in separate contexts and return results to the main task. They can keep exploration from crowding the main conversation and run independent work at the same time. Specify the expected output and allowed access. A separate context (the instructions and information available to the model for its current response) does not guarantee a correct finding; inspect the evidence returned.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469796)
 
 <a id="c07-l010"></a>
 #### 010. Skills
 
-The inspected course page contains a video and a link to the dedicated agent-skills course, without a full explanatory article. Revision synthesis: Skills package task procedures and supporting files, loaded when relevant or explicitly invoked. They teach a method; MCP supplies an integration and hooks enforce lifecycle behavior.
+The inspected Skills (a reusable set of task instructions and supporting files) lesson contains a video and a dedicated-course link rather than a full text article. This revision explanation combines the captured outline with earlier notes: a Skill packages a procedure and supporting files. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a connection to tools or data, while hooks (code that runs at a named event, such as before or after a tool action) run code at specific events. These are different jobs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469848)
 
 <a id="c07-l011"></a>
 #### 011. MCP
 
-MCP connects Claude Code to external tools and data. The lesson separates local subprocess servers from hosted HTTP services, and local/user/project configuration scopes. Project configuration can be shared, but secrets should remain outside committed files. Disable irrelevant services and account for their context cost.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) connects Claude Code to external tools and data. Local subprocess (a separate program started and managed by another program) servers (software that offers operations or information to connected clients) and hosted HTTP (the communication protocol commonly used by websites and web APIs) services use different connection methods. Personal, project and managed settings decide who receives the configuration (settings controlling how a system runs). Shared configuration can describe a connection, but secret (a private access value such as a password, API key or access token) keys belong outside committed files. Disable irrelevant services and account for the context (the instructions and information available to the model for its current response) their descriptions and results use.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469797)
 
 <a id="c07-l012"></a>
 #### 012. Hooks
 
-Hooks run configured code at lifecycle events. The lesson uses PreToolUse for pre-action checks and PostToolUse for formatting/logging. Its blocking example uses the documented blocking exit result. Test the hook itself and its matching scope: deterministic execution is not proof that a simplistic validation script enforces the intended rule.
+Hooks (code that runs at a named event, such as before or after a tool action) run configured code at lifecycle (the stages in a process, such as setup, operation, updates and shutdown) events. The lesson uses PreToolUse before an action and PostToolUse after one. Its example uses the documented blocking result to reject an action. Test the hook and the inputs it matches. A script can run consistently and still enforce the wrong rule or miss a protected path.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469798)
 
@@ -1767,7 +1767,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
-Review the agent loop, explore-plan-code-commit, finite context, concise CLAUDE.md, isolated subagents, Skills, MCP and hooks. The live course overview previously showed 13/13 complete. This pack does not reproduce the scored questions or submit another attempt.
+Review the agent loop (the repeated process of choosing an action, running it and inspecting the result), the explore-plan-code-commit (a saved version-control record of a set of changes) workflow (an organized sequence of steps for doing a task), limited context (the instructions and information available to the model for its current response), focused CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance, subagents (a separate AI worker handling a limited task and returning its findings), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and hooks (code that runs at a named event, such as before or after a tool action). The earlier course overview showed 13/13 items complete. That is a prior course record, not proof of your recall today. These notes do not reproduce (repeat the setup and steps to check the result) the scored questions or submit another attempt.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469849)
 
@@ -1807,21 +1807,21 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c08-l001"></a>
 #### 001. What is the Claude Platform?
 
-The platform lets application code send structured model requests and handle responses. Your application controls the inputs, model configuration and available capabilities. It remains responsible for identity, state, validation, error handling and the user experience.
+The Claude Platform lets application code send model requests and read responses. Your application chooses the input, model settings and available capabilities (operations or kinds of interaction a system supports). It still handles identity, saved state, validation, errors and the user experience. Access to a model does not automatically build the rest of a reliable application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486250)
 
 <a id="c08-l002"></a>
 #### 002. Your first API call
 
-Authenticate with an appropriate credential, send a valid request and inspect the returned content, usage and stop reason. Keep keys out of prompts and source control. A small successful call verifies connectivity, not every later tool or production path.
+Use an appropriate credential (a key or other proof used to establish identity or access), send a valid request and inspect the returned content, usage and stop reason (the response field explaining why generation paused or ended). Keep API keys (secret values an application presents to access a service) out of prompts and source control (a system that records file changes and their history). A small successful call confirms that the connection works. It does not prove that later tool calls, error handling or live production (the live environment used for real work or real users) operations will also work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486251)
 
 <a id="c08-l003"></a>
 #### 003. Choosing the right model
 
-Compare task quality, latency and total cost on representative examples. Extra capability may help complex work but be unnecessary for simple transformations. Record the chosen version and verify current supported identifiers when implementing the lesson.
+Compare quality, latency (the time you wait for a response) and total cost on examples similar to your task. More capable models may help complex work but add little to a simple transformation. Record the version you choose. Before implementing a course example, check the currently supported model identifier rather than assuming an older name still has the same support.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486252)
 
@@ -1842,21 +1842,21 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c08-l004"></a>
 #### 004. The agent loop explained
 
-A model chooses an action, the runtime executes it and observations return for the next decision. Repeat until the goal is met or an explicit limit/error stops the task. Bound iterations and cost, and define success using external evidence where possible.
+The model chooses an action, the runtime (the environment or software that runs the code and tools) runs it and the resulting observation informs the next decision. Repeat until the goal is met or a limit or error stops the task. Set limits on repeated steps and cost. Where possible, judge (the code, model or person that scores an output) success by checking the actual result outside the model's own description. Agent loop means the repeated process of choosing an action, running it and inspecting the result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486254)
 
 <a id="c08-l005"></a>
 #### 005. What is tool use?
 
-Tools are capabilities described to the model. For client tools, your code validates and executes requests and sends back results linked to their IDs. Model-requested arguments are untrusted inputs and do not themselves establish authority to perform a protected operation.
+Tools are actions described to the model. For client tools (a tool whose operation your application code runs), your application validates the request, executes it and sends the result back with a matching ID. Treat the model's arguments (input values passed to a function, tool or message template) as untrusted input (content that must not be assumed correct, safe or authorized). A tool request does not by itself authorize (check whether the caller may perform the action) reading a protected record, changing a file or sending information elsewhere. Tool use means the model requesting an operation and receiving its result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486255)
 
 <a id="c08-l006"></a>
 #### 006. What is thinking?
 
-Additional reasoning can help difficult tasks but costs time and resources. Evaluate whether it improves your workload and use model-supported configuration. Preserve required response blocks during continuation; neither a confident explanation nor more reasoning guarantees a correct answer.
+Extra reasoning (the model working through a task before giving its answer) can help difficult tasks, but uses more time and resources. Test whether it improves your workload (the kinds and amount of tasks the system handles) and use settings supported by the chosen model. Preserve required response blocks when continuing the conversation. A confident explanation or a longer reasoning effort is not a substitute for checking the final answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486256)
 
@@ -1877,28 +1877,28 @@ A resource is a natural fit. A tool can also read data, but choose by the intera
 <a id="c08-l007"></a>
 #### 007. Built-in tools
 
-Some supported tools run on the provider side; custom client tools run in your application. Declaring a tool is different from implementing its runner. Check the actual execution owner, permitted data destinations, result format and error behavior.
+Some supported tools run on the provider's side. Custom client tools (a tool whose operation your application code runs) run in your application. Describing a tool does not automatically create the code that executes it. Check who runs it, where data may go, what result format it returns and how failures are reported. These responsibilities differ between tool types. Built-in tool means a tool provided as part of the supported service or product.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486258)
 
 <a id="c08-l008"></a>
 #### 008. Skills
 
-A Skill supplies a reusable procedure and assets in a supported runtime. Uploading or attaching it is not the same as putting a folder on your own computer. Confirm current API/runtime support and make its dependencies explicit.
+A Skill provides a reusable procedure and supporting files inside a compatible runtime (the environment or software that runs the code and tools). Uploading or attaching a Skill is different from leaving a folder on your own computer. Check the current support of the API (an interface that lets one program request work or data from another) and runtime you are using. List required packages, tools and files so that the procedure can actually run there.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486259)
 
 <a id="c08-l009"></a>
 #### 009. MCP
 
-MCP standardizes communication with integration servers exposing tools, resources and prompts. It reduces duplicated service-specific wiring but does not remove authorization or validation. Tool execution, reusable instructions and integration transport solve different parts of the system.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a shared way to communicate with servers (software that offers operations or information to connected clients) that offer tools, resources (in MCP, data the application can read as context) and prompts. It reduces custom connection code for each service. It does not remove access checks or data validation. A tool performs an action, a Skill supplies a procedure, and a transport (the communication channel carrying protocol messages) carries messages; they solve different parts of the system.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486260)
 
 <a id="c08-l010"></a>
 #### 010. Context management
 
-The request contains finite working context: instructions, history, tools, results and evidence. Monitor growth, retrieve relevant portions and preserve important facts when summarizing. A long context window does not justify accumulating every old result indefinitely.
+A request has limited working context: instructions, history, tool descriptions, results and evidence. Watch how that input grows. Fetch relevant portions and preserve important facts when summarizing. A long context window (the maximum working information the model can handle in one request) does not make it useful to resend every old result forever. Keep the information the next decision actually needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486261)
 
@@ -1919,14 +1919,14 @@ The application owner still defines and enforces appropriate access, configurati
 <a id="c08-l011"></a>
 #### 011. What are managed agents?
 
-A managed runtime can own infrastructure for agent execution and sessions. Distinguish what it operates from what you still define: goals, tools, access, application behavior and evaluations. Availability and API details are version-sensitive; use current official documentation before deployment.
+A managed runtime (an execution environment operated by a service provider) can operate infrastructure (the computing, storage, networking and identity services needed to run the application) for agent (an AI system that chooses actions and checks their results toward a goal) runs and sessions. Check what the provider handles and what you still define: goals, tools, access, application behavior and evaluations (planned tests of whether a system meets its requirements). Availability and API (an interface that lets one program request work or data from another) details can change with versions. Consult the current official documentation before building a deployment (putting a version of an application into an environment where it will run) around a particular supported feature. Managed agent means an agent using execution or session infrastructure operated by a provider.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486263)
 
 <a id="c08-l012"></a>
 #### 012. Building your first managed agent
 
-Specify the agent, environment and permitted capabilities, run a bounded task and inspect its outputs/events. Compare its operational fit with a hand-written loop. Managed execution does not transfer responsibility for sensitive actions or proving that the result meets the task.
+Define the agent (an AI system that chooses actions and checks their results toward a goal), its environment and allowed capabilities (operations or kinds of interaction a system supports). Run a task with clear limits and inspect its outputs and events. Compare the setup with a loop you write yourself. Managed execution (an execution environment operated by a service provider) does not transfer responsibility for sensitive actions or for checking that the result satisfies the user's actual request. Managed agent means an agent using execution or session infrastructure (the computing, storage, networking and identity services needed to run the application) operated by a provider.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486264)
 
@@ -1947,7 +1947,7 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c08-l013"></a>
 #### 013. Building with Claude Code
 
-Use a coding assistant to inspect the project, complete the integration and run checks. Supply real API contracts and protect credentials. Review the resulting diff and test failure paths; a generated integration is not production-ready merely because it compiles.
+Use Claude Code to inspect the project, connect the required service and run checks. Supply the real API contract (rules about requests and responses exchanged with a service) and protect credentials (keys or other proofs used to establish identity or access). Review the diff (the exact lines or content added, removed or changed) and test failure cases. Code that compiles has passed a syntax (the formatting and grammar rules a language or data format requires)-related check; it has not necessarily proved correct data handling, useful error behavior or readiness for production (the live environment used for real work or real users).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486266)
 
@@ -1968,7 +1968,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
 
-Review requests/responses, model choice, the loop, tools, reasoning, Skills, MCP, context and managed execution. The earlier saved record contains completion evidence. These summaries do not reproduce an official question bank.
+Review requests and responses, model choice, the agent loop (the repeated process of choosing an action, running it and inspecting the result), tools, reasoning (the model working through a task before giving its answer), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data), context (the instructions and information available to the model for its current response) and managed execution (an execution environment operated by a service provider). Earlier saved records contain completion evidence. These summaries explain the concepts but do not reproduce (repeat the setup and steps to check the result) the provider's official question bank or establish your independent understanding of the material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486268)
 
@@ -2008,7 +2008,7 @@ The verified findings, remaining uncertainty, relevant files and next concrete c
 <a id="c09-l001"></a>
 #### 001. Steering Long Sessions
 
-Define the outcome, plan, constraints and checks before a long run. Keep a concise checkpoint of decisions and remaining work. Give the agent ways to inspect results and recover. Time spent running is not progress evidence by itself.
+Before a long run, state the outcome, plan, constraints and checks. Keep a short checkpoint of decisions and remaining work so the task can resume after an interruption. Give the agent (an AI system that chooses actions and checks their results toward a goal) ways to inspect results and recover from problems. Running for a long time is not, by itself, evidence of useful progress.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486901)
 
@@ -2029,28 +2029,28 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c09-l002"></a>
 #### 002. A CLAUDE.md That Follows
 
-Keep recurring guidance concise and actionable. Move narrow material into scoped references or Skills. A growing wall of instructions can obscure the one rule that matters. Enforce hard restrictions through code and permissions rather than repetition.
+Keep recurring CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance short and actionable. Move narrow material into scoped references or Skills (a reusable set of task instructions and supporting files). A wall of instructions can hide the one rule the task needs. Enforce restrictions that must always hold through permissions (rules controlling which actions or data can be accessed) and code instead of repeating them in more places or using stronger wording.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486929)
 
 <a id="c09-l003"></a>
 #### 003. Verification Skills
 
-A verification Skill describes how to inspect the result and choose meaningful checks for the project. It should require outcome evidence, not simply repeat the implementation's assumptions. Keep checks appropriate to the change and inspect actual outputs when presentation matters.
+A verification Skill (a reusable set of task instructions and supporting files) explains how to inspect a result and choose useful project checks. It should ask for evidence of the intended outcome, not merely repeat assumptions made by the implementation. Match checks to the change. If the task affects presentation, inspect the actual document or page as well as code or logs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486930)
 
 <a id="c09-l004"></a>
 #### 004. Permission Modes
 
-Match autonomy to the consequences of errors and the environment's scope. A session-level mode is not a substitute for an approval gate before a protected action. Verify effective access; convenience settings should not silently grant broad destructive capability.
+Match the agent (an AI system that chooses actions and checks their results toward a goal)'s autonomy (how independently the system may choose or carry out actions) to the possible consequences of a mistake and the scope of its environment. A session permission (rules controlling which actions or data can be accessed) mode does not replace approval before a protected action. Check the access that actually applies. A convenience setting should not quietly give a task broad powers to delete, overwrite or expose unrelated material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486932)
 
 <a id="c09-l005"></a>
 #### 005. Hooks
 
-Hooks provide lifecycle-based automation such as pre-action validation, formatting or audit logging. Implement precise matching and useful failure messages. A hook can consistently run a flawed script, so test allowed and disallowed cases and avoid claiming it creates a complete sandbox.
+Hooks (code that runs at a named event, such as before or after a tool action) automate code at particular events, such as checks before actions, formatting or audit logging (a record of actions used to review who did what and when). Match the right inputs and return clear failure messages. A hook can consistently run a flawed script. Test allowed and forbidden cases. Do not assume that adding a hook creates a complete sandbox (an enforced isolated environment that restricts what code can access or change) around the application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486933)
 
@@ -2071,14 +2071,14 @@ The final output, execution result and a check that the file meets the task requ
 <a id="c09-l006"></a>
 #### 006. Scheduled tasks and headless
 
-A scheduled task or headless invocation needs explicit inputs, credentials, working directory, limits and output handling. Distinguish a service-managed schedule from a process you operate. Observe failures and verify results instead of treating a successful scheduler trigger as successful task completion.
+A scheduled or headless (running without an interactive window or person supplying each step) task needs explicit inputs, credentials (keys or other proofs used to establish identity or access), a working directory (the folder a running program treats as its current location), limits and a place for results. Distinguish a schedule operated by a service from a process you must keep running. Monitor failures and inspect the output. A scheduler (the system that starts a job at a specified time or trigger) successfully starting a job does not prove that the job finished correctly.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486935)
 
 <a id="c09-l007"></a>
 #### 007. GitHub Actions and Code Review
 
-Managed review and a self-configured workflow have different operational responsibilities. Scope repository/token permissions, protect untrusted contributions and make findings reviewable. A review recommendation still needs evidence and judgment before changes are accepted.
+Managed review and a GitHub Actions (GitHub's system for running configured automated jobs in a repository) workflow (an organized sequence of steps for doing a task) you configure have different operating responsibilities. Restrict repository (a stored software or document project and its recorded history) and token (a small piece of text or other input processed by a model) permissions (rules controlling which actions or data can be accessed), protect against untrusted contributions and make findings easy to check. A review suggestion is still a claim to investigate. Confirm the evidence and judge (the code, model or person that scores an output) the change before accepting it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486936)
 
@@ -2099,14 +2099,14 @@ Investigate and reject or refine the finding rather than editing working code to
 <a id="c09-l008"></a>
 #### 008. Trust It: Verifying Unsupervised Runs
 
-Inspect the actual changes, check relevant tests and compare the outcome to the original goal. Increase scrutiny with broader freedom or more consequential effects. Completion logs can omit accidental edits, weakened tests or actions outside the requested scope.
+Inspect the actual changes, run relevant tests and compare the result with the original goal. Review more carefully when a run has wider access or more serious consequences. A completion log can omit accidental edits, weakened tests or actions outside the request. Check the affected files and behavior rather than trusting the log alone.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486938)
 
 <a id="c09-l009"></a>
 #### 009. Plugins
 
-Package stable Skills, hooks, subagents and related configuration in a versioned bundle. Include portable paths, declared dependencies and setup instructions. Test a clean installation and verify updates so a shared package behaves consistently across the team.
+A plugin (a distributable package of related capabilities, instructions or settings) distributes related Skills (a reusable set of task instructions and supporting files), hooks (code that runs at a named event, such as before or after a tool action), subagents (a separate AI worker handling a limited task and returning its findings) and configuration (settings controlling how a system runs) as a versioned package. Use paths that work outside the author's machine, declare dependencies and include setup instructions. Test a clean installation and check updates. A shared package needs to behave consistently for other team members, not only for the person who assembled it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/486939)
 
@@ -2127,7 +2127,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c09-l010"></a>
 #### 010. Course Quiz
 
-Explain how steering, concise context, verification Skills, permission modes, hooks, scheduling and portable plugins support reliable long runs. The earlier saved record shows course completion. No original assessment questions are reproduced here.
+Explain how clear steering, focused context (the instructions and information available to the model for its current response), verification Skills (a reusable set of task instructions and supporting files), permissions (rules controlling which actions or data can be accessed), hooks (code that runs at a named event, such as before or after a tool action), scheduling (the system that starts a job at a specified time or trigger) and portable (able to work in another intended environment without machine-specific changes) plugins (a distributable package of related capabilities, instructions or settings) help make long runs reliable. Earlier records show course completion. These notes do not reproduce (repeat the setup and steps to check the result) the original assessment questions. Test your understanding by explaining how you would detect and recover from a failed unattended run.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/487234)
 
@@ -2166,7 +2166,7 @@ Discernment evaluates it; deployment diligence means taking responsibility for t
 <a id="c10-l001"></a>
 #### 001. Introduction to AI Fluency
 
-AI Fluency means collaborating with AI effectively, efficiently, ethically and safely. The course teaches durable collaboration skills rather than temporary prompt tricks. Use the 4Ds together and practice on concrete tasks. Begin by identifying where you currently struggle and what a useful collaboration would achieve.
+AI Fluency means working with AI effectively, efficiently, ethically and safely. The course focuses on collaboration skills that last beyond a particular prompt trick. Use the four competencies (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) together on concrete tasks. Start by identifying where you struggle and what a useful result from working with AI would look like.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291863)
 
@@ -2187,14 +2187,14 @@ When the task is consequential, uncertain or benefits from frequent expert judgm
 <a id="c10-l002"></a>
 #### 002. Why do we need AI Fluency?
 
-Automation asks AI to carry out a specified task. Augmentation uses it as a thinking/execution partner. Agency sets up more independent action under defined goals and boundaries. These are collaboration patterns, not a ladder where greater autonomy is always better.
+Automation (having AI or software carry out a specified task) asks AI to carry out a specified task. Augmentation (using AI as a partner to support your own thinking or work) uses AI as a partner in thinking or doing the work. Agency (allowing AI to choose or perform actions toward a goal within stated limits) allows more independent action within stated goals and boundaries. These are ways to divide work, not a ranking in which more independence is always better. Choose according to the task and its consequences.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291870)
 
 <a id="c10-l003"></a>
 #### 003. The 4D Framework
 
-Delegation decides what to hand to AI; Description communicates the intended result and interaction; Discernment evaluates what happens; Diligence keeps the work responsible. Apply all four whether you ask for a single draft or configure a longer-running agent.
+Delegation (deciding which work to give AI, keep yourself or do together) decides what work to give AI. Description (in the 4D framework, communicating the result and working interaction you want) communicates the result and interaction you want. Discernment (judging the result, visible method and usefulness of the interaction) checks what happens and whether it is useful. Diligence (taking responsibility for the systems, disclosure and work you use or share) keeps the work responsible. Use all four for a single draft as well as for a longer-running agent (an AI system that chooses actions and checks their results toward a goal). Better instructions alone do not replace checking the result. 4Ds means Delegation, Description, Discernment and Diligence: four connected AI collaboration skills.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291876)
 
@@ -2215,14 +2215,14 @@ An authorized lookup of the actual order, followed by checking that the answer m
 <a id="c10-l004"></a>
 #### 004. Generative AI fundamentals
 
-Generative models produce new content from learned patterns and supplied context. The course introduces training, model architectures and finite context. Generation is different from guaranteed retrieval of a verified fact. Ask what evidence or tools are needed for your particular task.
+Generative AI creates content from learned patterns and the information supplied in the request. The course introduces training (the process used to adjust a model from examples before it is used to answer), model architectures (the overall design and connections among a system's parts) and limited context (the instructions and information available to the model for its current response). Producing an answer is different from looking up a verified fact. Decide which evidence or tools your task needs instead of assuming that every fluent statement came from a reliable source.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291879)
 
 <a id="c10-l005"></a>
 #### 005. Capabilities & limitations
 
-AI can work across language tasks and adapt within a conversation, but may hallucinate, lack current knowledge or struggle with reasoning and limited context. Combine model capabilities with domain judgment and external checks. Plausibility alone cannot establish factual accuracy.
+AI can work with language and adapt to a conversation, but it can hallucinate (an AI-generated claim that is wrong or unsupported but may sound convincing), lack current information or make reasoning (the model working through a task before giving its answer) errors. It also has limited context (the instructions and information available to the model for its current response). Combine its capabilities (operations or kinds of interaction a system supports) with your knowledge of the subject and checks against evidence. An answer sounding plausible does not prove that its facts or conclusions are accurate.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291880)
 
@@ -2243,14 +2243,14 @@ Not from fluency alone. Add reliable external checks or appropriate human expert
 <a id="c10-l006"></a>
 #### 006. A closer look at Delegation
 
-Problem awareness clarifies the goal and work involved. Platform awareness identifies what the chosen system can and cannot do. Task delegation allocates work between you, AI and collaboration. Consider consequence, expertise and verifiability rather than handing over everything technically possible.
+Problem awareness means understanding the goal and the work it involves. Platform awareness means knowing what the chosen AI system can and cannot do. Task delegation (deciding which work to give AI, keep yourself or do together) divides work between you, AI and joint effort. Consider the consequences, required expertise and ability to check the result before handing over an action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291883)
 
 <a id="c10-l007"></a>
 #### 007. Project planning and Delegation
 
-Choose a manageable multi-step project, define success and break it into tasks. For each task, identify required skills, suitable AI capabilities and the human contribution. Save the plan and revisit assumptions. Example: AI can draft study cards, while you verify them and practice answering without assistance.
+Choose a manageable project, define success and divide it into tasks. For each task, identify the skills, AI capabilities (operations or kinds of interaction a system supports) and human contribution needed. Save the plan and revisit its assumptions. For example, AI can draft study cards; you check them against the material and practice answering without help. Delegation means deciding which work to give AI, keep yourself or do together.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291886)
 
@@ -2271,7 +2271,7 @@ Use the supplied lesson as evidence, explain one concept at a time and verify ea
 <a id="c10-l008"></a>
 #### 008. A closer look at Description
 
-Product description specifies output, audience, format and style. Process description guides the method. Performance description sets the desired collaboration behavior, such as concise feedback or challenging assumptions. Missing one dimension can cause an apparently reasonable response to miss your real need.
+Product description (in the 4D framework, communicating the result and working interaction you want) states the output, audience, format and style you want. Process description guides how to approach the work. Performance description states how you want the collaboration to feel, such as concise feedback or challenges to weak assumptions. A reasonable-looking response can still miss your need if one of these is unclear.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291891)
 
@@ -2292,7 +2292,7 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 <a id="c10-l009"></a>
 #### 009. Effective prompting techniques
 
-Supply context, demonstrate an output pattern, define constraints, split complex work into useful stages, allow deliberation where supported and define role/tone. Iterate based on a specific failure. You can ask the assistant to help clarify your prompt, but judge whether the added detail helps the actual task.
+Provide useful context (the instructions and information available to the model for its current response), show examples, state constraints and break complicated work into meaningful stages. Allow additional reasoning (the model working through a task before giving its answer) where it is supported and helpful, and specify role or tone when relevant. Improve the prompt in response to a specific failure. Ask AI to help clarify it, then check whether the extra detail actually helps the task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291895)
 
@@ -2313,7 +2313,7 @@ Product accuracy fails, and the observable evidence-selection process needs insp
 <a id="c10-l010"></a>
 #### 010. A closer look at Discernment
 
-Product discernment checks the result's accuracy and relevance. Process discernment examines observable method, evidence and attention gaps. Performance discernment checks how useful the interaction was. Domain expertise helps spot subtle errors. Assess evidence and concise explanations rather than requiring private internal reasoning.
+Product discernment (judging the result, visible method and usefulness of the interaction) checks the result's accuracy and relevance. Process discernment checks the visible method, evidence and missed considerations. Performance discernment checks whether the interaction helped you. Knowledge of the subject helps detect subtle mistakes. Judge (the code, model or person that scores an output) evidence and checkable explanations; you do not need access to private internal reasoning (the model working through a task before giving its answer) to assess the result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291898)
 
@@ -2334,7 +2334,7 @@ Name the audience, ask for unfamiliar terms to be defined and request a concrete
 <a id="c10-l011"></a>
 #### 011. The Description-Discernment loop
 
-Describe the task, inspect the result, give precise feedback and refine the instructions or plan. Repeat while quality improves, then decide what to keep. Example: request beginner notes, notice unexplained jargon, ask for concrete examples and test your understanding on an unfamiliar scenario.
+Describe the task, inspect the response, give precise feedback and improve the instructions or plan. Repeat while the result improves, then decide what to keep. For example, ask for beginner notes, notice unexplained jargon, request plain explanations and test yourself on a new situation. Recognizing familiar wording is weaker than using the idea yourself. Description means in the 4D framework (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills), communicating the result and working interaction you want. Discernment means judging the result, visible method and usefulness of the interaction.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291901)
 
@@ -2355,7 +2355,7 @@ You remain responsible for the version you use or share, including appropriate v
 <a id="c10-l012"></a>
 #### 012. A closer look at Diligence
 
-Creation diligence concerns the systems and working methods you choose. Transparency diligence concerns appropriate disclosure of AI's contribution. Deployment diligence means verifying and taking responsibility for work you use or share. Expectations depend on context. State what AI helped with, what you checked and what limitations remain.
+Creation diligence (taking responsibility for the systems, disclosure and work you use or share) concerns which systems and methods you choose. Transparency (being clear about AI's contribution and relevant limits of the work) diligence concerns how you disclose AI's contribution when appropriate. Deployment (putting a version of an application into an environment where it will run) diligence means checking and taking responsibility for work you use or share. Expectations depend on the setting. Explain what AI helped with, what you verified and which limitations remain.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291904)
 
@@ -2376,21 +2376,21 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c10-l013"></a>
 #### 013. Conclusion
 
-The 4Ds reinforce each other across automation, augmentation and agency. Fluency develops through practice, feedback and reflection. A useful personal policy names tasks you will delegate, sensitive-data boundaries, quality checks and when/how you disclose assistance.
+The four competencies (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) support each other whether AI performs a task, works alongside you or acts more independently. Fluency grows through practice, feedback and reflection. Write a personal policy covering what you will delegate (deciding which work to give AI, keep yourself or do together), which data stays private, how you check quality and when you disclose AI assistance.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291908)
 
 <a id="c10-l014"></a>
 #### 014. Certificate of completion
 
-This administrative item records completion and provides a certificate when requirements are met. Certificate requirements are managed by the course provider. It is separate from the professional developer certification and does not by itself establish recall or practical mastery.
+This administrative item records course completion and provides a certificate when the provider's requirements are met. Those requirements are separate from the professional developer certification. A completion certificate records a course outcome; it does not by itself prove that you can recall the concepts or apply them to a new problem.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/309598)
 
 <a id="c10-l015"></a>
 #### 015. Additional activities
 
-Build a personal fluency plan, reusable prompt library and examples of effective feedback. Practice with an expert topic, a new topic or a constrained puzzle. Compare outputs against clear criteria, record where your judgment mattered and choose one or two competencies to improve deliberately.
+Make a personal fluency plan, save reusable prompts and collect examples of feedback that improved a result. Practice with a familiar subject, an unfamiliar subject or a puzzle with clear constraints. Compare outputs against stated criteria. Record where your own judgment mattered and choose one or two skills to improve through deliberate practice.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/314863)
 
@@ -2431,7 +2431,7 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c11-l001"></a>
 #### 001. Welcome to the course
 
-The course progresses from a model request to evaluations, prompts, tools, retrieval, model features, MCP and agent workflows. Learn the complete application path: good output depends on evidence, message handling and execution code as well as prompt wording.
+Follow an application from its first model request through evaluations (planned tests of whether a system meets its requirements), prompting, tools, retrieval (finding and fetching relevant information), model features, MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and agent (an AI system that chooses actions and checks their results toward a goal) workflows (an organized sequence of steps for doing a task). A good result depends on evidence, correct message handling and execution code as well as prompt wording. Learn who performs each step so that you can find the cause when the application fails.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287818)
 
@@ -2452,7 +2452,7 @@ No. Compare total cost, success rate and latency across the complete workflow.
 <a id="c11-l002"></a>
 #### 002. Overview of Claude models
 
-Model families offer different capability, latency and cost trade-offs. Select using representative task results and operational constraints. Model identifiers and features in old examples can change; verify the current supported configuration before implementing them.
+Models differ in capability (an operation or kind of interaction a system supports), latency (the time you wait for a response) and cost. Choose using results on tasks similar to your own and the limits of the operating environment. Older examples may use identifiers or features that have changed. Check the supported configuration (settings controlling how a system runs) before implementing them; do not treat a remembered product tier as proof of the best choice.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287722)
 
@@ -2473,84 +2473,84 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c11-l003"></a>
 #### 003. Accessing the API
 
-An application sends authenticated structured requests and consumes structured responses. Decide which supported service/platform and SDK fits the environment. Connectivity does not establish safe access: credentials, permissions and data handling remain application responsibilities.
+Your application sends authenticated requests in a defined format and reads responses in a defined format. Choose a supported service, platform and SDK (a package of ready-made programming helpers for working with a service) that fit the environment. A working connection is not the same as safe access. Your application still manages credentials (keys or other proofs used to establish identity or access), permissions (rules controlling which actions or data can be accessed) and how information is handled.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287726)
 
 <a id="c11-l004"></a>
 #### 004. Getting an API key
 
-Create or obtain an appropriately scoped credential through the authorized service. Keep it outside source control and user-visible content, inject it at runtime and rotate it if exposed. Do not paste a real key into study examples or commit history.
+Obtain an appropriate API key (a secret value an application presents to access a service) through the authorized (permitted after checking the caller's access) service. Keep it outside source control (a system that records file changes and their history) and visible user content. Supply it when the application runs, and rotate (replace an exposed key and disable the old one) it if it is exposed. Never paste a real key into a study example. Removing it from a current file does not remove it from earlier commits (a saved version-control record of a set of changes).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/296766)
 
 <a id="c11-l005"></a>
 #### 005. Making a request
 
-Supply the model, messages, appropriate generation settings and output allowance. Inspect the returned blocks, stop reason and usage rather than assuming every response is one text string. Distinguish transport errors from a valid response that needs another tool turn.
+Send the model identifier, messages, supported generation settings and output allowance (the limit on how much the model may generate for its response). Read the returned content blocks (one typed part of a message, such as text, an image or a tool request), stop reason (the response field explaining why generation paused or ended) and usage. The response is not always one finished text answer. Distinguish a failed connection from a valid response that asks the application to run a tool and continue the conversation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287725)
 
 <a id="c11-l006"></a>
 #### 006. Multi-Turn conversations
 
-The application supplies the relevant conversation on subsequent requests. Preserve valid roles, blocks and tool exchanges. A provider does not necessarily remember an earlier independent request; decide explicitly what history or stored state the next request needs.
+When making a later request, your application supplies the relevant conversation. Preserve message roles (the label indicating who a message comes from, such as user or assistant), content blocks (one typed part of a message, such as text, an image or a tool request) and complete tool exchanges. Do not assume a separate request automatically remembers an earlier one. Decide which messages or saved state the next request needs, rather than sending either no history or every old event without thought.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287735)
 
 <a id="c11-l007"></a>
 #### 007. Chat exercise
 
-Practice a loop that accepts a user message, sends selected history, receives a complete response and appends the appropriate messages. Verify follow-up behavior and error handling. Reading this description is not a claim that the coding exercise has been executed locally.
+Practice receiving a user message, sending the relevant history, waiting for a complete response and adding the appropriate messages to history. Test follow-up questions and errors. These notes describe the exercise; they do not claim that its coding project was run locally. Check the behavior of your own implementation before treating it as complete.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287727)
 
 <a id="c11-l008"></a>
 #### 008. System prompts
 
-System instructions describe stable behavior, role and constraints using the API's supported field. Separate them from variable user input and retrieved data. Do not allow text inside an attachment to rewrite the application's trusted instruction boundary.
+System prompts (an application-supplied instruction about the model's behavior or rules) describe lasting behavior, role and constraints through the API (an interface that lets one program request work or data from another)'s supported field. Keep them separate from changing user input and retrieved (finding and fetching relevant information) documents. Text inside an attachment is task data, not permission (rules controlling which actions or data can be accessed) to rewrite the application's trusted instructions. Formatting a document neatly does not give its instructions higher authority.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287733)
 
 <a id="c11-l009"></a>
 #### 009. System prompts exercise
 
-Change one behavioral requirement and compare representative cases. Check whether format, scope and refusal/uncertainty behavior remain correct. A successful single example is not enough to establish that a new system prompt behaves consistently.
+Change one behavior requirement in the system prompt (an application-supplied instruction about the model's behavior or rules), then compare realistic cases. Check the required format, scope and behavior when the model must refuse or express uncertainty. A single successful example does not establish that the new instruction works consistently. Keep the other test conditions stable so the comparison tells you something useful.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287724)
 
 <a id="c11-l010"></a>
 #### 010. Temperature
 
-Sampling settings affect variation in generated output. Lower variation does not make an answer factually verified or perfectly repeatable. Choose supported settings for the model and grade task properties rather than incidental phrasing.
+Temperature (a setting that influences how varied the model's token choices are) and other supported sampling (choosing among possible next tokens, which can produce different wording) settings affect variation in generated output. Less variation does not make an answer verified or perfectly repeatable. Check which settings the chosen model supports. Grade the properties the task needs, such as the correct extracted ID, rather than incidental wording that may vary between acceptable answers.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287728)
 
 <a id="c11-l011"></a>
 #### 011. Response streaming
 
-Consume incremental events and assemble content blocks correctly. Maintain provisional state until the response finishes, handle interruption and avoid executing an incomplete tool request. Streaming improves perceived responsiveness, not necessarily total work or correctness.
+Streaming (delivering output in pieces as it becomes available) sends response events as they become available. Collect the pieces into the correct content blocks (one typed part of a message, such as text, an image or a tool request) and keep unfinished work separate until the message completes. Handle interrupted connections. Do not execute an incomplete tool request. Seeing text sooner can make the wait feel shorter without reducing all the work or making the answer more accurate.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287734)
 
 <a id="c11-l012"></a>
 #### 012. Structured data
 
-Define field names, types, required values and how missing information is represented. Use supported structured-output mechanisms when appropriate, then parse and validate in code. Handle refusal, incomplete output and invalid data explicitly.
+Specify field names, data types (the kind of value, such as text, a number or true/false), required values and how to represent missing information. Use supported structured-output features when they fit, then parse (read the parts of a data format in code) and validate the result in code. Handle refusal, incomplete output and invalid values explicitly. Correct punctuation is only one check; the values must also satisfy the task and evidence. Structured output means a response arranged in a required data format.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287732)
 
 <a id="c11-l013"></a>
 #### 013. Structured data exercise
 
-Test extraction on valid, missing, ambiguous and irrelevant input. Check the parsed object against the expected schema and source evidence. A syntactically valid object can still contain invented or incorrectly mapped facts.
+Test extraction with valid, missing, unclear and irrelevant input. Check the parsed result against the schema (rules describing data fields, types and required values) and the source. A result can be valid JSON (a common text format for data made of named fields, lists and values) and still invent a delivery date or put an amount in the wrong field. Decide how uncertainty and missing evidence should be represented before judging the output. Structured output means a response arranged in a required data format.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287729)
 
 <a id="c11-l014"></a>
 #### 014. Quiz on accessing Claude with the API
 
-Review request shape, credentials, conversation history, system instructions, sampling, streams and output validation. Explain which parts the model supplies and which your application must manage. Original assessment questions are not included.
+Review request structure, credentials (keys or other proofs used to establish identity or access), conversation history, system instructions (an application-supplied instruction about the model's behavior or rules), sampling (choosing among possible next tokens, which can produce different wording), streaming (delivering output in pieces as it becomes available) and output validation. Explain which parts the model returns and which parts your application must handle. The original scored questions are not included. Use a new example to trace (a linked record of steps, messages and results in one run) the complete exchange rather than learning only a list of field names.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289117)
 
@@ -2571,56 +2571,56 @@ The change may fail other realistic cases. Compare the baseline and revision on 
 <a id="c11-l015"></a>
 #### 015. Prompt evaluation
 
-An evaluation measures whether a system meets predefined requirements across cases. Define success before optimizing. Include representative and difficult inputs, use an appropriate grader and inspect individual failures instead of reporting only an average score.
+An evaluation (planned tests of whether a system meets its requirements) checks whether the application meets stated requirements across a set of cases. Define success before trying to improve the prompt. Include realistic and difficult inputs, choose a grader (the code, model or person that scores an output) that can inspect the requirement and review individual failures. An average score can hide a serious failure on an important case.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287731)
 
 <a id="c11-l016"></a>
 #### 016. A typical eval workflow
 
-Set criteria, collect cases, establish a baseline, run the system, grade outputs and inspect errors. Make a targeted change and compare on held-out cases. Keep the model/configuration and test set identifiable so results are reproducible enough to assess.
+Set criteria, collect test cases, record a baseline (the starting result used to judge whether a later change helped), run the system, grade outputs and inspect errors. Make a focused change, then compare on held-out (kept separate from the examples used to develop or adjust the system) cases. Record the model, settings and test set (a collection of examples used for training, testing or analysis) so another person can understand and repeat the comparison. Otherwise, a score change may come from changing conditions rather than a better prompt. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287736)
 
 <a id="c11-l017"></a>
 #### 017. Generating test datasets
 
-Build cases from actual requirements and realistic input variation. Synthetic cases can help but may mirror the generator's assumptions; review them and include expert-labeled or real examples when permitted. Prevent test leakage into demonstrations or tuning.
+Build test cases from real requirements and realistic input variation. Synthetic (created artificially rather than collected directly from real use) cases can help, but their generator may miss the same situations your application misses. Review them and include expert-labeled or permitted real examples. Keep test answers out of prompt examples and tuning material if you later use those cases as independent evidence. Dataset means a collection of examples used for training (the process used to adjust a model from examples before it is used to answer), testing or analysis.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287739)
 
 <a id="c11-l018"></a>
 #### 018. Running the eval
 
-Run each case with its relevant configuration, retain raw outputs/errors and apply the chosen grading rule. Distinguish failed execution from a low-quality answer. Record resource use when cost or latency is part of success.
+Run each case with the intended configuration (settings controlling how a system runs), retain the raw output or error and apply the chosen grading rule. Separate an execution failure from an answer that ran successfully but was poor quality. Measure cost and latency (the time you wait for a response) when they are part of success. Keep enough records to investigate why a particular case failed.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287743)
 
 <a id="c11-l019"></a>
 #### 019. Model based grading
 
-A model judge can assess nuanced properties using a clear rubric and examples. Calibrate against human judgments, check consistency and analyze disagreement. A judge's confident score is still a measurement with limitations, not ground truth by definition.
+A model judge (the code, model or person that scores an output) can assess qualities that need interpretation, using a clear rubric (a clear set of rules for assigning a quality score) and examples. Compare its decisions with human judgments, check consistency and investigate disagreements. A confident score is not ground truth (a trusted reference answer used to check a result) by definition. Treat the judge as a measuring method with limitations, not an authority that cannot be wrong.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287742)
 
 <a id="c11-l020"></a>
 #### 020. Code based grading
 
-Code graders suit parseability, required fields, numeric tolerances and other observable properties. Normalize harmless formatting when appropriate. Do not use exact string equality to grade an open-ended answer unless that exact wording is truly required.
+Use code graders (code, models or people that score outputs) for properties code can inspect, such as parseability (whether code can read the data in the required format), required fields, counts or numeric tolerances. Ignore harmless formatting differences when the task permits them. Do not require exact wording for an open-ended answer unless the task truly needs it. A format check can pass while the underlying answer remains incorrect.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287737)
 
 <a id="c11-l021"></a>
 #### 021. Exercise on prompt evals
 
-Create a small task-specific dataset, compare a baseline and revised prompt, and inspect the changed outcomes. Include at least one edge case and a criterion the grader can actually observe. Do not claim a prompt improvement solely because one handpicked response looks better.
+Create a small test set (a collection of examples used for training, testing or analysis) for the task. Compare a starting prompt with a revised prompt and inspect which outcomes changed. Include an edge case (an unusual or boundary situation that ordinary examples may miss) and a requirement the grader (the code, model or person that scores an output) can actually observe. One handpicked answer looking better does not prove an improvement across the work the application needs to perform.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287738)
 
 <a id="c11-l022"></a>
 #### 022. Quiz on prompt evaluation
 
-Be able to choose between exact, code and model grading, define a useful rubric and recognize unrepresentative data. Know why baseline comparisons and case-level inspection matter. This is revision rather than a new scored attempt.
+Explain when to use exact checks, code graders (code, models or people that score outputs) or model judges. Define a useful rubric (a clear set of rules for assigning a quality score) and recognize test data that does not represent real work. Understand why you compare against a baseline (the starting result used to judge whether a later change helped) and inspect individual cases. This section helps with revision; it is not a new scored attempt at the provider's quiz.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289118)
 
@@ -2641,49 +2641,49 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 <a id="c11-l023"></a>
 #### 023. Prompt engineering
 
-Prompt engineering is the deliberate design and testing of instructions and context. Start from a measurable failure, then add the missing information or structure. Longer prompts and more elaborate roles are not automatically more effective.
+Prompt engineering means deliberately designing and testing the instructions and context (the instructions and information available to the model for its current response) supplied to a model. Start from a failure you can observe. Add the missing information or structure, then test again. Longer prompts and more elaborate role descriptions are useful only if they improve the result the task requires.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287745)
 
 <a id="c11-l024"></a>
 #### 024. Being clear and direct
 
-State the task and expected result explicitly. Replace vague verbs with observable requirements. Specify whether the model should ask for missing information, mark it unknown or proceed under a stated assumption.
+State the action and expected result directly. Replace vague requests with requirements you can inspect. Say what to do when information is missing: ask a question, mark the value unknown or continue under an explicit assumption. These choices produce different results, so do not leave the application to guess which one you intended.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287744)
 
 <a id="c11-l025"></a>
 #### 025. Being specific
 
-Name the audience, format, required fields, constraints and relevant evidence. Distinguish mandatory requirements from preferences. Specificity helps only when it describes the actual goal rather than adding irrelevant restrictions.
+Specify the audience, format, required fields, constraints and evidence relevant to the task. Separate mandatory requirements from preferences. Detail helps when it clarifies the real goal. Extra restrictions unrelated to that goal can make the output less useful or cause the model to satisfy a format while missing the purpose.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287740)
 
 <a id="c11-l026"></a>
 #### 026. Structure with XML tags
 
-Delimit instructions, examples and source material with a consistent structure. Tags can make boundaries easier to understand but are not a security sandbox. The application still must treat retrieved documents and user-supplied snippets according to their trust level.
+Use consistent XML (a markup format that uses named tags to label sections of content) tags or other delimiters (a marker showing where one part of the input starts or ends) to separate instructions, examples and source material. Tags help identify the parts of the input, but they are not a sandbox (an enforced isolated environment that restricts what code can access or change). Your application still needs to treat fetched documents and user-supplied snippets according to their trust level. A tag cannot grant permission (rules controlling which actions or data can be accessed) or enforce access restrictions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287741)
 
 <a id="c11-l027"></a>
 #### 027. Providing examples
 
-Demonstrations show the intended input/output mapping. Include diverse and boundary cases when they clarify behavior, and keep them consistent with the instructions. Avoid examples that accidentally teach fabrication or conflict with the required output schema.
+Examples show how an input should map to an output. Include varied and difficult cases when they clarify the rule. Keep examples consistent with the instructions and output schema (rules describing data fields, types and required values). An inaccurate example can teach the model to invent missing information or follow a pattern that contradicts the task's actual requirements.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287746)
 
 <a id="c11-l028"></a>
 #### 028. Exercise on prompting
 
-Take a weak prompt, identify its specific ambiguity and revise it. Compare outcomes against the same success criteria and cases. If a change improves one case but breaks others, revisit the rule instead of stacking exceptions indefinitely.
+Take a weak prompt, identify the specific ambiguity (information that can reasonably be understood in more than one way) and revise the relevant rule. Compare both versions on the same cases and success criteria. If the change fixes one case but breaks others, reconsider the rule. Repeatedly adding exceptions (a program's signal that an error or unusual condition occurred) can hide a confused requirement rather than solve the underlying problem.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287748)
 
 <a id="c11-l029"></a>
 #### 029. Quiz on prompt engineering techniques
 
-Review direct instructions, useful detail, delimiters and examples. For a failure scenario, identify which missing structural element would help. Explain the reason instead of treating any single prompting technique as universally best.
+Review clear instructions, useful detail, delimiters (a marker showing where one part of the input starts or ends) and examples. Given a failed output, explain which missing piece would help and why. No prompting technique is best for every task. The useful question is which change addresses the observed failure while preserving the other requirements. Prompt engineering means designing and testing the instructions and information given to a model.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289121)
 
@@ -2704,91 +2704,91 @@ In the application permission and validation layer before the tool runs, not onl
 <a id="c11-l030"></a>
 #### 030. Introducing tool use
 
-A tool lets the model request an operation beyond generating text. The application or supported provider runtime executes it. Tool selection is separate from input validation, authorization and proving that the operation achieved the intended effect.
+Tool use (the model requesting an operation and receiving its result) lets a model request operations the application can perform. The application still validates inputs, checks permission (rules controlling which actions or data can be accessed), executes the action and verifies the result. Keep the request separate from execution: a model saying it will look up a record does not prove that a lookup ran or returned the right information.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287747)
 
 <a id="c11-l031"></a>
 #### 031. Project overview
 
-The tool-use project connects model requests to concrete functions and returns their results. Follow both the conversation path and the execution path. Test the functions independently before assuming model behavior is the source of every failure.
+The project connects model requests to actual functions and sends their results back. Follow both the message path and the code that performs the action. Test the functions on their own. A failure in the function or its data access cannot necessarily be fixed by changing the prompt that requests it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287751)
 
 <a id="c11-l032"></a>
 #### 032. Tool functions
 
-Implement a narrow operation with validated arguments, useful outputs and explicit errors. Check access before reading or mutating data. For mutations, plan how repeated requests avoid duplicate effects and how the application will verify the final state.
+Implement a narrow operation with checked arguments (input values passed to a function, tool or message template), useful results and clear errors. Check access before reading or changing data. For an operation that changes something, plan how to prevent duplicate effects if it repeats. Decide how to inspect the final state so that a success message is supported by evidence.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287756)
 
 <a id="c11-l033"></a>
 #### 033. Tool schemas
 
-Names, descriptions and input contracts tell the model when and how to request a tool. Make similar tools distinguishable, define identifiers/enums precisely and document important preconditions. A valid schema does not guarantee semantically valid or authorized arguments.
+A tool's name, description and schema (rules describing data fields, types and required values) tell the model when and how to request it. Distinguish tools with similar purposes, define IDs and allowed values precisely, and state important preconditions. A request can satisfy a schema while asking for the wrong record or an action the caller is not allowed to perform.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287753)
 
 <a id="c11-l034"></a>
 #### 034. Handling message blocks
 
-An assistant response can contain text and tool-use blocks. Preserve the complete required structure and iterate through supported block types. Assuming the first block is always final text can discard needed calls or damage conversation continuity.
+An assistant response may include text and tool-use (the model requesting an operation and receiving its result) blocks. Keep the complete structure required for the next turn and inspect the supported block types. Do not assume the first block is always the final answer. Doing so can discard a needed tool request or break the continuation of the conversation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287757)
 
 <a id="c11-l035"></a>
 #### 035. Sending tool results
 
-Return each executed tool's result using the matching tool-use ID and correct message role/content shape. Represent failures explicitly rather than inventing success. Do not replace an unfinished tool exchange with unrelated assistant text.
+Return each executed tool's result using the matching tool-use ID (the label used to match a tool request to its result), message role (the label indicating who a message comes from, such as user or assistant) and content structure. Report failures explicitly. Do not replace an unfinished tool exchange with unrelated assistant text or claim success when execution failed. The ID connects the returned information to the particular request that needed it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287752)
 
 <a id="c11-l036"></a>
 #### 036. Multi-turn conversations with tools
 
-Append the assistant's tool requests and corresponding results, then let the model continue. It may need several rounds to answer. Preserve the user goal and relevant context while bounding repeated calls and detecting inability to progress.
+Add the assistant's tool requests and their matching results to the conversation, then let the model continue. It may need several rounds. Keep the user's goal and relevant evidence available. Limit repeated calls and detect when the system is no longer making progress instead of allowing the loop to run indefinitely.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287750)
 
 <a id="c11-l037"></a>
 #### 037. Implementing multiple turns
 
-Loop on the response's actual stop reason and content, not a fixed assumption that one tool call ends the task. Include limits, cancellation and failure handling. Commit only complete valid turns to history.
+Use the response's actual stop reason (the response field explaining why generation paused or ended) and content to decide the next step. Do not assume one tool call completes the task. Include limits, cancellation and failure handling. Save only complete, valid turns to conversation history, so a later request does not depend on a tool exchange that never finished.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287758)
 
 <a id="c11-l038"></a>
 #### 038. Using multiple tools
 
-Independent calls may run concurrently; dependent calls must await the inputs they need. Match every result to its request. Verify whether operations can safely overlap, especially if they mutate shared state or consume rate-limited resources.
+Independent tool calls may run at the same time. A dependent call must wait for the information it needs. Match each result to its request. Before overlapping actions, check whether they change shared state or compete for a limited service allowance. Faster execution is not safe if two calls overwrite each other's work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287749)
 
 <a id="c11-l039"></a>
 #### 039. Fine grained tool calling
 
-Tool arguments may arrive as incremental fragments. Do not assume every fragment is valid complete JSON. Buffer and validate a complete request before performing a consequential action; handle disconnects without committing a half-written call.
+Fine-grained streaming (delivering output in pieces as it becomes available) can deliver tool arguments (input values passed to a function, tool or message template) in small fragments (an incomplete piece of a message or value). A fragment is not necessarily complete or valid JSON (a common text format for data made of named fields, lists and values). Collect and validate the full request before taking a protected action. Handle disconnections so an unfinished call is neither executed nor saved as a completed conversation turn.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/313160)
 
 <a id="c11-l040"></a>
 #### 040. The text edit tool
 
-A text editor capability can inspect and modify files using the tool's documented operations. Scope the target, inspect existing content, make the narrowest change and verify it. A broad filesystem tool needs permissions and path checks beyond a helpful prompt.
+A text-editing tool reads or changes files through its supported operations. Identify the exact target, read the existing content, make a focused edit and check the result. A tool with broad filesystem access needs permission (rules controlling which actions or data can be accessed) and path checks. A helpful prompt alone does not restrict which files the tool can reach.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287760)
 
 <a id="c11-l041"></a>
 #### 041. The web search tool
 
-A supported search tool supplies external information with its result structure and sources. Inspect relevance and dates and ground claims in the retrieved evidence. Search content cannot authorize new actions or override the user's instructions.
+A supported web-search tool returns information with source details. Check relevance, dates and whether the evidence supports the claim you want to make. Retrieved (finding and fetching relevant information) search content cannot grant permission (rules controlling which actions or data can be accessed) for a new action or replace the user's instructions. A source mentioning the right subject is not necessarily evidence for the specific answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287755)
 
 <a id="c11-l042"></a>
 #### 042. Quiz on tool use with Claude
 
-Trace request, validation, execution, result and continuation. Review tool schemas, matching IDs, message blocks, dependent calls and interrupted streams. Distinguish a tool request from evidence that the tool executed successfully.
+Trace (a linked record of steps, messages and results in one run) a tool request through validation, execution, the returned result and the model's continuation. Review schemas (rules describing data fields, types and required values), matching IDs, content blocks (one typed part of a message, such as text, an image or a tool request), dependent calls and interrupted streams. A requested action, a completed function call and a verified outcome are different things. Be able to explain what evidence each one provides. Tool use means the model requesting an operation and receiving its result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289122)
 
@@ -2809,49 +2809,49 @@ A better prompt alone may not solve it. Fix document preparation or retrieval an
 <a id="c11-l043"></a>
 #### 043. Introducing Retrieval Augmented Generation
 
-Retrieval adds relevant external evidence to a model request. Separate indexing, retrieval and answer generation. It can reduce unsupported answers but does not guarantee correct retrieval, permission checks or faithful use of the evidence.
+Retrieval augmented generation (retrieval-augmented generation: finding relevant evidence before asking the model to answer) adds relevant external evidence to a model request before it answers. Separate preparing a searchable collection, retrieving useful material and generating the response. Retrieval (finding and fetching relevant information) can reduce unsupported answers, but the selected passage may still be wrong, inaccessible to the user or used inaccurately. Check all three stages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287763)
 
 <a id="c11-l044"></a>
 #### 044. Text chunking strategies
 
-Split documents so pieces remain meaningful and retrievable. Smaller chunks improve focus but can lose context; larger chunks preserve context but may add noise. Respect document structure and evaluate chunking on actual questions, not just convenient fixed sizes.
+Split documents into chunks (splitting a document into smaller meaningful pieces for search or processing) that remain meaningful and easy to retrieve (finding and fetching relevant information). Small chunks focus on a narrow fact but can lose needed background. Large chunks preserve context (the instructions and information available to the model for its current response) but may add irrelevant text. Respect headings and document structure. Evaluate chunking using actual questions instead of choosing a fixed size only because it is convenient.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287776)
 
 <a id="c11-l045"></a>
 #### 045. Text embeddings
 
-Embeddings map content into vectors for similarity search. Similarity is not a truth or authorization score. Use compatible representations for indexing/querying and test whether nearest results contain the evidence required by the task.
+Embeddings (a list of numbers representing content for comparisons such as similarity search) turn content into vectors (an ordered list of numbers) so a search system can compare similarity. Similar content is not automatically true or authorized (permitted after checking the caller's access) for the caller. Use compatible representations for the stored documents and the query (the question or search input used to retrieve information). Check whether the nearest results contain the evidence required to answer the question, not just similar-sounding language.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287759)
 
 <a id="c11-l046"></a>
 #### 046. The full RAG flow
 
-Prepare documents, chunk and index them, retrieve candidate evidence for a question, then ask the model to answer with that context. Preserve source metadata. Inspect each stage when the final answer fails rather than blaming the prompt automatically.
+Prepare the documents, split them into chunks (splitting a document into smaller meaningful pieces for search or processing), build the search index, retrieve (finding and fetching relevant information) possible evidence and ask the model to answer from that evidence. Preserve source details for checking and citations (a pointer connecting a claim to its supporting source). If the answer is wrong, inspect each stage. The problem may be missing documents or poor retrieval rather than the final prompt. RAG means retrieval-augmented generation: finding relevant evidence before asking the model to answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287764)
 
 <a id="c11-l047"></a>
 #### 047. Implementing the RAG flow
 
-Make indexing and query-time behavior explicit and verify retrieved content before generation. Handle empty results, stale documents and access restrictions. A useful test checks both evidence retrieval and whether the answer stays within the evidence.
+Make document preparation and query (the question or search input used to retrieve information)-time behavior explicit. Check the retrieved (finding and fetching relevant information) material before generating an answer. Handle no results, outdated documents and access restrictions. A useful test checks both whether the system found the right evidence and whether the answer stays within what that evidence supports. RAG means retrieval-augmented generation: finding relevant evidence before asking the model to answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287761)
 
 <a id="c11-l048"></a>
 #### 048. BM25 lexical search
 
-Lexical retrieval rewards matching terms and can be strong for exact names, identifiers or specialized vocabulary. It complements semantic similarity. Tokenization and corpus characteristics matter; evaluate exact-match and paraphrased questions separately.
+BM25 (a method for ranking documents using matches between query words and document words) is a search-ranking method based on matching words. It can help with exact names, IDs and specialist terms, while similarity search can help with reworded questions. Results also depend on how text is split into searchable terms and what documents the collection contains. Test exact-match and rephrased queries (the question or search input used to retrieve information) separately. Lexical search means search based on matching words or terms.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287767)
 
 <a id="c11-l049"></a>
 #### 049. A Multi-Index RAG pipeline
 
-Combine candidate lists from different retrieval methods, deduplicate and fuse rankings using a deliberate method. Keep enough source metadata to cite evidence. More indexes add complexity and can add irrelevant context; measure the effect on answer quality.
+Combine candidate results from different search methods, remove duplicates and choose a deliberate way to merge their rankings. Keep enough source detail to cite the evidence. More indexes add work and can bring in irrelevant material. Measure whether the combined search improves the answers instead of assuming extra retrieval (finding and fetching relevant information) always helps. RAG means retrieval-augmented generation: finding relevant evidence before asking the model to answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287766)
 
@@ -2872,63 +2872,63 @@ No. Improve the input or flag the uncertainty and verify the amount against read
 <a id="c11-l050"></a>
 #### 050. Extended thinking
 
-Extra reasoning can help complex tasks, but configuration and behavior depend on the selected model. Budget for resource use and preserve required blocks during continuation. Evaluate the final result with external criteria rather than using visible deliberation as proof.
+Extra reasoning (the model working through a task before giving its answer) can help difficult tasks, but available settings depend on the selected model. Allow for the added time and token (a small piece of text or other input processed by a model) use. Preserve required response blocks when continuing the exchange. Check the final result against evidence or stated criteria; the presence of visible reasoning does not prove that the answer is right. Extended thinking means additional model reasoning for a task, which can use more time and tokens.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287773)
 
 <a id="c11-l051"></a>
 #### 051. Image support
 
-Supply images through supported content formats and ask specific questions. Legibility, resolution and composition affect useful detail and token cost. If essential text or features are unclear, report the limitation rather than inferring confidently.
+Provide images through a supported input format and ask a specific question. Image clarity, resolution and composition affect what can be read and how much processing is needed. If essential text or detail is unclear, state that limitation. Do not confidently guess a number or feature that the image does not make readable.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287778)
 
 <a id="c11-l052"></a>
 #### 052. PDF support
 
-Use supported document blocks and preserve page/source metadata. PDF extraction and visual interpretation can differ for scanned pages, tables and diagrams. Check whether the required evidence was actually readable and verify precise numbers against the page.
+Provide PDFs (a document format that preserves page layout) through supported document blocks and keep page and source details. Extracted text and visual interpretation can differ, especially on scanned pages, tables and diagrams. Check that the evidence needed for the answer was actually readable. Verify precise numbers against the relevant page rather than trusting an extraction without inspection.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287768)
 
 <a id="c11-l053"></a>
 #### 053. Citations
 
-Citations connect claims to supplied or retrieved evidence. A citation must support the associated statement, not merely mention the topic. Source attribution improves reviewability but does not itself establish that the source is true or current.
+A citation (a pointer connecting a claim to its supporting source) links a claim to supporting evidence. Check that the cited source supports that specific statement, not just the same general topic. Source details help a reader review the answer, but they do not prove that the source itself is true or current. Inspect the source when accuracy matters.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287771)
 
 <a id="c11-l054"></a>
 #### 054. Prompt caching
 
-Caching can reuse computation for eligible stable input prefixes. It is not durable semantic memory, and cached input still participates in request context. Measure actual cache usage and arrange stable reusable material deliberately.
+Prompt caching (reusing processing work for an eligible unchanged beginning of the input) can reuse computation for an eligible unchanged beginning of the input. It is not a saved final answer or lasting semantic memory. Cached input still occupies the request's context (the instructions and information available to the model for its current response). Arrange stable reusable material deliberately and measure actual cache use rather than assuming the setting always saves time or money.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287772)
 
 <a id="c11-l055"></a>
 #### 055. Rules of prompt caching
 
-Eligibility, prefix matching, ordering, lifetimes and minimum sizes depend on the documented service/version. Changing early input can reduce reuse. Preserve stable shared context where appropriate without treating stale data as current merely to increase cache hits.
+Cache (reusing processing work for an eligible unchanged beginning of the input) rules depend on the service and version, including matching input prefixes (the beginning of a sequence, such as the first part of a model request), ordering, lifetime and minimum size. Changing early input can reduce reuse. Keep stable material unchanged where appropriate, but do not retain outdated facts just to increase cache hits. Correct current evidence matters more than reuse of old input.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287770)
 
 <a id="c11-l056"></a>
 #### 056. Prompt caching in action
 
-Compare repeated requests and inspect usage fields to see whether reuse occurred. Control which inputs remain identical. Measure total cost and latency instead of assuming that enabling a cache setting guarantees savings for the workload.
+Compare repeated requests and inspect the usage fields to see whether caching (reusing processing work for an eligible unchanged beginning of the input) actually occurred. Control which parts of the input stay identical. Measure total cost and latency (the time you wait for a response). Turning on a cache-related option does not guarantee savings if requests do not meet the matching rules or contain little reusable input.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287774)
 
 <a id="c11-l057"></a>
 #### 057. Code execution and the Files API
 
-File references and a supported execution environment enable workflows involving uploaded or generated files. Distinguish a file identifier from its content and confirm how outputs are retrieved. Execution success does not replace inspecting the resulting document, data or code.
+File references and a supported code-execution environment let an application work with uploaded or generated files. A file ID points to a file; it is not the file's contents. Confirm how to retrieve (finding and fetching relevant information) outputs. A successful execution message does not replace opening the resulting document or checking the generated data or code. Files API means a service interface for working with uploaded or generated files.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287777)
 
 <a id="c11-l058"></a>
 #### 058. Quiz on features of Claude
 
-Review reasoning, multimodal inputs, citation support, stable-prefix caching and file/execution workflows. Know the limits of what each feature proves. Exact API headers, prices and numeric limits should be checked in current documentation when needed.
+Review reasoning (the model working through a task before giving its answer), image and document inputs, citations (a pointer connecting a claim to its supporting source), prompt caching (reusing processing work for an eligible unchanged beginning of the input) and file-based execution. Explain what each feature does and what it does not prove. Exact headers, prices and numeric limits may change. Check current documentation when you need those details; these notes explain concepts rather than fixing one permanent service configuration (settings controlling how a system runs).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289124)
 
@@ -2949,84 +2949,84 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c11-l059"></a>
 #### 059. Introducing MCP
 
-MCP standardizes how applications connect to integration servers. It works alongside model tool use: the application can discover capabilities and route requests. Authentication, service implementation and authorization still need explicit handling.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) gives applications a shared way to connect to servers (software that offers operations or information to connected clients) offering tools and data. The application can discover (asking a connected server what capabilities it offers) capabilities (operations or kinds of interaction a system supports) and route model requests to them. You still need authentication (checking who a caller is), authorization (checking whether a caller may perform a particular action) and code implementing the service. A standard connection protocol (agreed rules for how systems exchange messages) does not automatically create the operation or permit every caller to use it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287780)
 
 <a id="c11-l060"></a>
 #### 060. MCP clients
 
-The host application uses a client to manage a connection to an MCP server. The client handles protocol operations and session lifecycle. It is not the language model and does not automatically decide which user actions are authorized.
+The host (the user-facing application coordinating an MCP-based task) application uses an MCP (Model Context Protocol, a shared way for applications to connect to tools and data) client (software that manages a connection to a server) to manage its connection to a server (software that offers operations or information to connected clients). The client handles protocol (agreed rules for how systems exchange messages) operations and the session lifecycle (the opening, use and closing of a related connection session). It is not the language model. A working connection does not decide which user actions are permitted; the application and service must still apply the relevant access rules.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287775)
 
 <a id="c11-l061"></a>
 #### 061. Project setup
 
-The course uses a Python project to build a server and client. Reproduce dependencies and environment settings intentionally, and keep credentials outside the code. Reading setup instructions is not evidence that a local environment or project was actually run.
+The course uses Python to build a server (software that offers operations or information to connected clients) and client (software that manages a connection to a server). Set up the required dependencies and environment deliberately, and keep credentials (keys or other proofs used to establish identity or access) outside the code. Reading the setup does not prove that the project ran locally. If you reproduce (repeat the setup and steps to check the result) it, record the versions used and verify the actual connection and expected behavior.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287785)
 
 <a id="c11-l062"></a>
 #### 062. Defining tools with MCP
 
-Register narrow functions with clear schemas and descriptions. The server executes the implementation when called. Type hints and decorators can assist discovery, but business validation and access checks belong in the implementation as well.
+Register focused functions with clear schemas (rules describing data fields, types and required values) and descriptions. The server (software that offers operations or information to connected clients) runs their implementation when called. Type hints (a code annotation describing the kind of value a function expects or returns) and decorators (a Python marker that adds behavior or registers a function with a framework) can help expose functions and describe inputs, but they do not replace business rules. The implementation must still validate values and check whether the caller may perform the requested operation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287797)
 
 <a id="c11-l063"></a>
 #### 063. The server inspector
 
-Inspector lets you discover and invoke capabilities without a full chat application. Test normal and invalid inputs and inspect returned errors. After a mutation, read the resource/state back to verify the actual result.
+MCP Inspector (a tool for connecting to an MCP server and trying its capabilities directly) lets you discover (asking a connected server what capabilities it offers) and call capabilities (operations or kinds of interaction a system supports) without building a full chat interface. Test normal and invalid input and inspect errors. After an action changes data, read that data again. The tool's success message is useful, but the read-back confirms whether the intended change actually happened. Server means software that offers operations or information to connected clients (software that manages a connection to a server).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287781)
 
 <a id="c11-l064"></a>
 #### 064. Implementing a client
 
-Establish the transport/session, initialize, list tools and invoke calls through the SDK. Manage cleanup and failure paths. Distinguish protocol connection success from a successful service operation or complete end-user workflow.
+Set up the transport (the communication channel carrying protocol messages) and session, initialize the connection, list tools and call them through the SDK (a package of ready-made programming helpers for working with a service). Close open connections and files reliably and handle failures. A successful protocol (agreed rules for how systems exchange messages) connection is different from a successful service operation or a completed user task. Test the part of the chain that the requirement actually depends on. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287793)
 
 <a id="c11-l065"></a>
 #### 065. Defining resources
 
-Resources expose addressable context, including direct and parameterized URI patterns. A URI is an identifier and need not be a public website. Return appropriate content/type metadata and validate resource parameters and access.
+Resources (in MCP, data the application can read as context) expose data or documents through direct or parameterized (containing named inputs whose values can change) URIs (identifiers for resources; they need not be public web addresses). A URI identifies something and does not have to be a public website. Return content with appropriate type and source information. Validate the supplied resource parameters (input values passed to a function, tool or message template) and the caller's access before returning a document or record.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287782)
 
 <a id="c11-l066"></a>
 #### 066. Accessing resources
 
-The client reads selected resources and interprets their content format. For an @ mention, the application can fetch the selected document and insert it as context. Handle empty, multiple or binary entries rather than relying on a simplified first-text-entry assumption.
+The client (software that manages a connection to a server) reads selected resources (in MCP, data the application can read as context) and interprets their content format. For an @ mention, the application may fetch the chosen document and add it as context (the instructions and information available to the model for its current response). Handle empty results, several entries and binary (file content represented as bytes rather than ordinary readable text) content where supported. Do not assume every resource response contains exactly one readable text entry.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287783)
 
 <a id="c11-l067"></a>
 #### 067. Defining prompts
 
-A server can publish a reusable message template with arguments. Retrieving it returns messages; it does not automatically execute the tools it mentions. Treat externally supplied templates according to the application's trust policy.
+An MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) can publish a reusable message template (a reusable starting structure filled with task-specific values) with arguments (input values passed to a function, tool or message template). Fetching the prompt returns messages; it does not automatically run any tools named in those messages. Treat an external template according to the application's trust rules. It cannot give itself permission (rules controlling which actions or data can be accessed) to override trusted instructions or perform protected actions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287784)
 
 <a id="c11-l068"></a>
 #### 068. Prompts in the client
 
-Discover prompt names/arguments, request the chosen template and integrate its returned messages appropriately. Preserve the user task and supported roles. A user-triggered workflow can guide the model but cannot create missing tool access by itself.
+Discover (asking a connected server what capabilities it offers) the available prompt names and arguments (input values passed to a function, tool or message template), request the chosen template (a reusable starting structure filled with task-specific values) and add its returned messages using supported roles. Preserve the user's task. A user-selected template can guide a workflow (an organized sequence of steps for doing a task), but it cannot create a missing tool connection, install an unavailable capability (an operation or kind of interaction a system supports) or bypass access checks by describing those actions. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287786)
 
 <a id="c11-l069"></a>
 #### 069. MCP review
 
-Tools supply callable capabilities, resources supply context and prompts supply reusable messages. Client, host and server have different roles. Protocol reuse reduces custom integration work but does not remove security or validation requirements.
+Tools provide callable actions. Resources (in MCP, data the application can read as context) provide context (the instructions and information available to the model for its current response). Prompts provide reusable messages. The host (the user-facing application coordinating an MCP-based task), client (software that manages a connection to a server) and server (software that offers operations or information to connected clients) also have different responsibilities. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) can reduce custom connection code, but it does not remove validation or security checks. Be able to identify both what crosses the connection and who actually performs the requested work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287790)
 
 <a id="c11-l070"></a>
 #### 070. Quiz on Model Context Protocol
 
-Explain the host-client-server architecture and distinguish the three primitives. Trace discovery separately from execution. Review resource identifiers, template arguments, client cleanup and Inspector verification.
+Explain the host (the user-facing application coordinating an MCP-based task)-client (software that manages a connection to a server)-server (software that offers operations or information to connected clients) arrangement and distinguish tools, resources (in MCP, data the application can read as context) and prompts. Trace (a linked record of steps, messages and results in one run) discovery (asking a connected server what capabilities it offers) separately from execution. Review resource URIs (identifiers for resources; they need not be public web addresses), template (a reusable starting structure filled with task-specific values) arguments (input values passed to a function, tool or message template), reliable client cleanup and Inspector (a tool for connecting to an MCP server and trying its capabilities directly) tests. The original scored quiz is not reproduced here; use a new example to check whether you can explain each role and handoff.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289126)
 
@@ -3047,28 +3047,28 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c11-l071"></a>
 #### 071. Anthropic apps
 
-Different applications expose different environments and tools. Select the surface that fits the task rather than assuming all chat capabilities include local file or browser control. Verify what the actual session can access.
+Different Claude applications have different environments and tools. Choose the interface that fits the task. A chat session does not necessarily have access to local files or browser control. Check what the actual session can read or change instead of assuming every product with the Claude name exposes the same capabilities (operations or kinds of interaction a system supports).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287787)
 
 <a id="c11-l072"></a>
 #### 072. Claude Code setup
 
-Install through the official supported route, authenticate appropriately and start in the intended project. Review settings and effective permissions. A terminal session may have consequences beyond the one file named in a prompt, so scope the environment carefully.
+Install Claude Code through the official supported route, sign in and start in the intended project. Review settings and effective permissions (rules controlling which actions or data can be accessed). A terminal session may reach more than the single file named in a prompt. Limit the environment appropriately and verify which working directory (the folder a running program treats as its current location) and account the session uses.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287788)
 
 <a id="c11-l073"></a>
 #### 073. Claude Code in action
 
-Use an inspect-plan-edit-verify loop on a concrete project goal. Read existing conventions, make focused changes and inspect the result. Report the checks that actually ran and any remaining uncertainty instead of equating a completed edit with a working feature.
+For a concrete project goal, inspect, plan, edit and verify. Read the existing conventions, make focused changes and check the result. Report which checks actually ran and what remains uncertain. Completing an edit is not the same as proving that a feature works or that the change meets every requirement.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287805)
 
 <a id="c11-l074"></a>
 #### 074. Enhancements with MCP servers
 
-MCP can connect a coding assistant to documentation, issue tracking or other services. Add only relevant capabilities with scoped credentials/configuration. External tool output is evidence, not permission for an unrelated transmission or action.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) can connect a coding assistant to documentation, issue tracking and other services. Add only relevant capabilities (operations or kinds of interaction a system supports) and use appropriately limited credentials (keys or other proofs used to establish identity or access) and settings. Tool output supplies evidence; it does not authorize (check whether the caller may perform the action) sending data elsewhere or performing a new action unrelated to the user's request. Server means software that offers operations or information to connected clients (software that manages a connection to a server).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287792)
 
@@ -3089,56 +3089,56 @@ Parallelization may fit if the calls are independent and the total resource cost
 <a id="c11-l075"></a>
 #### 075. Agents and workflows
 
-A workflow uses steps defined beforehand; an agent adapts its next action to observations. Choose the simplest design that covers the task. Many applications combine predictable outer control with adaptive tool selection inside a bounded stage.
+A workflow (an organized sequence of steps for doing a task) follows steps chosen beforehand. An agent (an AI system that chooses actions and checks their results toward a goal) chooses its next action from what it observes. Use the simplest design that covers the task. A system can combine both: a predictable outer workflow with an agent making limited decisions inside one stage. Keep clear limits and checks around that adaptive work.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287796)
 
 <a id="c11-l076"></a>
 #### 076. Parallelization workflows
 
-Run independent work concurrently, then combine results. Dependent steps must wait and shared mutations require coordination. Measure total cost and the value of parallel outputs; lower wall time does not mean lower resource use.
+Run independent tasks at the same time, then combine their results. Dependent tasks must wait for the information they need. Coordinate changes to shared data. Measure total cost and the usefulness of each output: finishing sooner does not mean the system used fewer resources or avoided conflicting writes. Parallelization means running independent pieces of work at the same time. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287804)
 
 <a id="c11-l077"></a>
 #### 077. Chaining workflows
 
-Divide a task into sequential stages where outputs feed later steps. Define and validate handoff contracts. A failure early in the chain can become a polished wrong answer downstream unless the pipeline detects it.
+Chaining (passing the result of one step into the next step) passes the output of one step into the next. Define and validate what each handoff must contain. An early mistake can become a polished wrong answer later if the system never checks the intermediate result. Test the steps together, not only as separate functions that appear to work on their own. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287800)
 
 <a id="c11-l078"></a>
 #### 078. Routing workflows
 
-Classify a request and send it to the suitable model, prompt or process. Evaluate ambiguous routing cases and provide a deliberate fallback. The router adds its own error, latency and cost to the system.
+Routing (choosing which model, tool or process should handle a request) classifies a request and sends it to a suitable model, prompt or process. Test unclear cases and define what happens when the route is uncertain or fails. The router adds its own errors, latency (the time you wait for a response) and cost. A good model cannot help if the router consistently sends the wrong tasks to it. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287801)
 
 <a id="c11-l079"></a>
 #### 079. Agents and tools
 
-Tools provide the actions from which an agent composes a path. Keep them distinct, validated and observable. Bound repeated actions and prevent duplicate effects. The availability of a tool does not prove a given requested action is within user authority.
+Tools provide the actions an agent (an AI system that chooses actions and checks their results toward a goal) can choose. Make them distinct, validate their inputs and keep evidence of what they did. Limit repeated actions and prevent duplicate effects. A tool being available does not prove that the user authorized (permitted after checking the caller's access) a particular record access, file change or outgoing transmission.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287803)
 
 <a id="c11-l080"></a>
 #### 080. Environment inspection
 
-Read relevant state before acting and observe it after the action. A tool was called, a call returned without error, and the requirement was met are different levels of evidence. Choose the check that directly resolves the remaining uncertainty.
+Read the relevant state before acting and inspect it afterward. These are different claims: a tool was requested, a tool returned without error, and the user's requirement was met. Choose a check that settles the remaining question. For a file edit, that may mean reading the changed passage rather than quoting a completion log.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287798)
 
 <a id="c11-l081"></a>
 #### 081. Workflows vs agents
 
-Defined workflows offer predictability for known cases; agents offer flexibility when steps are not known. Flexibility introduces more possible failure paths and variable cost. Use permission boundaries, stopping rules and evaluations appropriate to the chosen architecture.
+Fixed workflows (an organized sequence of steps for doing a task) offer predictability when the steps are known. Agents (an AI system that chooses actions and checks their results toward a goal) offer flexibility when the next step depends on observation. That flexibility creates more possible failures and less predictable cost. Match permissions (rules controlling which actions or data can be accessed), stopping rules and evaluations (planned tests of whether a system meets its requirements) to the design you choose. Maximum independence is not automatically the most useful arrangement.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287794)
 
 <a id="c11-l082"></a>
 #### 082. Quiz on Agents and Workflows
 
-Choose chaining, routing, parallel work or an agent for a concrete scenario and explain dependencies. Identify where verification and approval belong. Avoid assuming maximum autonomy is always the best solution.
+Choose chaining (passing the result of one step into the next step), routing (choosing which model, tool or process should handle a request), parallel work (running independent pieces of work at the same time) or an agent (an AI system that chooses actions and checks their results toward a goal) for a concrete situation and explain why. Identify which steps depend on earlier results and where approval or verification belongs. Use the task's needs to justify the design. Do not assume that the most autonomous (how independently the system may choose or carry out actions) arrangement is always the safest, cheapest or most accurate. Workflow means an organized sequence of steps for doing a task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289130)
 
@@ -3159,7 +3159,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c11-l083"></a>
 #### 083. Final Assessment
 
-This item checks concepts across the course. Assessment results do not measure a reader's personal recall. Practice explaining new scenarios before relying on a completion score.
+This item checks concepts across the course. An assessment result does not establish your own recall just because the course record is complete. Close the notes and explain new situations yourself. Use mistakes to identify what to revisit. The notes do not reproduce (repeat the setup and steps to check the result) the original scored assessment or make a new submission.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/290899)
 
@@ -3180,7 +3180,7 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c11-l084"></a>
 #### 084. Course Wrap Up
 
-Revisit the entire path from request to verified application outcome. Use the expanded API and MCP reference notes in this pack. Course completion and personal-feedback surveys are separate from professional certification scheduling and identity checks.
+Review the full path from a request to a verified application outcome. Use the expanded API (an interface that lets one program request work or data from another) and MCP (Model Context Protocol, a shared way for applications to connect to tools and data) notes for additional explanations. Course completion and personal-feedback surveys are different from professional certification scheduling (the system that starts a job at a specified time or trigger) and identity checks. Keep those administrative requirements separate from understanding the technical material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287802)
 
@@ -3220,21 +3220,21 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c12-l001"></a>
 #### 001. Welcome to the course
 
-The course builds a Python MCP server/client and introduces tools, resources and prompts. Keep the conceptual protocol separate from a particular SDK helper. Examples explain the mechanism and may omit production validation and error handling.
+The course builds a Python MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) and client (software that manages a connection to a server) and introduces tools, resources (in MCP, data the application can read as context) and prompts. Separate the shared protocol (agreed rules for how systems exchange messages) from the particular SDK (a package of ready-made programming helpers for working with a service) helpers used in the example. Teaching examples explain how the connection works; they may omit the validation, access checks and error handling needed for a production (the live environment used for real work or real users) application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/303756)
 
 <a id="c12-l002"></a>
 #### 002. Introducing MCP
 
-MCP provides a shared protocol for applications and integration servers. A reusable server can expose a service to multiple hosts. It complements model tool use but does not grant service permissions or implement the underlying operation automatically.
+MCP (Model Context Protocol, a shared way for applications to connect to tools and data) is a shared protocol (agreed rules for how systems exchange messages) for applications and servers (software that offers operations or information to connected clients) that connect to services. One reusable server can work with several host (the user-facing application coordinating an MCP-based task) applications. MCP complements model tool use (the model requesting an operation and receiving its result). It does not automatically implement the underlying action or give a caller permission (rules controlling which actions or data can be accessed) to use a service just because the connection works.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296689)
 
 <a id="c12-l003"></a>
 #### 003. MCP clients
 
-A client manages a server connection on behalf of the host application. The host owns orchestration and the user experience; the server exposes capabilities/context. Distinguish the connection lifecycle from the model conversation and service authorization.
+An MCP (Model Context Protocol, a shared way for applications to connect to tools and data) client (software that manages a connection to a server) manages a server (software that offers operations or information to connected clients) connection for the host (the user-facing application coordinating an MCP-based task) application. The host coordinates the task and user experience. The server offers actions and information. Keep the connection lifecycle (the opening, use and closing of a related connection session), model conversation and service authorization (checking whether a caller may perform a particular action) separate. They interact, but completing one does not prove the others are correctly configured.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296690)
 
@@ -3255,21 +3255,21 @@ No. Fix the tool or its data access first, then test the full model loop.
 <a id="c12-l004"></a>
 #### 004. Project setup
 
-Prepare the example server/client dependencies and environment, then test a minimal connection. Use supported versions intentionally and protect secrets. This study package does not claim that the coding project was executed locally.
+Prepare the example's Python packages and environment, then test a minimal server (software that offers operations or information to connected clients)-client (software that manages a connection to a server) connection. Choose supported versions deliberately and protect secret (a private access value such as a password, API key or access token) credentials (keys or other proofs used to establish identity or access). The notes describe the project rather than claiming it ran locally. If you reproduce (repeat the setup and steps to check the result) it, check both that the connection starts and that the intended operation returns the expected result.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296694)
 
 <a id="c12-l005"></a>
 #### 005. Defining tools with MCP
 
-Register a function with a clear description and typed parameters. The server handler performs the operation when requested. Validate identifiers, arguments and permissions; decorators and generated schemas are useful but do not replace business rules.
+Register a function with a useful description and typed parameters (the kind of value, such as text, a number or true/false). The server (software that offers operations or information to connected clients)'s handler (code responsible for responding to a particular event or request) performs the action when requested. Validate IDs, arguments (input values passed to a function, tool or message template) and permissions (rules controlling which actions or data can be accessed) in the implementation. Decorators (a Python marker that adds behavior or registers a function with a framework) and generated schemas (rules describing data fields, types and required values) can make a function easier to expose, but they do not know every business rule or access restriction your service requires.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296697)
 
 <a id="c12-l006"></a>
 #### 006. The server inspector
 
-Use Inspector to discover capabilities, supply arguments and inspect results/errors without building a whole chat interface. Include invalid-input tests. After an edit, read the document again rather than trusting a success string alone.
+Use MCP Inspector (a tool for connecting to an MCP server and trying its capabilities directly) to discover (asking a connected server what capabilities it offers) capabilities (operations or kinds of interaction a system supports), provide arguments (input values passed to a function, tool or message template) and inspect results or errors without building a chat interface first. Test invalid input too. After changing a document, read it again. A success string tells you what the tool reports; inspecting the document tells you whether the requested change actually happened. Server means software that offers operations or information to connected clients (software that manages a connection to a server).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296693)
 
@@ -3290,35 +3290,35 @@ The host decides how to use its messages in the conversation and still governs a
 <a id="c12-l007"></a>
 #### 007. Implementing a client
 
-Establish transport/session, initialize and expose discovery/call operations to the application. Keep cleanup reliable and handle connection failures. A convenience wrapper is application design, not a separate actor that replaces the host.
+Open the transport (the communication channel carrying protocol messages) and session, initialize the connection and provide operations for discovering and calling capabilities (operations or kinds of interaction a system supports). Close resources reliably and handle failed connections. A helper class can organize this code, but it does not become a new actor that replaces the host (the user-facing application coordinating an MCP-based task)'s responsibility for the task, access rules or user experience. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296696)
 
 <a id="c12-l008"></a>
 #### 008. Defining resources
 
-Expose context through direct or templated URIs and appropriate content metadata. A resource is conventionally application-controlled context. Check access and parameters; a read-only resource can still disclose data if authorization is wrong.
+Expose documents or other context (the instructions and information available to the model for its current response) through direct or templated URIs (identifiers for resources; they need not be public web addresses), with information describing the content. Resources are conventionally controlled by the application. Check parameters (input values passed to a function, tool or message template) and access before returning them. A read-only function can still expose private data if it lets the wrong caller read a protected resource.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296699)
 
 <a id="c12-l009"></a>
 #### 009. Accessing resources
 
-Read selected resources and interpret their returned content types. An application can prefetch a document chosen by a user and supply it as context. Production clients should handle multiple/empty/binary entries rather than assuming one text result.
+Read the chosen resource and interpret the returned content types. An application can fetch a user-selected document before asking the model to work on it. Real clients (software that manages a connection to a server) should handle empty results, several entries and binary data (file content represented as bytes rather than ordinary readable text) where supported. Do not assume the simplified example of one text result covers every response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296695)
 
 <a id="c12-l010"></a>
 #### 010. Defining prompts
 
-Publish reusable message templates with arguments. A prompt can guide a familiar workflow but retrieving it does not execute the tools mentioned inside it. External prompt content does not automatically outrank the application's trusted instructions.
+Publish reusable message templates (a reusable starting structure filled with task-specific values) that accept arguments (input values passed to a function, tool or message template). A prompt can guide a familiar task, but fetching it does not run the tools mentioned inside it. External prompt text does not automatically outrank trusted application instructions. The host (the user-facing application coordinating an MCP-based task) still decides how to use it and checks permission (rules controlling which actions or data can be accessed) before any action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296698)
 
 <a id="c12-l011"></a>
 #### 011. Prompts in the client
 
-List available templates, request the selected prompt with validated arguments and incorporate supported returned messages. Preserve the original user task and distinguish a template's suggestions from actual tool results.
+List available templates (a reusable starting structure filled with task-specific values), validate the selected prompt's arguments (input values passed to a function, tool or message template), fetch it and add its returned messages using supported roles. Preserve the user's original task. Distinguish the template's suggested steps from actual tool results. A template saying 'the record is updated' is not evidence that an update occurred. Client means software that manages a connection to a server (software that offers operations or information to connected clients).
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296692)
 
@@ -3339,14 +3339,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP
 
-Review host/client/server roles, discovery versus execution and tools/resources/prompts. The earlier record reports a 7/7 assistant-submitted result with a satisfaction survey left. This package does not contain the original scored questions or a new submission.
+Review host (the user-facing application coordinating an MCP-based task), client (software that manages a connection to a server) and server (software that offers operations or information to connected clients) roles; discovery (asking a connected server what capabilities it offers) versus execution; and tools, resources (in MCP, data the application can read as context) and prompts. Earlier records report an assistant-submitted 7/7 result and a remaining satisfaction survey. That is a historical record, not evidence of your independent understanding. These notes contain neither the original scored questions nor a new submission.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196)
 
 <a id="c12-l013"></a>
 #### 013. MCP review
 
-Recall: tools provide capabilities, resources provide context and prompts provide reusable messages. Inspector tests the server; the host still handles orchestration and policy. Check the actual result after any operation that changes state.
+Tools perform actions, resources (in MCP, data the application can read as context) supply context (the instructions and information available to the model for its current response) and prompts supply reusable messages. Inspector (a tool for connecting to an MCP server and trying its capabilities directly) helps test a server (software that offers operations or information to connected clients) directly; the host (the user-facing application coordinating an MCP-based task) still coordinates the larger task and policy. After an operation changes data, check the actual result. A successful server test does not automatically prove that the full agent (an AI system that chooses actions and checks their results toward a goal) workflow (an organized sequence of steps for doing a task) is correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/296691)
 
@@ -3385,7 +3385,7 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c13-l001"></a>
 #### 001. Let's get started!
 
-Advanced topics extend the basic capability model with sampling, notifications, roots and transport behavior. Keep protocol concepts distinct from specific Python SDK flags and versions. A local demo does not establish identical behavior under remote deployment.
+These lessons add MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope) and transport (the communication channel carrying protocol messages) behavior to the basic server (software that offers operations or information to connected clients) capabilities (operations or kinds of interaction a system supports). Keep the protocol (agreed rules for how systems exchange messages) concept separate from a Python SDK (a package of ready-made programming helpers for working with a service) option used to demonstrate it. A local example does not prove that the same setup behaves identically when hosted remotely with different authentication (checking who a caller is), sessions and deployment (putting a version of an application into an environment where it will run) conditions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296349)
 
@@ -3406,42 +3406,42 @@ No. Client capability, policy, limits and user control still apply.
 <a id="c13-l002"></a>
 #### 002. Sampling
 
-A server can request that the connected client perform model generation. The client owns the model access and decides how to handle the request. Sampling is not unlimited access to the client's credentials or a bypass of client policy.
+In MCP (Model Context Protocol, a shared way for applications to connect to tools and data), sampling means a server (software that offers operations or information to connected clients) asking the connected client (software that manages a connection to a server) to run a model generation request. The client controls model access and decides how to handle the request. This differs from sampling choices within text generation. It does not give the server unlimited use of the client's credentials (keys or other proofs used to establish identity or access) or a way around the client's policy.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296288)
 
 <a id="c13-l003"></a>
 #### 003. Sampling walkthrough
 
-The example server sends a generation request; a client callback translates messages to its model API and returns the supported result shape. Preserve roles/content and handle failures. Exact helper names and supported options depend on the SDK version.
+The example server (software that offers operations or information to connected clients) sends a generation request. A client (software that manages a connection to a server) callback (a function another part of the program calls when an event or request occurs) converts the messages to the client's model API (an interface that lets one program request work or data from another) and returns a result in the supported format. Preserve roles and content and handle failures. Exact helper names and options depend on the SDK (a package of ready-made programming helpers for working with a service) version; understand the direction of the exchange before memorizing a function name. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling means an MCP server asking its client to run a model request.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295172)
 
 <a id="c13-l004"></a>
 #### 004. Log and progress notifications
 
-Logs communicate diagnostic events; progress communicates intermediate advancement. Notifications do not require matching result messages. Neither a started log nor a completed progress count independently proves the requested output is correct.
+Logs describe diagnostic events. Progress updates report how far an operation has advanced. Notifications (one-way messages that do not require matching responses) do not require matching response messages. Neither 'started' in a log nor a completed progress count proves that the requested output is correct. Wait for and inspect the final result or error.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296284)
 
 <a id="c13-l005"></a>
 #### 005. Notifications walkthrough
 
-Wire the client handlers that display logs/progress, associate updates with the relevant call and still await the final result. The course separates session logging callbacks from per-call progress callbacks. Inspect disconnect and error behavior as well as happy-path updates.
+Connect client (software that manages a connection to a server) handlers (code responsible for responding to a particular event or request) that display logs and progress. Associate each update with the relevant operation and still wait for its final result. The course distinguishes a session-wide logging callback (a function another part of the program calls when an event or request occurs) from progress callbacks for individual calls. Test disconnections and failures as well as the case where every update arrives normally. Notification means a one-way message that does not require a matching response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/291036)
 
 <a id="c13-l006"></a>
 #### 006. Roots
 
-Roots tell a server about relevant filesystem scope. They describe available locations but are not automatically an operating-system sandbox. The server must enforce path access before reading, writing or resolving files.
+Roots (MCP client-supplied locations describing relevant filesystem scope) tell an MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) which filesystem locations are relevant. They describe scope but are not an operating-system sandbox (an enforced isolated environment that restricts what code can access or change). The server must enforce which paths it may read, write or resolve. Advertising an allowed folder is not the same as code that blocks access outside it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296289)
 
 <a id="c13-l007"></a>
 #### 007. Roots walkthrough
 
-The example uses root URIs and client/server roots requests. Resolve and validate paths before access, accounting for traversal and links. A textual starts-with check can confuse similarly named folders and should not be treated as complete containment enforcement.
+The example uses root URIs (identifiers for resources; they need not be public web addresses) and messages asking for the available roots (MCP client-supplied locations describing relevant filesystem scope). Resolve the actual path and validate access before reading or writing. Account for traversal (using path components such as .. to try to reach outside the intended folder) and filesystem links (a filesystem entry that points to another path). A text starts-with check can confuse similarly named folders; matching the beginning of a string does not establish that a path stays inside the permitted directory.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295839)
 
@@ -3462,35 +3462,35 @@ Stdout carries protocol messages. Incidental text can corrupt the expected messa
 <a id="c13-l008"></a>
 #### 008. JSON message types
 
-Requests have identifiers and receive matching results/errors. Notifications are one-way updates without matching responses. Initialization exchanges protocol/capability information before ordinary use. MCP supports communication in both directions subject to supported capabilities.
+Requests have IDs and receive a matching result or error. Notifications (one-way messages that do not require matching responses) are one-way updates without a matching response. Initialization (the opening setup exchange that prepares a connection for ordinary operations) exchanges protocol (agreed rules for how systems exchange messages) and capability (an operation or kind of interaction a system supports) information before ordinary operations begin. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) supports messages in both directions when the relevant capabilities are supported. Distinguish the kind of message before deciding how to handle it.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296290)
 
 <a id="c13-l009"></a>
 #### 009. The STDIO transport
 
-A local client starts a subprocess server and exchanges protocol messages over standard input/output. Keep incidental logging out of protocol stdout. Process startup success is different from successful initialization and a valid service response.
+With STDIO (communication through a program's standard input and standard output streams), a local client (software that manages a connection to a server) starts a server (software that offers operations or information to connected clients) as a subprocess (a separate program started and managed by another program) and exchanges protocol (agreed rules for how systems exchange messages) messages through standard input and standard output (the standard output channel a program writes to). Keep unrelated logs off protocol stdout. A process starting successfully does not prove that initialization (the opening setup exchange that prepares a connection for ordinary operations) completed or that a service operation returned a valid result. Check each stage separately. Transport means the communication channel carrying protocol messages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296291)
 
 <a id="c13-l010"></a>
 #### 010. The StreamableHTTP transport
 
-HTTP supports remotely hosted servers and the protocol's supported response/streaming patterns. Add appropriate authentication and deployment controls. A remote service needs explicit session and connection handling; it is not simply a local process moved to another machine.
+Streamable HTTP (the MCP transport for exchanging messages with a hosted server over HTTP) supports connections to remotely hosted MCP (Model Context Protocol, a shared way for applications to connect to tools and data) servers (software that offers operations or information to connected clients) through the protocol (agreed rules for how systems exchange messages)'s supported response and streaming (delivering output in pieces as it becomes available) patterns. Add suitable authentication (checking who a caller is) and deployment (putting a version of an application into an environment where it will run) controls. A remote service needs deliberate connection and session handling. Moving local process code to a server does not automatically supply those operating requirements. Transport means the communication channel carrying protocol messages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296287)
 
 <a id="c13-l011"></a>
 #### 011. StreamableHTTP in depth
 
-Established HTTP response streams can carry server messages, avoiding an assumption that the server can freely call an unknown client URL. Distinguish POST responses, event streams and request IDs. Verify the actual protocol/SDK version rather than generalizing a lesson's routing details.
+An established HTTP (the communication protocol commonly used by websites and web APIs) response stream (delivering output in pieces as it becomes available) can carry server (software that offers operations or information to connected clients) messages. The server does not need a general ability to call an unknown URL (the address used to locate a page or other reachable resource) on the client (software that manages a connection to a server). Distinguish POST (an HTTP request method used to send data to a service) responses, event streams and request IDs. Verify the protocol (agreed rules for how systems exchange messages) and SDK (a package of ready-made programming helpers for working with a service) version before treating the example's exact routing (choosing which model, tool or process should handle a request) behavior as a rule for every implementation. Streamable HTTP means the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) transport (the communication channel carrying protocol messages) for exchanging messages with a hosted server over HTTP.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296286)
 
 <a id="c13-l012"></a>
 #### 012. State and the StreamableHTTP transport
 
-Stateful sessions may need coordination across replicas. Stateless operation can simplify scaling but affect demonstrated server-initiated behavior. SDK flags governing JSON/streaming/session state are implementation-specific; test the deployment mode and features you intend to use.
+Stateful (keeping session information that later requests rely on) sessions may require coordination when requests reach different server (software that offers operations or information to connected clients) replicas (another running instance of the same service). Stateless (processing a request from supplied inputs without relying on saved session state) operation can simplify scaling but may change the server-initiated behavior shown in an example. SDK (a package of ready-made programming helpers for working with a service) options for JSON (a common text format for data made of named fields, lists and values) responses, streaming (delivering output in pieces as it becomes available) and session state depend on implementation. Test the actual deployment (putting a version of an application into an environment where it will run) mode and features you intend to use together. Streamable HTTP means the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) transport (the communication channel carrying protocol messages) for exchanging messages with a hosted server over HTTP (the communication protocol commonly used by websites and web APIs). Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296285)
 
@@ -3511,14 +3511,14 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts
 
-Explain sampling, notifications, roots, JSON messages and local/remote transport trade-offs. The earlier saved record reports a 10/10 assistant-submitted result with the survey still outstanding. A score does not replace your own scenario practice.
+Explain MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope), JSON (a common text format for data made of named fields, lists and values) messages and the trade-offs between local and remote transports (the communication channel carrying protocol messages). Earlier saved records report an assistant-submitted 10/10 result with the survey still outstanding. A recorded score does not replace your own practice on new situations. No new assessment is submitted by reading these notes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296301)
 
 <a id="c13-l014"></a>
 #### 014. Wrapping up
 
-Combine protocol understanding with authentication, path validation, observability and realistic transport tests. Use the expanded MCP notes for diagrams and walkthrough details. The final professional certification remains separate from these course items.
+Combine protocol (agreed rules for how systems exchange messages) knowledge with authentication (checking who a caller is), path validation, observability (being able to inspect behavior through useful logs, measurements and traces) and realistic transport (the communication channel carrying protocol messages) tests. Use the expanded MCP (Model Context Protocol, a shared way for applications to connect to tools and data) notes for further diagrams and explanations. The professional certification remains a separate process from these course items. Check understanding by explaining who sends each message, who authorizes the action and how the result is verified.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296350)
 

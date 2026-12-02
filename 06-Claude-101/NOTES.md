@@ -29,28 +29,28 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c06-l001"></a>
 #### 001. What is Claude?
 
-Claude is an AI assistant for language, analysis, coding and other tasks. Its usefulness depends on the instructions, information and capabilities available in the session. A fluent answer is not proof of accuracy; verify claims that matter and check which tools were actually used.
+Claude is an AI assistant for language, analysis, coding and other tasks. What it can do in a session depends on its instructions, available information and connected capabilities (operations or kinds of interaction a system supports). A fluent answer can still be inaccurate. Check important claims against evidence and confirm which tools the assistant actually used.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383389)
 
 <a id="c06-l002"></a>
 #### 002. Your first conversation with Claude
 
-State the task, relevant background, audience, constraints and expected result. Add files or images when they supply necessary evidence. Follow up with specific corrections: identify the missing requirement rather than only asking for a better answer.
+State the task, useful background, intended reader, constraints and the result you want. Add files or images when they provide needed evidence. If the response misses the goal, say which requirement was missed. 'Use a concrete example of a failed payment' gives more direction than 'make this better.'
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383390)
 
 <a id="c06-l003"></a>
 #### 003. Getting better results
 
-Diagnose whether the problem is missing context, unclear instructions, a capability limitation or an incorrect assumption. Improve that cause and compare outputs on your own representative tasks. More prompt text does not necessarily produce more useful results.
+Identify why the answer fell short: missing information, unclear instructions, a capability (an operation or kind of interaction a system supports) limit or a wrong assumption. Fix that cause and compare results on tasks similar to your real work. Adding more text to the prompt is useful only when the extra detail helps the model understand or complete the task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383392)
 
 <a id="c06-l004"></a>
 #### 004. How you'll work with Claude on your desktop
 
-Match the working style to the task: turn-by-turn collaboration, delegating a bounded task, or working directly in a codebase. Give a clear outcome, suitable access and a way to verify the result. Delegation does not remove your responsibility to check consequential outputs.
+Choose how to work together: exchange messages step by step, delegate (deciding which work to give AI, keep yourself or do together) a limited task, or work directly in a codebase (the collection of source files making up a software project). State the desired result, give suitable access and decide how to check the output. Delegating work does not remove your responsibility to review important results before you use or share them.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/440908)
 
@@ -71,21 +71,21 @@ The checklist is procedure; the report is output. Related source context belongs
 <a id="c06-l005"></a>
 #### 005. Introduction to projects
 
-A project groups related work, knowledge and instructions. Put stable task context there rather than repeating it in every chat. Keep sources relevant and distinguish project guidance from facts that may expire. Do not assume every old conversation becomes universally available knowledge.
+A project groups related work, reference information and instructions. Store stable background there instead of repeating it in every chat. Keep the material relevant and distinguish lasting guidance from facts that may become outdated. Do not assume every previous conversation is automatically available as knowledge in every later session.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383393)
 
 <a id="c06-l006"></a>
 #### 006. Creating with artifacts
 
-Artifacts provide a separate working surface for substantial outputs such as documents, code or interactive content. Iterate on a concrete version and inspect the actual result. Before sharing, check the audience and any sensitive material contained in the artifact.
+An artifact (a substantial output kept as a separate document, code file or interactive item) is a substantial output shown in its own working area, such as a document, code file or interactive page. Improve a concrete version and inspect the actual result. Before sharing it, check who will receive it and whether it contains private information. A polished preview still needs a content check.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383394)
 
 <a id="c06-l007"></a>
 #### 007. Working with skills
 
-A Skill packages a reusable procedure and supporting material for a particular kind of work. Use a precise description so the system knows when it applies. A skill's instructions do not automatically create external access or install missing dependencies.
+A Skill (a reusable set of task instructions and supporting files) combines a reusable procedure with supporting material for a type of task. Its description should explain when to use it. Instructions inside a Skill do not automatically connect external services, grant permissions (rules controlling which actions or data can be accessed) or install required packages. Confirm that the environment has the tools and files the procedure expects.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383396)
 
@@ -106,21 +106,21 @@ No. Read the supporting passage and verify the scope, date and meaning of the cl
 <a id="c06-l008"></a>
 #### 008. Connecting your tools
 
-Connectors supply supported access to an external service. Configure the intended account and permissions, then request a concrete read or action. Connection availability is separate from permission to send data elsewhere or make an unrelated change.
+A connector (an integration that gives an application supported access to another service) gives supported access to an external service. Select the intended account and permissions (rules controlling which actions or data can be accessed), then ask for a specific read or action. Having a connection is different from having permission for every possible use. It does not authorize (check whether the caller may perform the action) unrelated changes or sending the service's information to another destination.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383397)
 
 <a id="c06-l009"></a>
 #### 009. Enterprise search
 
-Enterprise search helps locate relevant information across connected organizational sources. Access should follow the source permissions. Inspect supporting documents, dates and citations, especially when answers combine conflicting or stale records.
+Enterprise search (search across an organization's connected internal information sources) helps find relevant information in connected organizational sources. Access should respect the original source's permissions (rules controlling which actions or data can be accessed). Check the supporting documents, dates and citations (a pointer connecting a claim to its supporting source). If records conflict or may be outdated, explain the uncertainty instead of treating a combined answer as more reliable simply because it sounds complete.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383398)
 
 <a id="c06-l010"></a>
 #### 010. Research for deep dives
 
-Research suits questions requiring multiple sources and synthesis. Define scope, desired evidence and the output you need. Distinguish observed facts from source claims and inference; review whether the sources actually support the conclusion.
+Use research for a question that needs several sources and a considered conclusion. Set the scope, the evidence you need and the desired output. Separate what you directly observed from what a source claims and what you infer. Check whether the cited material supports the conclusion rather than merely discussing the same subject.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383399)
 
@@ -141,14 +141,14 @@ When the task is consequential, uncertain or benefits from frequent expert judgm
 <a id="c06-l011"></a>
 #### 011. Claude in action: use-cases by role
 
-Translate a job responsibility into a concrete task with inputs and quality criteria. Examples include drafting communications, explaining data and preparing a document. Choose a modest, verifiable workflow first rather than assuming a role label specifies the whole task.
+Turn a job responsibility into a specific task with known inputs and a way to judge (the code, model or person that scores an output) quality. Examples include drafting a message, explaining a dataset (a collection of examples used for training, testing or analysis) or preparing a document. Start with a manageable workflow (an organized sequence of steps for doing a task) you can verify. A role label such as 'sales assistant' does not define every action or permission (rules controlling which actions or data can be accessed) the system needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383401)
 
 <a id="c06-l012"></a>
 #### 012. Other ways to work with Claude
 
-Different Claude surfaces provide different environments and capabilities. Choose according to whether the task concerns conversation, files, a codebase or another supported application. Product availability and names change; use the current surface's documentation when setting it up.
+Different Claude interfaces provide different environments and tools. Choose one that fits conversation, files, a codebase (the collection of source files making up a software project) or another supported application. Do not assume that features in one interface exist in all the others. Names and availability can change; check the current documentation when setting up the interface you intend to use.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/383402)
 
@@ -169,14 +169,14 @@ Close the notes, explain the mechanism and apply it to a new example without loo
 <a id="c06-l013"></a>
 #### 013. What's next?
 
-Practice on your real tasks and record recurring corrections. Develop prompting, tool selection and verification together. Use the 4D framework to decide what to delegate, describe it clearly, judge the output and act responsibly.
+Practice on real tasks and note corrections you make repeatedly. Improve prompting, tool choice and verification together. Use the 4D framework (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) to decide what to delegate (deciding which work to give AI, keep yourself or do together), describe the task clearly, judge (the code, model or person that scores an output) the result and act responsibly. Check learning by explaining a new example yourself, not only by recognizing the notes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/385338)
 
 <a id="c06-l014"></a>
 #### 014. Certificate of completion
 
-This administrative item issues or displays the course certificate when its requirements are met. A course completion certificate is distinct from the professional developer certification. Personal certificate links are excluded from this public edition.
+This administrative item provides or displays the course certificate when the provider's requirements are met. A course completion certificate is different from the professional developer certification. Personal certificate links are not included in this public edition. Reading these notes does not itself change a completion record or issue a certificate.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-101/385349)
 
