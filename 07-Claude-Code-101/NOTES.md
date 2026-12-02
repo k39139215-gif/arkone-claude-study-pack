@@ -21,10 +21,20 @@
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c07-l001"></a>
@@ -49,10 +59,20 @@ Claude Code gathers information, takes an action, observes the result and checks
 
 **Example:** Use the current official installation instructions for the chosen platform.
 
-<details><summary>Check yourself: Why does the working directory matter before starting a coding task?</summary>
+
+**Check yourself: Why does the working directory matter before starting a coding task?**
+
+<details><summary>Need a hint?</summary>
+
+Which project and files does the current session consider its working scope?
+
+<details><summary>Show answer and explanation</summary>
+
 
 It determines the project and file scope the session works with; the wrong folder can produce wrong edits.
 
+
+</details>
 </details>
 
 <a id="c07-l003"></a>
@@ -77,10 +97,20 @@ A prompt is the request and instructions you give Claude. Describe the behavior 
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
-<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+**Check yourself: Why review the diff even when the agent says all tests passed?**
+
+<details><summary>Need a hint?</summary>
+
+What can a completion summary omit about the actual changes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
 
+
+</details>
 </details>
 
 <a id="c07-l005"></a>
@@ -112,10 +142,20 @@ Inspect the diff (the exact lines or content added, removed or changed) itself, 
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
-<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+**Check yourself: Where does an always-enforced production-path restriction belong?**
+
+<details><summary>Need a hint?</summary>
+
+Can this mechanism merely advise the agent, or can it block an operation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
 
+
+</details>
 </details>
 
 <a id="c07-l008"></a>
@@ -161,16 +201,104 @@ Hooks (code that runs at a named event, such as before or after a tool action) r
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
 Review the agent loop (the repeated process of choosing an action, running it and inspecting the result), the explore-plan-code-commit (a saved version-control record of a set of changes) workflow (an organized sequence of steps for doing a task), limited context (the instructions and information available to the model for its current response), focused CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance, subagents (a separate AI worker handling a limited task and returning its findings), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and hooks (code that runs at a named event, such as before or after a tool action). The earlier course overview showed 13/13 items complete. That is a prior course record, not proof of your recall today. These notes do not reproduce (repeat the setup and steps to check the result) the scored questions or submit another attempt.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What is the practical order in explore → plan → code → commit?**
+
+<details><summary>Need a hint?</summary>
+
+Which steps establish the current state and check the result before recording it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the relevant files, plan a focused change, implement it, review the diff and run meaningful checks, then commit when appropriate.
+
+**Why:** A commit records changes. It does not prove that they meet the requirement.
+
+</details>
+</details>
+
+**2. Why check the working directory before starting Claude Code?**
+
+<details><summary>Need a hint?</summary>
+
+Which files will the session treat as the project?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The working directory helps determine the project and file scope. Starting in the wrong folder can lead to inspecting or editing unrelated files.
+
+**Why:** Installation success alone does not verify that the intended project is open.
+
+</details>
+</details>
+
+**3. What belongs in CLAUDE.md, and what belongs in an enforced restriction?**
+
+<details><summary>Need a hint?</summary>
+
+Advice can guide behavior; a guard can block an action.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Put concise lasting conventions and common commands in CLAUDE.md. Put mandatory access or protected-path restrictions in actual permissions or correctly implemented hooks.
+
+**Why:** Long repeated prose is not stronger enforcement.
+
+</details>
+</details>
+
+**4. Can a subagent's separate context guarantee a correct review?**
+
+<details><summary>Need a hint?</summary>
+
+Does isolation establish the truth of a finding?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Give it a bounded task and suitable access, then verify its findings against the cited code and evidence.
+
+**Why:** Separate context can reduce clutter, but the reviewer can still misunderstand code or miss a requirement.
+
+</details>
+</details>
+
+**5. When should a hook block a forbidden write?**
+
+<details><summary>Need a hint?</summary>
+
+An audit record after the event cannot undo that event.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Before execution, using the appropriate pre-action event and a tested blocking rule. A post-action hook may log or check the result afterward.
+
+**Why:** Test both allowed and forbidden cases. A hook that runs reliably can still implement the wrong path rule.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469849)
 

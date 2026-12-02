@@ -87,3 +87,8 @@ Click a diagram or its zoom link to enlarge it in the current page with a blurre
 ## Plain-English reading edition
 
 All 280 lesson explanations were rewritten for a beginner, keeping technical names and explaining specialist vocabulary beside its use. Expanded HTML and Markdown references also include local term explanations. Course titles, lesson titles, source boundaries, code samples, diagrams, light/dark controls and same-page diagram focus are preserved. Earlier lesson wording is retained in the syllabus manifest for editorial comparison. The typography and spacing were refined within the existing handbook layout.
+
+
+## Practice with hints
+
+Open PRACTICE.html for five original revision questions per course. Quiz, checkpoint, exercise and test lessons also include relevant original practice. The question is visible, its hint is closed, and the answer plus explanation is inside another closed control. Diagram self-checks and older saved self-tests use the same sequence. These are study questions, not an official exam answer key. All practice works in the offline files.

@@ -20,10 +20,20 @@
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c06-l001"></a>
@@ -62,10 +72,20 @@ Choose how to work together: exchange messages step by step, delegate (deciding 
 
 **Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
 
-<details><summary>Check yourself: Where would a reusable review checklist differ from the report it reviews?</summary>
+
+**Check yourself: Where would a reusable review checklist differ from the report it reviews?**
+
+<details><summary>Need a hint?</summary>
+
+Which item is a method, which is an output, and which supplies shared background?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The checklist is procedure; the report is output. Related source context belongs with the project.
 
+
+</details>
 </details>
 
 <a id="c06-l005"></a>
@@ -97,10 +117,20 @@ A Skill (a reusable set of task instructions and supporting files) combines a re
 
 **Example:** Example: compare deployment options using required-region and workload evidence.
 
-<details><summary>Check yourself: Does a confident summary prove that the linked article says the same thing?</summary>
+
+**Check yourself: Does a confident summary prove that the linked article says the same thing?**
+
+<details><summary>Need a hint?</summary>
+
+Check what the cited passage actually establishes, including its conditions and date.
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Read the supporting passage and verify the scope, date and meaning of the claim.
 
+
+</details>
 </details>
 
 <a id="c06-l008"></a>
@@ -132,10 +162,20 @@ Use research for a question that needs several sources and a considered conclusi
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
-<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+**Check yourself: When is less autonomy a reasonable choice?**
+
+<details><summary>Need a hint?</summary>
+
+What changes when mistakes are costly or the task needs frequent expert judgment?
+
+<details><summary>Show answer and explanation</summary>
+
 
 When the task is consequential, uncertain or benefits from frequent expert judgment.
 
+
+</details>
 </details>
 
 <a id="c06-l011"></a>
@@ -160,10 +200,20 @@ Different Claude interfaces provide different environments and tools. Choose one
 
 **Example:** Administrative course requirements remain separate from these locally saved study notes.
 
-<details><summary>Check yourself: What is a better learning check than recognizing a paragraph you just read?</summary>
+
+**Check yourself: What is a better learning check than recognizing a paragraph you just read?**
+
+<details><summary>Need a hint?</summary>
+
+Can you explain and use the idea without seeing the notes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Close the notes, explain the mechanism and apply it to a new example without looking.
 
+
+</details>
 </details>
 
 <a id="c06-l013"></a>

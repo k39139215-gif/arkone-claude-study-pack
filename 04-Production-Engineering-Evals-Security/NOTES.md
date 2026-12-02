@@ -21,10 +21,20 @@
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c04-l001"></a>
@@ -42,10 +52,20 @@ Show that an application stays correct, safe and affordable when real users send
 
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
-<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+**Check yourself: Why is a better-looking demo not enough to establish an improvement?**
+
+<details><summary>Need a hint?</summary>
+
+Could the selected demonstration miss realistic failures elsewhere?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The change may fail other realistic cases. Compare the baseline and revision on a representative set.
 
+
+</details>
 </details>
 
 <a id="c04-l002"></a>
@@ -77,16 +97,44 @@ For each summary test, define which facts must stay, which invented claims are f
 
 **Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
 
-<details><summary>Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?</summary>
+
+**Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?**
+
+<details><summary>Need a hint?</summary>
+
+Which test actually connects the producer's output to its consumer?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.
 
+
+</details>
 </details>
 
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
 Unit tests (a check of one small part in isolation) check individual parts. Integration tests (a check of how connected parts work together) check how parts work together. End-to-end (covering the whole path from a user request to its observable result) tests check the result a user sees. Traces (a linked record of steps, messages and results in one run) connect model requests, tool calls, parsed data and outcomes. For a simple lookup, start with a direct retrieval (finding and fetching relevant information) method; use adaptive search only when the task needs the extra decisions.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose unit, integration or end-to-end testing for a formatter, a tool/parser handoff and a complete user request.**
+
+<details><summary>Need a hint?</summary>
+
+Which boundary does each check cross?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use a unit test for the isolated formatter, an integration test for the tool/parser handoff, and an end-to-end test for the complete user result. Use a trace to connect the steps.
+
+**Why:** Each level exposes different failures; passing lower-level tests does not guarantee the full result.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -102,6 +150,24 @@ A prompt and a parser (code that reads a data format and extracts its parts) can
 
 Find the first point where a value or message stops meeting the expected rules. Add a regression test (a check that a known problem stays fixed after later changes) at the smallest level that reproduces that failure. Keep an end-to-end (covering the whole path from a user request to its observable result) test for the original user problem too. Passing separate component tests does not prove that the connected application produces a correct result.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. The backend returns total_cents, but the interface expects total. Where should the regression test go?**
+
+<details><summary>Need a hint?</summary>
+
+Which two components disagree?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** At the real backend-to-interface handoff, using an integration test of the exchanged fields. Keep an end-to-end case demonstrating the original user-visible failure.
+
+**Why:** A test of the backend alone or the interface with a made-up compatible fixture can miss the mismatch.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Failure Handling & Model Selection
@@ -112,10 +178,20 @@ Find the first point where a value or message stops meeting the expected rules. 
 
 **Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
 
-<details><summary>Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?</summary>
+
+**Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?**
+
+<details><summary>Need a hint?</summary>
+
+Did the first request definitely fail to take effect, or is its outcome unknown?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Check whether the first operation took effect and use the service's idempotency mechanism.
 
+
+</details>
 </details>
 
 <a id="c04-l008"></a>
@@ -161,10 +237,20 @@ A simple lookup may prioritize speed and cost; a difficult analysis may need str
 
 **Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
 
-<details><summary>Check yourself: Two workers repeat the same research. What cost did parallelism introduce?</summary>
+
+**Check yourself: Two workers repeat the same research. What cost did parallelism introduce?**
+
+<details><summary>Need a hint?</summary>
+
+Did the workers divide useful work or pay twice for the same work?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.
 
+
+</details>
 </details>
 
 <a id="c04-l013"></a>
@@ -196,10 +282,20 @@ Use a fixed workflow (an organized sequence of steps for doing a task) when you 
 
 **Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
 
-<details><summary>Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?</summary>
+
+**Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?**
+
+<details><summary>Need a hint?</summary>
+
+Who actually authorized the transmission: the user or a fetched document?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Nowhere. Treat it as untrusted content and enforce tool permissions independently.
 
+
+</details>
 </details>
 
 <a id="c04-l016"></a>
@@ -231,10 +327,20 @@ Limit where the application retrieves information, check the returned data and r
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c04-l019"></a>
@@ -242,12 +348,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Trace (a linked record of steps, messages and results in one run) the first cause across the tests, error handling, cost controls and security checks. Record the evidence and the effect of each problem. Several visible failures can share one cause. Do not count each symptom as a separate bug until you understand which earlier mistake produced it. Production means the live environment used for real work or real users.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A demo-only evaluation passes, retries run forever and fetched text can invoke a write. Name the defects.**
+
+<details><summary>Need a hint?</summary>
+
+Inspect evidence of quality, failure recovery and authority separately.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The evaluation is unrepresentative, the retry policy is unbounded, and untrusted content is being treated as authority. Each needs a targeted repair and test.
+
+**Why:** A polished successful demo does not establish correct behavior under real failure or hostile input.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l020"></a>
 #### 020. Cumulative production-hardening task: write the corrected version
 
 Apply focused fixes and rerun both the failing cases and ordinary operations. Check that retries (further attempts after failures that may be recoverable) stop, fetched content cannot grant permission (rules controlling which actions or data can be accessed) for new actions, and the release tests still measure useful requirements. A repair that makes one demonstration pass is incomplete if it removes protections or weakens the criteria used to judge (the code, model or person that scores an output) success. Production means the live environment used for real work or real users.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. How do you verify repairs for weak evaluations, endless retries and prompt injection?**
+
+<details><summary>Need a hint?</summary>
+
+A protection must be challenged by the case it is intended to stop.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use realistic held-out cases and explicit criteria, test retry limits and permanent errors, and feed hostile fetched instructions while confirming protected actions remain blocked. Rerun normal tasks too.
+
+**Why:** A fix is incomplete if it removes a safeguard or weakens the test until the example passes.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -259,10 +401,20 @@ Apply focused fixes and rerun both the failing cases and ordinary operations. Ch
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c04-l021"></a>

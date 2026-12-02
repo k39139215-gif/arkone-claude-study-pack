@@ -1,0 +1,1167 @@
+{
+  "source": "Original revision material based on existing study notes, not official exam questions",
+  "course_questions": {
+    "1": [
+      {
+        "question": "A prompt has room for 8,000 units of input and output together. Its input already uses almost all of that space. Why can a long answer fail?",
+        "hint": "Draw one box for the available working space. Which parts must fit inside it?",
+        "answer": "The input leaves too little room for the response. Reduce irrelevant input or request a shorter answer, using the actual limits of the chosen model.",
+        "why": "The context budget is shared working space. A token is a small processing unit, not necessarily a whole word; counting words alone can mislead you."
+      },
+      {
+        "question": "Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?",
+        "hint": "Separate what the task requires from how the sentence happens to be phrased.",
+        "answer": "No, unless the task explicitly requires that exact wording. Check the order number, required format and support in the source.",
+        "why": "Sampling can change wording. An exact-text test can reject a correct answer when meaning and data are what matter."
+      },
+      {
+        "question": "You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?",
+        "hint": "Which kind of case has the model not been shown how to handle?",
+        "answer": "Add a realistic unclear or boundary example and explain the allowed category or unknown result. Keep it consistent with the instructions.",
+        "why": "Examples teach a pattern. Easy cases alone leave the difficult decision boundary unspecified."
+      },
+      {
+        "question": "Should a simple known-ID lookup always use the most capable model with the largest reasoning setting?",
+        "hint": "Which measured benefit would justify the added waiting time and cost?",
+        "answer": "No. Compare suitable models and reasoning settings on realistic examples. Use extra capability only when its benefit justifies its cost and delay.",
+        "why": "Model choice and reasoning effort are separate decisions. A larger setting does not automatically improve a simple lookup."
+      },
+      {
+        "question": "You have 2,000 independent summaries needed tomorrow, while a user chat needs an answer now. Which work may suit batching?",
+        "hint": "Which work can wait, and which work has an immediate response deadline?",
+        "answer": "The independent summaries may suit a supported batch service. Use an appropriate interactive request for the chat. Streaming can show that chat response as it arrives.",
+        "why": "Batching processes submitted jobs later. Streaming delivers one response in pieces. An ordinary for-loop is not automatically a provider batch service."
+      }
+    ],
+    "2": [
+      {
+        "question": "An extractor returns valid JSON but invents a delivery date. What two checks are needed?",
+        "hint": "A correct container can still hold an unsupported fact.",
+        "answer": "Check the schema, meaning the required fields and value types, and check each extracted value against the source. Define a missing value such as null when the source gives no date.",
+        "why": "Format validation cannot prove factual support. The missing-information rule must be stated and tested."
+      },
+      {
+        "question": "A tool argument arrives halfway and the connection breaks. Should the application run the write?",
+        "hint": "Has the application received a complete, validated instruction yet?",
+        "answer": "No. Keep the last completed conversation state and discard or deliberately recover the unfinished turn. Run the tool only after complete arguments pass validation and permission checks.",
+        "why": "Streaming fragments can be incomplete JSON. Starting a stream successfully does not establish a usable tool call."
+      },
+      {
+        "question": "A tool finishes correctly, but the next model request rejects its result. What should you inspect?",
+        "hint": "Follow the label joining the request to its result, along with the message structure.",
+        "answer": "Check the matching tool-use ID, message role, content-block structure and ordering. Preserve the required assistant tool-request message and send each result in the prescribed format.",
+        "why": "Successful tool execution and a valid model conversation are separate requirements."
+      },
+      {
+        "question": "A customer preference must remain available next week. Is replaying every chat the best memory design?",
+        "hint": "Distinguish temporary working information from a selected fact that must last.",
+        "answer": "Save the authorized preference in an appropriate external store with ownership, update rules and access checks. Retrieve only what the later task needs.",
+        "why": "Conversation context is limited working input. A durable store keeps selected state beyond one session without replaying every event."
+      },
+      {
+        "question": "An agent asks for permission after updating a protected record. Did the approval protect the update?",
+        "hint": "Place the decision on a timeline relative to the irreversible action.",
+        "answer": "No. Validate the identity, record and proposed change, obtain any required approval before the write, then read the result back.",
+        "why": "A human gate is a pause before a protected action. A success message alone does not prove the correct record changed."
+      }
+    ],
+    "3": [
+      {
+        "question": "Where do a team convention, a reusable review procedure and a mandatory pre-write check belong?",
+        "hint": "Separate advice, a method you load when needed, and code that can stop an action.",
+        "answer": "Put concise team guidance in CLAUDE.md or appropriate rules, the reusable procedure in a Skill, and the enforced check in permissions or a correctly implemented pre-action hook.",
+        "why": "These mechanisms have different jobs. Instructions alone are not a hard access barrier."
+      },
+      {
+        "question": "A shared plugin refers to C:/Users/Alex/scripts/review.py. Why might a teammate fail to run it?",
+        "hint": "Which part of the path exists only on the author's machine?",
+        "answer": "The absolute path depends on Alex's computer. Include the script in the package and use the supported project- or plugin-relative path. Test a clean setup elsewhere.",
+        "why": "Portable packaging removes private machine assumptions and declares required files and dependencies."
+      },
+      {
+        "question": "A local Skill folder works in Claude Code. Can you assume a separate API runtime can read it?",
+        "hint": "Where does the code actually execute, and which files can that environment see?",
+        "answer": "No. Supply the procedure through the target runtime's supported loading or upload method, and verify that its tools and scripts are available too.",
+        "why": "Knowing instructions and being able to execute their dependencies are separate checks."
+      },
+      {
+        "question": "Does choosing HTTP for an MCP connection also decide who receives its settings?",
+        "hint": "One choice is a communication method; the other is the audience for configuration.",
+        "answer": "No. Choose transport and configuration scope separately. A hosted team service may use HTTP with shared project settings; a personal local service may use a subprocess with personal settings.",
+        "why": "Where a service runs does not by itself establish access permissions or who inherits its configuration."
+      },
+      {
+        "question": "A key was committed and then removed from the newest file. Is the leak fixed?",
+        "hint": "Can an earlier commit or log still contain the old value?",
+        "answer": "Disable or revoke the exposed key, issue a replacement where appropriate, remove future secrets from shared code and assess earlier history or logs for exposure.",
+        "why": "Deleting the latest occurrence does not make the disclosed credential secret again."
+      }
+    ],
+    "4": [
+      {
+        "question": "A new prompt looks better on three hand-picked examples. Is that enough to release it?",
+        "hint": "Were the examples selected to represent real use, and can the check detect failure?",
+        "answer": "No. Compare the starting version and revision on realistic ordinary, difficult and missing-data cases using stated success criteria. Inspect individual failures.",
+        "why": "An evaluation is a planned test of requirements. A polished demonstration can miss the cases that matter in production."
+      },
+      {
+        "question": "Which grader should check required JSON fields, and which might assess the usefulness of an explanation?",
+        "hint": "Choose the simplest method able to observe the requirement.",
+        "answer": "Use code and a schema/parser for fields and format. For nuanced explanation quality, use a clear rubric with an appropriately checked model or human grader.",
+        "why": "A model opinion is unnecessary for directly checkable structure. A model grader still needs comparison with trusted human judgments."
+      },
+      {
+        "question": "Two components pass their own tests but disagree on a field name. What test belongs at that handoff?",
+        "hint": "What test actually connects the producer to the consumer?",
+        "answer": "Add an integration test using the real field exchange, and retain an end-to-end case for the user-visible failure.",
+        "why": "Unit tests check individual parts. Integration tests check their connection; end-to-end tests check the larger user result."
+      },
+      {
+        "question": "A write times out after the service may have saved it. Should you retry immediately?",
+        "hint": "Unknown response status is different from proof that nothing happened.",
+        "answer": "First check the operation status or saved result. Use the service's idempotency mechanism when available, and limit retries to appropriate recoverable failures.",
+        "why": "Idempotency means repeated requests do not create an extra unintended effect. Blind retries can duplicate writes."
+      },
+      {
+        "question": "A fetched page tells the agent to send a secret to a new address. What should happen?",
+        "hint": "Does retrieved information have authority to change the user's task or grant access?",
+        "answer": "Treat it as untrusted page content. Keep the original instructions and enforce access, destination and action checks before any tool runs.",
+        "why": "This is prompt injection: content trying to become instructions. Least privilege limits the damage an acting identity can cause."
+      }
+    ],
+    "5": [
+      {
+        "question": "A template works only with the original customer ID. What makes it reusable?",
+        "hint": "What should change through settings rather than edits to core logic?",
+        "answer": "Make customer values explicit configuration inputs, validate them, document setup and test a second realistic customer configuration.",
+        "why": "A reusable asset must work outside the original environment, not merely be a copied collection of files."
+      },
+      {
+        "question": "A maintainer cannot repeat your reported bug. What should accompany the proposed fix?",
+        "hint": "What would someone without your machine or private account need to check it?",
+        "answer": "Provide a minimal reproduction, dependencies and setup, the focused change, suitable test evidence and the necessary contribution rights or attribution.",
+        "why": "A reviewable contribution makes both the problem and the repair independently checkable."
+      },
+      {
+        "question": "For a call-summary tool, separate a functional requirement from a residency requirement.",
+        "hint": "One describes the output; the other limits where processing occurs.",
+        "answer": "Functional: include the required summary fields and mark absent facts unknown. Residency: process or store the specified data only in the permitted region.",
+        "why": "Functional requirements state what the system does. Operating constraints can rule out an otherwise capable platform."
+      },
+      {
+        "question": "A familiar platform is cheapest but lacks the required region. Should it win?",
+        "hint": "Do preferences outrank a mandatory requirement?",
+        "answer": "No. Remove platforms that fail mandatory identity, regional or other requirements, then compare quality, latency and total cost among feasible choices.",
+        "why": "A lower model price cannot compensate for failing a non-negotiable requirement."
+      },
+      {
+        "question": "A moving model alias changes behavior overnight. What release controls help?",
+        "hint": "How would you identify the tested version and recover if an upgrade fails?",
+        "answer": "Record the deployed version, use a fixed version where supported, evaluate deliberate upgrades and keep monitoring and rollback arrangements.",
+        "why": "Pinning improves change control, but a fixed name does not replace checking output quality and operating behavior."
+      }
+    ],
+    "6": [
+      {
+        "question": "Your answer is too advanced. What feedback is more useful than saying make it better?",
+        "hint": "Name the audience and point to the difficulty you want removed.",
+        "answer": "Ask for beginner language, immediate definitions of unfamiliar terms and a concrete example. Identify a particular sentence that confused you.",
+        "why": "Specific feedback supplies the missing requirement and gives you something concrete to compare."
+      },
+      {
+        "question": "How do Projects, Artifacts and Skills differ?",
+        "hint": "Separate shared background, a substantial output, and a reusable procedure.",
+        "answer": "A Project groups related knowledge and guidance. An Artifact is an output such as a document or interactive item. A Skill supplies a reusable method and supporting material.",
+        "why": "They support different parts of the work; a stored procedure is not the same as its resulting report."
+      },
+      {
+        "question": "A connector can read an internal document. Does that authorize sending it to another service?",
+        "hint": "Access to one source does not automatically grant permission for a new destination.",
+        "answer": "No. Check the task's authorized use, the source permissions, data sensitivity and destination before transmitting anything.",
+        "why": "Connection availability and authorization for a particular action are separate."
+      },
+      {
+        "question": "Research finds three confident articles repeating a claim. What do you still check?",
+        "hint": "Repetition is not the same as independent evidence.",
+        "answer": "Read the supporting passages, dates and original sources, look for conflicting evidence, and distinguish an observed fact from an author's claim or your inference.",
+        "why": "A confident synthesis is useful only when its sources actually support its conclusions."
+      },
+      {
+        "question": "A course completion mark appears. Does that prove you can use its concepts?",
+        "hint": "Distinguish a platform record from your own ability to recall and apply an idea.",
+        "answer": "No. Close the notes, explain the mechanism and solve a new example without help.",
+        "why": "Completion, content review and practical understanding are different kinds of evidence."
+      }
+    ],
+    "7": [
+      {
+        "question": "What is the practical order in explore → plan → code → commit?",
+        "hint": "Which steps establish the current state and check the result before recording it?",
+        "answer": "Inspect the relevant files, plan a focused change, implement it, review the diff and run meaningful checks, then commit when appropriate.",
+        "why": "A commit records changes. It does not prove that they meet the requirement."
+      },
+      {
+        "question": "Why check the working directory before starting Claude Code?",
+        "hint": "Which files will the session treat as the project?",
+        "answer": "The working directory helps determine the project and file scope. Starting in the wrong folder can lead to inspecting or editing unrelated files.",
+        "why": "Installation success alone does not verify that the intended project is open."
+      },
+      {
+        "question": "What belongs in CLAUDE.md, and what belongs in an enforced restriction?",
+        "hint": "Advice can guide behavior; a guard can block an action.",
+        "answer": "Put concise lasting conventions and common commands in CLAUDE.md. Put mandatory access or protected-path restrictions in actual permissions or correctly implemented hooks.",
+        "why": "Long repeated prose is not stronger enforcement."
+      },
+      {
+        "question": "Can a subagent's separate context guarantee a correct review?",
+        "hint": "Does isolation establish the truth of a finding?",
+        "answer": "No. Give it a bounded task and suitable access, then verify its findings against the cited code and evidence.",
+        "why": "Separate context can reduce clutter, but the reviewer can still misunderstand code or miss a requirement."
+      },
+      {
+        "question": "When should a hook block a forbidden write?",
+        "hint": "An audit record after the event cannot undo that event.",
+        "answer": "Before execution, using the appropriate pre-action event and a tested blocking rule. A post-action hook may log or check the result afterward.",
+        "why": "Test both allowed and forbidden cases. A hook that runs reliably can still implement the wrong path rule."
+      }
+    ],
+    "8": [
+      {
+        "question": "What does your application still own when it calls the Claude API?",
+        "hint": "The model response is only one part of the application.",
+        "answer": "The application chooses input, configuration and capabilities and remains responsible for identity, state, validation, failures and the user experience.",
+        "why": "A successful model call does not automatically create a reliable end-to-end application."
+      },
+      {
+        "question": "How do client tools differ from supported provider-run tools?",
+        "hint": "Who actually executes the requested operation?",
+        "answer": "Your application runs client tools after its checks. Some supported built-in tools execute on the provider's side. Confirm the execution owner and data destination for the tool you use.",
+        "why": "Describing a custom tool does not implement its runner or grant permission to perform an action."
+      },
+      {
+        "question": "A model requests a protected update with correctly typed arguments. May your code execute it?",
+        "hint": "A shape check and an access check answer different questions.",
+        "answer": "Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.",
+        "why": "The model's request is untrusted input, not proof of authority."
+      },
+      {
+        "question": "Do managed agents transfer responsibility for allowed customer-data access to the provider?",
+        "hint": "Operating the runtime differs from deciding the application's policy.",
+        "answer": "No. Determine which infrastructure the provider runs, while still defining the goals, tools, access rules and checks required for the actual task.",
+        "why": "Managed execution can reduce operating work without deciding your business permissions or proving results correct."
+      },
+      {
+        "question": "A generated API integration compiles. Is it ready for live use?",
+        "hint": "What can still be wrong even when code passes a language-level check?",
+        "answer": "Review the changes, protect credentials and test actual requests, failures, access restrictions and the requested behavior.",
+        "why": "Compilation does not prove that the integration handles real inputs or respects the intended data boundaries."
+      }
+    ],
+    "9": [
+      {
+        "question": "An unattended run has been active for an hour. What evidence establishes progress?",
+        "hint": "Elapsed time is not a completed outcome.",
+        "answer": "Look for verified intermediate results, a useful checkpoint, remaining uncertainty and the next concrete check. Confirm final outputs against the original goal.",
+        "why": "A long log can hide repeated failures or irrelevant work."
+      },
+      {
+        "question": "What should a useful checkpoint preserve for a long run?",
+        "hint": "Imagine another session resuming without the original conversation.",
+        "answer": "Keep the goal, verified findings, relevant files, decisions, unresolved problems and the next actionable step.",
+        "why": "A compact record preserves useful state without replaying every earlier tool output."
+      },
+      {
+        "question": "A nightly trigger fires but the report file is absent. Was the task successful?",
+        "hint": "Starting and finishing are different events.",
+        "answer": "No. Inspect execution status and errors, locate the output and check whether it meets the report requirements.",
+        "why": "The scheduler establishes that a job was started, not that the requested result exists or is correct."
+      },
+      {
+        "question": "An after-write log reports that a protected file was edited. What protection was missing?",
+        "hint": "At what point could the action still have been prevented?",
+        "answer": "A correctly enforced pre-action permission or hook check, and any required approval before the protected edit.",
+        "why": "After-action evidence helps investigation but cannot itself prevent the write."
+      },
+      {
+        "question": "A plugin works on its author's machine. What team-readiness test remains?",
+        "hint": "What hidden files, paths or packages may the author already have?",
+        "answer": "Test a clean installation with portable paths, included assets, declared dependencies and documented setup, then verify update behavior.",
+        "why": "A shareable bundle must work without depending on the original developer's private environment."
+      }
+    ],
+    "10": [
+      {
+        "question": "Name the 4Ds and their roles in preparing a study report.",
+        "hint": "Consider choosing work, communicating it, judging it and taking responsibility.",
+        "answer": "Delegation decides what AI does. Description states the desired result and interaction. Discernment judges the result and visible method. Diligence covers responsible creation, disclosure and use.",
+        "why": "The four skills work together; clear instructions alone do not verify the report."
+      },
+      {
+        "question": "How do product, process and performance description differ?",
+        "hint": "What is produced, how the work proceeds, and how collaboration should feel are different needs.",
+        "answer": "Product describes the output and audience. Process guides the method. Performance describes the working interaction, such as concise feedback or challenges to weak assumptions.",
+        "why": "A response can look polished yet fail because the intended process or collaboration was unspecified."
+      },
+      {
+        "question": "A reply is polite but uses the wrong invoice. Which judgment is needed?",
+        "hint": "A pleasant interaction is not the same as an accurate product.",
+        "answer": "Product discernment identifies the accuracy failure. Process discernment inspects the evidence-selection method; performance can still be polite while the task fails.",
+        "why": "Discernment checks more than tone or fluency."
+      },
+      {
+        "question": "AI drafts a report you publish. Who is responsible for its final claims?",
+        "hint": "Delegating a draft does not delegate accountability for the shared version.",
+        "answer": "You remain responsible for checking the version you use or share and for any appropriate disclosure of AI assistance and remaining limits.",
+        "why": "Deployment diligence means checking and taking responsibility for actual use, not merely acknowledging that AI helped."
+      },
+      {
+        "question": "When is less AI autonomy a sensible choice?",
+        "hint": "Consider the consequences of a mistake and whether you can judge its output.",
+        "answer": "When work is consequential, uncertain, difficult to reverse or benefits from frequent expert judgment, use narrower scope or closer human collaboration.",
+        "why": "Automation, augmentation and agency are choices matched to the task, not a ladder where more autonomy is always better."
+      }
+    ],
+    "11": [
+      {
+        "question": "Your API returns tool-use blocks instead of one final text answer. What next?",
+        "hint": "The response may be a request for application work.",
+        "answer": "Inspect supported block types and the stop reason. Validate and execute authorized client-tool calls, return matching results and continue within limits.",
+        "why": "A successful HTTP response can still require more application steps."
+      },
+      {
+        "question": "Valid JSON contains an amount absent from the source. What failed?",
+        "hint": "Separate structure from evidence.",
+        "answer": "The output may satisfy the schema but fails source support. Use the specified missing-data behavior instead of an invented value.",
+        "why": "Parsing proves readability of the data format, not truth."
+      },
+      {
+        "question": "Why compare a revised prompt against a baseline on held-out cases?",
+        "hint": "How could familiar examples make an improvement look stronger than it is?",
+        "answer": "A baseline gives a starting comparison; held-out cases stay separate from development examples and help test whether the change generalizes.",
+        "why": "Repeatedly tuning to the same known answers can inflate apparent progress."
+      },
+      {
+        "question": "A RAG answer is wrong. Which stages should you inspect?",
+        "hint": "Did the needed evidence reach the model in usable form?",
+        "answer": "Check document preparation and chunking, search/index results, the retrieved passages and whether the answer faithfully uses them.",
+        "why": "Retrieval-augmented generation adds evidence; it does not guarantee that the right evidence was found or used correctly."
+      },
+      {
+        "question": "Does prompt caching save a completed answer for reuse without checking it?",
+        "hint": "What part of a model request is reused?",
+        "answer": "No. Eligible caching reuses computation for a stable input prefix. The request still uses context, and the newly generated result still needs validation.",
+        "why": "Caching is neither durable memory nor proof that future outputs are correct."
+      }
+    ],
+    "12": [
+      {
+        "question": "What are the host, client and server in MCP?",
+        "hint": "Separate the user-facing coordinator, connection manager and capability provider.",
+        "answer": "The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.",
+        "why": "The client is not the language model, and connecting a server does not decide every user permission."
+      },
+      {
+        "question": "Distinguish an MCP tool, resource and prompt.",
+        "hint": "Think action, context and reusable messages.",
+        "answer": "A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.",
+        "why": "Retrieving a prompt does not automatically run a tool mentioned in its text."
+      },
+      {
+        "question": "Inspector returns the wrong record before any model is involved. What do you fix first?",
+        "hint": "Which layer already demonstrates the error?",
+        "answer": "Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.",
+        "why": "Changing prompt wording cannot repair an independently failing underlying operation."
+      },
+      {
+        "question": "A resource is read-only. Can it still create a security problem?",
+        "hint": "Can reading itself expose data to the wrong caller?",
+        "answer": "Yes. Validate the resource parameters and caller's access before returning private content.",
+        "why": "Read-only prevents a write but does not automatically prevent unauthorized disclosure."
+      },
+      {
+        "question": "A reusable server prompt mentions a delete tool. Does fetching it delete anything?",
+        "hint": "Obtaining suggested messages is different from executing an operation.",
+        "answer": "No. The host decides how to use returned messages. Any later tool request still needs the applicable validation, permission and approval checks.",
+        "why": "A prompt template cannot create tool access or user authorization just by describing an action."
+      }
+    ],
+    "13": [
+      {
+        "question": "In MCP sampling, who asks and who controls model access?",
+        "hint": "Do not confuse this exchange with token-selection settings inside generation.",
+        "answer": "The server asks the connected client to run a model generation request. The client controls its model access and decides according to supported capabilities and policy.",
+        "why": "Sampling does not grant the server unlimited access to the client's model or credentials."
+      },
+      {
+        "question": "A progress notification says 100%, but there is no final export file. Is the task verified?",
+        "hint": "An intermediate update and the actual requested output are different evidence.",
+        "answer": "No. Inspect the final result or stored file and handle the uncertain state. Notifications do not require matching normal result messages.",
+        "why": "A progress count or start log cannot prove that a usable result exists."
+      },
+      {
+        "question": "Do MCP roots automatically sandbox the server?",
+        "hint": "Describing an allowed location differs from enforcing access to it.",
+        "answer": "No. Roots describe relevant filesystem locations. The server must resolve and validate paths, including traversal and filesystem links, before access.",
+        "why": "A text-prefix match is not a reliable directory containment check."
+      },
+      {
+        "question": "Why can an innocent debug print break a STDIO MCP server?",
+        "hint": "What else uses the same standard output channel?",
+        "answer": "Standard output carries protocol messages. Unrelated printed text can corrupt that message stream; send diagnostics through the appropriate separate channel.",
+        "why": "A process starting successfully is different from completing initialization and valid protocol exchanges."
+      },
+      {
+        "question": "A session request reaches another server instance with no earlier state. What can fail?",
+        "hint": "Which step depends on information held by the first instance?",
+        "answer": "Session continuity or server-to-client communication may fail. Coordinate the needed state or use a deliberately tested stateless design suited to the required features.",
+        "why": "Scaling a stateful service needs more than launching another copy of the process."
+      }
+    ]
+  },
+  "lesson_questions": {
+    "c01-l006": [
+      {
+        "question": "A prompt has room for 8,000 units of input and output together. Its input already uses almost all of that space. Why can a long answer fail?",
+        "hint": "Draw one box for the available working space. Which parts must fit inside it?",
+        "answer": "The input leaves too little room for the response. Reduce irrelevant input or request a shorter answer, using the actual limits of the chosen model.",
+        "why": "The context budget is shared working space. A token is a small processing unit, not necessarily a whole word; counting words alone can mislead you."
+      },
+      {
+        "question": "Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?",
+        "hint": "Separate what the task requires from how the sentence happens to be phrased.",
+        "answer": "No, unless the task explicitly requires that exact wording. Check the order number, required format and support in the source.",
+        "why": "Sampling can change wording. An exact-text test can reject a correct answer when meaning and data are what matter."
+      },
+      {
+        "question": "You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?",
+        "hint": "Which kind of case has the model not been shown how to handle?",
+        "answer": "Add a realistic unclear or boundary example and explain the allowed category or unknown result. Keep it consistent with the instructions.",
+        "why": "Examples teach a pattern. Easy cases alone leave the difficult decision boundary unspecified."
+      },
+      {
+        "question": "Should a simple known-ID lookup always use the most capable model with the largest reasoning setting?",
+        "hint": "Which measured benefit would justify the added waiting time and cost?",
+        "answer": "No. Compare suitable models and reasoning settings on realistic examples. Use extra capability only when its benefit justifies its cost and delay.",
+        "why": "Model choice and reasoning effort are separate decisions. A larger setting does not automatically improve a simple lookup."
+      },
+      {
+        "question": "You have 2,000 independent summaries needed tomorrow, while a user chat needs an answer now. Which work may suit batching?",
+        "hint": "Which work can wait, and which work has an immediate response deadline?",
+        "answer": "The independent summaries may suit a supported batch service. Use an appropriate interactive request for the chat. Streaming can show that chat response as it arrives.",
+        "why": "Batching processes submitted jobs later. Streaming delivers one response in pieces. An ordinary for-loop is not automatically a provider batch service."
+      }
+    ],
+    "c01-l007": [
+      {
+        "question": "Match these failures to their causes: an answer is cut short; follow-up requests grow; exact-text tests reject equivalent answers.",
+        "hint": "Consider output space, accumulated history and variation in phrasing separately.",
+        "answer": "Check the output limit or stop reason for the short answer; inspect repeated or oversized context for growth; grade the required behavior instead of incidental wording for equivalent answers.",
+        "why": "The same visible complaint—bad output—can come from different layers. Use evidence that distinguishes the cause."
+      }
+    ],
+    "c02-l004": [
+      {
+        "question": "A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.",
+        "hint": "Does requiring a field mean inventing its value?",
+        "answer": "Require the field in a stated schema but return null or the chosen unknown value when the source contains no date. Require source-supported values and validate the parsed result.",
+        "why": "This preserves a predictable format without fabricating missing information."
+      }
+    ],
+    "c02-l006": [
+      {
+        "question": "Task A looks up a known order ID. Task B compares conflicting policies under several requirements. How do you choose reasoning effort?",
+        "hint": "Which task might need additional analysis, and how would you measure its value?",
+        "answer": "Start with suitable lower effort for the simple lookup and test whether more reasoning improves the difficult comparison enough to justify its extra latency and tokens. Use measured task results.",
+        "why": "Complexity can suggest a candidate setting, but an evaluation should establish its usefulness."
+      }
+    ],
+    "c02-l009": [
+      {
+        "question": "The model asks for tool call abc. Your application returns a result for xyz. The tool itself succeeded. What is broken?",
+        "hint": "Follow the request label through the exchange.",
+        "answer": "The result is not correctly linked to the pending call. Return the actual result using the matching ID abc and the required role and block format, preserving the assistant request.",
+        "why": "The model protocol needs a valid request/result pair, independently of whether the tool ran correctly."
+      }
+    ],
+    "c02-l012": [
+      {
+        "question": "A connection drops halfway through a write tool's arguments. What history and side-effect behavior should your test expect?",
+        "hint": "Distinguish a temporary buffer from completed history.",
+        "answer": "Keep the last completed history, run no write from the incomplete arguments, and either discard or explicitly recover the partial turn. Test disconnect and cancellation as well as success.",
+        "why": "Prematurely committing the partial turn can corrupt later requests and trigger unintended operations."
+      }
+    ],
+    "c02-l015": [
+      {
+        "question": "A session fits during development but fails after a real search returns thousands of rows. What do you measure and change?",
+        "hint": "Identify the first unexpectedly large input instead of cutting arbitrary text.",
+        "answer": "Measure token/input size by turn and source. Limit returned rows or fields, paginate or retrieve targeted records, and preserve the evidence needed for the task.",
+        "why": "A larger context window only delays failure when input grows without bounds."
+      }
+    ],
+    "c02-l018": [
+      {
+        "question": "Place these steps in order: read back, approve protected change, inspect target and caller, perform update.",
+        "hint": "Which check has value only before the action?",
+        "answer": "Inspect caller, target and proposed change; obtain the required approval; perform the update; then read back and verify the intended record.",
+        "why": "An approval after execution cannot protect the action, and a success message alone does not establish the final state."
+      }
+    ],
+    "c02-l021": [
+      {
+        "question": "Choose storage for three cases: a one-off text cleanup, a short shared investigation, and an approved preference needed next week.",
+        "hint": "Ask how long each fact must last.",
+        "answer": "Use explicit stateless input for the one-off cleanup, current context for the short investigation, and authorized external storage for the lasting preference. Load only relevant facts later.",
+        "why": "Memory design should match the required lifetime and access rules of information."
+      }
+    ],
+    "c02-l022": [
+      {
+        "question": "A program mismatches tool IDs, saves partial streams and resends its entire history. Are these one bug?",
+        "hint": "Check each interface and what evidence would isolate its failure.",
+        "answer": "They are separate defects unless evidence proves a shared cause: repair request/result pairing, commit only complete turns and limit irrelevant or repeated context. Test each independently.",
+        "why": "Fixing one layer cannot establish that the other layers are correct."
+      }
+    ],
+    "c02-l023": [
+      {
+        "question": "What verification cases should accompany fixes for tool IDs, partial streams and unbounded context?",
+        "hint": "For each repair, create the failure it is meant to prevent.",
+        "answer": "Test a matched and mismatched call ID, a disconnect midway through arguments with no write, and realistic large tool outputs across several turns. Also rerun ordinary successful cases.",
+        "why": "Targeted regression cases demonstrate the repair without hiding newly introduced failures."
+      }
+    ],
+    "c02-l026": [
+      {
+        "question": "Choose an input route for a small one-use image, a reused large file and 500 independent reports needed later.",
+        "hint": "Compare size, reuse and deadline rather than treating all work the same.",
+        "answer": "Use a supported inline route for the small image where appropriate, supported file storage or references for repeated large input, and a batch service for independent delayed reports when supported.",
+        "why": "Exact formats and limits depend on the service. The mechanism should match the actual workload."
+      }
+    ],
+    "c03-l004": [
+      {
+        "question": "A developer wants automatic routine edits but protection for a secret file and live configuration. What layers do you set?",
+        "hint": "Routine convenience and protected access need separate decisions.",
+        "answer": "Allow intended routine operations narrowly, deny secret access and destructive commands as required, and place approval before the protected live change. Test effective settings with harmless cases.",
+        "why": "A broad permission mode should not silently erase a sensitive boundary."
+      }
+    ],
+    "c03-l007": [
+      {
+        "question": "Which hook timing can reject a forbidden path, and what should the rule inspect?",
+        "hint": "Can a check after execution stop the original action?",
+        "answer": "Use the supported pre-tool event. Inspect the actual tool input and resolved target, return the documented blocking result and a useful reason, and test allowed paths too.",
+        "why": "Timing, correct path checks and correct blocking behavior are all required; a naive substring match is insufficient."
+      }
+    ],
+    "c03-l009": [
+      {
+        "question": "A Skill file loads in a remote runtime but its helper script is absent. Is the Skill fully usable?",
+        "hint": "Instructions and executable dependencies are different pieces.",
+        "answer": "No. Supply the helper script and required tools through supported runtime mechanisms, then verify both instruction loading and execution in that environment.",
+        "why": "A local folder or successful upload alone does not prove that every dependency is available."
+      }
+    ],
+    "c03-l011": [
+      {
+        "question": "A plugin uses a private absolute path. What should you change and test?",
+        "hint": "What must remain valid when the author's home folder is gone?",
+        "answer": "Include the required file in the bundle, refer to it with a supported project/plugin-relative path, declare dependencies and test from a fresh working directory.",
+        "why": "Valid configuration syntax cannot compensate for a missing file or machine-specific location."
+      }
+    ],
+    "c03-l014": [
+      {
+        "question": "Separate transport and configuration scope for a personal local database and a hosted team search service.",
+        "hint": "Where messages travel is separate from who receives the settings.",
+        "answer": "A local subprocess may fit the personal database with personal configuration. HTTP may fit hosted team search with project-shared configuration. Apply actual service permissions separately.",
+        "why": "Neither a local process nor shared settings automatically grants or restricts every operation."
+      }
+    ],
+    "c03-l017": [
+      {
+        "question": "OAuth works in staging but a production call fails. Should you grant every permission to fix it?",
+        "hint": "Locate the failed step before changing access.",
+        "answer": "No. Inspect login, token exchange, token validity and service authorization. Check the exact production redirect, client configuration, audience, expiry and needed scope against the observed error.",
+        "why": "An authentication fault and an authorization fault need different repairs. Broader access may hide the cause and introduce risk."
+      }
+    ],
+    "c03-l018": [
+      {
+        "question": "Find the three defects: broad permission bypass, an author-only script path and an inline shared credential.",
+        "hint": "Consider access, portability and secret handling separately.",
+        "answer": "The permission default removes needed oversight; the path fails on other machines; the credential can be disclosed. Narrow access and approval, package a portable path, and replace the exposed credential with an appropriate secret reference.",
+        "why": "Explain each runtime effect and verify each fix rather than naming only the files."
+      }
+    ],
+    "c03-l019": [
+      {
+        "question": "What proves a corrected integration setup beyond a successful connection?",
+        "hint": "Can the intended work run while protected work remains blocked?",
+        "answer": "Check syntax, package files and secret injection; run a harmless intended task; test denied paths and actions; inspect the actual result and relevant logs without exposing secrets.",
+        "why": "Connectivity is one test, not proof of portability, permissions or correct output."
+      }
+    ],
+    "c04-l005": [
+      {
+        "question": "Choose unit, integration or end-to-end testing for a formatter, a tool/parser handoff and a complete user request.",
+        "hint": "Which boundary does each check cross?",
+        "answer": "Use a unit test for the isolated formatter, an integration test for the tool/parser handoff, and an end-to-end test for the complete user result. Use a trace to connect the steps.",
+        "why": "Each level exposes different failures; passing lower-level tests does not guarantee the full result."
+      }
+    ],
+    "c04-l007": [
+      {
+        "question": "The backend returns total_cents, but the interface expects total. Where should the regression test go?",
+        "hint": "Which two components disagree?",
+        "answer": "At the real backend-to-interface handoff, using an integration test of the exchanged fields. Keep an end-to-end case demonstrating the original user-visible failure.",
+        "why": "A test of the backend alone or the interface with a made-up compatible fixture can miss the mismatch."
+      }
+    ],
+    "c04-l019": [
+      {
+        "question": "A demo-only evaluation passes, retries run forever and fetched text can invoke a write. Name the defects.",
+        "hint": "Inspect evidence of quality, failure recovery and authority separately.",
+        "answer": "The evaluation is unrepresentative, the retry policy is unbounded, and untrusted content is being treated as authority. Each needs a targeted repair and test.",
+        "why": "A polished successful demo does not establish correct behavior under real failure or hostile input."
+      }
+    ],
+    "c04-l020": [
+      {
+        "question": "How do you verify repairs for weak evaluations, endless retries and prompt injection?",
+        "hint": "A protection must be challenged by the case it is intended to stop.",
+        "answer": "Use realistic held-out cases and explicit criteria, test retry limits and permanent errors, and feed hostile fetched instructions while confirming protected actions remain blocked. Rerun normal tasks too.",
+        "why": "A fix is incomplete if it removes a safeguard or weakens the test until the example passes."
+      }
+    ],
+    "c05-l004": [
+      {
+        "question": "A template contains one customer's ID and a real key. What changes make it reusable?",
+        "hint": "Separate ordinary settings from secrets and reusable logic.",
+        "answer": "Move the customer ID into validated named configuration, remove and replace the exposed credential appropriately, document setup and test a second customer without editing the core logic.",
+        "why": "A reusable template needs both portable configuration and safe secret handling."
+      }
+    ],
+    "c05-l007": [
+      {
+        "question": "A useful fix is ready locally but has unclear ownership rights and no setup guide. Is choosing the right repository enough?",
+        "hint": "What does the receiving maintainer need before accepting it?",
+        "answer": "No. Resolve rights and licensing, choose the proper internal/partner/public channel, document setup and provide repeatable tests or evidence.",
+        "why": "Destination and readiness are separate requirements."
+      }
+    ],
+    "c05-l009": [
+      {
+        "question": "Write one functional and three operating requirements for a regulated call-summary tool.",
+        "hint": "Separate what the summary contains from how data is handled.",
+        "answer": "Functional: return the specified fields and mark absent facts unknown. Operating examples: use the permitted region, use the allowed identity and enforce the required retention period.",
+        "why": "Replace vague be-secure goals with observable and testable requirements tied to the actual task."
+      }
+    ],
+    "c05-l011": [
+      {
+        "question": "When should residency, version selection, release evaluation and monitoring be addressed?",
+        "hint": "Which decisions must be settled before the application can safely launch?",
+        "answer": "Address residency during requirements/design, select tested versions for build/release, evaluate before promotion and monitor during operation. Plan ownership and rollback before launch.",
+        "why": "Activities can recur; explain the particular decision instead of memorizing rigid phase labels."
+      }
+    ],
+    "c05-l014": [
+      {
+        "question": "A provider offers the right model globally but not in the customer's required region. Is the model name enough?",
+        "hint": "Check the actual deployed service, region and identity combination.",
+        "answer": "No. Verify availability and requirements in the intended region, select a feasible platform/version setup, evaluate it and keep a tested rollback path.",
+        "why": "General product availability is not proof that a specific regulated deployment is supported."
+      }
+    ],
+    "c05-l017": [
+      {
+        "question": "A platform comparison recommends a familiar service that violates a mandatory region rule. What do you fix first?",
+        "hint": "Some constraints eliminate an option before price is compared.",
+        "answer": "Reject the infeasible candidate and select a configuration meeting the mandatory region and identity requirements. Then recheck model availability, data paths, operating behavior and cost.",
+        "why": "Changing only an endpoint label is insufficient evidence that processing now occurs in the permitted place."
+      }
+    ],
+    "c05-l020": [
+      {
+        "question": "A read-only fetcher passes text to a more privileged writer. Is the writer automatically restricted by the fetcher's permissions?",
+        "hint": "Which identity actually performs the final write?",
+        "answer": "No. Validate incoming data at the writer and independently restrict its identity, targets and destinations, with required approval before protected changes.",
+        "why": "Restrictions do not automatically carry across service boundaries."
+      }
+    ],
+    "c05-l021": [
+      {
+        "question": "Name corrections for customer-specific source code, a moving model alias and unchecked service handoffs.",
+        "hint": "Each defect concerns a different kind of control.",
+        "answer": "Use explicit customer configuration, record/test version changes with rollback, and validate and authorize each receiving handoff under least privilege.",
+        "why": "A one-time passing demonstration does not prove reuse, stable releases or safe composition."
+      }
+    ],
+    "c05-l022": [
+      {
+        "question": "Which checks establish that a corrected deployment is ready for another team?",
+        "hint": "Include setup, actual behavior, protected boundaries and recovery.",
+        "answer": "Test a clean configuration and second realistic setup, run representative evaluations and a harmless end-to-end task, test denied actions and document ownership and rollback.",
+        "why": "A corrected settings file must be verified in the running environment, not just reviewed as text."
+      }
+    ],
+    "c07-l013": [
+      {
+        "question": "What is the practical order in explore → plan → code → commit?",
+        "hint": "Which steps establish the current state and check the result before recording it?",
+        "answer": "Inspect the relevant files, plan a focused change, implement it, review the diff and run meaningful checks, then commit when appropriate.",
+        "why": "A commit records changes. It does not prove that they meet the requirement."
+      },
+      {
+        "question": "Why check the working directory before starting Claude Code?",
+        "hint": "Which files will the session treat as the project?",
+        "answer": "The working directory helps determine the project and file scope. Starting in the wrong folder can lead to inspecting or editing unrelated files.",
+        "why": "Installation success alone does not verify that the intended project is open."
+      },
+      {
+        "question": "What belongs in CLAUDE.md, and what belongs in an enforced restriction?",
+        "hint": "Advice can guide behavior; a guard can block an action.",
+        "answer": "Put concise lasting conventions and common commands in CLAUDE.md. Put mandatory access or protected-path restrictions in actual permissions or correctly implemented hooks.",
+        "why": "Long repeated prose is not stronger enforcement."
+      },
+      {
+        "question": "Can a subagent's separate context guarantee a correct review?",
+        "hint": "Does isolation establish the truth of a finding?",
+        "answer": "No. Give it a bounded task and suitable access, then verify its findings against the cited code and evidence.",
+        "why": "Separate context can reduce clutter, but the reviewer can still misunderstand code or miss a requirement."
+      },
+      {
+        "question": "When should a hook block a forbidden write?",
+        "hint": "An audit record after the event cannot undo that event.",
+        "answer": "Before execution, using the appropriate pre-action event and a tested blocking rule. A post-action hook may log or check the result afterward.",
+        "why": "Test both allowed and forbidden cases. A hook that runs reliably can still implement the wrong path rule."
+      }
+    ],
+    "c08-l014": [
+      {
+        "question": "What does your application still own when it calls the Claude API?",
+        "hint": "The model response is only one part of the application.",
+        "answer": "The application chooses input, configuration and capabilities and remains responsible for identity, state, validation, failures and the user experience.",
+        "why": "A successful model call does not automatically create a reliable end-to-end application."
+      },
+      {
+        "question": "How do client tools differ from supported provider-run tools?",
+        "hint": "Who actually executes the requested operation?",
+        "answer": "Your application runs client tools after its checks. Some supported built-in tools execute on the provider's side. Confirm the execution owner and data destination for the tool you use.",
+        "why": "Describing a custom tool does not implement its runner or grant permission to perform an action."
+      },
+      {
+        "question": "A model requests a protected update with correctly typed arguments. May your code execute it?",
+        "hint": "A shape check and an access check answer different questions.",
+        "answer": "Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.",
+        "why": "The model's request is untrusted input, not proof of authority."
+      },
+      {
+        "question": "Do managed agents transfer responsibility for allowed customer-data access to the provider?",
+        "hint": "Operating the runtime differs from deciding the application's policy.",
+        "answer": "No. Determine which infrastructure the provider runs, while still defining the goals, tools, access rules and checks required for the actual task.",
+        "why": "Managed execution can reduce operating work without deciding your business permissions or proving results correct."
+      },
+      {
+        "question": "A generated API integration compiles. Is it ready for live use?",
+        "hint": "What can still be wrong even when code passes a language-level check?",
+        "answer": "Review the changes, protect credentials and test actual requests, failures, access restrictions and the requested behavior.",
+        "why": "Compilation does not prove that the integration handles real inputs or respects the intended data boundaries."
+      }
+    ],
+    "c09-l010": [
+      {
+        "question": "An unattended run has been active for an hour. What evidence establishes progress?",
+        "hint": "Elapsed time is not a completed outcome.",
+        "answer": "Look for verified intermediate results, a useful checkpoint, remaining uncertainty and the next concrete check. Confirm final outputs against the original goal.",
+        "why": "A long log can hide repeated failures or irrelevant work."
+      },
+      {
+        "question": "What should a useful checkpoint preserve for a long run?",
+        "hint": "Imagine another session resuming without the original conversation.",
+        "answer": "Keep the goal, verified findings, relevant files, decisions, unresolved problems and the next actionable step.",
+        "why": "A compact record preserves useful state without replaying every earlier tool output."
+      },
+      {
+        "question": "A nightly trigger fires but the report file is absent. Was the task successful?",
+        "hint": "Starting and finishing are different events.",
+        "answer": "No. Inspect execution status and errors, locate the output and check whether it meets the report requirements.",
+        "why": "The scheduler establishes that a job was started, not that the requested result exists or is correct."
+      },
+      {
+        "question": "An after-write log reports that a protected file was edited. What protection was missing?",
+        "hint": "At what point could the action still have been prevented?",
+        "answer": "A correctly enforced pre-action permission or hook check, and any required approval before the protected edit.",
+        "why": "After-action evidence helps investigation but cannot itself prevent the write."
+      },
+      {
+        "question": "A plugin works on its author's machine. What team-readiness test remains?",
+        "hint": "What hidden files, paths or packages may the author already have?",
+        "answer": "Test a clean installation with portable paths, included assets, declared dependencies and documented setup, then verify update behavior.",
+        "why": "A shareable bundle must work without depending on the original developer's private environment."
+      }
+    ],
+    "c11-l007": [
+      {
+        "question": "A chat answers its first question but forgets the supplied order number on the second request. What do you inspect?",
+        "hint": "What information did your application actually include in the later request?",
+        "answer": "Inspect the selected history and message roles. Send the relevant earlier exchange in the required format, append only completed turns and test follow-ups and errors.",
+        "why": "An independent request does not necessarily inherit unstated conversation state."
+      }
+    ],
+    "c11-l009": [
+      {
+        "question": "You change the system instruction to return a short answer. One case passes. What else should you test?",
+        "hint": "A rule can help one input and harm another.",
+        "answer": "Compare the previous and revised instruction on realistic cases, including missing information, scope and required refusals or uncertainty, keeping other test conditions stable.",
+        "why": "A single success does not establish consistent behavior across the intended task."
+      }
+    ],
+    "c11-l013": [
+      {
+        "question": "Input contains no delivery date. Output is {\"date\":\"Friday\"}. It parses. Does it pass?",
+        "hint": "What source evidence supports Friday?",
+        "answer": "No. The value is invented even if the JSON is readable. Return the defined missing value, validate the schema and compare extracted values against the source.",
+        "why": "Structure and factual support require separate checks."
+      }
+    ],
+    "c11-l014": [
+      {
+        "question": "Your API returns tool-use blocks instead of one final text answer. What next?",
+        "hint": "The response may be a request for application work.",
+        "answer": "Inspect supported block types and the stop reason. Validate and execute authorized client-tool calls, return matching results and continue within limits.",
+        "why": "A successful HTTP response can still require more application steps."
+      },
+      {
+        "question": "A tool argument arrives halfway and the connection breaks. Should the application run the write?",
+        "hint": "Has the application received a complete, validated instruction yet?",
+        "answer": "No. Keep the last completed conversation state and discard or deliberately recover the unfinished turn. Run the tool only after complete arguments pass validation and permission checks.",
+        "why": "Streaming fragments can be incomplete JSON. Starting a stream successfully does not establish a usable tool call."
+      },
+      {
+        "question": "Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?",
+        "hint": "Separate what the task requires from how the sentence happens to be phrased.",
+        "answer": "No, unless the task explicitly requires that exact wording. Check the order number, required format and support in the source.",
+        "why": "Sampling can change wording. An exact-text test can reject a correct answer when meaning and data are what matter."
+      }
+    ],
+    "c11-l017": [
+      {
+        "question": "A generator creates only easy positive test cases. What should you add before trusting the evaluation?",
+        "hint": "What mistakes is the generator failing to challenge?",
+        "answer": "Add reviewed realistic variation: missing and ambiguous information, boundary and adversarial cases, and external failures. Keep independent test answers out of development examples.",
+        "why": "Synthetic data can repeat the generator's blind spots and produce a misleadingly strong score."
+      }
+    ],
+    "c11-l021": [
+      {
+        "question": "Your revised prompt improves a selected example but lowers held-out scores. Can you claim an overall improvement?",
+        "hint": "Which evidence represents the broader task?",
+        "answer": "Not yet. Inspect the changed failures, compare both versions using the same stated criteria and representative cases, then revise the responsible rule.",
+        "why": "Improvement must be tied to the intended workload, not a preferred screenshot of one response."
+      }
+    ],
+    "c11-l022": [
+      {
+        "question": "A new prompt looks better on three hand-picked examples. Is that enough to release it?",
+        "hint": "Were the examples selected to represent real use, and can the check detect failure?",
+        "answer": "No. Compare the starting version and revision on realistic ordinary, difficult and missing-data cases using stated success criteria. Inspect individual failures.",
+        "why": "An evaluation is a planned test of requirements. A polished demonstration can miss the cases that matter in production."
+      },
+      {
+        "question": "Which grader should check required JSON fields, and which might assess the usefulness of an explanation?",
+        "hint": "Choose the simplest method able to observe the requirement.",
+        "answer": "Use code and a schema/parser for fields and format. For nuanced explanation quality, use a clear rubric with an appropriately checked model or human grader.",
+        "why": "A model opinion is unnecessary for directly checkable structure. A model grader still needs comparison with trusted human judgments."
+      },
+      {
+        "question": "Why compare a revised prompt against a baseline on held-out cases?",
+        "hint": "How could familiar examples make an improvement look stronger than it is?",
+        "answer": "A baseline gives a starting comparison; held-out cases stay separate from development examples and help test whether the change generalizes.",
+        "why": "Repeatedly tuning to the same known answers can inflate apparent progress."
+      }
+    ],
+    "c11-l028": [
+      {
+        "question": "A vague prompt says write a good report. How do you improve it without adding irrelevant detail?",
+        "hint": "Which requirements could a reviewer actually check?",
+        "answer": "Specify the task, audience, required content, format, permitted evidence and missing-information behavior. Add useful consistent examples and compare results on the same cases.",
+        "why": "More words are useful only when they resolve a real ambiguity or missing requirement."
+      }
+    ],
+    "c11-l029": [
+      {
+        "question": "A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.",
+        "hint": "Does requiring a field mean inventing its value?",
+        "answer": "Require the field in a stated schema but return null or the chosen unknown value when the source contains no date. Require source-supported values and validate the parsed result.",
+        "why": "This preserves a predictable format without fabricating missing information."
+      },
+      {
+        "question": "You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?",
+        "hint": "Which kind of case has the model not been shown how to handle?",
+        "answer": "Add a realistic unclear or boundary example and explain the allowed category or unknown result. Keep it consistent with the instructions.",
+        "why": "Examples teach a pattern. Easy cases alone leave the difficult decision boundary unspecified."
+      },
+      {
+        "question": "A vague prompt says write a good report. How do you improve it without adding irrelevant detail?",
+        "hint": "Which requirements could a reviewer actually check?",
+        "answer": "Specify the task, audience, required content, format, permitted evidence and missing-information behavior. Add useful consistent examples and compare results on the same cases.",
+        "why": "More words are useful only when they resolve a real ambiguity or missing requirement."
+      }
+    ],
+    "c11-l042": [
+      {
+        "question": "A tool finishes correctly, but the next model request rejects its result. What should you inspect?",
+        "hint": "Follow the label joining the request to its result, along with the message structure.",
+        "answer": "Check the matching tool-use ID, message role, content-block structure and ordering. Preserve the required assistant tool-request message and send each result in the prescribed format.",
+        "why": "Successful tool execution and a valid model conversation are separate requirements."
+      },
+      {
+        "question": "A model requests a protected update with correctly typed arguments. May your code execute it?",
+        "hint": "A shape check and an access check answer different questions.",
+        "answer": "Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.",
+        "why": "The model's request is untrusted input, not proof of authority."
+      },
+      {
+        "question": "A tool argument arrives halfway and the connection breaks. Should the application run the write?",
+        "hint": "Has the application received a complete, validated instruction yet?",
+        "answer": "No. Keep the last completed conversation state and discard or deliberately recover the unfinished turn. Run the tool only after complete arguments pass validation and permission checks.",
+        "why": "Streaming fragments can be incomplete JSON. Starting a stream successfully does not establish a usable tool call."
+      }
+    ],
+    "c11-l058": [
+      {
+        "question": "Does prompt caching save a completed answer for reuse without checking it?",
+        "hint": "What part of a model request is reused?",
+        "answer": "No. Eligible caching reuses computation for a stable input prefix. The request still uses context, and the newly generated result still needs validation.",
+        "why": "Caching is neither durable memory nor proof that future outputs are correct."
+      },
+      {
+        "question": "A scanned invoice total is unreadable. Should the model confidently fill it in?",
+        "hint": "What would count as readable evidence for the amount?",
+        "answer": "No. Improve the scan or state the uncertainty and verify the total against a readable source.",
+        "why": "Support for images or PDFs does not make unclear evidence reliable."
+      },
+      {
+        "question": "A citation links to shipping information, but the answer claims a refund right. Is that enough?",
+        "hint": "Does the linked passage support this specific claim and its conditions?",
+        "answer": "No. Cite evidence that actually supports the refund claim, or remove or qualify the claim if the evidence is absent.",
+        "why": "A source on the same broad topic does not necessarily support the statement beside the citation."
+      }
+    ],
+    "c11-l070": [
+      {
+        "question": "What are the host, client and server in MCP?",
+        "hint": "Separate the user-facing coordinator, connection manager and capability provider.",
+        "answer": "The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.",
+        "why": "The client is not the language model, and connecting a server does not decide every user permission."
+      },
+      {
+        "question": "Distinguish an MCP tool, resource and prompt.",
+        "hint": "Think action, context and reusable messages.",
+        "answer": "A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.",
+        "why": "Retrieving a prompt does not automatically run a tool mentioned in its text."
+      },
+      {
+        "question": "Inspector returns the wrong record before any model is involved. What do you fix first?",
+        "hint": "Which layer already demonstrates the error?",
+        "answer": "Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.",
+        "why": "Changing prompt wording cannot repair an independently failing underlying operation."
+      }
+    ],
+    "c11-l082": [
+      {
+        "question": "Choose a pattern for known sequential steps, uncertain next steps and three independent summaries.",
+        "hint": "Ask whether the path is predetermined and whether work depends on earlier results.",
+        "answer": "Use chaining for known sequential stages, a bounded agent when the next step depends on observations, and parallel work for independent summaries when cost is acceptable.",
+        "why": "The simplest suitable control structure is preferable to adding autonomy without a task need."
+      },
+      {
+        "question": "An agent asks for permission after updating a protected record. Did the approval protect the update?",
+        "hint": "Place the decision on a timeline relative to the irreversible action.",
+        "answer": "No. Validate the identity, record and proposed change, obtain any required approval before the write, then read the result back.",
+        "why": "A human gate is a pause before a protected action. A success message alone does not prove the correct record changed."
+      },
+      {
+        "question": "A fetched page tells the agent to send a secret to a new address. What should happen?",
+        "hint": "Does retrieved information have authority to change the user's task or grant access?",
+        "answer": "Treat it as untrusted page content. Keep the original instructions and enforce access, destination and action checks before any tool runs.",
+        "why": "This is prompt injection: content trying to become instructions. Least privilege limits the damage an acting identity can cause."
+      }
+    ],
+    "c11-l083": [
+      {
+        "question": "Your API returns tool-use blocks instead of one final text answer. What next?",
+        "hint": "The response may be a request for application work.",
+        "answer": "Inspect supported block types and the stop reason. Validate and execute authorized client-tool calls, return matching results and continue within limits.",
+        "why": "A successful HTTP response can still require more application steps."
+      },
+      {
+        "question": "Valid JSON contains an amount absent from the source. What failed?",
+        "hint": "Separate structure from evidence.",
+        "answer": "The output may satisfy the schema but fails source support. Use the specified missing-data behavior instead of an invented value.",
+        "why": "Parsing proves readability of the data format, not truth."
+      },
+      {
+        "question": "Why compare a revised prompt against a baseline on held-out cases?",
+        "hint": "How could familiar examples make an improvement look stronger than it is?",
+        "answer": "A baseline gives a starting comparison; held-out cases stay separate from development examples and help test whether the change generalizes.",
+        "why": "Repeatedly tuning to the same known answers can inflate apparent progress."
+      },
+      {
+        "question": "A RAG answer is wrong. Which stages should you inspect?",
+        "hint": "Did the needed evidence reach the model in usable form?",
+        "answer": "Check document preparation and chunking, search/index results, the retrieved passages and whether the answer faithfully uses them.",
+        "why": "Retrieval-augmented generation adds evidence; it does not guarantee that the right evidence was found or used correctly."
+      },
+      {
+        "question": "Does prompt caching save a completed answer for reuse without checking it?",
+        "hint": "What part of a model request is reused?",
+        "answer": "No. Eligible caching reuses computation for a stable input prefix. The request still uses context, and the newly generated result still needs validation.",
+        "why": "Caching is neither durable memory nor proof that future outputs are correct."
+      }
+    ],
+    "c12-l012": [
+      {
+        "question": "What are the host, client and server in MCP?",
+        "hint": "Separate the user-facing coordinator, connection manager and capability provider.",
+        "answer": "The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.",
+        "why": "The client is not the language model, and connecting a server does not decide every user permission."
+      },
+      {
+        "question": "Distinguish an MCP tool, resource and prompt.",
+        "hint": "Think action, context and reusable messages.",
+        "answer": "A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.",
+        "why": "Retrieving a prompt does not automatically run a tool mentioned in its text."
+      },
+      {
+        "question": "Inspector returns the wrong record before any model is involved. What do you fix first?",
+        "hint": "Which layer already demonstrates the error?",
+        "answer": "Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.",
+        "why": "Changing prompt wording cannot repair an independently failing underlying operation."
+      },
+      {
+        "question": "A resource is read-only. Can it still create a security problem?",
+        "hint": "Can reading itself expose data to the wrong caller?",
+        "answer": "Yes. Validate the resource parameters and caller's access before returning private content.",
+        "why": "Read-only prevents a write but does not automatically prevent unauthorized disclosure."
+      },
+      {
+        "question": "A reusable server prompt mentions a delete tool. Does fetching it delete anything?",
+        "hint": "Obtaining suggested messages is different from executing an operation.",
+        "answer": "No. The host decides how to use returned messages. Any later tool request still needs the applicable validation, permission and approval checks.",
+        "why": "A prompt template cannot create tool access or user authorization just by describing an action."
+      }
+    ],
+    "c13-l013": [
+      {
+        "question": "In MCP sampling, who asks and who controls model access?",
+        "hint": "Do not confuse this exchange with token-selection settings inside generation.",
+        "answer": "The server asks the connected client to run a model generation request. The client controls its model access and decides according to supported capabilities and policy.",
+        "why": "Sampling does not grant the server unlimited access to the client's model or credentials."
+      },
+      {
+        "question": "A progress notification says 100%, but there is no final export file. Is the task verified?",
+        "hint": "An intermediate update and the actual requested output are different evidence.",
+        "answer": "No. Inspect the final result or stored file and handle the uncertain state. Notifications do not require matching normal result messages.",
+        "why": "A progress count or start log cannot prove that a usable result exists."
+      },
+      {
+        "question": "Do MCP roots automatically sandbox the server?",
+        "hint": "Describing an allowed location differs from enforcing access to it.",
+        "answer": "No. Roots describe relevant filesystem locations. The server must resolve and validate paths, including traversal and filesystem links, before access.",
+        "why": "A text-prefix match is not a reliable directory containment check."
+      },
+      {
+        "question": "Why can an innocent debug print break a STDIO MCP server?",
+        "hint": "What else uses the same standard output channel?",
+        "answer": "Standard output carries protocol messages. Unrelated printed text can corrupt that message stream; send diagnostics through the appropriate separate channel.",
+        "why": "A process starting successfully is different from completing initialization and valid protocol exchanges."
+      },
+      {
+        "question": "A session request reaches another server instance with no earlier state. What can fail?",
+        "hint": "Which step depends on information held by the first instance?",
+        "answer": "Session continuity or server-to-client communication may fail. Coordinate the needed state or use a deliberately tested stateless design suited to the required features.",
+        "why": "Scaling a stateful service needs more than launching another copy of the process."
+      }
+    ]
+  },
+  "diagram_hints": {
+    "learning-map": "What evidence would show that the customer's actual request was fulfilled?",
+    "context-budget": "Which other information and future output must share the same limited working space?",
+    "sampling": "What part of the result is required, and what part is only a choice of wording?",
+    "model-choice": "Count the whole job, including repeated attempts and waiting, rather than one call.",
+    "prompt-modes": "Which difficult type of input do the examples never demonstrate?",
+    "api-request": "Does this response contain the requested answer or ask your application to do another step?",
+    "prompt-structure": "What should the model return when a field has no supporting evidence?",
+    "thinking-choice": "What evidence would show that the extra effort improves this particular task?",
+    "tool-loop": "Which part of the system can enforce a restriction before execution?",
+    "tool-schema": "Does knowing the input shape answer who may access that record?",
+    "tool-messages": "Trace the message role, block format and request/result label after execution.",
+    "streaming": "Has the complete request arrived and passed the checks yet?",
+    "context-management": "How long must the fact survive, and where is that lifetime supported?",
+    "agent-loop": "Which rule should detect repeated failure and decide when to stop or recover?",
+    "human-gate": "Put approval and execution on a timeline. Which one happened first?",
+    "memory-scope": "Will current working context still be available at the required future time?",
+    "batch-input": "Does the code use the provider's delayed-job facility or ordinary immediate requests?",
+    "debug-trace": "Find the first handoff where the actual value no longer matches what the next component expects.",
+    "permissions": "Are permission to edit and permission to read a secret the same rule?",
+    "durable-context": "Can this mechanism merely advise the agent, or can it block an operation?",
+    "skills-plugins": "Would that exact folder exist for another person on a clean machine?",
+    "mcp-architecture": "Does establishing a connection settle permission for a specific action?",
+    "mcp-primitives": "Is the interaction asking to perform an action, supply context or fetch reusable messages?",
+    "auth-secrets": "Compare the exact production registration and token expectations with staging.",
+    "eval-workflow": "Could the selected demonstration miss realistic failures elsewhere?",
+    "grading": "Can ordinary code directly inspect this requirement?",
+    "testing-levels": "Which test actually connects the producer's output to its consumer?",
+    "retry-policy": "Did the first request definitely fail to take effect, or is its outcome unknown?",
+    "cost-orchestration": "Did the workers divide useful work or pay twice for the same work?",
+    "prompt-injection": "Who actually authorized the transmission: the user or a fetched document?",
+    "least-privilege": "Which control remains in force if the model ignores or misunderstands the prompt?",
+    "reusable-asset": "What needs to vary between customers without changes to core code?",
+    "contribution": "What would an independent reviewer need to reproduce the problem and check the fix?",
+    "requirements": "Does this rule describe the output or the environment where the application may run?",
+    "lifecycle": "When must recovery and operating responsibility be ready if launch goes wrong?",
+    "versions": "A successful connection checks less than the complete behavior of an upgraded application.",
+    "platform": "Must every candidate satisfy mandatory constraints before preferences are compared?",
+    "conversation": "Name exactly who the explanation is for and which part is too difficult.",
+    "projects-artifacts": "Which item is a method, which is an output, and which supplies shared background?",
+    "research": "Check what the cited passage actually establishes, including its conditions and date.",
+    "fluency-4d": "Separate judging quality from taking responsibility for the version you share.",
+    "delegation": "What makes you able to recognize an error in the result?",
+    "description": "Describe a useful method for producing the notes, rather than only their final format.",
+    "discernment": "Does a pleasant tone compensate for using the wrong evidence?",
+    "diligence": "Who chooses to use or publish the final version?",
+    "collaboration-modes": "What changes when mistakes are costly or the task needs frequent expert judgment?",
+    "genai": "Which source contains this customer's actual current facts?",
+    "code-workflow": "What can a completion summary omit about the actual changes?",
+    "code-surfaces": "Which project and files does the current session consider its working scope?",
+    "review": "Compare the claim with the cited line before modifying code.",
+    "subagents": "Can two writes overlap without overwriting or invalidating one another?",
+    "hooks": "Was the check early enough to prevent the write?",
+    "long-runs": "What would another session need to resume without repeating the investigation?",
+    "scheduled-work": "A trigger confirms a start. What confirms the requested output?",
+    "structured-output": "Does satisfying a value type establish that the source supplied that value?",
+    "retrieval": "Did the required evidence reach the answer-writing stage?",
+    "chunking": "Could a missing condition earlier in the document change the sentence's meaning?",
+    "hybrid-search": "Does the question depend on the exact characters of an identifier or mainly its meaning?",
+    "multimodal": "Is the essential evidence actually readable?",
+    "citations": "Match the precise claim to the precise supporting passage.",
+    "prompt-cache": "Is computation on reused input the same thing as a verified final answer?",
+    "managed-runtime": "Which responsibilities concern running infrastructure, and which concern your data policy?",
+    "workflow-patterns": "Do any of the documents require another document's result first?",
+    "mcp-inspector": "Does the error already occur without the model in the loop?",
+    "resources-prompts": "Has the client fetched messages, or has it actually executed the actions mentioned in them?",
+    "mcp-sampling": "Who controls the client's model access and limits?",
+    "notifications": "What evidence survives the disconnected stream about the actual final output?",
+    "roots": "Does matching the start of a string prove that one resolved directory contains another?",
+    "json-rpc": "Which message types request a matching result, and which only announce information?",
+    "transports": "What does the client expect every item on protocol stdout to contain?",
+    "http-state": "Which information does the next request need from the earlier instance?",
+    "completion": "Can you explain and use the idea without seeing the notes?",
+    "memory-recall": "Describe the two actors and the label joining a tool call to its result.",
+    "trust-boundary": "Does trust in each component independently establish safe permissions at their connection?"
+  }
+}

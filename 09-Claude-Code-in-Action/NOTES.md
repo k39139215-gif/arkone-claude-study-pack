@@ -21,10 +21,20 @@
 
 **Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
 
-<details><summary>Check yourself: What should a checkpoint preserve after an agent investigates a bug?</summary>
+
+**Check yourself: What should a checkpoint preserve after an agent investigates a bug?**
+
+<details><summary>Need a hint?</summary>
+
+What would another session need to resume without repeating the investigation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The verified findings, remaining uncertainty, relevant files and next concrete check.
 
+
+</details>
 </details>
 
 <a id="c09-l001"></a>
@@ -42,10 +52,20 @@ Before a long run, state the outcome, plan, constraints and checks. Keep a short
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
-<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+**Check yourself: Where does an always-enforced production-path restriction belong?**
+
+<details><summary>Need a hint?</summary>
+
+Can this mechanism merely advise the agent, or can it block an operation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
 
+
+</details>
 </details>
 
 <a id="c09-l002"></a>
@@ -84,10 +104,20 @@ Hooks (code that runs at a named event, such as before or after a tool action) a
 
 **Example:** This explains scheduling as a concept; it does not create a reminder or automation.
 
-<details><summary>Check yourself: A nightly job starts but produces no file. What evidence is missing?</summary>
+
+**Check yourself: A nightly job starts but produces no file. What evidence is missing?**
+
+<details><summary>Need a hint?</summary>
+
+A trigger confirms a start. What confirms the requested output?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The final output, execution result and a check that the file meets the task requirements.
 
+
+</details>
 </details>
 
 <a id="c09-l006"></a>
@@ -112,10 +142,20 @@ Managed review and a GitHub Actions (GitHub's system for running configured auto
 
 **Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
 
-<details><summary>Check yourself: A review says trim is missing, but the cited line calls trim(). What next?</summary>
+
+**Check yourself: A review says trim is missing, but the cited line calls trim(). What next?**
+
+<details><summary>Need a hint?</summary>
+
+Compare the claim with the cited line before modifying code.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Investigate and reject or refine the finding rather than editing working code to satisfy it.
 
+
+</details>
 </details>
 
 <a id="c09-l008"></a>
@@ -140,16 +180,104 @@ A plugin (a distributable package of related capabilities, instructions or setti
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c09-l010"></a>
 #### 010. Course Quiz
 
 Explain how clear steering, focused context (the instructions and information available to the model for its current response), verification Skills (a reusable set of task instructions and supporting files), permissions (rules controlling which actions or data can be accessed), hooks (code that runs at a named event, such as before or after a tool action), scheduling (the system that starts a job at a specified time or trigger) and portable (able to work in another intended environment without machine-specific changes) plugins (a distributable package of related capabilities, instructions or settings) help make long runs reliable. Earlier records show course completion. These notes do not reproduce (repeat the setup and steps to check the result) the original assessment questions. Test your understanding by explaining how you would detect and recover from a failed unattended run.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. An unattended run has been active for an hour. What evidence establishes progress?**
+
+<details><summary>Need a hint?</summary>
+
+Elapsed time is not a completed outcome.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Look for verified intermediate results, a useful checkpoint, remaining uncertainty and the next concrete check. Confirm final outputs against the original goal.
+
+**Why:** A long log can hide repeated failures or irrelevant work.
+
+</details>
+</details>
+
+**2. What should a useful checkpoint preserve for a long run?**
+
+<details><summary>Need a hint?</summary>
+
+Imagine another session resuming without the original conversation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Keep the goal, verified findings, relevant files, decisions, unresolved problems and the next actionable step.
+
+**Why:** A compact record preserves useful state without replaying every earlier tool output.
+
+</details>
+</details>
+
+**3. A nightly trigger fires but the report file is absent. Was the task successful?**
+
+<details><summary>Need a hint?</summary>
+
+Starting and finishing are different events.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Inspect execution status and errors, locate the output and check whether it meets the report requirements.
+
+**Why:** The scheduler establishes that a job was started, not that the requested result exists or is correct.
+
+</details>
+</details>
+
+**4. An after-write log reports that a protected file was edited. What protection was missing?**
+
+<details><summary>Need a hint?</summary>
+
+At what point could the action still have been prevented?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A correctly enforced pre-action permission or hook check, and any required approval before the protected edit.
+
+**Why:** After-action evidence helps investigation but cannot itself prevent the write.
+
+</details>
+</details>
+
+**5. A plugin works on its author's machine. What team-readiness test remains?**
+
+<details><summary>Need a hint?</summary>
+
+What hidden files, paths or packages may the author already have?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a clean installation with portable paths, included assets, declared dependencies and documented setup, then verify update behavior.
+
+**Why:** A shareable bundle must work without depending on the original developer's private environment.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/487234)
 

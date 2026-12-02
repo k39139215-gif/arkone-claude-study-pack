@@ -98,17 +98,158 @@
 8. Specific context, format, audience, and constraints improve results.
 
 ## Certificate quiz answers encountered
-1. Claude is an AI assistant for writing, research, coding, problem-solving, and more.
-2. Setting the stage, defining the task, and specifying rules.
-3. Add details about audience, role, or constraints.
-4. Claude searches project knowledge and retrieves only what is relevant, expanding capacity up to 10x.
-5. A published artifact (a substantial output kept as a separate document, code file or interactive item) can be shared by link for viewing/interacting (depending on plan).
-6. Projects store knowledge; Skills (a reusable set of task instructions and supporting files) perform tasks.
-7. Claude can access only data you have permission (rules controlling which actions or data can be accessed) to access.
-8. An organization Owner/admin completes initial Enterprise Search (search across an organization's connected internal information sources) setup.
-9. Comprehensive market analysis is a good Research task.
-10. Claude Code is best for unfamiliar codebases (the collection of source files making up a software project) and development automation (having AI or software carry out a specified task).
 
+Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
+
+**1. What kinds of work can Claude help with?**
+
+<details><summary>Need a hint?</summary>
+
+Think of the general kinds of work the assistant supports.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Claude is an AI assistant for writing, research, coding, problem-solving, and more.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**2. What three parts make the saved note's effective prompt?**
+
+<details><summary>Need a hint?</summary>
+
+What background, action and limits does a useful request supply?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Setting the stage, defining the task, and specifying rules.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**3. A response is too generic. Which details can you add?**
+
+<details><summary>Need a hint?</summary>
+
+Which missing details would make the intended audience and result clear?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Add details about audience, role, or constraints.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**4. What did the saved course example say about retrieving project knowledge?**
+
+<details><summary>Need a hint?</summary>
+
+Recall what the historical note said about retrieving relevant project knowledge; do not treat its numeric claim as current.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Claude searches project knowledge and retrieves only what is relevant, expanding capacity up to 10x.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**5. How may a published artifact be shared?**
+
+<details><summary>Need a hint?</summary>
+
+How can someone else view a published output, subject to the product's sharing controls?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A published artifact (a substantial output kept as a separate document, code file or interactive item) can be shared by link for viewing/interacting (depending on plan).
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**6. How do projects and Skills differ in purpose?**
+
+<details><summary>Need a hint?</summary>
+
+Separate a collection of background knowledge from a reusable task procedure.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Projects store knowledge; Skills (a reusable set of task instructions and supporting files) perform tasks.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**7. Which access boundary applies when Claude uses connected data?**
+
+<details><summary>Need a hint?</summary>
+
+A connection should not grant more access than the user is permitted to have.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Claude can access only data you have permission (rules controlling which actions or data can be accessed) to access.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**8. Who performs the initial organization-level Enterprise Search setup in the saved note?**
+
+<details><summary>Need a hint?</summary>
+
+Who configures an organization-wide service before individual users use it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** An organization Owner/admin completes initial Enterprise Search (search across an organization's connected internal information sources) setup.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**9. What kind of task suits multi-source research?**
+
+<details><summary>Need a hint?</summary>
+
+Which task requires gathering and comparing evidence from multiple sources?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Comprehensive market analysis is a good Research task.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**10. Which Claude surface suits work in an unfamiliar codebase?**
+
+<details><summary>Need a hint?</summary>
+
+Which Claude surface is intended for inspecting and changing software projects?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Claude Code is best for unfamiliar codebases (the collection of source files making up a software project) and development automation (having AI or software carry out a specified task) .
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
 ## Course status
 - Verified 14 of 14 lessons completed (100%).
 - Certificate: [personal certificate link removed]

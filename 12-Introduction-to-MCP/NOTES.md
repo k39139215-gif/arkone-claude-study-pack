@@ -21,10 +21,20 @@
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c12-l001"></a>
@@ -56,10 +66,20 @@ An MCP (Model Context Protocol, a shared way for applications to connect to tool
 
 **Example:** Example: call an order lookup directly and compare its result with the actual record.
 
-<details><summary>Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?</summary>
+
+**Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?**
+
+<details><summary>Need a hint?</summary>
+
+Does the error already occur without the model in the loop?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Fix the tool or its data access first, then test the full model loop.
 
+
+</details>
 </details>
 
 <a id="c12-l004"></a>
@@ -91,10 +111,20 @@ Use MCP Inspector (a tool for connecting to an MCP server and trying its capabil
 
 **Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
 
-<details><summary>Check yourself: What happens after the client obtains a reusable review prompt?</summary>
+
+**Check yourself: What happens after the client obtains a reusable review prompt?**
+
+<details><summary>Need a hint?</summary>
+
+Has the client fetched messages, or has it actually executed the actions mentioned in them?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The host decides how to use its messages in the conversation and still governs any tool execution.
 
+
+</details>
 </details>
 
 <a id="c12-l007"></a>
@@ -140,16 +170,104 @@ List available templates (a reusable starting structure filled with task-specifi
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP
 
 Review host (the user-facing application coordinating an MCP-based task), client (software that manages a connection to a server) and server (software that offers operations or information to connected clients) roles; discovery (asking a connected server what capabilities it offers) versus execution; and tools, resources (in MCP, data the application can read as context) and prompts. Earlier records report an assistant-submitted 7/7 result and a remaining satisfaction survey. That is a historical record, not evidence of your independent understanding. These notes contain neither the original scored questions nor a new submission.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What are the host, client and server in MCP?**
+
+<details><summary>Need a hint?</summary>
+
+Separate the user-facing coordinator, connection manager and capability provider.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.
+
+**Why:** The client is not the language model, and connecting a server does not decide every user permission.
+
+</details>
+</details>
+
+**2. Distinguish an MCP tool, resource and prompt.**
+
+<details><summary>Need a hint?</summary>
+
+Think action, context and reusable messages.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.
+
+**Why:** Retrieving a prompt does not automatically run a tool mentioned in its text.
+
+</details>
+</details>
+
+**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+
+<details><summary>Need a hint?</summary>
+
+Which layer already demonstrates the error?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.
+
+**Why:** Changing prompt wording cannot repair an independently failing underlying operation.
+
+</details>
+</details>
+
+**4. A resource is read-only. Can it still create a security problem?**
+
+<details><summary>Need a hint?</summary>
+
+Can reading itself expose data to the wrong caller?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Yes. Validate the resource parameters and caller's access before returning private content.
+
+**Why:** Read-only prevents a write but does not automatically prevent unauthorized disclosure.
+
+</details>
+</details>
+
+**5. A reusable server prompt mentions a delete tool. Does fetching it delete anything?**
+
+<details><summary>Need a hint?</summary>
+
+Obtaining suggested messages is different from executing an operation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. The host decides how to use returned messages. Any later tool request still needs the applicable validation, permission and approval checks.
+
+**Why:** A prompt template cannot create tool access or user authorization just by describing an action.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196)
 

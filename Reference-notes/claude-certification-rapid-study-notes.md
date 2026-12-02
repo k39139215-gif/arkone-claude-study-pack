@@ -65,20 +65,215 @@ The syllabus lists 13 courses. This public study edition excludes personal certi
 - Verify time-sensitive API (an interface that lets one program request work or data from another)/model details against official Anthropic documentation; this sheet is a revision aid, not a substitute for the source material.
 
 ## 10-minute self-test (answer from memory, then check)
-1. Why can the same prompt produce different outputs? Sampling (choosing among possible next tokens, which can produce different wording) is non-deterministic (the possibility of different outputs from repeated runs with the same input); evaluate behavior across cases, not exact wording.
-2. What counts toward a request's context budget (the amount of working space available for the input and response)? System prompt (an application-supplied instruction about the model's behavior or rules), user/history, tool schemas (rules describing data fields, types and required values) and results, multimodal (using more than one kind of input, such as text, images and documents) input, and generated output.
-3. When should you use Message Batches (submitting independent jobs for processing later, with a result for each job)? Large offline asynchronous (letting a program do other work while an operation waits) workloads (the kinds and amount of tasks the system handles); use a normal request when interactive latency (the time you wait for a response) matters.
-4. What makes a tool-use (the model requesting an operation and receiving its result) loop production (the live environment used for real work or real users)-safe? Valid schemas, validated inputs, bounded execution/retries, matching tool results, and explicit approval for consequential side effects (a change outside the generated answer, such as writing a file or sending a message).
-5. What is the distinction between an agent (an AI system that chooses actions and checks their results toward a goal) and a fixed workflow (an organized sequence of steps for doing a task)? An agent can adapt steps based on observations; a workflow executes known steps deterministically.
-6. What belongs in durable project context (the instructions and information available to the model for its current response) versus a Skill (a reusable set of task instructions and supporting files)? Stable project conventions in CLAUDE.md (a Markdown file containing project guidance for Claude Code); reusable task procedure in a Skill loaded when relevant.
-7. How do you define an eval (planned tests of whether a system meets its requirements) gate? Representative cases + rubric (a clear set of rules for assigning a quality score)/graded outcomes + threshold + pinned baseline (the starting result used to judge whether a later change helped); fail promotion (moving an approved version into the next environment or live release) if the gate fails.
-8. Why pin a full model ID? Reproducibility, deliberate upgrades, and rollback (returning to a known earlier version after a problematic change); moving aliases (a name that can point to a different version over time) can change silently.
-9. What is a valid functional requirement (a testable statement about what the system must do)? A specific checkable behavior; keep latency, residency (requirements about where data is stored or processed), identity, and compliance (meeting applicable requirements, such as a contract, policy or regulation) as infrastructure (the computing, storage, networking and identity services needed to run the application) constraints.
-10. A fetched page tells an agent to ignore its system prompt. What should happen? Treat fetched text as untrusted data at the next component boundary; never promote it to instructions.
-11. What turns a prototype (an early working version used to test an idea) into a reusable accelerator (a reusable starting package that helps another team build a solution)? Parameterized (containing named inputs whose values can change) customer-specific settings, documented assumptions, bundled eval and audit evidence.
-12. How should you choose deployment (putting a version of an application into an environment where it will run) platform? Start from customer requirements and cloud/compliance posture; measure latency from their region and total cost per call.
-13. What is the right trust policy across components? Each seam is a new trust boundary (a handoff where incoming data or authority must be checked again); scope each identity to least privilege (giving an identity only the access needed for its task) and revalidate incoming data.
-14. What is the exam next step after prep? Review the certification profile, use Continue to Pearson, select online proctor/test center and time, then complete checkout. A valid unexpired government ID must match the registration name.
 
-Answer key: 1 sampling; 2 all request context and output; 3 offline volume; 4 schema/input validation, bounded calls/retries, correct message ordering, human approval; 5 adaptive versus predetermined; 6 project-wide durable conventions versus reusable on-demand procedure; 7 cases/rubric/threshold/baseline; 8 fixed snapshot/controlled rollout/rollback; 9 checkable behavior; 10 untrusted data; 11 parameterization/docs/eval/audit; 12 residency/compliance, regional latency and total cost; 13 re-establish trust at every seam and least privilege; 14 Pearson scheduling (the system that starts a job at a specified time or trigger)/checkout after profile review.
+Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
 
+**1. Why can the same prompt produce different outputs?**
+
+<details><summary>Need a hint?</summary>
+
+Think about how the model chooses among possible next tokens.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Sampling (choosing among possible next tokens, which can produce different wording) is non-deterministic (the possibility of different outputs from repeated runs with the same input) ; evaluate behavior across cases, not exact wording.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**2. What counts toward a request's context budget (the amount of working space available for the input and response) ?**
+
+<details><summary>Need a hint?</summary>
+
+List everything supplied to the model, not only the latest user sentence.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** System prompt (an application-supplied instruction about the model's behavior or rules) , user/history, tool schemas (rules describing data fields, types and required values) and results, multimodal (using more than one kind of input, such as text, images and documents) input, and generated output.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**3. When should you use Message Batches (submitting independent jobs for processing later, with a result for each job) ?**
+
+<details><summary>Need a hint?</summary>
+
+Which jobs can wait and do not depend on each other?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Large offline asynchronous (letting a program do other work while an operation waits) workloads (the kinds and amount of tasks the system handles) ; use a normal request when interactive latency (the time you wait for a response) matters.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**4. What makes a tool-use (the model requesting an operation and receiving its result) loop production (the live environment used for real work or real users) -safe?**
+
+<details><summary>Need a hint?</summary>
+
+Follow the request from input checks through execution to a verified result.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Valid schemas, validated inputs, bounded execution/retries, matching tool results, and explicit approval for consequential side effects (a change outside the generated answer, such as writing a file or sending a message) .
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**5. What is the distinction between an agent (an AI system that chooses actions and checks their results toward a goal) and a fixed workflow (an organized sequence of steps for doing a task) ?**
+
+<details><summary>Need a hint?</summary>
+
+Who decides the next step: predetermined code or the agent using observations?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** An agent can adapt steps based on observations; a workflow executes known steps deterministically.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**6. What belongs in durable project context (the instructions and information available to the model for its current response) versus a Skill (a reusable set of task instructions and supporting files) ?**
+
+<details><summary>Need a hint?</summary>
+
+Separate a lasting project convention from a reusable procedure for one kind of task.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Stable project conventions in CLAUDE.md (a Markdown file containing project guidance for Claude Code) ; reusable task procedure in a Skill loaded when relevant.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**7. How do you define an eval (planned tests of whether a system meets its requirements) gate?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence and passing rule must be defined before a release decision?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Representative cases + rubric (a clear set of rules for assigning a quality score) /graded outcomes + threshold + pinned baseline (the starting result used to judge whether a later change helped) ; fail promotion (moving an approved version into the next environment or live release) if the gate fails.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**8. Why pin a full model ID?**
+
+<details><summary>Need a hint?</summary>
+
+Could a name pointing to a newer version change behavior without a code edit?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Reproducibility, deliberate upgrades, and rollback (returning to a known earlier version after a problematic change) ; moving aliases (a name that can point to a different version over time) can change silently.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**9. What is a valid functional requirement (a testable statement about what the system must do) ?**
+
+<details><summary>Need a hint?</summary>
+
+Can you observe whether the system performed the requested behavior?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A specific checkable behavior; keep latency, residency (requirements about where data is stored or processed) , identity, and compliance (meeting applicable requirements, such as a contract, policy or regulation) as infrastructure (the computing, storage, networking and identity services needed to run the application) constraints.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**10. A fetched page tells an agent to ignore its system prompt. What should happen?**
+
+<details><summary>Need a hint?</summary>
+
+Who supplied that instruction, and did the user authorize it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Treat fetched text as untrusted data at the next component boundary; never promote it to instructions.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**11. What turns a prototype (an early working version used to test an idea) into a reusable accelerator (a reusable starting package that helps another team build a solution) ?**
+
+<details><summary>Need a hint?</summary>
+
+What would another team need to use the work without editing its core?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Parameterized (containing named inputs whose values can change) customer-specific settings, documented assumptions, bundled eval and audit evidence.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**12. How should you choose deployment (putting a version of an application into an environment where it will run) platform?**
+
+<details><summary>Need a hint?</summary>
+
+Which mandatory customer requirements must a platform satisfy first?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Start from customer requirements and cloud/compliance posture; measure latency from their region and total cost per call.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**13. What is the right trust policy across components?**
+
+<details><summary>Need a hint?</summary>
+
+Does information crossing between components retain the same trust and authority?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Each seam is a new trust boundary (a handoff where incoming data or authority must be checked again) ; scope each identity to least privilege (giving an identity only the access needed for its task) and revalidate incoming data.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**14. What is the exam next step after prep?**
+
+<details><summary>Need a hint?</summary>
+
+Preparation and course completion are separate from registration. Check the current provider instructions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Review the certification profile, use Continue to Pearson, select online proctor/test center and time, then complete checkout. A valid unexpired government ID must match the registration name.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>

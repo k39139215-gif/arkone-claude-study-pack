@@ -123,16 +123,112 @@ For legacy modernization, start with three questions:
 
 ## 6. Checkpoint answer guidance
 
-These are study answers, not submitted to Skilljar:
+Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
 
-- Checkpoint 1: choose the allow/deny settings piece that permits the intended npm command while denying destructive shell commands, plus the explicit deny for reading `.env.production`; place a human gate (a pause for human approval before a specific protected action) before the production (the live environment used for real work or real users) deployment (putting a version of an application into an environment where it will run) configuration (settings controlling how a system runs) write.
-- Checkpoint 2: `PreToolUse` plus a script that reads the tool call, blocks `.env.production`, writes the reason to stderr, and exits 2.
-- Checkpoint 3: Claude Code → `.claude/skills/SKILL.md` with matching description; Messages API (an interface that lets one program request work or data from another) → code-execution/Skills beta headers and no local assumptions; Agent (an AI system that chooses actions and checks their results toward a goal) SDK (a package of ready-made programming helpers for working with a service) → explicit `settingSources`; managed agents (an agent using execution or session infrastructure operated by a provider) → agent resource plus managed-agents beta header and no local assumptions.
-- Checkpoint 4: defect is the author’s absolute path (a complete file location starting from a filesystem root); fix it with `$CLAUDE_PROJECT_DIR` (or the plugin (a distributable package of related capabilities, instructions or settings) root variable for bundled files).
-- Checkpoint 5: local SQLite = `stdio + Local`; team remote code search = `HTTP + Project`; personal experiment = `stdio or HTTP + Local`; organization-wide scanner = `HTTP + Enterprise`.
-- Checkpoint 6: rotate (replace an exposed key and disable the old one) the rejected key, move it out of the credentials (keys or other proofs used to establish identity or access) file, inject it as an environment variable in CI, and reference the variable from MCP (Model Context Protocol, a shared way for applications to connect to tools and data) configuration.
-- Cumulative task: remove `bypassPermissions` as the default, keep a deny for `.env.production` and destructive commands; replace the skill’s absolute path with a project/plugin-relative variable; replace the inline (data included directly in a request rather than referred to through a separate stored file) MCP token (a small piece of text or other input processed by a model) with an environment-variable reference.
+**1. Study checkpoint 1: explain the approach before revealing the saved course-example guidance.**
 
+<details><summary>Need a hint?</summary>
+
+Separate allowed routine operations, explicit denials and the approval before a protected write.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 1: choose the allow/deny settings piece that permits the intended npm command while denying destructive shell commands, plus the explicit deny for reading .env.production ; place a human gate (a pause for human approval before a specific protected action) before the production (the live environment used for real work or real users) deployment (putting a version of an application into an environment where it will run) configuration (settings controlling how a system runs) write.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**2. Study checkpoint 2: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+Which lifecycle event occurs before the tool can touch the protected file?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 2: PreToolUse plus a script that reads the tool call, blocks .env.production , writes the reason to stderr, and exits 2.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**3. Study checkpoint 3: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+Where does each runtime obtain its instructions and required files?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 3: Claude Code → .claude/skills/SKILL.md with matching description; Messages API (an interface that lets one program request work or data from another) → code-execution/Skills beta headers and no local assumptions; Agent (an AI system that chooses actions and checks their results toward a goal) SDK (a package of ready-made programming helpers for working with a service) → explicit settingSources ; managed agents (an agent using execution or session infrastructure operated by a provider) → agent resource plus managed-agents beta header and no local assumptions.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**4. Study checkpoint 4: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+Would the absolute path exist on a teammate's clean machine?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 4: defect is the author’s absolute path (a complete file location starting from a filesystem root) ; fix it with $CLAUDE_PROJECT_DIR (or the plugin (a distributable package of related capabilities, instructions or settings) root variable for bundled files).
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**5. Study checkpoint 5: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+Choose the connection method separately from who inherits its settings.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 5: local SQLite = stdio + Local ; team remote code search = HTTP + Project ; personal experiment = stdio or HTTP + Local ; organization-wide scanner = HTTP + Enterprise .
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**6. Study checkpoint 6: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+A rejected or exposed secret needs a credential repair, not broader permissions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Checkpoint 6: rotate (replace an exposed key and disable the old one) the rejected key, move it out of the credentials (keys or other proofs used to establish identity or access) file, inject it as an environment variable in CI, and reference the variable from MCP (Model Context Protocol, a shared way for applications to connect to tools and data) configuration.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
+
+**7. Study checkpoint 7: explain the approach before revealing the saved course-example guidance.**
+
+<details><summary>Need a hint?</summary>
+
+Look independently at permission defaults, portable paths and secret storage.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Cumulative task: remove bypassPermissions as the default, keep a deny for .env.production and destructive commands; replace the skill’s absolute path with a project/plugin-relative variable; replace the inline (data included directly in a request rather than referred to through a separate stored file) MCP token (a small piece of text or other input processed by a model) with an environment-variable reference.
+
+**Why:** Use the relevant lesson to check the explanation; historical examples may contain version-sensitive details.
+
+</details>
+</details>
 ## 7. Fast revision cards
 
 - **Mode** = default risk posture for a session.

@@ -20,10 +20,20 @@
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c13-l001"></a>
@@ -41,10 +51,20 @@ These lessons add MCP (Model Context Protocol, a shared way for applications to 
 
 **Example:** Example: a research server asks the host to summarize retrieved material.
 
-<details><summary>Check yourself: Can a server assume every client will honor unlimited sampling requests?</summary>
+
+**Check yourself: Can a server assume every client will honor unlimited sampling requests?**
+
+<details><summary>Need a hint?</summary>
+
+Who controls the client's model access and limits?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Client capability, policy, limits and user control still apply.
 
+
+</details>
 </details>
 
 <a id="c13-l002"></a>
@@ -97,10 +117,20 @@ The example uses root URIs (identifiers for resources; they need not be public w
 
 **Example:** This comparison omits implementation details that vary by SDK and protocol version.
 
-<details><summary>Check yourself: Why can printing debug text to STDIO stdout break a server?</summary>
+
+**Check yourself: Why can printing debug text to STDIO stdout break a server?**
+
+<details><summary>Need a hint?</summary>
+
+What does the client expect every item on protocol stdout to contain?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Stdout carries protocol messages. Incidental text can corrupt the expected message stream.
 
+
+</details>
 </details>
 
 <a id="c13-l008"></a>
@@ -146,16 +176,104 @@ Stateful (keeping session information that later requests rely on) sessions may 
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts
 
 Explain MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope), JSON (a common text format for data made of named fields, lists and values) messages and the trade-offs between local and remote transports (the communication channel carrying protocol messages). Earlier saved records report an assistant-submitted 10/10 result with the survey still outstanding. A recorded score does not replace your own practice on new situations. No new assessment is submitted by reading these notes.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. In MCP sampling, who asks and who controls model access?**
+
+<details><summary>Need a hint?</summary>
+
+Do not confuse this exchange with token-selection settings inside generation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The server asks the connected client to run a model generation request. The client controls its model access and decides according to supported capabilities and policy.
+
+**Why:** Sampling does not grant the server unlimited access to the client's model or credentials.
+
+</details>
+</details>
+
+**2. A progress notification says 100%, but there is no final export file. Is the task verified?**
+
+<details><summary>Need a hint?</summary>
+
+An intermediate update and the actual requested output are different evidence.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Inspect the final result or stored file and handle the uncertain state. Notifications do not require matching normal result messages.
+
+**Why:** A progress count or start log cannot prove that a usable result exists.
+
+</details>
+</details>
+
+**3. Do MCP roots automatically sandbox the server?**
+
+<details><summary>Need a hint?</summary>
+
+Describing an allowed location differs from enforcing access to it.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Roots describe relevant filesystem locations. The server must resolve and validate paths, including traversal and filesystem links, before access.
+
+**Why:** A text-prefix match is not a reliable directory containment check.
+
+</details>
+</details>
+
+**4. Why can an innocent debug print break a STDIO MCP server?**
+
+<details><summary>Need a hint?</summary>
+
+What else uses the same standard output channel?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Standard output carries protocol messages. Unrelated printed text can corrupt that message stream; send diagnostics through the appropriate separate channel.
+
+**Why:** A process starting successfully is different from completing initialization and valid protocol exchanges.
+
+</details>
+</details>
+
+**5. A session request reaches another server instance with no earlier state. What can fail?**
+
+<details><summary>Need a hint?</summary>
+
+Which step depends on information held by the first instance?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Session continuity or server-to-client communication may fail. Coordinate the needed state or use a deliberately tested stateless design suited to the required features.
+
+**Why:** Scaling a stateful service needs more than launching another copy of the process.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296301)
 

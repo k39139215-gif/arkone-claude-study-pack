@@ -21,10 +21,20 @@
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
-<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+
+<details><summary>Need a hint?</summary>
+
+Does this response contain the requested answer or ask your application to do another step?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate and run the authorized tool request, return its result and continue the loop.
 
+
+</details>
 </details>
 
 <a id="c08-l001"></a>
@@ -56,10 +66,20 @@ Compare quality, latency (the time you wait for a response) and total cost on ex
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c08-l004"></a>
@@ -91,10 +111,20 @@ Extra reasoning (the model working through a task before giving its answer) can 
 
 **Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
 
-<details><summary>Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?</summary>
+
+**Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?**
+
+<details><summary>Need a hint?</summary>
+
+Is the interaction asking to perform an action, supply context or fetch reusable messages?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.
 
+
+</details>
 </details>
 
 <a id="c08-l007"></a>
@@ -133,10 +163,20 @@ A request has limited working context: instructions, history, tool descriptions,
 
 **Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
 
-<details><summary>Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?</summary>
+
+**Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?**
+
+<details><summary>Need a hint?</summary>
+
+Which responsibilities concern running infrastructure, and which concern your data policy?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The application owner still defines and enforces appropriate access, configuration and verification.
 
+
+</details>
 </details>
 
 <a id="c08-l011"></a>
@@ -161,10 +201,20 @@ Define the agent (an AI system that chooses actions and checks their results tow
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
-<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+**Check yourself: Why review the diff even when the agent says all tests passed?**
+
+<details><summary>Need a hint?</summary>
+
+What can a completion summary omit about the actual changes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
 
+
+</details>
 </details>
 
 <a id="c08-l013"></a>
@@ -182,16 +232,104 @@ Use Claude Code to inspect the project, connect the required service and run che
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
 
 Review requests and responses, model choice, the agent loop (the repeated process of choosing an action, running it and inspecting the result), tools, reasoning (the model working through a task before giving its answer), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data), context (the instructions and information available to the model for its current response) and managed execution (an execution environment operated by a service provider). Earlier saved records contain completion evidence. These summaries explain the concepts but do not reproduce (repeat the setup and steps to check the result) the provider's official question bank or establish your independent understanding of the material.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What does your application still own when it calls the Claude API?**
+
+<details><summary>Need a hint?</summary>
+
+The model response is only one part of the application.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The application chooses input, configuration and capabilities and remains responsible for identity, state, validation, failures and the user experience.
+
+**Why:** A successful model call does not automatically create a reliable end-to-end application.
+
+</details>
+</details>
+
+**2. How do client tools differ from supported provider-run tools?**
+
+<details><summary>Need a hint?</summary>
+
+Who actually executes the requested operation?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Your application runs client tools after its checks. Some supported built-in tools execute on the provider's side. Confirm the execution owner and data destination for the tool you use.
+
+**Why:** Describing a custom tool does not implement its runner or grant permission to perform an action.
+
+</details>
+</details>
+
+**3. A model requests a protected update with correctly typed arguments. May your code execute it?**
+
+<details><summary>Need a hint?</summary>
+
+A shape check and an access check answer different questions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.
+
+**Why:** The model's request is untrusted input, not proof of authority.
+
+</details>
+</details>
+
+**4. Do managed agents transfer responsibility for allowed customer-data access to the provider?**
+
+<details><summary>Need a hint?</summary>
+
+Operating the runtime differs from deciding the application's policy.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Determine which infrastructure the provider runs, while still defining the goals, tools, access rules and checks required for the actual task.
+
+**Why:** Managed execution can reduce operating work without deciding your business permissions or proving results correct.
+
+</details>
+</details>
+
+**5. A generated API integration compiles. Is it ready for live use?**
+
+<details><summary>Need a hint?</summary>
+
+What can still be wrong even when code passes a language-level check?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Review the changes, protect credentials and test actual requests, failures, access restrictions and the requested behavior.
+
+**Why:** Compilation does not prove that the integration handles real inputs or respects the intended data boundaries.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486268)
 

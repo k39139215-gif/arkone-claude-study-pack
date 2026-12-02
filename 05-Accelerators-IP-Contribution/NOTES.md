@@ -20,10 +20,20 @@
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c05-l001"></a>
@@ -41,10 +51,20 @@ Turn a working prototype (an early working version used to test an idea) into so
 
 **Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
 
-<details><summary>Check yourself: A template runs only with the original customer ID. What is missing?</summary>
+
+**Check yourself: A template runs only with the original customer ID. What is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What needs to vary between customers without changes to core code?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explicit configuration, validation and a test using a second realistic customer setup.
 
+
+</details>
 </details>
 
 <a id="c05-l002"></a>
@@ -66,6 +86,24 @@ A template (a reusable starting structure filled with task-specific values) beco
 
 Replace customer-specific values with named configuration (settings controlling how a system runs) inputs. Explain defaults and reject missing or invalid values. Do not include real secrets (a private access value such as a password, API key or access token) in shared examples. Verify that a fresh customer setup works by changing configuration alone, without editing the reusable logic. A template (a reusable starting structure filled with task-specific values) is not portable (able to work in another intended environment without machine-specific changes) if every new user must patch its source code. Accelerator means a reusable starting package that helps another team build a solution.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A template contains one customer's ID and a real key. What changes make it reusable?**
+
+<details><summary>Need a hint?</summary>
+
+Separate ordinary settings from secrets and reusable logic.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Move the customer ID into validated named configuration, remove and replace the exposed credential appropriately, document setup and test a second customer without editing the core logic.
+
+**Why:** A reusable template needs both portable configuration and safe secret handling.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Contributing Back
@@ -76,10 +114,20 @@ Replace customer-specific values with named configuration (settings controlling 
 
 **Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
 
-<details><summary>Check yourself: What should accompany a fix that only the author has tested?</summary>
+
+**Check yourself: What should accompany a fix that only the author has tested?**
+
+<details><summary>Need a hint?</summary>
+
+What would an independent reviewer need to reproduce the problem and check the fix?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.
 
+
+</details>
 </details>
 
 <a id="c05-l005"></a>
@@ -101,6 +149,24 @@ Choose the right place to contribute the asset and confirm permission (rules con
 
 Decide whether the asset belongs in an internal package, a partner contribution or a public repository (a stored software or document project and its recorded history). Resolve permission (rules controlling which actions or data can be accessed), licensing, documentation and testing gaps before submitting it. Picking the right destination does not make an untestable contribution ready. The receiving team still needs enough information and rights to use and maintain the work.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A useful fix is ready locally but has unclear ownership rights and no setup guide. Is choosing the right repository enough?**
+
+<details><summary>Need a hint?</summary>
+
+What does the receiving maintainer need before accepting it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Resolve rights and licensing, choose the proper internal/partner/public channel, document setup and provide repeatable tests or evidence.
+
+**Why:** Destination and readiness are separate requirements.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Requirements & Lifecycle
@@ -111,10 +177,20 @@ Decide whether the asset belongs in an internal package, a partner contribution 
 
 **Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
 
-<details><summary>Check yourself: Is use the customer-approved region a summary-format requirement?</summary>
+
+**Check yourself: Is use the customer-approved region a summary-format requirement?**
+
+<details><summary>Need a hint?</summary>
+
+Does this rule describe the output or the environment where the application may run?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.
 
+
+</details>
 </details>
 
 <a id="c05-l008"></a>
@@ -128,6 +204,24 @@ Turn the business goal into behavior you can observe and operating limits you ca
 #### 009. Checkpoint 3: extract the requirements
 
 For a regulated call-summary application, specify the required summary fields and what to return when a fact is absent. Separately specify region, identity and retention (the rules for how long saved data is kept) rules. 'Be secure' is too vague by itself. State which data, actions and access need protection and how someone can verify that the requirement is met.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Write one functional and three operating requirements for a regulated call-summary tool.**
+
+<details><summary>Need a hint?</summary>
+
+Separate what the summary contains from how data is handled.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Functional: return the specified fields and mark absent facts unknown. Operating examples: use the permitted region, use the allowed identity and enforce the required retention period.
+
+**Why:** Replace vague be-secure goals with observable and testable requirements tied to the actual task.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -143,6 +237,24 @@ Requirements guide design. Design guides tests. Test evidence determines whether
 
 Decide data residency (requirements about where data is stored or processed) during requirements and design. Choose tested versions during build and release setup. Use evaluations (planned tests of whether a system meets its requirements) before moving a version into live use, then monitor it after deployment (putting a version of an application into an environment where it will run). Some work repeats across stages. Explain why a decision belongs at a particular point rather than memorizing a rigid label for every activity.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. When should residency, version selection, release evaluation and monitoring be addressed?**
+
+<details><summary>Need a hint?</summary>
+
+Which decisions must be settled before the application can safely launch?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Address residency during requirements/design, select tested versions for build/release, evaluate before promotion and monitor during operation. Plan ownership and rollback before launch.
+
+**Why:** Activities can recur; explain the particular decision instead of memorizing rigid phase labels.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Deployment & Versioning
@@ -153,10 +265,20 @@ Decide data residency (requirements about where data is stored or processed) dur
 
 **Example:** Version pinning is change control, not a guarantee that a model is correct.
 
-<details><summary>Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?</summary>
+
+**Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?**
+
+<details><summary>Need a hint?</summary>
+
+A successful connection checks less than the complete behavior of an upgraded application.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Behavioral quality, output contracts, latency/cost effects and rollback viability.
 
+
+</details>
 </details>
 
 <a id="c05-l012"></a>
@@ -178,6 +300,24 @@ A moving model alias (a name that can point to a different version over time) ca
 
 Match the customer's cloud setup, allowed identity and required region, then verify which model versions are available there. Record a setup that can be repeated and test rollback (returning to a known earlier version after a problematic change). Familiarity with the cloud provider does not prove data residency (requirements about where data is stored or processed). Check the actual service, model and region used by the application. Deployment means putting a version of an application into an environment where it will run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A provider offers the right model globally but not in the customer's required region. Is the model name enough?**
+
+<details><summary>Need a hint?</summary>
+
+Check the actual deployed service, region and identity combination.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Verify availability and requirements in the intended region, select a feasible platform/version setup, evaluate it and keep a tested rollback path.
+
+**Why:** General product availability is not proof that a specific regulated deployment is supported.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Comparing Platforms
@@ -188,10 +328,20 @@ Match the customer's cloud setup, allowed identity and required region, then ver
 
 **Example:** No current provider availability or compliance certification is implied by this decision flow.
 
-<details><summary>Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?</summary>
+
+**Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?**
+
+<details><summary>Need a hint?</summary>
+
+Must every candidate satisfy mandatory constraints before preferences are compared?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. First satisfy mandatory constraints, then compare the feasible options.
 
+
+</details>
 </details>
 
 <a id="c05-l015"></a>
@@ -213,6 +363,24 @@ A familiar platform can fail a mandatory rule about where data is processed. Rec
 
 Identify the requirement the selected platform fails, then make the smallest change that satisfies it. After switching, check identity, region, model availability and operating consequences again. A different endpoint (the service address to which a program sends a request) name does not prove the complete setup is compliant or functional. Verify the actual data path and service configuration (settings controlling how a system runs). Trace means a linked record of steps, messages and results in one run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A platform comparison recommends a familiar service that violates a mandatory region rule. What do you fix first?**
+
+<details><summary>Need a hint?</summary>
+
+Some constraints eliminate an option before price is compared.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Reject the infeasible candidate and select a configuration meeting the mandatory region and identity requirements. Then recheck model availability, data paths, operating behavior and cost.
+
+**Why:** Changing only an endpoint label is insufficient evidence that processing now occurs in the permitted place.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Trust Boundaries
@@ -223,10 +391,20 @@ Identify the requirement the selected platform fails, then make the smallest cha
 
 **Example:** Example: a fetched document becomes input to a service that can write an internal record.
 
-<details><summary>Check yourself: Two services are trusted internally. Is their integration therefore safe by default?</summary>
+
+**Check yourself: Two services are trusted internally. Is their integration therefore safe by default?**
+
+<details><summary>Need a hint?</summary>
+
+Does trust in each component independently establish safe permissions at their connection?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate data at the seam and restrict the receiving service and acting identity.
 
+
+</details>
 </details>
 
 <a id="c05-l018"></a>
@@ -248,6 +426,24 @@ If one service treats another service's output as trusted instructions, hostile 
 
 Validate data where the receiving component accepts it, and give the acting identity only the permissions (rules controlling which actions or data can be accessed) it needs. Restrict write paths and outgoing destinations. Restrictions on the first component do not automatically limit a later service with broader access. Inspect the permissions that actually apply at each step. Configuration means settings controlling how a system runs.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A read-only fetcher passes text to a more privileged writer. Is the writer automatically restricted by the fetcher's permissions?**
+
+<details><summary>Need a hint?</summary>
+
+Which identity actually performs the final write?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Validate incoming data at the writer and independently restrict its identity, targets and destinations, with required approval before protected changes.
+
+**Why:** Restrictions do not automatically carry across service boundaries.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Cumulative Task
@@ -258,10 +454,20 @@ Validate data where the receiving component accepts it, and give the acting iden
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c05-l021"></a>
@@ -269,12 +475,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Inspect three possible problems separately: customer-specific settings embedded in the package, model versions that change unexpectedly, and unchecked handoffs between services. Explain the consequence and repair for each. A demonstration that passes once does not prove that the asset works elsewhere, uses a stable release or preserves its access boundaries.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Name corrections for customer-specific source code, a moving model alias and unchecked service handoffs.**
+
+<details><summary>Need a hint?</summary>
+
+Each defect concerns a different kind of control.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use explicit customer configuration, record/test version changes with rollback, and validate and authorize each receiving handoff under least privilege.
+
+**Why:** A one-time passing demonstration does not prove reuse, stable releases or safe composition.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l022"></a>
 #### 022. Cumulative task: assemble and verify the corrected deployment
 
 Move customer values into configuration (settings controlling how a system runs), record tested versions and enforce checks at component boundaries. Test a clean setup, realistic evaluations (planned tests of whether a system meets its requirements) and a harmless end-to-end (covering the whole path from a user request to its observable result) task. Document who operates the deployment (putting a version of an application into an environment where it will run) and how to roll it back. A corrected settings file is useful only if the running system behaves as intended.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Which checks establish that a corrected deployment is ready for another team?**
+
+<details><summary>Need a hint?</summary>
+
+Include setup, actual behavior, protected boundaries and recovery.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a clean configuration and second realistic setup, run representative evaluations and a harmless end-to-end task, test denied actions and document ownership and rollback.
+
+**Why:** A corrected settings file must be verified in the running environment, not just reviewed as text.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -286,10 +528,20 @@ Move customer values into configuration (settings controlling how a system runs)
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c05-l023"></a>

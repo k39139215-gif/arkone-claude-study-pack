@@ -20,10 +20,20 @@
 
 **Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
 
-<details><summary>Check yourself: Which competency is used when you verify a generated explanation before sharing it?</summary>
+
+**Check yourself: Which competency is used when you verify a generated explanation before sharing it?**
+
+<details><summary>Need a hint?</summary>
+
+Separate judging quality from taking responsibility for the version you share.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Discernment evaluates it; deployment diligence means taking responsibility for the version you share.
 
+
+</details>
 </details>
 
 <a id="c10-l001"></a>
@@ -41,10 +51,20 @@ AI Fluency means working with AI effectively, efficiently, ethically and safely.
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
-<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+**Check yourself: When is less autonomy a reasonable choice?**
+
+<details><summary>Need a hint?</summary>
+
+What changes when mistakes are costly or the task needs frequent expert judgment?
+
+<details><summary>Show answer and explanation</summary>
+
 
 When the task is consequential, uncertain or benefits from frequent expert judgment.
 
+
+</details>
 </details>
 
 <a id="c10-l002"></a>
@@ -69,10 +89,20 @@ Delegation (deciding which work to give AI, keep yourself or do together) decide
 
 **Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
 
-<details><summary>Check yourself: What can ground an answer about a current customer order?</summary>
+
+**Check yourself: What can ground an answer about a current customer order?**
+
+<details><summary>Need a hint?</summary>
+
+Which source contains this customer's actual current facts?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An authorized lookup of the actual order, followed by checking that the answer matches that record.
 
+
+</details>
 </details>
 
 <a id="c10-l004"></a>
@@ -97,10 +127,20 @@ AI can work with language and adapt to a conversation, but it can hallucinate (a
 
 **Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
 
-<details><summary>Check yourself: Can you safely judge an AI result in a domain you do not understand?</summary>
+
+**Check yourself: Can you safely judge an AI result in a domain you do not understand?**
+
+<details><summary>Need a hint?</summary>
+
+What makes you able to recognize an error in the result?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Not from fluency alone. Add reliable external checks or appropriate human expertise.
 
+
+</details>
 </details>
 
 <a id="c10-l006"></a>
@@ -125,10 +165,20 @@ Choose a manageable project, define success and divide it into tasks. For each t
 
 **Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
 
-<details><summary>Check yourself: Give one example of process description for a study-notes task.</summary>
+
+**Check yourself: Give one example of process description for a study-notes task.**
+
+<details><summary>Need a hint?</summary>
+
+Describe a useful method for producing the notes, rather than only their final format.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Use the supplied lesson as evidence, explain one concept at a time and verify each example.
 
+
+</details>
 </details>
 
 <a id="c10-l008"></a>
@@ -146,10 +196,20 @@ Product description (in the 4D framework, communicating the result and working i
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
-<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What should the model return when a field has no supporting evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
 
+
+</details>
 </details>
 
 <a id="c10-l009"></a>
@@ -167,10 +227,20 @@ Provide useful context (the instructions and information available to the model 
 
 **Example:** Assess evidence and concise explanations, not private hidden reasoning.
 
-<details><summary>Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?</summary>
+
+**Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?**
+
+<details><summary>Need a hint?</summary>
+
+Does a pleasant tone compensate for using the wrong evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Product accuracy fails, and the observable evidence-selection process needs inspection.
 
+
+</details>
 </details>
 
 <a id="c10-l010"></a>
@@ -188,10 +258,20 @@ Product discernment (judging the result, visible method and usefulness of the in
 
 **Example:** Example: turn an API explanation into notes for someone making their first request.
 
-<details><summary>Check yourself: The explanation is too advanced. What feedback helps?</summary>
+
+**Check yourself: The explanation is too advanced. What feedback helps?**
+
+<details><summary>Need a hint?</summary>
+
+Name exactly who the explanation is for and which part is too difficult.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.
 
+
+</details>
 </details>
 
 <a id="c10-l011"></a>
@@ -209,10 +289,20 @@ Describe the task, inspect the response, give precise feedback and improve the i
 
 **Example:** Expectations differ by academic, professional and personal context.
 
-<details><summary>Check yourself: If AI drafted a report, who owns the final claims you publish?</summary>
+
+**Check yourself: If AI drafted a report, who owns the final claims you publish?**
+
+<details><summary>Need a hint?</summary>
+
+Who chooses to use or publish the final version?
+
+<details><summary>Show answer and explanation</summary>
+
 
 You remain responsible for the version you use or share, including appropriate verification and disclosure.
 
+
+</details>
 </details>
 
 <a id="c10-l012"></a>
@@ -230,10 +320,20 @@ Creation diligence (taking responsibility for the systems, disclosure and work y
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c10-l013"></a>

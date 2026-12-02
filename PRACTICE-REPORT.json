@@ -1,0 +1,128 @@
+{
+  "original_course_practice_questions": 65,
+  "targeted_lesson_sections": 52,
+  "targeted_question_placements": 94,
+  "diagram_hints": 74,
+  "rendered_diagram_hint_placements": 589,
+  "older_reference_answers_hidden": 51,
+  "answer_controls_closed_by_default": true,
+  "answers_nested_after_hints": true,
+  "all_280_lessons_preserved": true,
+  "broken_local_links": [],
+  "pages": {
+    "01-MSO-Foundations/NOTES.html": {
+      "diagram_hints": 6,
+      "lesson_sections": 2,
+      "lesson_questions": 6
+    },
+    "02-Production-Grade-Prompting-Agents-Tool-Use/NOTES.html": {
+      "diagram_hints": 11,
+      "lesson_sections": 10,
+      "lesson_questions": 10
+    },
+    "03-Claude-Code-MCP-Integration/NOTES.html": {
+      "diagram_hints": 8,
+      "lesson_sections": 8,
+      "lesson_questions": 8
+    },
+    "04-Production-Engineering-Evals-Security/NOTES.html": {
+      "diagram_hints": 8,
+      "lesson_sections": 4,
+      "lesson_questions": 4
+    },
+    "05-Accelerators-IP-Contribution/NOTES.html": {
+      "diagram_hints": 9,
+      "lesson_sections": 9,
+      "lesson_questions": 9
+    },
+    "06-Claude-101/NOTES.html": {
+      "diagram_hints": 5
+    },
+    "07-Claude-Code-101/NOTES.html": {
+      "diagram_hints": 5,
+      "lesson_sections": 1,
+      "lesson_questions": 5
+    },
+    "08-Claude-Platform-101/NOTES.html": {
+      "diagram_hints": 6,
+      "lesson_sections": 1,
+      "lesson_questions": 5
+    },
+    "09-Claude-Code-in-Action/NOTES.html": {
+      "diagram_hints": 5,
+      "lesson_sections": 1,
+      "lesson_questions": 5
+    },
+    "10-AI-Fluency/NOTES.html": {
+      "diagram_hints": 10
+    },
+    "11-Building-with-Claude-API/NOTES.html": {
+      "diagram_hints": 13,
+      "lesson_sections": 14,
+      "lesson_questions": 32
+    },
+    "12-Introduction-to-MCP/NOTES.html": {
+      "diagram_hints": 4,
+      "lesson_sections": 1,
+      "lesson_questions": 5
+    },
+    "13-Advanced-MCP/NOTES.html": {
+      "diagram_hints": 4,
+      "lesson_sections": 1,
+      "lesson_questions": 5
+    },
+    "ALL-LESSONS.html": {
+      "diagram_hints": 94,
+      "lesson_sections": 52,
+      "lesson_questions": 94
+    },
+    "COVERAGE-REPORT.html": {},
+    "EXAM-AREAS-AND-DAY.html": {},
+    "ILLUSTRATIONS.html": {
+      "diagram_hints": 147
+    },
+    "index.html": {
+      "diagram_hints": 94,
+      "lesson_sections": 52,
+      "lesson_questions": 94
+    },
+    "README.html": {},
+    "Reference-notes/claude-101-study-notes.html": {
+      "diagram_hints": 9,
+      "reference_answers_hidden": 10
+    },
+    "Reference-notes/claude-api-final-lessons.html": {
+      "diagram_hints": 6
+    },
+    "Reference-notes/claude-api-study-notes.html": {
+      "diagram_hints": 11
+    },
+    "Reference-notes/claude-certification-rapid-study-notes.html": {
+      "diagram_hints": 5,
+      "reference_answers_hidden": 14
+    },
+    "Reference-notes/claude-code-in-action-study-notes.html": {
+      "diagram_hints": 9
+    },
+    "Reference-notes/claude-code-mcp-integration-notes.html": {
+      "diagram_hints": 5,
+      "reference_answers_hidden": 7
+    },
+    "Reference-notes/claude-course-progress.html": {},
+    "Reference-notes/claude-mcp-study-notes.html": {
+      "diagram_hints": 12
+    },
+    "Reference-notes/claude-platform-101-study-notes.html": {
+      "diagram_hints": 9
+    },
+    "Reference-notes/FINISH-LINE-and-study-order.html": {},
+    "Reference-notes/START-HERE-claude-revision.html": {
+      "reference_answers_hidden": 20
+    },
+    "START-HERE.html": {
+      "diagram_hints": 94,
+      "lesson_sections": 52,
+      "lesson_questions": 94
+    }
+  }
+}

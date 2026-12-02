@@ -1,0 +1,1 @@
+(function(){'use strict';document.addEventListener('toggle',function(event){var detail=event.target;if(detail instanceof HTMLDetailsElement&&detail.classList.contains('practice-hint')&&!detail.open){detail.querySelectorAll('details.practice-answer').forEach(function(answer){answer.open=false;});}},true);})();

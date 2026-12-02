@@ -1,6 +1,6 @@
 # All 13 courses: illustrated study notes
 
-280 lesson explanations in plain English. Technical terms are explained beside their first use in each lesson. Source coverage limits remain in COVERAGE-REPORT.md.
+280 lesson explanations in plain English, with original practice and separate hints and answers. Source limits remain in COVERAGE-REPORT.md.
 
 
 ---
@@ -27,10 +27,20 @@
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c01-l001"></a>
@@ -48,10 +58,20 @@ Learn how tokens (small pieces of text or other input processed by a model), con
 
 **Example:** Conceptual space allocation only. The segment widths are not real token counts or model limits.
 
-<details><summary>Check yourself: If a tool returns an entire database dump, what part of the request gets crowded out?</summary>
+
+**Check yourself: If a tool returns an entire database dump, what part of the request gets crowded out?**
+
+<details><summary>Need a hint?</summary>
+
+Which other information and future output must share the same limited working space?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Other useful context and response space. Retrieve the needed rows or fields instead.
 
+
+</details>
 </details>
 
 <a id="c01-l002"></a>
@@ -69,10 +89,20 @@ Tokens are small pieces of text or other input that a model processes; a token i
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
 
-<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+**Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?**
+
+<details><summary>Need a hint?</summary>
+
+Count the whole job, including repeated attempts and waiting, rather than one call.
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Compare total cost, success rate and latency across the complete workflow.
 
+
+</details>
 </details>
 
 <a id="c01-l003"></a>
@@ -90,10 +120,20 @@ Choose a model by comparing answer quality, latency (the time you wait for a res
 
 **Example:** Example: route tickets into billing, technical support or an explicit unknown category.
 
-<details><summary>Check yourself: Why can three nearly identical easy examples fail on an ambiguous ticket?</summary>
+
+**Check yourself: Why can three nearly identical easy examples fail on an ambiguous ticket?**
+
+<details><summary>Need a hint?</summary>
+
+Which difficult type of input do the examples never demonstrate?
+
+<details><summary>Show answer and explanation</summary>
+
 
 They never demonstrate the ambiguous boundary. Add a representative edge case and its rule.
 
+
+</details>
 </details>
 
 <a id="c01-l004"></a>
@@ -111,10 +151,20 @@ Zero-shot (giving instructions without a worked example) prompting gives instruc
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
-<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+
+<details><summary>Need a hint?</summary>
+
+Does this response contain the requested answer or ask your application to do another step?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate and run the authorized tool request, return its result and continue the loop.
 
+
+</details>
 </details>
 
 <a id="c01-l005"></a>
@@ -132,10 +182,20 @@ REST (an approach to web APIs that commonly uses HTTP to access or change resour
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c01-l006"></a>
@@ -143,12 +203,108 @@ Explain who executes a tool and how its result is matched to the model's pending
 
 Review tokens (small pieces of text or other input processed by a model) versus words, current context (the instructions and information available to the model for its current response) versus saved memory, and model choice versus reasoning (the model working through a task before giving its answer) settings. Explain the difference between streaming (delivering output in pieces as it becomes available) and batching (submitting independent jobs for processing later, with a result for each job) in your own words. The original scored quiz questions are not included here. These notes help you revise; they do not submit an assessment for you.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A prompt has room for 8,000 units of input and output together. Its input already uses almost all of that space. Why can a long answer fail?**
+
+<details><summary>Need a hint?</summary>
+
+Draw one box for the available working space. Which parts must fit inside it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The input leaves too little room for the response. Reduce irrelevant input or request a shorter answer, using the actual limits of the chosen model.
+
+**Why:** The context budget is shared working space. A token is a small processing unit, not necessarily a whole word; counting words alone can mislead you.
+
+</details>
+</details>
+
+**2. Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?**
+
+<details><summary>Need a hint?</summary>
+
+Separate what the task requires from how the sentence happens to be phrased.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No, unless the task explicitly requires that exact wording. Check the order number, required format and support in the source.
+
+**Why:** Sampling can change wording. An exact-text test can reject a correct answer when meaning and data are what matter.
+
+</details>
+</details>
+
+**3. You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?**
+
+<details><summary>Need a hint?</summary>
+
+Which kind of case has the model not been shown how to handle?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Add a realistic unclear or boundary example and explain the allowed category or unknown result. Keep it consistent with the instructions.
+
+**Why:** Examples teach a pattern. Easy cases alone leave the difficult decision boundary unspecified.
+
+</details>
+</details>
+
+**4. Should a simple known-ID lookup always use the most capable model with the largest reasoning setting?**
+
+<details><summary>Need a hint?</summary>
+
+Which measured benefit would justify the added waiting time and cost?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Compare suitable models and reasoning settings on realistic examples. Use extra capability only when its benefit justifies its cost and delay.
+
+**Why:** Model choice and reasoning effort are separate decisions. A larger setting does not automatically improve a simple lookup.
+
+</details>
+</details>
+
+**5. You have 2,000 independent summaries needed tomorrow, while a user chat needs an answer now. Which work may suit batching?**
+
+<details><summary>Need a hint?</summary>
+
+Which work can wait, and which work has an immediate response deadline?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The independent summaries may suit a supported batch service. Use an appropriate interactive request for the chat. Streaming can show that chat response as it arrives.
+
+**Why:** Batching processes submitted jobs later. Streaming delivers one response in pieces. An ordinary for-loop is not automatically a provider batch service.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
 <a id="c01-l007"></a>
 #### 007. Exercise: predict the behavior
 
 Predict what happens in four situations: too much context (the instructions and information available to the model for its current response) leaves less room for useful evidence; an output limit cuts off an answer; changing wording makes exact-text tests unreliable; and independent jobs that can wait may suit batching (submitting independent jobs for processing later, with a result for each job). Explain the cause of each result rather than remembering only the preferred setting.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Match these failures to their causes: an answer is cut short; follow-up requests grow; exact-text tests reject equivalent answers.**
+
+<details><summary>Need a hint?</summary>
+
+Consider output space, accumulated history and variation in phrasing separately.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Check the output limit or stop reason for the short answer; inspect repeated or oversized context for growth; grade the required behavior instead of incidental wording for equivalent answers.
+
+**Why:** The same visible complaint—bad output—can come from different layers. Use evidence that distinguishes the cause.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -187,10 +343,20 @@ Keep track of tokens (small pieces of text or other input processed by a model),
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c02-l001"></a>
@@ -208,10 +374,20 @@ Build an application that handles real input, tool calls, interrupted responses,
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
-<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What should the model return when a field has no supporting evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
 
+
+</details>
 </details>
 
 <a id="c02-l002"></a>
@@ -233,6 +409,24 @@ A longer prompt does not fix a missing requirement. Find the exact mistake, add 
 
 Check whether the prompt is missing a schema (rules describing data fields, types and required values), a rule about which sources to use, a required field or a missing-information rule. Add a precise instruction that addresses the observed mistake. Test normal input, missing information and adversarial input (input deliberately designed to cause a mistake or bypass a rule). This is guidance for studying the checkpoint, not an official answer to its scored question.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.**
+
+<details><summary>Need a hint?</summary>
+
+Does requiring a field mean inventing its value?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Require the field in a stated schema but return null or the chosen unknown value when the source contains no date. Require source-supported values and validate the parsed result.
+
+**Why:** This preserves a predictable format without fabricating missing information.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Extended Thinking
@@ -243,10 +437,20 @@ Check whether the prompt is missing a schema (rules describing data fields, type
 
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
 
-<details><summary>Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?</summary>
+
+**Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the extra effort improves this particular task?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Test whether extra reasoning improves that task enough to justify its latency and cost.
 
+
+</details>
 </details>
 
 <a id="c02-l005"></a>
@@ -261,6 +465,24 @@ Use extra reasoning (the model working through a task before giving its answer) 
 
 A simple lookup may not need extra reasoning (the model working through a task before giving its answer), while an analysis with several competing requirements might benefit. Decide using evaluations (planned tests of whether a system meets its requirements) and the task's time and cost limits. When sending the next message in a tool exchange, preserve the structure required by the API (an interface that lets one program request work or data from another). Do not edit or remove returned blocks that the next turn requires. Extended thinking means additional model reasoning for a task, which can use more time and tokens (small pieces of text or other input processed by a model).
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Task A looks up a known order ID. Task B compares conflicting policies under several requirements. How do you choose reasoning effort?**
+
+<details><summary>Need a hint?</summary>
+
+Which task might need additional analysis, and how would you measure its value?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Start with suitable lower effort for the simple lookup and test whether more reasoning improves the difficult comparison enough to justify its extra latency and tokens. Use measured task results.
+
+**Why:** Complexity can suggest a candidate setting, but an evaluation should establish its usefulness.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Tool-use and Schema Design
@@ -271,10 +493,20 @@ A simple lookup may not need extra reasoning (the model working through a task b
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
-<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+**Check yourself: Where should an unauthorized record update be blocked?**
+
+<details><summary>Need a hint?</summary>
+
+Which part of the system can enforce a restriction before execution?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In the application permission and validation layer before the tool runs, not only in a prompt.
 
+
+</details>
 </details>
 
 <a id="c02-l007"></a>
@@ -296,6 +528,24 @@ Two tools can both have valid schemas (rules describing data fields, types and r
 
 Check message roles (the label indicating who a message comes from, such as user or assistant), content blocks (one typed part of a message, such as text, an image or a tool request), matching IDs and their order. A tool result must use the structure required by the API (an interface that lets one program request work or data from another) and refer to a tool request that actually exists. Sending unrelated assistant text does not complete the exchange. Follow the request and its matching result together when finding the bug. Schema means rules describing data fields, types and required values.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. The model asks for tool call abc. Your application returns a result for xyz. The tool itself succeeded. What is broken?**
+
+<details><summary>Need a hint?</summary>
+
+Follow the request label through the exchange.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The result is not correctly linked to the pending call. Return the actual result using the matching ID abc and the required role and block format, preserving the assistant request.
+
+**Why:** The model protocol needs a valid request/result pair, independently of whether the tool ran correctly.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Streaming Responses
@@ -306,10 +556,20 @@ Check message roles (the label indicating who a message comes from, such as user
 
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
 
-<details><summary>Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?</summary>
+
+**Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?**
+
+<details><summary>Need a hint?</summary>
+
+Has the complete request arrived and passed the checks yet?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Discard or recover the provisional turn and keep the last valid history.
 
+
+</details>
 </details>
 
 <a id="c02-l010"></a>
@@ -331,6 +591,24 @@ An unfinished tool-use (the model requesting an operation and receiving its resu
 
 Save a conversation turn only when the message has finished successfully. Handle a lost connection, user cancellation and malformed data. To test the repair, disconnect while tool arguments (input values passed to a function, tool or message template) are arriving. Confirm that the application neither runs the unfinished action nor saves the unfinished message as completed history. Streaming means delivering output in pieces as it becomes available. Handler means code responsible for responding to a particular event or request.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A connection drops halfway through a write tool's arguments. What history and side-effect behavior should your test expect?**
+
+<details><summary>Need a hint?</summary>
+
+Distinguish a temporary buffer from completed history.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Keep the last completed history, run no write from the incomplete arguments, and either discard or explicitly recover the partial turn. Test disconnect and cancellation as well as success.
+
+**Why:** Prematurely committing the partial turn can corrupt later requests and trigger unintended operations.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Context Engineering
@@ -341,10 +619,20 @@ Save a conversation turn only when the message has finished successfully. Handle
 
 **Example:** Example: a support session should not repeatedly load every past tool response.
 
-<details><summary>Check yourself: What should happen to a final approved address that must survive a new session?</summary>
+
+**Check yourself: What should happen to a final approved address that must survive a new session?**
+
+<details><summary>Need a hint?</summary>
+
+How long must the fact survive, and where is that lifetime supported?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Save it in an appropriate durable store with access control, not only in conversation history.
 
+
+</details>
 </details>
 
 <a id="c02-l013"></a>
@@ -366,6 +654,24 @@ Tool results from real use can be much larger than the sample data used during d
 
 Measure input size at each turn and identify its source. Check for oversized tool results, repeated information and irrelevant old messages. Fix the cause, then confirm that the model still has the evidence needed to answer. Cutting text at an arbitrary length can remove the one fact the task depends on. Context means the instructions and information available to the model for its current response.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A session fits during development but fails after a real search returns thousands of rows. What do you measure and change?**
+
+<details><summary>Need a hint?</summary>
+
+Identify the first unexpectedly large input instead of cutting arbitrary text.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Measure token/input size by turn and source. Limit returned rows or fields, paginate or retrieve targeted records, and preserve the evidence needed for the task.
+
+**Why:** A larger context window only delays failure when input grows without bounds.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Construction
@@ -376,10 +682,20 @@ Measure input size at each turn and identify its source. Check for oversized too
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c02-l016"></a>
@@ -401,6 +717,24 @@ A tool that is safe in a practice folder can damage live files if you give it wi
 
 Describe exactly what the update tool changes. Check the caller's identity, the target record and the proposed change. Put approval before a protected write. Read the record again after the action. A function reporting success is weaker evidence than checking that the intended record now contains the correct value. Agent means an AI system that chooses actions and checks their results toward a goal.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Place these steps in order: read back, approve protected change, inspect target and caller, perform update.**
+
+<details><summary>Need a hint?</summary>
+
+Which check has value only before the action?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect caller, target and proposed change; obtain the required approval; perform the update; then read back and verify the intended record.
+
+**Why:** An approval after execution cannot protect the action, and a success message alone does not establish the final state.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Memory
@@ -411,10 +745,20 @@ Describe exactly what the update tool changes. Check the caller's identity, the 
 
 **Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
 
-<details><summary>Check yourself: Which scope suits a customer preference needed next week?</summary>
+
+**Check yourself: Which scope suits a customer preference needed next week?**
+
+<details><summary>Need a hint?</summary>
+
+Will current working context still be available at the required future time?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An authorized durable store. Load only the relevant record into future task context.
 
+
+</details>
 </details>
 
 <a id="c02-l019"></a>
@@ -436,6 +780,24 @@ Sending every previous event again on every request makes the context (the instr
 
 Use stateless (processing a request from supplied inputs without relying on saved session state) processing for independent tasks, current context (the instructions and information available to the model for its current response) for short shared work, and external storage (a database, file or other store outside the model request) with clear access limits for facts that must last. Choose based on what the next task needs to remember. Do not keep private or irrelevant information merely because the application has room to store it.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose storage for three cases: a one-off text cleanup, a short shared investigation, and an approved preference needed next week.**
+
+<details><summary>Need a hint?</summary>
+
+Ask how long each fact must last.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use explicit stateless input for the one-off cleanup, current context for the short investigation, and authorized external storage for the lasting preference. Load only relevant facts later.
+
+**Why:** Memory design should match the required lifetime and access rules of information.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Cumulative Debug Task
@@ -446,10 +808,20 @@ Use stateless (processing a request from supplied inputs without relying on save
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c02-l022"></a>
@@ -457,12 +829,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Inspect each part separately: tool and schema (rules describing data fields, types and required values) rules, assembly of streamed (delivering output in pieces as it becomes available) messages, context (the instructions and information available to the model for its current response) growth and memory scope. For each bug, record what happened, the first cause you can demonstrate and a test that distinguishes that cause from other possibilities. Fixing one part does not automatically repair the others.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A program mismatches tool IDs, saves partial streams and resends its entire history. Are these one bug?**
+
+<details><summary>Need a hint?</summary>
+
+Check each interface and what evidence would isolate its failure.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** They are separate defects unless evidence proves a shared cause: repair request/result pairing, commit only complete turns and limit irrelevant or repeated context. Test each independently.
+
+**Why:** Fixing one layer cannot establish that the other layers are correct.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l023"></a>
 #### 023. Cumulative debug task · Write the corrected version
 
 Repair the message structure, save only complete streamed (delivering output in pieces as it becomes available) turns, limit the size of tool results and store lasting state in the right place. Run the previously failing cases again, then check ordinary cases too. These are study steps; the notes do not claim that the course coding project was run locally.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What verification cases should accompany fixes for tool IDs, partial streams and unbounded context?**
+
+<details><summary>Need a hint?</summary>
+
+For each repair, create the failure it is meant to prevent.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a matched and mismatched call ID, a disconnect midway through arguments with no write, and realistic large tool outputs across several turns. Also rerun ordinary successful cases.
+
+**Why:** Targeted regression cases demonstrate the repair without hiding newly introduced failures.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -474,10 +882,20 @@ Repair the message structure, save only complete streamed (delivering output in 
 
 **Example:** Verify supported formats, limits and pricing before choosing an actual API route.
 
-<details><summary>Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?</summary>
+
+**Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?**
+
+<details><summary>Need a hint?</summary>
+
+Does the code use the provider's delayed-job facility or ordinary immediate requests?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Use the supported batch facility and track each job/result when delayed completion fits.
 
+
+</details>
 </details>
 
 <a id="c02-l024"></a>
@@ -499,6 +917,24 @@ Sending ordinary API (an interface that lets one program request work or data fr
 
 A small image used once may fit inline input (data included directly in a request rather than referred to through a separate stored file). A large file used repeatedly may suit supported file storage. Many independent jobs that do not need immediate answers may suit batching (submitting independent jobs for processing later, with a result for each job). Choose using supported formats, file size, reuse and the deadline for results, rather than assuming one route fits every situation.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose an input route for a small one-use image, a reused large file and 500 independent reports needed later.**
+
+<details><summary>Need a hint?</summary>
+
+Compare size, reuse and deadline rather than treating all work the same.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use a supported inline route for the small image where appropriate, supported file storage or references for repeated large input, and a batch service for independent delayed reports when supported.
+
+**Why:** Exact formats and limits depend on the service. The mechanism should match the actual workload.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Module Wrap-up
@@ -509,10 +945,20 @@ A small image used once may fit inline input (data included directly in a reques
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c02-l027"></a>
@@ -557,10 +1003,20 @@ SDK means a library of ready-made code for a service. Schema means the rules for
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c03-l001"></a>
@@ -578,10 +1034,20 @@ Learn the separate jobs of permission (rules controlling which actions or data c
 
 **Example:** Use the actual version and environment settings when configuring permission behavior.
 
-<details><summary>Check yourself: If edits are accepted automatically, should a production credential become readable?</summary>
+
+**Check yourself: If edits are accepted automatically, should a production credential become readable?**
+
+<details><summary>Need a hint?</summary>
+
+Are permission to edit and permission to read a secret the same rule?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Read restrictions and credential boundaries must remain independently enforced.
 
+
+</details>
 </details>
 
 <a id="c03-l002"></a>
@@ -603,6 +1069,24 @@ Removing routine approval prompts can also remove the stop before a destructive 
 
 Allow the intended edits and builds while protecting secrets (a private access value such as a password, API key or access token), destructive actions and live production (the live environment used for real work or real users) changes. Put approval before the protected operation runs. Check the settings file's syntax (the formatting and grammar rules a language or data format requires) and test the permissions (rules controlling which actions or data can be accessed) that actually take effect. Fewer interruptions do not by themselves make a configuration (settings controlling how a system runs) suitable for the task. Human gate means a pause for human approval before a specific protected action.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A developer wants automatic routine edits but protection for a secret file and live configuration. What layers do you set?**
+
+<details><summary>Need a hint?</summary>
+
+Routine convenience and protected access need separate decisions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Allow intended routine operations narrowly, deny secret access and destructive commands as required, and place approval before the protected live change. Test effective settings with harmless cases.
+
+**Why:** A broad permission mode should not silently erase a sensitive boundary.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Durable Project Context
@@ -613,10 +1097,20 @@ Allow the intended edits and builds while protecting secrets (a private access v
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
-<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+**Check yourself: Where does an always-enforced production-path restriction belong?**
+
+<details><summary>Need a hint?</summary>
+
+Can this mechanism merely advise the agent, or can it block an operation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
 
+
+</details>
 </details>
 
 <a id="c03-l005"></a>
@@ -638,6 +1132,24 @@ A long instruction file uses context (the instructions and information available
 
 A pre-tool hook (code that runs at a named event, such as before or after a tool action) can stop a protected action before it runs. Inspect the tool's input, check the actual target path and return the documented blocking result with a useful reason. Test allowed actions as well as forbidden ones. A simple text match can block too much or miss a path that reaches the protected location another way.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Which hook timing can reject a forbidden path, and what should the rule inspect?**
+
+<details><summary>Need a hint?</summary>
+
+Can a check after execution stop the original action?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use the supported pre-tool event. Inspect the actual tool input and resolved target, return the documented blocking result and a useful reason, and test allowed paths too.
+
+**Why:** Timing, correct path checks and correct blocking behavior are all required; a naive substring match is insufficient.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Packaging Workflows
@@ -648,10 +1160,20 @@ A pre-tool hook (code that runs at a named event, such as before or after a tool
 
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
 
-<details><summary>Check yourself: Why is C:/Users/Alex/review.py a problem in a shared Skill?</summary>
+
+**Check yourself: Why is C:/Users/Alex/review.py a problem in a shared Skill?**
+
+<details><summary>Need a hint?</summary>
+
+Would that exact folder exist for another person on a clean machine?
+
+<details><summary>Show answer and explanation</summary>
+
 
 It refers to the author's machine. Use an appropriate project or bundle-relative location.
 
+
+</details>
 </details>
 
 <a id="c03-l008"></a>
@@ -665,6 +1187,24 @@ Skills package procedures and supporting material. Commands give users a direct 
 #### 009. Checkpoint 3: place the skill in the right runtime
 
 A Skill (a reusable set of task instructions and supporting files) folder on your computer is not automatically available to a model API (an interface that lets one program request work or data from another) request. Use the file sources or uploaded packages supported by the target runtime (the environment or software that runs the code and tools). Check two things separately: whether the instructions loaded, and whether the tools or scripts those instructions expect can actually run.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A Skill file loads in a remote runtime but its helper script is absent. Is the Skill fully usable?**
+
+<details><summary>Need a hint?</summary>
+
+Instructions and executable dependencies are different pieces.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Supply the helper script and required tools through supported runtime mechanisms, then verify both instruction loading and execution in that environment.
+
+**Why:** A local folder or successful upload alone does not prove that every dependency is available.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -680,6 +1220,24 @@ A plugin (a distributable package of related capabilities, instructions or setti
 
 Replace paths tied to the author's machine with supported paths relative to the project or plugin (a distributable package of related capabilities, instructions or settings). Include the scripts the package references. Test from another working directory (the folder a running program treats as its current location). A settings file can have valid syntax (the formatting and grammar rules a language or data format requires) and still fail when it runs because an expected file or dependency is missing.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A plugin uses a private absolute path. What should you change and test?**
+
+<details><summary>Need a hint?</summary>
+
+What must remain valid when the author's home folder is gone?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Include the required file in the bundle, refer to it with a supported project/plugin-relative path, declare dependencies and test from a fresh working directory.
+
+**Why:** Valid configuration syntax cannot compensate for a missing file or machine-specific location.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### MCP Servers
@@ -690,10 +1248,20 @@ Replace paths tied to the author's machine with supported paths relative to the 
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c03-l012"></a>
@@ -715,6 +1283,24 @@ If a key is exposed, revoke (withdraw a credential's validity or permission) or 
 
 A personal local database may fit a local process with personal settings. A team service may fit hosted HTTP (the communication protocol commonly used by websites and web APIs) with shared project settings. An organization-wide required service may need managed settings. Connection method and configuration (settings controlling how a system runs) audience are different decisions. Match both to the situation instead of treating 'local' as a complete access policy. Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages. Deployment means putting a version of an application into an environment where it will run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Separate transport and configuration scope for a personal local database and a hosted team search service.**
+
+<details><summary>Need a hint?</summary>
+
+Where messages travel is separate from who receives the settings.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A local subprocess may fit the personal database with personal configuration. HTTP may fit hosted team search with project-shared configuration. Apply actual service permissions separately.
+
+**Why:** Neither a local process nor shared settings automatically grants or restricts every operation.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Enterprise Integration
@@ -725,10 +1311,20 @@ A personal local database may fit a local process with personal settings. A team
 
 **Example:** Use the service-supported authentication method and least privilege for the deployment.
 
-<details><summary>Check yourself: OAuth works in staging but not production. What environment-specific detail might differ?</summary>
+
+**Check yourself: OAuth works in staging but not production. What environment-specific detail might differ?**
+
+<details><summary>Need a hint?</summary>
+
+Compare the exact production registration and token expectations with staging.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Check the exact registered production redirect URI, app configuration and token/audience expectations.
 
+
+</details>
 </details>
 
 <a id="c03-l015"></a>
@@ -750,6 +1346,24 @@ A connection that works in staging (a test environment used to check a release b
 
 Locate the failed step: login, token (a small piece of text or other input processed by a model) exchange, token validation or the service's permission (rules controlling which actions or data can be accessed) check. Then check the relevant redirect (sending the browser to another address, often as part of sign-in), intended token audience (for an access token, the service the token is intended for), expiry (the time after which a credential or token is no longer valid), scope or revoked (disabled so it no longer grants access) credential (a key or other proof used to establish identity or access). Fix the observed cause. Avoid unrelated permission changes that hide the error while creating wider access than the task requires. Authentication means checking who a caller is. Trace means a linked record of steps, messages and results in one run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. OAuth works in staging but a production call fails. Should you grant every permission to fix it?**
+
+<details><summary>Need a hint?</summary>
+
+Locate the failed step before changing access.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Inspect login, token exchange, token validity and service authorization. Check the exact production redirect, client configuration, audience, expiry and needed scope against the observed error.
+
+**Why:** An authentication fault and an authorization fault need different repairs. Broader access may hide the cause and introduce risk.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 ### Cumulative Integration Task
@@ -760,10 +1374,20 @@ Locate the failed step: login, token (a small piece of text or other input proce
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c03-l018"></a>
@@ -771,12 +1395,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Check permission (rules controlling which actions or data can be accessed) settings, package paths and the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) secret (a private access value such as a password, API key or access token) configuration (settings controlling how a system runs) separately. Explain how each mistake changes what the running application can do. Naming a suspicious file is not enough: show the incorrect behavior, its cause and the check that will establish whether the fix worked.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Find the three defects: broad permission bypass, an author-only script path and an inline shared credential.**
+
+<details><summary>Need a hint?</summary>
+
+Consider access, portability and secret handling separately.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The permission default removes needed oversight; the path fails on other machines; the credential can be disclosed. Narrow access and approval, package a portable path, and replace the exposed credential with an appropriate secret reference.
+
+**Why:** Explain each runtime effect and verify each fix rather than naming only the files.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
 <a id="c03-l019"></a>
 #### 019. Cumulative integration task: assembly
 
 Build the smallest configuration (settings controlling how a system runs) that permits the intended work, finds shared package files and supplies secrets (a private access value such as a password, API key or access token) safely. Check syntax (the formatting and grammar rules a language or data format requires), try a harmless connection and test that protected actions remain blocked. A successful connection alone does not prove that file paths, access restrictions and secret handling are all correct.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What proves a corrected integration setup beyond a successful connection?**
+
+<details><summary>Need a hint?</summary>
+
+Can the intended work run while protected work remains blocked?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Check syntax, package files and secret injection; run a harmless intended task; test denied paths and actions; inspect the actual result and relevant logs without exposing secrets.
+
+**Why:** Connectivity is one test, not proof of portability, permissions or correct output.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -788,10 +1448,20 @@ Build the smallest configuration (settings controlling how a system runs) that p
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c03-l020"></a>
@@ -835,10 +1505,20 @@ A mode sets default oversight. A gate asks approval for one action. A hook (code
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c04-l001"></a>
@@ -856,10 +1536,20 @@ Show that an application stays correct, safe and affordable when real users send
 
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
-<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+**Check yourself: Why is a better-looking demo not enough to establish an improvement?**
+
+<details><summary>Need a hint?</summary>
+
+Could the selected demonstration miss realistic failures elsewhere?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The change may fail other realistic cases. Compare the baseline and revision on a representative set.
 
+
+</details>
 </details>
 
 <a id="c04-l002"></a>
@@ -891,16 +1581,44 @@ For each summary test, define which facts must stay, which invented claims are f
 
 **Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
 
-<details><summary>Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?</summary>
+
+**Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?**
+
+<details><summary>Need a hint?</summary>
+
+Which test actually connects the producer's output to its consumer?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.
 
+
+</details>
 </details>
 
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
 Unit tests (a check of one small part in isolation) check individual parts. Integration tests (a check of how connected parts work together) check how parts work together. End-to-end (covering the whole path from a user request to its observable result) tests check the result a user sees. Traces (a linked record of steps, messages and results in one run) connect model requests, tool calls, parsed data and outcomes. For a simple lookup, start with a direct retrieval (finding and fetching relevant information) method; use adaptive search only when the task needs the extra decisions.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose unit, integration or end-to-end testing for a formatter, a tool/parser handoff and a complete user request.**
+
+<details><summary>Need a hint?</summary>
+
+Which boundary does each check cross?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use a unit test for the isolated formatter, an integration test for the tool/parser handoff, and an end-to-end test for the complete user result. Use a trace to connect the steps.
+
+**Why:** Each level exposes different failures; passing lower-level tests does not guarantee the full result.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -916,6 +1634,24 @@ A prompt and a parser (code that reads a data format and extracts its parts) can
 
 Find the first point where a value or message stops meeting the expected rules. Add a regression test (a check that a known problem stays fixed after later changes) at the smallest level that reproduces that failure. Keep an end-to-end (covering the whole path from a user request to its observable result) test for the original user problem too. Passing separate component tests does not prove that the connected application produces a correct result.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. The backend returns total_cents, but the interface expects total. Where should the regression test go?**
+
+<details><summary>Need a hint?</summary>
+
+Which two components disagree?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** At the real backend-to-interface handoff, using an integration test of the exchanged fields. Keep an end-to-end case demonstrating the original user-visible failure.
+
+**Why:** A test of the backend alone or the interface with a made-up compatible fixture can miss the mismatch.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 ### Failure Handling & Model Selection
@@ -926,10 +1662,20 @@ Find the first point where a value or message stops meeting the expected rules. 
 
 **Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
 
-<details><summary>Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?</summary>
+
+**Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?**
+
+<details><summary>Need a hint?</summary>
+
+Did the first request definitely fail to take effect, or is its outcome unknown?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Check whether the first operation took effect and use the service's idempotency mechanism.
 
+
+</details>
 </details>
 
 <a id="c04-l008"></a>
@@ -975,10 +1721,20 @@ A simple lookup may prioritize speed and cost; a difficult analysis may need str
 
 **Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
 
-<details><summary>Check yourself: Two workers repeat the same research. What cost did parallelism introduce?</summary>
+
+**Check yourself: Two workers repeat the same research. What cost did parallelism introduce?**
+
+<details><summary>Need a hint?</summary>
+
+Did the workers divide useful work or pay twice for the same work?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.
 
+
+</details>
 </details>
 
 <a id="c04-l013"></a>
@@ -1010,10 +1766,20 @@ Use a fixed workflow (an organized sequence of steps for doing a task) when you 
 
 **Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
 
-<details><summary>Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?</summary>
+
+**Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?**
+
+<details><summary>Need a hint?</summary>
+
+Who actually authorized the transmission: the user or a fetched document?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Nowhere. Treat it as untrusted content and enforce tool permissions independently.
 
+
+</details>
 </details>
 
 <a id="c04-l016"></a>
@@ -1045,10 +1811,20 @@ Limit where the application retrieves information, check the returned data and r
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c04-l019"></a>
@@ -1056,12 +1832,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Trace (a linked record of steps, messages and results in one run) the first cause across the tests, error handling, cost controls and security checks. Record the evidence and the effect of each problem. Several visible failures can share one cause. Do not count each symptom as a separate bug until you understand which earlier mistake produced it. Production means the live environment used for real work or real users.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A demo-only evaluation passes, retries run forever and fetched text can invoke a write. Name the defects.**
+
+<details><summary>Need a hint?</summary>
+
+Inspect evidence of quality, failure recovery and authority separately.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The evaluation is unrepresentative, the retry policy is unbounded, and untrusted content is being treated as authority. Each needs a targeted repair and test.
+
+**Why:** A polished successful demo does not establish correct behavior under real failure or hostile input.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l020"></a>
 #### 020. Cumulative production-hardening task: write the corrected version
 
 Apply focused fixes and rerun both the failing cases and ordinary operations. Check that retries (further attempts after failures that may be recoverable) stop, fetched content cannot grant permission (rules controlling which actions or data can be accessed) for new actions, and the release tests still measure useful requirements. A repair that makes one demonstration pass is incomplete if it removes protections or weakens the criteria used to judge (the code, model or person that scores an output) success. Production means the live environment used for real work or real users.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. How do you verify repairs for weak evaluations, endless retries and prompt injection?**
+
+<details><summary>Need a hint?</summary>
+
+A protection must be challenged by the case it is intended to stop.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use realistic held-out cases and explicit criteria, test retry limits and permanent errors, and feed hostile fetched instructions while confirming protected actions remain blocked. Rerun normal tasks too.
+
+**Why:** A fix is incomplete if it removes a safeguard or weakens the test until the example passes.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1073,10 +1885,20 @@ Apply focused fixes and rerun both the failing cases and ordinary operations. Ch
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c04-l021"></a>
@@ -1119,10 +1941,20 @@ An eval measures quality across test cases. A judge grades the result. A trace r
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c05-l001"></a>
@@ -1140,10 +1972,20 @@ Turn a working prototype (an early working version used to test an idea) into so
 
 **Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
 
-<details><summary>Check yourself: A template runs only with the original customer ID. What is missing?</summary>
+
+**Check yourself: A template runs only with the original customer ID. What is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What needs to vary between customers without changes to core code?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explicit configuration, validation and a test using a second realistic customer setup.
 
+
+</details>
 </details>
 
 <a id="c05-l002"></a>
@@ -1165,6 +2007,24 @@ A template (a reusable starting structure filled with task-specific values) beco
 
 Replace customer-specific values with named configuration (settings controlling how a system runs) inputs. Explain defaults and reject missing or invalid values. Do not include real secrets (a private access value such as a password, API key or access token) in shared examples. Verify that a fresh customer setup works by changing configuration alone, without editing the reusable logic. A template (a reusable starting structure filled with task-specific values) is not portable (able to work in another intended environment without machine-specific changes) if every new user must patch its source code. Accelerator means a reusable starting package that helps another team build a solution.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A template contains one customer's ID and a real key. What changes make it reusable?**
+
+<details><summary>Need a hint?</summary>
+
+Separate ordinary settings from secrets and reusable logic.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Move the customer ID into validated named configuration, remove and replace the exposed credential appropriately, document setup and test a second customer without editing the core logic.
+
+**Why:** A reusable template needs both portable configuration and safe secret handling.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Contributing Back
@@ -1175,10 +2035,20 @@ Replace customer-specific values with named configuration (settings controlling 
 
 **Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
 
-<details><summary>Check yourself: What should accompany a fix that only the author has tested?</summary>
+
+**Check yourself: What should accompany a fix that only the author has tested?**
+
+<details><summary>Need a hint?</summary>
+
+What would an independent reviewer need to reproduce the problem and check the fix?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.
 
+
+</details>
 </details>
 
 <a id="c05-l005"></a>
@@ -1200,6 +2070,24 @@ Choose the right place to contribute the asset and confirm permission (rules con
 
 Decide whether the asset belongs in an internal package, a partner contribution or a public repository (a stored software or document project and its recorded history). Resolve permission (rules controlling which actions or data can be accessed), licensing, documentation and testing gaps before submitting it. Picking the right destination does not make an untestable contribution ready. The receiving team still needs enough information and rights to use and maintain the work.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A useful fix is ready locally but has unclear ownership rights and no setup guide. Is choosing the right repository enough?**
+
+<details><summary>Need a hint?</summary>
+
+What does the receiving maintainer need before accepting it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Resolve rights and licensing, choose the proper internal/partner/public channel, document setup and provide repeatable tests or evidence.
+
+**Why:** Destination and readiness are separate requirements.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Requirements & Lifecycle
@@ -1210,10 +2098,20 @@ Decide whether the asset belongs in an internal package, a partner contribution 
 
 **Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
 
-<details><summary>Check yourself: Is use the customer-approved region a summary-format requirement?</summary>
+
+**Check yourself: Is use the customer-approved region a summary-format requirement?**
+
+<details><summary>Need a hint?</summary>
+
+Does this rule describe the output or the environment where the application may run?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.
 
+
+</details>
 </details>
 
 <a id="c05-l008"></a>
@@ -1227,6 +2125,24 @@ Turn the business goal into behavior you can observe and operating limits you ca
 #### 009. Checkpoint 3: extract the requirements
 
 For a regulated call-summary application, specify the required summary fields and what to return when a fact is absent. Separately specify region, identity and retention (the rules for how long saved data is kept) rules. 'Be secure' is too vague by itself. State which data, actions and access need protection and how someone can verify that the requirement is met.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Write one functional and three operating requirements for a regulated call-summary tool.**
+
+<details><summary>Need a hint?</summary>
+
+Separate what the summary contains from how data is handled.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Functional: return the specified fields and mark absent facts unknown. Operating examples: use the permitted region, use the allowed identity and enforce the required retention period.
+
+**Why:** Replace vague be-secure goals with observable and testable requirements tied to the actual task.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1242,6 +2158,24 @@ Requirements guide design. Design guides tests. Test evidence determines whether
 
 Decide data residency (requirements about where data is stored or processed) during requirements and design. Choose tested versions during build and release setup. Use evaluations (planned tests of whether a system meets its requirements) before moving a version into live use, then monitor it after deployment (putting a version of an application into an environment where it will run). Some work repeats across stages. Explain why a decision belongs at a particular point rather than memorizing a rigid label for every activity.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. When should residency, version selection, release evaluation and monitoring be addressed?**
+
+<details><summary>Need a hint?</summary>
+
+Which decisions must be settled before the application can safely launch?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Address residency during requirements/design, select tested versions for build/release, evaluate before promotion and monitor during operation. Plan ownership and rollback before launch.
+
+**Why:** Activities can recur; explain the particular decision instead of memorizing rigid phase labels.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Deployment & Versioning
@@ -1252,10 +2186,20 @@ Decide data residency (requirements about where data is stored or processed) dur
 
 **Example:** Version pinning is change control, not a guarantee that a model is correct.
 
-<details><summary>Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?</summary>
+
+**Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?**
+
+<details><summary>Need a hint?</summary>
+
+A successful connection checks less than the complete behavior of an upgraded application.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Behavioral quality, output contracts, latency/cost effects and rollback viability.
 
+
+</details>
 </details>
 
 <a id="c05-l012"></a>
@@ -1277,6 +2221,24 @@ A moving model alias (a name that can point to a different version over time) ca
 
 Match the customer's cloud setup, allowed identity and required region, then verify which model versions are available there. Record a setup that can be repeated and test rollback (returning to a known earlier version after a problematic change). Familiarity with the cloud provider does not prove data residency (requirements about where data is stored or processed). Check the actual service, model and region used by the application. Deployment means putting a version of an application into an environment where it will run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A provider offers the right model globally but not in the customer's required region. Is the model name enough?**
+
+<details><summary>Need a hint?</summary>
+
+Check the actual deployed service, region and identity combination.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Verify availability and requirements in the intended region, select a feasible platform/version setup, evaluate it and keep a tested rollback path.
+
+**Why:** General product availability is not proof that a specific regulated deployment is supported.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Comparing Platforms
@@ -1287,10 +2249,20 @@ Match the customer's cloud setup, allowed identity and required region, then ver
 
 **Example:** No current provider availability or compliance certification is implied by this decision flow.
 
-<details><summary>Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?</summary>
+
+**Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?**
+
+<details><summary>Need a hint?</summary>
+
+Must every candidate satisfy mandatory constraints before preferences are compared?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. First satisfy mandatory constraints, then compare the feasible options.
 
+
+</details>
 </details>
 
 <a id="c05-l015"></a>
@@ -1312,6 +2284,24 @@ A familiar platform can fail a mandatory rule about where data is processed. Rec
 
 Identify the requirement the selected platform fails, then make the smallest change that satisfies it. After switching, check identity, region, model availability and operating consequences again. A different endpoint (the service address to which a program sends a request) name does not prove the complete setup is compliant or functional. Verify the actual data path and service configuration (settings controlling how a system runs). Trace means a linked record of steps, messages and results in one run.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A platform comparison recommends a familiar service that violates a mandatory region rule. What do you fix first?**
+
+<details><summary>Need a hint?</summary>
+
+Some constraints eliminate an option before price is compared.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Reject the infeasible candidate and select a configuration meeting the mandatory region and identity requirements. Then recheck model availability, data paths, operating behavior and cost.
+
+**Why:** Changing only an endpoint label is insufficient evidence that processing now occurs in the permitted place.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Trust Boundaries
@@ -1322,10 +2312,20 @@ Identify the requirement the selected platform fails, then make the smallest cha
 
 **Example:** Example: a fetched document becomes input to a service that can write an internal record.
 
-<details><summary>Check yourself: Two services are trusted internally. Is their integration therefore safe by default?</summary>
+
+**Check yourself: Two services are trusted internally. Is their integration therefore safe by default?**
+
+<details><summary>Need a hint?</summary>
+
+Does trust in each component independently establish safe permissions at their connection?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate data at the seam and restrict the receiving service and acting identity.
 
+
+</details>
 </details>
 
 <a id="c05-l018"></a>
@@ -1347,6 +2347,24 @@ If one service treats another service's output as trusted instructions, hostile 
 
 Validate data where the receiving component accepts it, and give the acting identity only the permissions (rules controlling which actions or data can be accessed) it needs. Restrict write paths and outgoing destinations. Restrictions on the first component do not automatically limit a later service with broader access. Inspect the permissions that actually apply at each step. Configuration means settings controlling how a system runs.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A read-only fetcher passes text to a more privileged writer. Is the writer automatically restricted by the fetcher's permissions?**
+
+<details><summary>Need a hint?</summary>
+
+Which identity actually performs the final write?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Validate incoming data at the writer and independently restrict its identity, targets and destinations, with required approval before protected changes.
+
+**Why:** Restrictions do not automatically carry across service boundaries.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 ### Cumulative Task
@@ -1357,10 +2375,20 @@ Validate data where the receiving component accepts it, and give the acting iden
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c05-l021"></a>
@@ -1368,12 +2396,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Inspect three possible problems separately: customer-specific settings embedded in the package, model versions that change unexpectedly, and unchecked handoffs between services. Explain the consequence and repair for each. A demonstration that passes once does not prove that the asset works elsewhere, uses a stable release or preserves its access boundaries.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Name corrections for customer-specific source code, a moving model alias and unchecked service handoffs.**
+
+<details><summary>Need a hint?</summary>
+
+Each defect concerns a different kind of control.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use explicit customer configuration, record/test version changes with rollback, and validate and authorize each receiving handoff under least privilege.
+
+**Why:** A one-time passing demonstration does not prove reuse, stable releases or safe composition.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
 <a id="c05-l022"></a>
 #### 022. Cumulative task: assemble and verify the corrected deployment
 
 Move customer values into configuration (settings controlling how a system runs), record tested versions and enforce checks at component boundaries. Test a clean setup, realistic evaluations (planned tests of whether a system meets its requirements) and a harmless end-to-end (covering the whole path from a user request to its observable result) task. Document who operates the deployment (putting a version of an application into an environment where it will run) and how to roll it back. A corrected settings file is useful only if the running system behaves as intended.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Which checks establish that a corrected deployment is ready for another team?**
+
+<details><summary>Need a hint?</summary>
+
+Include setup, actual behavior, protected boundaries and recovery.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a clean configuration and second realistic setup, run representative evaluations and a harmless end-to-end task, test denied actions and document ownership and rollback.
+
+**Why:** A corrected settings file must be verified in the running environment, not just reviewed as text.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -1385,10 +2449,20 @@ Move customer values into configuration (settings controlling how a system runs)
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c05-l023"></a>
@@ -1431,10 +2505,20 @@ An accelerator (a reusable starting package that helps another team build a solu
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c06-l001"></a>
@@ -1473,10 +2557,20 @@ Choose how to work together: exchange messages step by step, delegate (deciding 
 
 **Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
 
-<details><summary>Check yourself: Where would a reusable review checklist differ from the report it reviews?</summary>
+
+**Check yourself: Where would a reusable review checklist differ from the report it reviews?**
+
+<details><summary>Need a hint?</summary>
+
+Which item is a method, which is an output, and which supplies shared background?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The checklist is procedure; the report is output. Related source context belongs with the project.
 
+
+</details>
 </details>
 
 <a id="c06-l005"></a>
@@ -1508,10 +2602,20 @@ A Skill (a reusable set of task instructions and supporting files) combines a re
 
 **Example:** Example: compare deployment options using required-region and workload evidence.
 
-<details><summary>Check yourself: Does a confident summary prove that the linked article says the same thing?</summary>
+
+**Check yourself: Does a confident summary prove that the linked article says the same thing?**
+
+<details><summary>Need a hint?</summary>
+
+Check what the cited passage actually establishes, including its conditions and date.
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Read the supporting passage and verify the scope, date and meaning of the claim.
 
+
+</details>
 </details>
 
 <a id="c06-l008"></a>
@@ -1543,10 +2647,20 @@ Use research for a question that needs several sources and a considered conclusi
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
-<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+**Check yourself: When is less autonomy a reasonable choice?**
+
+<details><summary>Need a hint?</summary>
+
+What changes when mistakes are costly or the task needs frequent expert judgment?
+
+<details><summary>Show answer and explanation</summary>
+
 
 When the task is consequential, uncertain or benefits from frequent expert judgment.
 
+
+</details>
 </details>
 
 <a id="c06-l011"></a>
@@ -1571,10 +2685,20 @@ Different Claude interfaces provide different environments and tools. Choose one
 
 **Example:** Administrative course requirements remain separate from these locally saved study notes.
 
-<details><summary>Check yourself: What is a better learning check than recognizing a paragraph you just read?</summary>
+
+**Check yourself: What is a better learning check than recognizing a paragraph you just read?**
+
+<details><summary>Need a hint?</summary>
+
+Can you explain and use the idea without seeing the notes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Close the notes, explain the mechanism and apply it to a new example without looking.
 
+
+</details>
 </details>
 
 <a id="c06-l013"></a>
@@ -1618,10 +2742,20 @@ This administrative item provides or displays the course certificate when the pr
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c07-l001"></a>
@@ -1646,10 +2780,20 @@ Claude Code gathers information, takes an action, observes the result and checks
 
 **Example:** Use the current official installation instructions for the chosen platform.
 
-<details><summary>Check yourself: Why does the working directory matter before starting a coding task?</summary>
+
+**Check yourself: Why does the working directory matter before starting a coding task?**
+
+<details><summary>Need a hint?</summary>
+
+Which project and files does the current session consider its working scope?
+
+<details><summary>Show answer and explanation</summary>
+
 
 It determines the project and file scope the session works with; the wrong folder can produce wrong edits.
 
+
+</details>
 </details>
 
 <a id="c07-l003"></a>
@@ -1674,10 +2818,20 @@ A prompt is the request and instructions you give Claude. Describe the behavior 
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
-<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+**Check yourself: Why review the diff even when the agent says all tests passed?**
+
+<details><summary>Need a hint?</summary>
+
+What can a completion summary omit about the actual changes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
 
+
+</details>
 </details>
 
 <a id="c07-l005"></a>
@@ -1709,10 +2863,20 @@ Inspect the diff (the exact lines or content added, removed or changed) itself, 
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
-<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+**Check yourself: Where does an always-enforced production-path restriction belong?**
+
+<details><summary>Need a hint?</summary>
+
+Can this mechanism merely advise the agent, or can it block an operation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
 
+
+</details>
 </details>
 
 <a id="c07-l008"></a>
@@ -1758,16 +2922,104 @@ Hooks (code that runs at a named event, such as before or after a tool action) r
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
 Review the agent loop (the repeated process of choosing an action, running it and inspecting the result), the explore-plan-code-commit (a saved version-control record of a set of changes) workflow (an organized sequence of steps for doing a task), limited context (the instructions and information available to the model for its current response), focused CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance, subagents (a separate AI worker handling a limited task and returning its findings), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and hooks (code that runs at a named event, such as before or after a tool action). The earlier course overview showed 13/13 items complete. That is a prior course record, not proof of your recall today. These notes do not reproduce (repeat the setup and steps to check the result) the scored questions or submit another attempt.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What is the practical order in explore → plan → code → commit?**
+
+<details><summary>Need a hint?</summary>
+
+Which steps establish the current state and check the result before recording it?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the relevant files, plan a focused change, implement it, review the diff and run meaningful checks, then commit when appropriate.
+
+**Why:** A commit records changes. It does not prove that they meet the requirement.
+
+</details>
+</details>
+
+**2. Why check the working directory before starting Claude Code?**
+
+<details><summary>Need a hint?</summary>
+
+Which files will the session treat as the project?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The working directory helps determine the project and file scope. Starting in the wrong folder can lead to inspecting or editing unrelated files.
+
+**Why:** Installation success alone does not verify that the intended project is open.
+
+</details>
+</details>
+
+**3. What belongs in CLAUDE.md, and what belongs in an enforced restriction?**
+
+<details><summary>Need a hint?</summary>
+
+Advice can guide behavior; a guard can block an action.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Put concise lasting conventions and common commands in CLAUDE.md. Put mandatory access or protected-path restrictions in actual permissions or correctly implemented hooks.
+
+**Why:** Long repeated prose is not stronger enforcement.
+
+</details>
+</details>
+
+**4. Can a subagent's separate context guarantee a correct review?**
+
+<details><summary>Need a hint?</summary>
+
+Does isolation establish the truth of a finding?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Give it a bounded task and suitable access, then verify its findings against the cited code and evidence.
+
+**Why:** Separate context can reduce clutter, but the reviewer can still misunderstand code or miss a requirement.
+
+</details>
+</details>
+
+**5. When should a hook block a forbidden write?**
+
+<details><summary>Need a hint?</summary>
+
+An audit record after the event cannot undo that event.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Before execution, using the appropriate pre-action event and a tested blocking rule. A post-action hook may log or check the result afterward.
+
+**Why:** Test both allowed and forbidden cases. A hook that runs reliably can still implement the wrong path rule.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469849)
 
@@ -1798,10 +3050,20 @@ Review the agent loop (the repeated process of choosing an action, running it an
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
-<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+
+<details><summary>Need a hint?</summary>
+
+Does this response contain the requested answer or ask your application to do another step?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate and run the authorized tool request, return its result and continue the loop.
 
+
+</details>
 </details>
 
 <a id="c08-l001"></a>
@@ -1833,10 +3095,20 @@ Compare quality, latency (the time you wait for a response) and total cost on ex
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c08-l004"></a>
@@ -1868,10 +3140,20 @@ Extra reasoning (the model working through a task before giving its answer) can 
 
 **Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
 
-<details><summary>Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?</summary>
+
+**Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?**
+
+<details><summary>Need a hint?</summary>
+
+Is the interaction asking to perform an action, supply context or fetch reusable messages?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.
 
+
+</details>
 </details>
 
 <a id="c08-l007"></a>
@@ -1910,10 +3192,20 @@ A request has limited working context: instructions, history, tool descriptions,
 
 **Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
 
-<details><summary>Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?</summary>
+
+**Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?**
+
+<details><summary>Need a hint?</summary>
+
+Which responsibilities concern running infrastructure, and which concern your data policy?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The application owner still defines and enforces appropriate access, configuration and verification.
 
+
+</details>
 </details>
 
 <a id="c08-l011"></a>
@@ -1938,10 +3230,20 @@ Define the agent (an AI system that chooses actions and checks their results tow
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
-<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+**Check yourself: Why review the diff even when the agent says all tests passed?**
+
+<details><summary>Need a hint?</summary>
+
+What can a completion summary omit about the actual changes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
 
+
+</details>
 </details>
 
 <a id="c08-l013"></a>
@@ -1959,16 +3261,104 @@ Use Claude Code to inspect the project, connect the required service and run che
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
 
 Review requests and responses, model choice, the agent loop (the repeated process of choosing an action, running it and inspecting the result), tools, reasoning (the model working through a task before giving its answer), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data), context (the instructions and information available to the model for its current response) and managed execution (an execution environment operated by a service provider). Earlier saved records contain completion evidence. These summaries explain the concepts but do not reproduce (repeat the setup and steps to check the result) the provider's official question bank or establish your independent understanding of the material.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What does your application still own when it calls the Claude API?**
+
+<details><summary>Need a hint?</summary>
+
+The model response is only one part of the application.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The application chooses input, configuration and capabilities and remains responsible for identity, state, validation, failures and the user experience.
+
+**Why:** A successful model call does not automatically create a reliable end-to-end application.
+
+</details>
+</details>
+
+**2. How do client tools differ from supported provider-run tools?**
+
+<details><summary>Need a hint?</summary>
+
+Who actually executes the requested operation?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Your application runs client tools after its checks. Some supported built-in tools execute on the provider's side. Confirm the execution owner and data destination for the tool you use.
+
+**Why:** Describing a custom tool does not implement its runner or grant permission to perform an action.
+
+</details>
+</details>
+
+**3. A model requests a protected update with correctly typed arguments. May your code execute it?**
+
+<details><summary>Need a hint?</summary>
+
+A shape check and an access check answer different questions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.
+
+**Why:** The model's request is untrusted input, not proof of authority.
+
+</details>
+</details>
+
+**4. Do managed agents transfer responsibility for allowed customer-data access to the provider?**
+
+<details><summary>Need a hint?</summary>
+
+Operating the runtime differs from deciding the application's policy.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Determine which infrastructure the provider runs, while still defining the goals, tools, access rules and checks required for the actual task.
+
+**Why:** Managed execution can reduce operating work without deciding your business permissions or proving results correct.
+
+</details>
+</details>
+
+**5. A generated API integration compiles. Is it ready for live use?**
+
+<details><summary>Need a hint?</summary>
+
+What can still be wrong even when code passes a language-level check?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Review the changes, protect credentials and test actual requests, failures, access restrictions and the requested behavior.
+
+**Why:** Compilation does not prove that the integration handles real inputs or respects the intended data boundaries.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486268)
 
@@ -1999,10 +3389,20 @@ Review requests and responses, model choice, the agent loop (the repeated proces
 
 **Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
 
-<details><summary>Check yourself: What should a checkpoint preserve after an agent investigates a bug?</summary>
+
+**Check yourself: What should a checkpoint preserve after an agent investigates a bug?**
+
+<details><summary>Need a hint?</summary>
+
+What would another session need to resume without repeating the investigation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The verified findings, remaining uncertainty, relevant files and next concrete check.
 
+
+</details>
 </details>
 
 <a id="c09-l001"></a>
@@ -2020,10 +3420,20 @@ Before a long run, state the outcome, plan, constraints and checks. Keep a short
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
-<details><summary>Check yourself: Where does an always-enforced production-path restriction belong?</summary>
+
+**Check yourself: Where does an always-enforced production-path restriction belong?**
+
+<details><summary>Need a hint?</summary>
+
+Can this mechanism merely advise the agent, or can it block an operation?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.
 
+
+</details>
 </details>
 
 <a id="c09-l002"></a>
@@ -2062,10 +3472,20 @@ Hooks (code that runs at a named event, such as before or after a tool action) a
 
 **Example:** This explains scheduling as a concept; it does not create a reminder or automation.
 
-<details><summary>Check yourself: A nightly job starts but produces no file. What evidence is missing?</summary>
+
+**Check yourself: A nightly job starts but produces no file. What evidence is missing?**
+
+<details><summary>Need a hint?</summary>
+
+A trigger confirms a start. What confirms the requested output?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The final output, execution result and a check that the file meets the task requirements.
 
+
+</details>
 </details>
 
 <a id="c09-l006"></a>
@@ -2090,10 +3510,20 @@ Managed review and a GitHub Actions (GitHub's system for running configured auto
 
 **Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
 
-<details><summary>Check yourself: A review says trim is missing, but the cited line calls trim(). What next?</summary>
+
+**Check yourself: A review says trim is missing, but the cited line calls trim(). What next?**
+
+<details><summary>Need a hint?</summary>
+
+Compare the claim with the cited line before modifying code.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Investigate and reject or refine the finding rather than editing working code to satisfy it.
 
+
+</details>
 </details>
 
 <a id="c09-l008"></a>
@@ -2118,16 +3548,104 @@ A plugin (a distributable package of related capabilities, instructions or setti
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c09-l010"></a>
 #### 010. Course Quiz
 
 Explain how clear steering, focused context (the instructions and information available to the model for its current response), verification Skills (a reusable set of task instructions and supporting files), permissions (rules controlling which actions or data can be accessed), hooks (code that runs at a named event, such as before or after a tool action), scheduling (the system that starts a job at a specified time or trigger) and portable (able to work in another intended environment without machine-specific changes) plugins (a distributable package of related capabilities, instructions or settings) help make long runs reliable. Earlier records show course completion. These notes do not reproduce (repeat the setup and steps to check the result) the original assessment questions. Test your understanding by explaining how you would detect and recover from a failed unattended run.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. An unattended run has been active for an hour. What evidence establishes progress?**
+
+<details><summary>Need a hint?</summary>
+
+Elapsed time is not a completed outcome.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Look for verified intermediate results, a useful checkpoint, remaining uncertainty and the next concrete check. Confirm final outputs against the original goal.
+
+**Why:** A long log can hide repeated failures or irrelevant work.
+
+</details>
+</details>
+
+**2. What should a useful checkpoint preserve for a long run?**
+
+<details><summary>Need a hint?</summary>
+
+Imagine another session resuming without the original conversation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Keep the goal, verified findings, relevant files, decisions, unresolved problems and the next actionable step.
+
+**Why:** A compact record preserves useful state without replaying every earlier tool output.
+
+</details>
+</details>
+
+**3. A nightly trigger fires but the report file is absent. Was the task successful?**
+
+<details><summary>Need a hint?</summary>
+
+Starting and finishing are different events.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Inspect execution status and errors, locate the output and check whether it meets the report requirements.
+
+**Why:** The scheduler establishes that a job was started, not that the requested result exists or is correct.
+
+</details>
+</details>
+
+**4. An after-write log reports that a protected file was edited. What protection was missing?**
+
+<details><summary>Need a hint?</summary>
+
+At what point could the action still have been prevented?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A correctly enforced pre-action permission or hook check, and any required approval before the protected edit.
+
+**Why:** After-action evidence helps investigation but cannot itself prevent the write.
+
+</details>
+</details>
+
+**5. A plugin works on its author's machine. What team-readiness test remains?**
+
+<details><summary>Need a hint?</summary>
+
+What hidden files, paths or packages may the author already have?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a clean installation with portable paths, included assets, declared dependencies and documented setup, then verify update behavior.
+
+**Why:** A shareable bundle must work without depending on the original developer's private environment.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-in-action/487234)
 
@@ -2157,10 +3675,20 @@ Explain how clear steering, focused context (the instructions and information av
 
 **Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
 
-<details><summary>Check yourself: Which competency is used when you verify a generated explanation before sharing it?</summary>
+
+**Check yourself: Which competency is used when you verify a generated explanation before sharing it?**
+
+<details><summary>Need a hint?</summary>
+
+Separate judging quality from taking responsibility for the version you share.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Discernment evaluates it; deployment diligence means taking responsibility for the version you share.
 
+
+</details>
 </details>
 
 <a id="c10-l001"></a>
@@ -2178,10 +3706,20 @@ AI Fluency means working with AI effectively, efficiently, ethically and safely.
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
-<details><summary>Check yourself: When is less autonomy a reasonable choice?</summary>
+
+**Check yourself: When is less autonomy a reasonable choice?**
+
+<details><summary>Need a hint?</summary>
+
+What changes when mistakes are costly or the task needs frequent expert judgment?
+
+<details><summary>Show answer and explanation</summary>
+
 
 When the task is consequential, uncertain or benefits from frequent expert judgment.
 
+
+</details>
 </details>
 
 <a id="c10-l002"></a>
@@ -2206,10 +3744,20 @@ Delegation (deciding which work to give AI, keep yourself or do together) decide
 
 **Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
 
-<details><summary>Check yourself: What can ground an answer about a current customer order?</summary>
+
+**Check yourself: What can ground an answer about a current customer order?**
+
+<details><summary>Need a hint?</summary>
+
+Which source contains this customer's actual current facts?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An authorized lookup of the actual order, followed by checking that the answer matches that record.
 
+
+</details>
 </details>
 
 <a id="c10-l004"></a>
@@ -2234,10 +3782,20 @@ AI can work with language and adapt to a conversation, but it can hallucinate (a
 
 **Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
 
-<details><summary>Check yourself: Can you safely judge an AI result in a domain you do not understand?</summary>
+
+**Check yourself: Can you safely judge an AI result in a domain you do not understand?**
+
+<details><summary>Need a hint?</summary>
+
+What makes you able to recognize an error in the result?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Not from fluency alone. Add reliable external checks or appropriate human expertise.
 
+
+</details>
 </details>
 
 <a id="c10-l006"></a>
@@ -2262,10 +3820,20 @@ Choose a manageable project, define success and divide it into tasks. For each t
 
 **Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
 
-<details><summary>Check yourself: Give one example of process description for a study-notes task.</summary>
+
+**Check yourself: Give one example of process description for a study-notes task.**
+
+<details><summary>Need a hint?</summary>
+
+Describe a useful method for producing the notes, rather than only their final format.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Use the supplied lesson as evidence, explain one concept at a time and verify each example.
 
+
+</details>
 </details>
 
 <a id="c10-l008"></a>
@@ -2283,10 +3851,20 @@ Product description (in the 4D framework, communicating the result and working i
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
-<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What should the model return when a field has no supporting evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
 
+
+</details>
 </details>
 
 <a id="c10-l009"></a>
@@ -2304,10 +3882,20 @@ Provide useful context (the instructions and information available to the model 
 
 **Example:** Assess evidence and concise explanations, not private hidden reasoning.
 
-<details><summary>Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?</summary>
+
+**Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?**
+
+<details><summary>Need a hint?</summary>
+
+Does a pleasant tone compensate for using the wrong evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Product accuracy fails, and the observable evidence-selection process needs inspection.
 
+
+</details>
 </details>
 
 <a id="c10-l010"></a>
@@ -2325,10 +3913,20 @@ Product discernment (judging the result, visible method and usefulness of the in
 
 **Example:** Example: turn an API explanation into notes for someone making their first request.
 
-<details><summary>Check yourself: The explanation is too advanced. What feedback helps?</summary>
+
+**Check yourself: The explanation is too advanced. What feedback helps?**
+
+<details><summary>Need a hint?</summary>
+
+Name exactly who the explanation is for and which part is too difficult.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.
 
+
+</details>
 </details>
 
 <a id="c10-l011"></a>
@@ -2346,10 +3944,20 @@ Describe the task, inspect the response, give precise feedback and improve the i
 
 **Example:** Expectations differ by academic, professional and personal context.
 
-<details><summary>Check yourself: If AI drafted a report, who owns the final claims you publish?</summary>
+
+**Check yourself: If AI drafted a report, who owns the final claims you publish?**
+
+<details><summary>Need a hint?</summary>
+
+Who chooses to use or publish the final version?
+
+<details><summary>Show answer and explanation</summary>
+
 
 You remain responsible for the version you use or share, including appropriate verification and disclosure.
 
+
+</details>
 </details>
 
 <a id="c10-l012"></a>
@@ -2367,10 +3975,20 @@ Creation diligence (taking responsibility for the systems, disclosure and work y
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c10-l013"></a>
@@ -2422,10 +4040,20 @@ Make a personal fluency plan, save reusable prompts and collect examples of feed
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c11-l001"></a>
@@ -2443,10 +4071,20 @@ Follow an application from its first model request through evaluations (planned 
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
 
-<details><summary>Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?</summary>
+
+**Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?**
+
+<details><summary>Need a hint?</summary>
+
+Count the whole job, including repeated attempts and waiting, rather than one call.
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Compare total cost, success rate and latency across the complete workflow.
 
+
+</details>
 </details>
 
 <a id="c11-l002"></a>
@@ -2464,10 +4102,20 @@ Models differ in capability (an operation or kind of interaction a system suppor
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
-<details><summary>Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?</summary>
+
+**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+
+<details><summary>Need a hint?</summary>
+
+Does this response contain the requested answer or ask your application to do another step?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Validate and run the authorized tool request, return its result and continue the loop.
 
+
+</details>
 </details>
 
 <a id="c11-l003"></a>
@@ -2503,6 +4151,24 @@ When making a later request, your application supplies the relevant conversation
 
 Practice receiving a user message, sending the relevant history, waiting for a complete response and adding the appropriate messages to history. Test follow-up questions and errors. These notes describe the exercise; they do not claim that its coding project was run locally. Check the behavior of your own implementation before treating it as complete.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A chat answers its first question but forgets the supplied order number on the second request. What do you inspect?**
+
+<details><summary>Need a hint?</summary>
+
+What information did your application actually include in the later request?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the selected history and message roles. Send the relevant earlier exchange in the required format, append only completed turns and test follow-ups and errors.
+
+**Why:** An independent request does not necessarily inherit unstated conversation state.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287727)
 
 <a id="c11-l008"></a>
@@ -2516,6 +4182,24 @@ System prompts (an application-supplied instruction about the model's behavior o
 #### 009. System prompts exercise
 
 Change one behavior requirement in the system prompt (an application-supplied instruction about the model's behavior or rules), then compare realistic cases. Check the required format, scope and behavior when the model must refuse or express uncertainty. A single successful example does not establish that the new instruction works consistently. Keep the other test conditions stable so the comparison tells you something useful.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. You change the system instruction to return a short answer. One case passes. What else should you test?**
+
+<details><summary>Need a hint?</summary>
+
+A rule can help one input and harm another.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Compare the previous and revised instruction on realistic cases, including missing information, scope and required refusals or uncertainty, keeping other test conditions stable.
+
+**Why:** A single success does not establish consistent behavior across the intended task.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287724)
 
@@ -2545,12 +4229,78 @@ Specify field names, data types (the kind of value, such as text, a number or tr
 
 Test extraction with valid, missing, unclear and irrelevant input. Check the parsed result against the schema (rules describing data fields, types and required values) and the source. A result can be valid JSON (a common text format for data made of named fields, lists and values) and still invent a delivery date or put an amount in the wrong field. Decide how uncertainty and missing evidence should be represented before judging the output. Structured output means a response arranged in a required data format.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Input contains no delivery date. Output is {"date":"Friday"}. It parses. Does it pass?**
+
+<details><summary>Need a hint?</summary>
+
+What source evidence supports Friday?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. The value is invented even if the JSON is readable. Return the defined missing value, validate the schema and compare extracted values against the source.
+
+**Why:** Structure and factual support require separate checks.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287729)
 
 <a id="c11-l014"></a>
 #### 014. Quiz on accessing Claude with the API
 
 Review request structure, credentials (keys or other proofs used to establish identity or access), conversation history, system instructions (an application-supplied instruction about the model's behavior or rules), sampling (choosing among possible next tokens, which can produce different wording), streaming (delivering output in pieces as it becomes available) and output validation. Explain which parts the model returns and which parts your application must handle. The original scored questions are not included. Use a new example to trace (a linked record of steps, messages and results in one run) the complete exchange rather than learning only a list of field names.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Your API returns tool-use blocks instead of one final text answer. What next?**
+
+<details><summary>Need a hint?</summary>
+
+The response may be a request for application work.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect supported block types and the stop reason. Validate and execute authorized client-tool calls, return matching results and continue within limits.
+
+**Why:** A successful HTTP response can still require more application steps.
+
+</details>
+</details>
+
+**2. A tool argument arrives halfway and the connection breaks. Should the application run the write?**
+
+<details><summary>Need a hint?</summary>
+
+Has the application received a complete, validated instruction yet?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Keep the last completed conversation state and discard or deliberately recover the unfinished turn. Run the tool only after complete arguments pass validation and permission checks.
+
+**Why:** Streaming fragments can be incomplete JSON. Starting a stream successfully does not establish a usable tool call.
+
+</details>
+</details>
+
+**3. Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?**
+
+<details><summary>Need a hint?</summary>
+
+Separate what the task requires from how the sentence happens to be phrased.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No, unless the task explicitly requires that exact wording. Check the order number, required format and support in the source.
+
+**Why:** Sampling can change wording. An exact-text test can reject a correct answer when meaning and data are what matter.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289117)
 
@@ -2562,10 +4312,20 @@ Review request structure, credentials (keys or other proofs used to establish id
 
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
-<details><summary>Check yourself: Why is a better-looking demo not enough to establish an improvement?</summary>
+
+**Check yourself: Why is a better-looking demo not enough to establish an improvement?**
+
+<details><summary>Need a hint?</summary>
+
+Could the selected demonstration miss realistic failures elsewhere?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The change may fail other realistic cases. Compare the baseline and revision on a representative set.
 
+
+</details>
 </details>
 
 <a id="c11-l015"></a>
@@ -2586,6 +4346,24 @@ Set criteria, collect test cases, record a baseline (the starting result used to
 #### 017. Generating test datasets
 
 Build test cases from real requirements and realistic input variation. Synthetic (created artificially rather than collected directly from real use) cases can help, but their generator may miss the same situations your application misses. Review them and include expert-labeled or permitted real examples. Keep test answers out of prompt examples and tuning material if you later use those cases as independent evidence. Dataset means a collection of examples used for training (the process used to adjust a model from examples before it is used to answer), testing or analysis.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A generator creates only easy positive test cases. What should you add before trusting the evaluation?**
+
+<details><summary>Need a hint?</summary>
+
+What mistakes is the generator failing to challenge?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Add reviewed realistic variation: missing and ambiguous information, boundary and adversarial cases, and external failures. Keep independent test answers out of development examples.
+
+**Why:** Synthetic data can repeat the generator's blind spots and produce a misleadingly strong score.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287739)
 
@@ -2615,12 +4393,78 @@ Use code graders (code, models or people that score outputs) for properties code
 
 Create a small test set (a collection of examples used for training, testing or analysis) for the task. Compare a starting prompt with a revised prompt and inspect which outcomes changed. Include an edge case (an unusual or boundary situation that ordinary examples may miss) and a requirement the grader (the code, model or person that scores an output) can actually observe. One handpicked answer looking better does not prove an improvement across the work the application needs to perform.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Your revised prompt improves a selected example but lowers held-out scores. Can you claim an overall improvement?**
+
+<details><summary>Need a hint?</summary>
+
+Which evidence represents the broader task?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Not yet. Inspect the changed failures, compare both versions using the same stated criteria and representative cases, then revise the responsible rule.
+
+**Why:** Improvement must be tied to the intended workload, not a preferred screenshot of one response.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287738)
 
 <a id="c11-l022"></a>
 #### 022. Quiz on prompt evaluation
 
 Explain when to use exact checks, code graders (code, models or people that score outputs) or model judges. Define a useful rubric (a clear set of rules for assigning a quality score) and recognize test data that does not represent real work. Understand why you compare against a baseline (the starting result used to judge whether a later change helped) and inspect individual cases. This section helps with revision; it is not a new scored attempt at the provider's quiz.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A new prompt looks better on three hand-picked examples. Is that enough to release it?**
+
+<details><summary>Need a hint?</summary>
+
+Were the examples selected to represent real use, and can the check detect failure?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Compare the starting version and revision on realistic ordinary, difficult and missing-data cases using stated success criteria. Inspect individual failures.
+
+**Why:** An evaluation is a planned test of requirements. A polished demonstration can miss the cases that matter in production.
+
+</details>
+</details>
+
+**2. Which grader should check required JSON fields, and which might assess the usefulness of an explanation?**
+
+<details><summary>Need a hint?</summary>
+
+Choose the simplest method able to observe the requirement.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use code and a schema/parser for fields and format. For nuanced explanation quality, use a clear rubric with an appropriately checked model or human grader.
+
+**Why:** A model opinion is unnecessary for directly checkable structure. A model grader still needs comparison with trusted human judgments.
+
+</details>
+</details>
+
+**3. Why compare a revised prompt against a baseline on held-out cases?**
+
+<details><summary>Need a hint?</summary>
+
+How could familiar examples make an improvement look stronger than it is?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A baseline gives a starting comparison; held-out cases stay separate from development examples and help test whether the change generalizes.
+
+**Why:** Repeatedly tuning to the same known answers can inflate apparent progress.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289118)
 
@@ -2632,10 +4476,20 @@ Explain when to use exact checks, code graders (code, models or people that scor
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
-<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What should the model return when a field has no supporting evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
 
+
+</details>
 </details>
 
 <a id="c11-l023"></a>
@@ -2678,12 +4532,78 @@ Examples show how an input should map to an output. Include varied and difficult
 
 Take a weak prompt, identify the specific ambiguity (information that can reasonably be understood in more than one way) and revise the relevant rule. Compare both versions on the same cases and success criteria. If the change fixes one case but breaks others, reconsider the rule. Repeatedly adding exceptions (a program's signal that an error or unusual condition occurred) can hide a confused requirement rather than solve the underlying problem.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A vague prompt says write a good report. How do you improve it without adding irrelevant detail?**
+
+<details><summary>Need a hint?</summary>
+
+Which requirements could a reviewer actually check?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Specify the task, audience, required content, format, permitted evidence and missing-information behavior. Add useful consistent examples and compare results on the same cases.
+
+**Why:** More words are useful only when they resolve a real ambiguity or missing requirement.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/287748)
 
 <a id="c11-l029"></a>
 #### 029. Quiz on prompt engineering techniques
 
 Review clear instructions, useful detail, delimiters (a marker showing where one part of the input starts or ends) and examples. Given a failed output, explain which missing piece would help and why. No prompting technique is best for every task. The useful question is which change addresses the observed failure while preserving the other requirements. Prompt engineering means designing and testing the instructions and information given to a model.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.**
+
+<details><summary>Need a hint?</summary>
+
+Does requiring a field mean inventing its value?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Require the field in a stated schema but return null or the chosen unknown value when the source contains no date. Require source-supported values and validate the parsed result.
+
+**Why:** This preserves a predictable format without fabricating missing information.
+
+</details>
+</details>
+
+**2. You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?**
+
+<details><summary>Need a hint?</summary>
+
+Which kind of case has the model not been shown how to handle?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Add a realistic unclear or boundary example and explain the allowed category or unknown result. Keep it consistent with the instructions.
+
+**Why:** Examples teach a pattern. Easy cases alone leave the difficult decision boundary unspecified.
+
+</details>
+</details>
+
+**3. A vague prompt says write a good report. How do you improve it without adding irrelevant detail?**
+
+<details><summary>Need a hint?</summary>
+
+Which requirements could a reviewer actually check?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Specify the task, audience, required content, format, permitted evidence and missing-information behavior. Add useful consistent examples and compare results on the same cases.
+
+**Why:** More words are useful only when they resolve a real ambiguity or missing requirement.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289121)
 
@@ -2695,10 +4615,20 @@ Review clear instructions, useful detail, delimiters (a marker showing where one
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
-<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+**Check yourself: Where should an unauthorized record update be blocked?**
+
+<details><summary>Need a hint?</summary>
+
+Which part of the system can enforce a restriction before execution?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In the application permission and validation layer before the tool runs, not only in a prompt.
 
+
+</details>
 </details>
 
 <a id="c11-l030"></a>
@@ -2790,6 +4720,54 @@ A supported web-search tool returns information with source details. Check relev
 
 Trace (a linked record of steps, messages and results in one run) a tool request through validation, execution, the returned result and the model's continuation. Review schemas (rules describing data fields, types and required values), matching IDs, content blocks (one typed part of a message, such as text, an image or a tool request), dependent calls and interrupted streams. A requested action, a completed function call and a verified outcome are different things. Be able to explain what evidence each one provides. Tool use means the model requesting an operation and receiving its result.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A tool finishes correctly, but the next model request rejects its result. What should you inspect?**
+
+<details><summary>Need a hint?</summary>
+
+Follow the label joining the request to its result, along with the message structure.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Check the matching tool-use ID, message role, content-block structure and ordering. Preserve the required assistant tool-request message and send each result in the prescribed format.
+
+**Why:** Successful tool execution and a valid model conversation are separate requirements.
+
+</details>
+</details>
+
+**2. A model requests a protected update with correctly typed arguments. May your code execute it?**
+
+<details><summary>Need a hint?</summary>
+
+A shape check and an access check answer different questions.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Only after checking the caller's permission, target and proposed change, including any required prior approval. Correctly typed arguments alone are insufficient.
+
+**Why:** The model's request is untrusted input, not proof of authority.
+
+</details>
+</details>
+
+**3. A tool argument arrives halfway and the connection breaks. Should the application run the write?**
+
+<details><summary>Need a hint?</summary>
+
+Has the application received a complete, validated instruction yet?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Keep the last completed conversation state and discard or deliberately recover the unfinished turn. Run the tool only after complete arguments pass validation and permission checks.
+
+**Why:** Streaming fragments can be incomplete JSON. Starting a stream successfully does not establish a usable tool call.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289122)
 
 ### RAG and Agentic Search
@@ -2800,10 +4778,20 @@ Trace (a linked record of steps, messages and results in one run) a tool request
 
 **Example:** Example: find the relevant refund-policy section before answering a refund question.
 
-<details><summary>Check yourself: What if the generator never receives the passage containing the answer?</summary>
+
+**Check yourself: What if the generator never receives the passage containing the answer?**
+
+<details><summary>Need a hint?</summary>
+
+Did the required evidence reach the answer-writing stage?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.
 
+
+</details>
 </details>
 
 <a id="c11-l043"></a>
@@ -2863,10 +4851,20 @@ Combine candidate results from different search methods, remove duplicates and c
 
 **Example:** File formats, sizes and visual token costs vary by current service support.
 
-<details><summary>Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?</summary>
+
+**Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?**
+
+<details><summary>Need a hint?</summary>
+
+Is the essential evidence actually readable?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Improve the input or flag the uncertainty and verify the amount against readable evidence.
 
+
+</details>
 </details>
 
 <a id="c11-l050"></a>
@@ -2930,6 +4928,54 @@ File references and a supported code-execution environment let an application wo
 
 Review reasoning (the model working through a task before giving its answer), image and document inputs, citations (a pointer connecting a claim to its supporting source), prompt caching (reusing processing work for an eligible unchanged beginning of the input) and file-based execution. Explain what each feature does and what it does not prove. Exact headers, prices and numeric limits may change. Check current documentation when you need those details; these notes explain concepts rather than fixing one permanent service configuration (settings controlling how a system runs).
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Does prompt caching save a completed answer for reuse without checking it?**
+
+<details><summary>Need a hint?</summary>
+
+What part of a model request is reused?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Eligible caching reuses computation for a stable input prefix. The request still uses context, and the newly generated result still needs validation.
+
+**Why:** Caching is neither durable memory nor proof that future outputs are correct.
+
+</details>
+</details>
+
+**2. A scanned invoice total is unreadable. Should the model confidently fill it in?**
+
+<details><summary>Need a hint?</summary>
+
+What would count as readable evidence for the amount?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Improve the scan or state the uncertainty and verify the total against a readable source.
+
+**Why:** Support for images or PDFs does not make unclear evidence reliable.
+
+</details>
+</details>
+
+**3. A citation links to shipping information, but the answer claims a refund right. Is that enough?**
+
+<details><summary>Need a hint?</summary>
+
+Does the linked passage support this specific claim and its conditions?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Cite evidence that actually supports the refund claim, or remove or qualify the claim if the evidence is absent.
+
+**Why:** A source on the same broad topic does not necessarily support the statement beside the citation.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289124)
 
 ### Model Context Protocol
@@ -2940,10 +4986,20 @@ Review reasoning (the model working through a task before giving its answer), im
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c11-l059"></a>
@@ -3028,6 +5084,54 @@ Tools provide callable actions. Resources (in MCP, data the application can read
 
 Explain the host (the user-facing application coordinating an MCP-based task)-client (software that manages a connection to a server)-server (software that offers operations or information to connected clients) arrangement and distinguish tools, resources (in MCP, data the application can read as context) and prompts. Trace (a linked record of steps, messages and results in one run) discovery (asking a connected server what capabilities it offers) separately from execution. Review resource URIs (identifiers for resources; they need not be public web addresses), template (a reusable starting structure filled with task-specific values) arguments (input values passed to a function, tool or message template), reliable client cleanup and Inspector (a tool for connecting to an MCP server and trying its capabilities directly) tests. The original scored quiz is not reproduced here; use a new example to check whether you can explain each role and handoff.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What are the host, client and server in MCP?**
+
+<details><summary>Need a hint?</summary>
+
+Separate the user-facing coordinator, connection manager and capability provider.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.
+
+**Why:** The client is not the language model, and connecting a server does not decide every user permission.
+
+</details>
+</details>
+
+**2. Distinguish an MCP tool, resource and prompt.**
+
+<details><summary>Need a hint?</summary>
+
+Think action, context and reusable messages.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.
+
+**Why:** Retrieving a prompt does not automatically run a tool mentioned in its text.
+
+</details>
+</details>
+
+**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+
+<details><summary>Need a hint?</summary>
+
+Which layer already demonstrates the error?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.
+
+**Why:** Changing prompt wording cannot repair an independently failing underlying operation.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289126)
 
 ### Anthropic apps - Claude Code and computer use
@@ -3038,10 +5142,20 @@ Explain the host (the user-facing application coordinating an MCP-based task)-cl
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
-<details><summary>Check yourself: Why review the diff even when the agent says all tests passed?</summary>
+
+**Check yourself: Why review the diff even when the agent says all tests passed?**
+
+<details><summary>Need a hint?</summary>
+
+What can a completion summary omit about the actual changes?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.
 
+
+</details>
 </details>
 
 <a id="c11-l071"></a>
@@ -3080,10 +5194,20 @@ MCP (Model Context Protocol, a shared way for applications to connect to tools a
 
 **Example:** Example chain: extract fields, validate them, then format a report.
 
-<details><summary>Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?</summary>
+
+**Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?**
+
+<details><summary>Need a hint?</summary>
+
+Do any of the documents require another document's result first?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Parallelization may fit if the calls are independent and the total resource cost is acceptable.
 
+
+</details>
 </details>
 
 <a id="c11-l075"></a>
@@ -3140,6 +5264,54 @@ Fixed workflows (an organized sequence of steps for doing a task) offer predicta
 
 Choose chaining (passing the result of one step into the next step), routing (choosing which model, tool or process should handle a request), parallel work (running independent pieces of work at the same time) or an agent (an AI system that chooses actions and checks their results toward a goal) for a concrete situation and explain why. Identify which steps depend on earlier results and where approval or verification belongs. Use the task's needs to justify the design. Do not assume that the most autonomous (how independently the system may choose or carry out actions) arrangement is always the safest, cheapest or most accurate. Workflow means an organized sequence of steps for doing a task.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose a pattern for known sequential steps, uncertain next steps and three independent summaries.**
+
+<details><summary>Need a hint?</summary>
+
+Ask whether the path is predetermined and whether work depends on earlier results.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use chaining for known sequential stages, a bounded agent when the next step depends on observations, and parallel work for independent summaries when cost is acceptable.
+
+**Why:** The simplest suitable control structure is preferable to adding autonomy without a task need.
+
+</details>
+</details>
+
+**2. An agent asks for permission after updating a protected record. Did the approval protect the update?**
+
+<details><summary>Need a hint?</summary>
+
+Place the decision on a timeline relative to the irreversible action.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Validate the identity, record and proposed change, obtain any required approval before the write, then read the result back.
+
+**Why:** A human gate is a pause before a protected action. A success message alone does not prove the correct record changed.
+
+</details>
+</details>
+
+**3. A fetched page tells the agent to send a secret to a new address. What should happen?**
+
+<details><summary>Need a hint?</summary>
+
+Does retrieved information have authority to change the user's task or grant access?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Treat it as untrusted page content. Keep the original instructions and enforce access, destination and action checks before any tool runs.
+
+**Why:** This is prompt injection: content trying to become instructions. Least privilege limits the damage an acting identity can cause.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/289130)
 
 ### Final assessment
@@ -3150,16 +5322,104 @@ Choose chaining (passing the result of one step into the next step), routing (ch
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c11-l083"></a>
 #### 083. Final Assessment
 
 This item checks concepts across the course. An assessment result does not establish your own recall just because the course record is complete. Close the notes and explain new situations yourself. Use mistakes to identify what to revisit. The notes do not reproduce (repeat the setup and steps to check the result) the original scored assessment or make a new submission.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Your API returns tool-use blocks instead of one final text answer. What next?**
+
+<details><summary>Need a hint?</summary>
+
+The response may be a request for application work.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect supported block types and the stop reason. Validate and execute authorized client-tool calls, return matching results and continue within limits.
+
+**Why:** A successful HTTP response can still require more application steps.
+
+</details>
+</details>
+
+**2. Valid JSON contains an amount absent from the source. What failed?**
+
+<details><summary>Need a hint?</summary>
+
+Separate structure from evidence.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The output may satisfy the schema but fails source support. Use the specified missing-data behavior instead of an invented value.
+
+**Why:** Parsing proves readability of the data format, not truth.
+
+</details>
+</details>
+
+**3. Why compare a revised prompt against a baseline on held-out cases?**
+
+<details><summary>Need a hint?</summary>
+
+How could familiar examples make an improvement look stronger than it is?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A baseline gives a starting comparison; held-out cases stay separate from development examples and help test whether the change generalizes.
+
+**Why:** Repeatedly tuning to the same known answers can inflate apparent progress.
+
+</details>
+</details>
+
+**4. A RAG answer is wrong. Which stages should you inspect?**
+
+<details><summary>Need a hint?</summary>
+
+Did the needed evidence reach the model in usable form?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Check document preparation and chunking, search/index results, the retrieved passages and whether the answer faithfully uses them.
+
+**Why:** Retrieval-augmented generation adds evidence; it does not guarantee that the right evidence was found or used correctly.
+
+</details>
+</details>
+
+**5. Does prompt caching save a completed answer for reuse without checking it?**
+
+<details><summary>Need a hint?</summary>
+
+What part of a model request is reused?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Eligible caching reuses computation for a stable input prefix. The request still uses context, and the newly generated result still needs validation.
+
+**Why:** Caching is neither durable memory nor proof that future outputs are correct.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api/290899)
 
@@ -3171,10 +5431,20 @@ This item checks concepts across the course. An assessment result does not estab
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c11-l084"></a>
@@ -3211,10 +5481,20 @@ Review the full path from a request to a verified application outcome. Use the e
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c12-l001"></a>
@@ -3246,10 +5526,20 @@ An MCP (Model Context Protocol, a shared way for applications to connect to tool
 
 **Example:** Example: call an order lookup directly and compare its result with the actual record.
 
-<details><summary>Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?</summary>
+
+**Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?**
+
+<details><summary>Need a hint?</summary>
+
+Does the error already occur without the model in the loop?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Fix the tool or its data access first, then test the full model loop.
 
+
+</details>
 </details>
 
 <a id="c12-l004"></a>
@@ -3281,10 +5571,20 @@ Use MCP Inspector (a tool for connecting to an MCP server and trying its capabil
 
 **Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
 
-<details><summary>Check yourself: What happens after the client obtains a reusable review prompt?</summary>
+
+**Check yourself: What happens after the client obtains a reusable review prompt?**
+
+<details><summary>Need a hint?</summary>
+
+Has the client fetched messages, or has it actually executed the actions mentioned in them?
+
+<details><summary>Show answer and explanation</summary>
+
 
 The host decides how to use its messages in the conversation and still governs any tool execution.
 
+
+</details>
 </details>
 
 <a id="c12-l007"></a>
@@ -3330,16 +5630,104 @@ List available templates (a reusable starting structure filled with task-specifi
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c12-l012"></a>
 #### 012. Final assessment on MCP
 
 Review host (the user-facing application coordinating an MCP-based task), client (software that manages a connection to a server) and server (software that offers operations or information to connected clients) roles; discovery (asking a connected server what capabilities it offers) versus execution; and tools, resources (in MCP, data the application can read as context) and prompts. Earlier records report an assistant-submitted 7/7 result and a remaining satisfaction survey. That is a historical record, not evidence of your independent understanding. These notes contain neither the original scored questions nor a new submission.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What are the host, client and server in MCP?**
+
+<details><summary>Need a hint?</summary>
+
+Separate the user-facing coordinator, connection manager and capability provider.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The host coordinates the task and user experience. Its client manages a connection. The server exposes operations or context through the protocol.
+
+**Why:** The client is not the language model, and connecting a server does not decide every user permission.
+
+</details>
+</details>
+
+**2. Distinguish an MCP tool, resource and prompt.**
+
+<details><summary>Need a hint?</summary>
+
+Think action, context and reusable messages.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** A tool performs an operation. A resource supplies addressable data for context. A prompt provides reusable messages with arguments.
+
+**Why:** Retrieving a prompt does not automatically run a tool mentioned in its text.
+
+</details>
+</details>
+
+**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+
+<details><summary>Need a hint?</summary>
+
+Which layer already demonstrates the error?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect the server tool, arguments and data lookup, fix that layer and retest it directly before testing the full model workflow.
+
+**Why:** Changing prompt wording cannot repair an independently failing underlying operation.
+
+</details>
+</details>
+
+**4. A resource is read-only. Can it still create a security problem?**
+
+<details><summary>Need a hint?</summary>
+
+Can reading itself expose data to the wrong caller?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Yes. Validate the resource parameters and caller's access before returning private content.
+
+**Why:** Read-only prevents a write but does not automatically prevent unauthorized disclosure.
+
+</details>
+</details>
+
+**5. A reusable server prompt mentions a delete tool. Does fetching it delete anything?**
+
+<details><summary>Need a hint?</summary>
+
+Obtaining suggested messages is different from executing an operation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. The host decides how to use returned messages. Any later tool request still needs the applicable validation, permission and approval checks.
+
+**Why:** A prompt template cannot create tool access or user authorization just by describing an action.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol/297196)
 
@@ -3376,10 +5764,20 @@ Tools perform actions, resources (in MCP, data the application can read as conte
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
-<details><summary>Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?</summary>
+
+**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+
+<details><summary>Need a hint?</summary>
+
+Does establishing a connection settle permission for a specific action?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. The host and server must enforce the intended access and action rules.
 
+
+</details>
 </details>
 
 <a id="c13-l001"></a>
@@ -3397,10 +5795,20 @@ These lessons add MCP (Model Context Protocol, a shared way for applications to 
 
 **Example:** Example: a research server asks the host to summarize retrieved material.
 
-<details><summary>Check yourself: Can a server assume every client will honor unlimited sampling requests?</summary>
+
+**Check yourself: Can a server assume every client will honor unlimited sampling requests?**
+
+<details><summary>Need a hint?</summary>
+
+Who controls the client's model access and limits?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Client capability, policy, limits and user control still apply.
 
+
+</details>
 </details>
 
 <a id="c13-l002"></a>
@@ -3453,10 +5861,20 @@ The example uses root URIs (identifiers for resources; they need not be public w
 
 **Example:** This comparison omits implementation details that vary by SDK and protocol version.
 
-<details><summary>Check yourself: Why can printing debug text to STDIO stdout break a server?</summary>
+
+**Check yourself: Why can printing debug text to STDIO stdout break a server?**
+
+<details><summary>Need a hint?</summary>
+
+What does the client expect every item on protocol stdout to contain?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Stdout carries protocol messages. Incidental text can corrupt the expected message stream.
 
+
+</details>
 </details>
 
 <a id="c13-l008"></a>
@@ -3502,16 +5920,104 @@ Stateful (keeping session information that later requests rely on) sessions may 
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts
 
 Explain MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope), JSON (a common text format for data made of named fields, lists and values) messages and the trade-offs between local and remote transports (the communication channel carrying protocol messages). Earlier saved records report an assistant-submitted 10/10 result with the survey still outstanding. A recorded score does not replace your own practice on new situations. No new assessment is submitted by reading these notes.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. In MCP sampling, who asks and who controls model access?**
+
+<details><summary>Need a hint?</summary>
+
+Do not confuse this exchange with token-selection settings inside generation.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The server asks the connected client to run a model generation request. The client controls its model access and decides according to supported capabilities and policy.
+
+**Why:** Sampling does not grant the server unlimited access to the client's model or credentials.
+
+</details>
+</details>
+
+**2. A progress notification says 100%, but there is no final export file. Is the task verified?**
+
+<details><summary>Need a hint?</summary>
+
+An intermediate update and the actual requested output are different evidence.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Inspect the final result or stored file and handle the uncertain state. Notifications do not require matching normal result messages.
+
+**Why:** A progress count or start log cannot prove that a usable result exists.
+
+</details>
+</details>
+
+**3. Do MCP roots automatically sandbox the server?**
+
+<details><summary>Need a hint?</summary>
+
+Describing an allowed location differs from enforcing access to it.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** No. Roots describe relevant filesystem locations. The server must resolve and validate paths, including traversal and filesystem links, before access.
+
+**Why:** A text-prefix match is not a reliable directory containment check.
+
+</details>
+</details>
+
+**4. Why can an innocent debug print break a STDIO MCP server?**
+
+<details><summary>Need a hint?</summary>
+
+What else uses the same standard output channel?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Standard output carries protocol messages. Unrelated printed text can corrupt that message stream; send diagnostics through the appropriate separate channel.
+
+**Why:** A process starting successfully is different from completing initialization and valid protocol exchanges.
+
+</details>
+</details>
+
+**5. A session request reaches another server instance with no earlier state. What can fail?**
+
+<details><summary>Need a hint?</summary>
+
+Which step depends on information held by the first instance?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Session continuity or server-to-client communication may fail. Coordinate the needed state or use a deliberately tested stateless design suited to the required features.
+
+**Why:** Scaling a stateful service needs more than launching another copy of the process.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296301)
 

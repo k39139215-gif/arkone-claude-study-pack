@@ -22,10 +22,20 @@
 
 **Example:** Example: answer a customer question using the correct order record.
 
-<details><summary>Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?</summary>
+
+**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the customer's actual request was fulfilled?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. If the request needs an order lookup, fluent text is not the required evidence.
 
+
+</details>
 </details>
 
 <a id="c02-l001"></a>
@@ -43,10 +53,20 @@ Build an application that handles real input, tool calls, interrupted responses,
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
-<details><summary>Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?</summary>
+
+**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+
+<details><summary>Need a hint?</summary>
+
+What should the model return when a field has no supporting evidence?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Specify that unsupported fields must be null or explicitly unknown, then validate that rule.
 
+
+</details>
 </details>
 
 <a id="c02-l002"></a>
@@ -68,6 +88,24 @@ A longer prompt does not fix a missing requirement. Find the exact mistake, add 
 
 Check whether the prompt is missing a schema (rules describing data fields, types and required values), a rule about which sources to use, a required field or a missing-information rule. Add a precise instruction that addresses the observed mistake. Test normal input, missing information and adversarial input (input deliberately designed to cause a mistake or bypass a rule). This is guidance for studying the checkpoint, not an official answer to its scored question.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.**
+
+<details><summary>Need a hint?</summary>
+
+Does requiring a field mean inventing its value?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Require the field in a stated schema but return null or the chosen unknown value when the source contains no date. Require source-supported values and validate the parsed result.
+
+**Why:** This preserves a predictable format without fabricating missing information.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Extended Thinking
@@ -78,10 +116,20 @@ Check whether the prompt is missing a schema (rules describing data fields, type
 
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
 
-<details><summary>Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?</summary>
+
+**Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?**
+
+<details><summary>Need a hint?</summary>
+
+What evidence would show that the extra effort improves this particular task?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Test whether extra reasoning improves that task enough to justify its latency and cost.
 
+
+</details>
 </details>
 
 <a id="c02-l005"></a>
@@ -96,6 +144,24 @@ Use extra reasoning (the model working through a task before giving its answer) 
 
 A simple lookup may not need extra reasoning (the model working through a task before giving its answer), while an analysis with several competing requirements might benefit. Decide using evaluations (planned tests of whether a system meets its requirements) and the task's time and cost limits. When sending the next message in a tool exchange, preserve the structure required by the API (an interface that lets one program request work or data from another). Do not edit or remove returned blocks that the next turn requires. Extended thinking means additional model reasoning for a task, which can use more time and tokens (small pieces of text or other input processed by a model).
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Task A looks up a known order ID. Task B compares conflicting policies under several requirements. How do you choose reasoning effort?**
+
+<details><summary>Need a hint?</summary>
+
+Which task might need additional analysis, and how would you measure its value?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Start with suitable lower effort for the simple lookup and test whether more reasoning improves the difficult comparison enough to justify its extra latency and tokens. Use measured task results.
+
+**Why:** Complexity can suggest a candidate setting, but an evaluation should establish its usefulness.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Tool-use and Schema Design
@@ -106,10 +172,20 @@ A simple lookup may not need extra reasoning (the model working through a task b
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
-<details><summary>Check yourself: Where should an unauthorized record update be blocked?</summary>
+
+**Check yourself: Where should an unauthorized record update be blocked?**
+
+<details><summary>Need a hint?</summary>
+
+Which part of the system can enforce a restriction before execution?
+
+<details><summary>Show answer and explanation</summary>
+
 
 In the application permission and validation layer before the tool runs, not only in a prompt.
 
+
+</details>
 </details>
 
 <a id="c02-l007"></a>
@@ -131,6 +207,24 @@ Two tools can both have valid schemas (rules describing data fields, types and r
 
 Check message roles (the label indicating who a message comes from, such as user or assistant), content blocks (one typed part of a message, such as text, an image or a tool request), matching IDs and their order. A tool result must use the structure required by the API (an interface that lets one program request work or data from another) and refer to a tool request that actually exists. Sending unrelated assistant text does not complete the exchange. Follow the request and its matching result together when finding the bug. Schema means rules describing data fields, types and required values.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. The model asks for tool call abc. Your application returns a result for xyz. The tool itself succeeded. What is broken?**
+
+<details><summary>Need a hint?</summary>
+
+Follow the request label through the exchange.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** The result is not correctly linked to the pending call. Return the actual result using the matching ID abc and the required role and block format, preserving the assistant request.
+
+**Why:** The model protocol needs a valid request/result pair, independently of whether the tool ran correctly.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Streaming Responses
@@ -141,10 +235,20 @@ Check message roles (the label indicating who a message comes from, such as user
 
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
 
-<details><summary>Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?</summary>
+
+**Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?**
+
+<details><summary>Need a hint?</summary>
+
+Has the complete request arrived and passed the checks yet?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Discard or recover the provisional turn and keep the last valid history.
 
+
+</details>
 </details>
 
 <a id="c02-l010"></a>
@@ -166,6 +270,24 @@ An unfinished tool-use (the model requesting an operation and receiving its resu
 
 Save a conversation turn only when the message has finished successfully. Handle a lost connection, user cancellation and malformed data. To test the repair, disconnect while tool arguments (input values passed to a function, tool or message template) are arriving. Confirm that the application neither runs the unfinished action nor saves the unfinished message as completed history. Streaming means delivering output in pieces as it becomes available. Handler means code responsible for responding to a particular event or request.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A connection drops halfway through a write tool's arguments. What history and side-effect behavior should your test expect?**
+
+<details><summary>Need a hint?</summary>
+
+Distinguish a temporary buffer from completed history.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Keep the last completed history, run no write from the incomplete arguments, and either discard or explicitly recover the partial turn. Test disconnect and cancellation as well as success.
+
+**Why:** Prematurely committing the partial turn can corrupt later requests and trigger unintended operations.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Context Engineering
@@ -176,10 +298,20 @@ Save a conversation turn only when the message has finished successfully. Handle
 
 **Example:** Example: a support session should not repeatedly load every past tool response.
 
-<details><summary>Check yourself: What should happen to a final approved address that must survive a new session?</summary>
+
+**Check yourself: What should happen to a final approved address that must survive a new session?**
+
+<details><summary>Need a hint?</summary>
+
+How long must the fact survive, and where is that lifetime supported?
+
+<details><summary>Show answer and explanation</summary>
+
 
 Save it in an appropriate durable store with access control, not only in conversation history.
 
+
+</details>
 </details>
 
 <a id="c02-l013"></a>
@@ -201,6 +333,24 @@ Tool results from real use can be much larger than the sample data used during d
 
 Measure input size at each turn and identify its source. Check for oversized tool results, repeated information and irrelevant old messages. Fix the cause, then confirm that the model still has the evidence needed to answer. Cutting text at an arbitrary length can remove the one fact the task depends on. Context means the instructions and information available to the model for its current response.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A session fits during development but fails after a real search returns thousands of rows. What do you measure and change?**
+
+<details><summary>Need a hint?</summary>
+
+Identify the first unexpectedly large input instead of cutting arbitrary text.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Measure token/input size by turn and source. Limit returned rows or fields, paginate or retrieve targeted records, and preserve the evidence needed for the task.
+
+**Why:** A larger context window only delays failure when input grows without bounds.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Construction
@@ -211,10 +361,20 @@ Measure input size at each turn and identify its source. Check for oversized too
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
-<details><summary>Check yourself: If an agent keeps calling the same failing tool, what control is missing?</summary>
+
+**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+
+<details><summary>Need a hint?</summary>
+
+Which rule should detect repeated failure and decide when to stop or recover?
+
+<details><summary>Show answer and explanation</summary>
+
 
 A bounded stopping/recovery policy and a way to recognize repeated failure.
 
+
+</details>
 </details>
 
 <a id="c02-l016"></a>
@@ -236,6 +396,24 @@ A tool that is safe in a practice folder can damage live files if you give it wi
 
 Describe exactly what the update tool changes. Check the caller's identity, the target record and the proposed change. Put approval before a protected write. Read the record again after the action. A function reporting success is weaker evidence than checking that the intended record now contains the correct value. Agent means an AI system that chooses actions and checks their results toward a goal.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Place these steps in order: read back, approve protected change, inspect target and caller, perform update.**
+
+<details><summary>Need a hint?</summary>
+
+Which check has value only before the action?
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Inspect caller, target and proposed change; obtain the required approval; perform the update; then read back and verify the intended record.
+
+**Why:** An approval after execution cannot protect the action, and a success message alone does not establish the final state.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Agent Memory
@@ -246,10 +424,20 @@ Describe exactly what the update tool changes. Check the caller's identity, the 
 
 **Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
 
-<details><summary>Check yourself: Which scope suits a customer preference needed next week?</summary>
+
+**Check yourself: Which scope suits a customer preference needed next week?**
+
+<details><summary>Need a hint?</summary>
+
+Will current working context still be available at the required future time?
+
+<details><summary>Show answer and explanation</summary>
+
 
 An authorized durable store. Load only the relevant record into future task context.
 
+
+</details>
 </details>
 
 <a id="c02-l019"></a>
@@ -271,6 +459,24 @@ Sending every previous event again on every request makes the context (the instr
 
 Use stateless (processing a request from supplied inputs without relying on saved session state) processing for independent tasks, current context (the instructions and information available to the model for its current response) for short shared work, and external storage (a database, file or other store outside the model request) with clear access limits for facts that must last. Choose based on what the next task needs to remember. Do not keep private or irrelevant information merely because the application has room to store it.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose storage for three cases: a one-off text cleanup, a short shared investigation, and an approved preference needed next week.**
+
+<details><summary>Need a hint?</summary>
+
+Ask how long each fact must last.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use explicit stateless input for the one-off cleanup, current context for the short investigation, and authorized external storage for the lasting preference. Load only relevant facts later.
+
+**Why:** Memory design should match the required lifetime and access rules of information.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Cumulative Debug Task
@@ -281,10 +487,20 @@ Use stateless (processing a request from supplied inputs without relying on save
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
-<details><summary>Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?</summary>
+
+**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+
+<details><summary>Need a hint?</summary>
+
+Find the first handoff where the actual value no longer matches what the next component expects.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.
 
+
+</details>
 </details>
 
 <a id="c02-l022"></a>
@@ -292,12 +508,48 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 
 Inspect each part separately: tool and schema (rules describing data fields, types and required values) rules, assembly of streamed (delivering output in pieces as it becomes available) messages, context (the instructions and information available to the model for its current response) growth and memory scope. For each bug, record what happened, the first cause you can demonstrate and a test that distinguishes that cause from other possibilities. Fixing one part does not automatically repair the others.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. A program mismatches tool IDs, saves partial streams and resends its entire history. Are these one bug?**
+
+<details><summary>Need a hint?</summary>
+
+Check each interface and what evidence would isolate its failure.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** They are separate defects unless evidence proves a shared cause: repair request/result pairing, commit only complete turns and limit irrelevant or repeated context. Test each independently.
+
+**Why:** Fixing one layer cannot establish that the other layers are correct.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l023"></a>
 #### 023. Cumulative debug task · Write the corrected version
 
 Repair the message structure, save only complete streamed (delivering output in pieces as it becomes available) turns, limit the size of tool results and store lasting state in the right place. Run the previously failing cases again, then check ordinary cases too. These are study steps; the notes do not claim that the course coding project was run locally.
+
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. What verification cases should accompany fixes for tool IDs, partial streams and unbounded context?**
+
+<details><summary>Need a hint?</summary>
+
+For each repair, create the failure it is meant to prevent.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Test a matched and mismatched call ID, a disconnect midway through arguments with no write, and realistic large tool outputs across several turns. Also rerun ordinary successful cases.
+
+**Why:** Targeted regression cases demonstrate the repair without hiding newly introduced failures.
+
+</details>
+</details>
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -309,10 +561,20 @@ Repair the message structure, save only complete streamed (delivering output in 
 
 **Example:** Verify supported formats, limits and pricing before choosing an actual API route.
 
-<details><summary>Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?</summary>
+
+**Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?**
+
+<details><summary>Need a hint?</summary>
+
+Does the code use the provider's delayed-job facility or ordinary immediate requests?
+
+<details><summary>Show answer and explanation</summary>
+
 
 No. Use the supported batch facility and track each job/result when delayed completion fits.
 
+
+</details>
 </details>
 
 <a id="c02-l024"></a>
@@ -334,6 +596,24 @@ Sending ordinary API (an interface that lets one program request work or data fr
 
 A small image used once may fit inline input (data included directly in a request rather than referred to through a separate stored file). A large file used repeatedly may suit supported file storage. Many independent jobs that do not need immediate answers may suit batching (submitting independent jobs for processing later, with a result for each job). Choose using supported formats, file size, reuse and the deadline for results, rather than assuming one route fits every situation.
 
+
+**Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
+
+**1. Choose an input route for a small one-use image, a reused large file and 500 independent reports needed later.**
+
+<details><summary>Need a hint?</summary>
+
+Compare size, reuse and deadline rather than treating all work the same.
+
+<details><summary>Show answer and explanation</summary>
+
+**Answer:** Use a supported inline route for the small image where appropriate, supported file storage or references for repeated large input, and a batch service for independent delayed reports when supported.
+
+**Why:** Exact formats and limits depend on the service. The mechanism should match the actual workload.
+
+</details>
+</details>
+
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 ### Module Wrap-up
@@ -344,10 +624,20 @@ A small image used once may fit inline input (data included directly in a reques
 
 **Example:** Use the self-check answer only after making your own prediction.
 
-<details><summary>Check yourself: You remember the phrase tool loop. What practical question tests the concept?</summary>
+
+**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+
+<details><summary>Need a hint?</summary>
+
+Describe the two actors and the label joining a tool call to its result.
+
+<details><summary>Show answer and explanation</summary>
+
 
 Explain who executes a tool and how its result is matched to the model's pending request.
 
+
+</details>
 </details>
 
 <a id="c02-l027"></a>

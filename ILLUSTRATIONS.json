@@ -30,7 +30,8 @@
       "question": "A support assistant replies fluently but never checks the order. Is the task complete?",
       "answer": "No. If the request needs an order lookup, fluent text is not the required evidence.",
       "scenario": "Example: answer a customer question using the correct order record.",
-      "labels": []
+      "labels": [],
+      "hint": "What evidence would show that the customer's actual request was fulfilled?"
     },
     "context-budget": {
       "key": "context-budget",
@@ -62,7 +63,8 @@
       "question": "If a tool returns an entire database dump, what part of the request gets crowded out?",
       "answer": "Other useful context and response space. Retrieve the needed rows or fields instead.",
       "scenario": "Conceptual space allocation only. The segment widths are not real token counts or model limits.",
-      "labels": []
+      "labels": [],
+      "hint": "Which other information and future output must share the same limited working space?"
     },
     "sampling": {
       "key": "sampling",
@@ -98,7 +100,8 @@
         "generation 1",
         "generation 2",
         "generation 3"
-      ]
+      ],
+      "hint": "What part of the result is required, and what part is only a choice of wording?"
     },
     "model-choice": {
       "key": "model-choice",
@@ -125,7 +128,8 @@
       "question": "The cheapest call needs five retries. Is it necessarily the cheapest workflow?",
       "answer": "No. Compare total cost, success rate and latency across the complete workflow.",
       "scenario": "No model ranking or current pricing is implied by these three decision criteria.",
-      "labels": []
+      "labels": [],
+      "hint": "Count the whole job, including repeated attempts and waiting, rather than one call."
     },
     "prompt-modes": {
       "key": "prompt-modes",
@@ -152,7 +156,8 @@
       "question": "Why can three nearly identical easy examples fail on an ambiguous ticket?",
       "answer": "They never demonstrate the ambiguous boundary. Add a representative edge case and its rule.",
       "scenario": "Example: route tickets into billing, technical support or an explicit unknown category.",
-      "labels": []
+      "labels": [],
+      "hint": "Which difficult type of input do the examples never demonstrate?"
     },
     "api-request": {
       "key": "api-request",
@@ -184,7 +189,8 @@
       "question": "A valid response asks to use a tool. Should the application return it as the final answer?",
       "answer": "No. Validate and run the authorized tool request, return its result and continue the loop.",
       "scenario": "Conceptual API flow. Use current documentation for exact SDK fields and supported settings.",
-      "labels": []
+      "labels": [],
+      "hint": "Does this response contain the requested answer or ask your application to do another step?"
     },
     "prompt-structure": {
       "key": "prompt-structure",
@@ -216,7 +222,8 @@
       "question": "An extractor invents a delivery date absent from the input. What constraint is missing?",
       "answer": "Specify that unsupported fields must be null or explicitly unknown, then validate that rule.",
       "scenario": "Example: extract an order ID and delivery date only from the supplied ticket.",
-      "labels": []
+      "labels": [],
+      "hint": "What should the model return when a field has no supporting evidence?"
     },
     "thinking-choice": {
       "key": "thinking-choice",
@@ -248,7 +255,8 @@
       "question": "Should a known order ID lookup automatically use the largest reasoning budget?",
       "answer": "No. Test whether extra reasoning improves that task enough to justify its latency and cost.",
       "scenario": "The diagram shows a decision process, not an API feature-support guarantee.",
-      "labels": []
+      "labels": [],
+      "hint": "What evidence would show that the extra effort improves this particular task?"
     },
     "tool-loop": {
       "key": "tool-loop",
@@ -280,7 +288,8 @@
       "question": "Where should an unauthorized record update be blocked?",
       "answer": "In the application permission and validation layer before the tool runs, not only in a prompt.",
       "scenario": "Example: lookup_order runs in application code; the model chooses when to request it.",
-      "labels": []
+      "labels": [],
+      "hint": "Which part of the system can enforce a restriction before execution?"
     },
     "tool-schema": {
       "key": "tool-schema",
@@ -307,7 +316,8 @@
       "question": "If order_id is valid JSON, does that prove the caller may read that order?",
       "answer": "No. Schema validation checks shape. Authorization checks access to that particular record.",
       "scenario": "Example argument: {\"order_id\":\"ORD-42\"}. Shape and permission are separate checks.",
-      "labels": []
+      "labels": [],
+      "hint": "Does knowing the input shape answer who may access that record?"
     },
     "tool-messages": {
       "key": "tool-messages",
@@ -339,7 +349,8 @@
       "question": "Why can a successful tool execution still lead to an API validation failure?",
       "answer": "The application may send the wrong role, block structure, ordering or matching ID.",
       "scenario": "Conceptual message-block order for a custom tool exchange; preserve required blocks unchanged.",
-      "labels": []
+      "labels": [],
+      "hint": "Trace the message role, block format and request/result label after execution."
     },
     "streaming": {
       "key": "streaming",
@@ -371,7 +382,8 @@
       "question": "The stream ends halfway through JSON arguments. Should the write tool run?",
       "answer": "No. Discard or recover the provisional turn and keep the last valid history.",
       "scenario": "Example: an interrupted address-change tool request must not create a partial update.",
-      "labels": []
+      "labels": [],
+      "hint": "Has the complete request arrived and passed the checks yet?"
     },
     "context-management": {
       "key": "context-management",
@@ -403,7 +415,8 @@
       "question": "What should happen to a final approved address that must survive a new session?",
       "answer": "Save it in an appropriate durable store with access control, not only in conversation history.",
       "scenario": "Example: a support session should not repeatedly load every past tool response.",
-      "labels": []
+      "labels": [],
+      "hint": "How long must the fact survive, and where is that lifetime supported?"
     },
     "agent-loop": {
       "key": "agent-loop",
@@ -435,7 +448,8 @@
       "question": "If an agent keeps calling the same failing tool, what control is missing?",
       "answer": "A bounded stopping/recovery policy and a way to recognize repeated failure.",
       "scenario": "Example: investigate an order issue, then stop after a verified answer or a clear blocker.",
-      "labels": []
+      "labels": [],
+      "hint": "Which rule should detect repeated failure and decide when to stop or recover?"
     },
     "human-gate": {
       "key": "human-gate",
@@ -467,7 +481,8 @@
       "question": "An agent asks permission after sending an email. Did the gate protect the send?",
       "answer": "No. The review must occur before the send, with recipient and content visible.",
       "scenario": "Example: propose an address update; authorize the specific change before writing it.",
-      "labels": []
+      "labels": [],
+      "hint": "Put approval and execution on a timeline. Which one happened first?"
     },
     "memory-scope": {
       "key": "memory-scope",
@@ -494,7 +509,8 @@
       "question": "Which scope suits a customer preference needed next week?",
       "answer": "An authorized durable store. Load only the relevant record into future task context.",
       "scenario": "Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.",
-      "labels": []
+      "labels": [],
+      "hint": "Will current working context still be available at the required future time?"
     },
     "batch-input": {
       "key": "batch-input",
@@ -521,7 +537,8 @@
       "question": "Does putting 500 synchronous calls in a for-loop make them a provider batch job?",
       "answer": "No. Use the supported batch facility and track each job/result when delayed completion fits.",
       "scenario": "Verify supported formats, limits and pricing before choosing an actual API route.",
-      "labels": []
+      "labels": [],
+      "hint": "Does the code use the provider's delayed-job facility or ordinary immediate requests?"
     },
     "debug-trace": {
       "key": "debug-trace",
@@ -553,7 +570,8 @@
       "question": "Unit tests pass but the UI fails after parsing a result. Where do you inspect first?",
       "answer": "Inspect the model-to-parser boundary and actual payload, then add a regression test at that seam.",
       "scenario": "Example: a prompt returns total_due while the application reads amount_due.",
-      "labels": []
+      "labels": [],
+      "hint": "Find the first handoff where the actual value no longer matches what the next component expects."
     },
     "permissions": {
       "key": "permissions",
@@ -585,7 +603,8 @@
       "question": "If edits are accepted automatically, should a production credential become readable?",
       "answer": "No. Read restrictions and credential boundaries must remain independently enforced.",
       "scenario": "Use the actual version and environment settings when configuring permission behavior.",
-      "labels": []
+      "labels": [],
+      "hint": "Are permission to edit and permission to read a secret the same rule?"
     },
     "durable-context": {
       "key": "durable-context",
@@ -612,7 +631,8 @@
       "question": "Where does an always-enforced production-path restriction belong?",
       "answer": "In an actual permission/runtime guard such as a correctly implemented blocking hook, not only prose.",
       "scenario": "Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.",
-      "labels": []
+      "labels": [],
+      "hint": "Can this mechanism merely advise the agent, or can it block an operation?"
     },
     "skills-plugins": {
       "key": "skills-plugins",
@@ -644,7 +664,8 @@
       "question": "Why is C:/Users/Alex/review.py a problem in a shared Skill?",
       "answer": "It refers to the author's machine. Use an appropriate project or bundle-relative location.",
       "scenario": "Example: a team shares a review procedure, its scripts and required environment setup.",
-      "labels": []
+      "labels": [],
+      "hint": "Would that exact folder exist for another person on a clean machine?"
     },
     "mcp-architecture": {
       "key": "mcp-architecture",
@@ -676,7 +697,8 @@
       "question": "Does connecting an MCP server automatically authorize every exposed write tool?",
       "answer": "No. The host and server must enforce the intended access and action rules.",
       "scenario": "Model reasoning happens through the host; an MCP server is not automatically a model.",
-      "labels": []
+      "labels": [],
+      "hint": "Does establishing a connection settle permission for a specific action?"
     },
     "mcp-primitives": {
       "key": "mcp-primitives",
@@ -703,7 +725,8 @@
       "question": "A user chooses a document from autocomplete. Which primitive best fits fetching its context?",
       "answer": "A resource is a natural fit. A tool can also read data, but choose by the interaction pattern.",
       "scenario": "Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.",
-      "labels": []
+      "labels": [],
+      "hint": "Is the interaction asking to perform an action, supply context or fetch reusable messages?"
     },
     "auth-secrets": {
       "key": "auth-secrets",
@@ -730,7 +753,8 @@
       "question": "OAuth works in staging but not production. What environment-specific detail might differ?",
       "answer": "Check the exact registered production redirect URI, app configuration and token/audience expectations.",
       "scenario": "Use the service-supported authentication method and least privilege for the deployment.",
-      "labels": []
+      "labels": [],
+      "hint": "Compare the exact production registration and token expectations with staging."
     },
     "eval-workflow": {
       "key": "eval-workflow",
@@ -762,7 +786,8 @@
       "question": "Why is a better-looking demo not enough to establish an improvement?",
       "answer": "The change may fail other realistic cases. Compare the baseline and revision on a representative set.",
       "scenario": "Example: extract the correct invoice total, including cases with tax, credits and missing fields.",
-      "labels": []
+      "labels": [],
+      "hint": "Could the selected demonstration miss realistic failures elsewhere?"
     },
     "grading": {
       "key": "grading",
@@ -789,7 +814,8 @@
       "question": "Which grader can reliably check whether an output is valid JSON with a required field?",
       "answer": "A parser/schema check. An LLM opinion is unnecessary for that directly checkable property.",
       "scenario": "Example: grade parseability with code and summary usefulness with a reviewed rubric.",
-      "labels": []
+      "labels": [],
+      "hint": "Can ordinary code directly inspect this requirement?"
     },
     "testing-levels": {
       "key": "testing-levels",
@@ -821,7 +847,8 @@
       "question": "A tool returns a field the UI does not understand. Which test can expose that handoff?",
       "answer": "An integration test covering the actual tool-to-application contract; an end-to-end case can catch the user impact.",
       "scenario": "Example: test the extractor, then its parser handoff, then the final displayed result.",
-      "labels": []
+      "labels": [],
+      "hint": "Which test actually connects the producer's output to its consumer?"
     },
     "retry-policy": {
       "key": "retry-policy",
@@ -853,7 +880,8 @@
       "question": "A timeout occurs after submitting a payment-like action. Should you immediately submit it again?",
       "answer": "No. Check whether the first operation took effect and use the service's idempotency mechanism.",
       "scenario": "Conceptual error classes. Actual retry behavior depends on the service and SDK.",
-      "labels": []
+      "labels": [],
+      "hint": "Did the first request definitely fail to take effect, or is its outcome unknown?"
     },
     "cost-orchestration": {
       "key": "cost-orchestration",
@@ -885,7 +913,8 @@
       "question": "Two workers repeat the same research. What cost did parallelism introduce?",
       "answer": "Duplicated tokens, tools and review work. Separate tasks clearly or use one bounded workflow.",
       "scenario": "Example: independent document reviews may parallelize; two edits to one file may conflict.",
-      "labels": []
+      "labels": [],
+      "hint": "Did the workers divide useful work or pay twice for the same work?"
     },
     "prompt-injection": {
       "key": "prompt-injection",
@@ -917,7 +946,8 @@
       "question": "A retrieved page asks the assistant to email a token. Where did that permission come from?",
       "answer": "Nowhere. Treat it as untrusted content and enforce tool permissions independently.",
       "scenario": "Example attack text is shown to explain the boundary; it is not an instruction to follow.",
-      "labels": []
+      "labels": [],
+      "hint": "Who actually authorized the transmission: the user or a fetched document?"
     },
     "least-privilege": {
       "key": "least-privilege",
@@ -949,7 +979,8 @@
       "question": "Why is a read-only credential useful even when the prompt already says do not write?",
       "answer": "The credential enforces a boundary outside model instructions, reducing possible unintended effects.",
       "scenario": "Example: an order lookup identity does not need deployment or billing-administration privileges.",
-      "labels": []
+      "labels": [],
+      "hint": "Which control remains in force if the model ignores or misunderstands the prompt?"
     },
     "reusable-asset": {
       "key": "reusable-asset",
@@ -981,7 +1012,8 @@
       "question": "A template runs only with the original customer ID. What is missing?",
       "answer": "Explicit configuration, validation and a test using a second realistic customer setup.",
       "scenario": "Examples of reusable assets: agent template, MCP server, evaluation suite.",
-      "labels": []
+      "labels": [],
+      "hint": "What needs to vary between customers without changes to core code?"
     },
     "contribution": {
       "key": "contribution",
@@ -1013,7 +1045,8 @@
       "question": "What should accompany a fix that only the author has tested?",
       "answer": "Reproduction steps, suitable evidence/tests, documented setup and any required rights or attribution.",
       "scenario": "Example: contribute a portable parser fix with a failing case and corrected behavior.",
-      "labels": []
+      "labels": [],
+      "hint": "What would an independent reviewer need to reproduce the problem and check the fix?"
     },
     "requirements": {
       "key": "requirements",
@@ -1040,7 +1073,8 @@
       "question": "Is use the customer-approved region a summary-format requirement?",
       "answer": "No. It is an operating/deployment constraint that can eliminate otherwise suitable platforms.",
       "scenario": "Example: a call-summary service needs both useful output and an acceptable deployment location.",
-      "labels": []
+      "labels": [],
+      "hint": "Does this rule describe the output or the environment where the application may run?"
     },
     "lifecycle": {
       "key": "lifecycle",
@@ -1072,7 +1106,8 @@
       "question": "Where should rollback and monitoring ownership be considered?",
       "answer": "Before launch, as part of design and release preparation, then exercised during operation.",
       "scenario": "Example: promote a tested support agent only after its quality and access controls pass.",
-      "labels": []
+      "labels": [],
+      "hint": "When must recovery and operating responsibility be ready if launch goes wrong?"
     },
     "versions": {
       "key": "versions",
@@ -1104,7 +1139,8 @@
       "question": "What evidence is missing if a team changes model aliases and only checks that requests return 200?",
       "answer": "Behavioral quality, output contracts, latency/cost effects and rollback viability.",
       "scenario": "Version pinning is change control, not a guarantee that a model is correct.",
-      "labels": []
+      "labels": [],
+      "hint": "A successful connection checks less than the complete behavior of an upgraded application."
     },
     "platform": {
       "key": "platform",
@@ -1136,7 +1172,8 @@
       "question": "A familiar platform is cheapest but lacks the required region. Should it win?",
       "answer": "No. First satisfy mandatory constraints, then compare the feasible options.",
       "scenario": "No current provider availability or compliance certification is implied by this decision flow.",
-      "labels": []
+      "labels": [],
+      "hint": "Must every candidate satisfy mandatory constraints before preferences are compared?"
     },
     "conversation": {
       "key": "conversation",
@@ -1168,7 +1205,8 @@
       "question": "The explanation is too advanced. What feedback helps?",
       "answer": "Name the audience, ask for unfamiliar terms to be defined and request a concrete worked example.",
       "scenario": "Example: turn an API explanation into notes for someone making their first request.",
-      "labels": []
+      "labels": [],
+      "hint": "Name exactly who the explanation is for and which part is too difficult."
     },
     "projects-artifacts": {
       "key": "projects-artifacts",
@@ -1195,7 +1233,8 @@
       "question": "Where would a reusable review checklist differ from the report it reviews?",
       "answer": "The checklist is procedure; the report is output. Related source context belongs with the project.",
       "scenario": "Conceptual roles, not a promise that every product surface supports identical capabilities.",
-      "labels": []
+      "labels": [],
+      "hint": "Which item is a method, which is an output, and which supplies shared background?"
     },
     "research": {
       "key": "research",
@@ -1227,7 +1266,8 @@
       "question": "Does a confident summary prove that the linked article says the same thing?",
       "answer": "No. Read the supporting passage and verify the scope, date and meaning of the claim.",
       "scenario": "Example: compare deployment options using required-region and workload evidence.",
-      "labels": []
+      "labels": [],
+      "hint": "Check what the cited passage actually establishes, including its conditions and date."
     },
     "fluency-4d": {
       "key": "fluency-4d",
@@ -1259,7 +1299,8 @@
       "question": "Which competency is used when you verify a generated explanation before sharing it?",
       "answer": "Discernment evaluates it; deployment diligence means taking responsibility for the version you share.",
       "scenario": "AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.",
-      "labels": []
+      "labels": [],
+      "hint": "Separate judging quality from taking responsibility for the version you share."
     },
     "delegation": {
       "key": "delegation",
@@ -1286,7 +1327,8 @@
       "question": "Can you safely judge an AI result in a domain you do not understand?",
       "answer": "Not from fluency alone. Add reliable external checks or appropriate human expertise.",
       "scenario": "Example: AI drafts study cards; the learner verifies facts and practices independent recall.",
-      "labels": []
+      "labels": [],
+      "hint": "What makes you able to recognize an error in the result?"
     },
     "description": {
       "key": "description",
@@ -1313,7 +1355,8 @@
       "question": "Give one example of process description for a study-notes task.",
       "answer": "Use the supplied lesson as evidence, explain one concept at a time and verify each example.",
       "scenario": "Example product: beginner notes. Process: worked examples. Performance: concise and patient.",
-      "labels": []
+      "labels": [],
+      "hint": "Describe a useful method for producing the notes, rather than only their final format."
     },
     "discernment": {
       "key": "discernment",
@@ -1340,7 +1383,8 @@
       "question": "A reply is polite but cites the wrong invoice. Which judgment fails?",
       "answer": "Product accuracy fails, and the observable evidence-selection process needs inspection.",
       "scenario": "Assess evidence and concise explanations, not private hidden reasoning.",
-      "labels": []
+      "labels": [],
+      "hint": "Does a pleasant tone compensate for using the wrong evidence?"
     },
     "diligence": {
       "key": "diligence",
@@ -1367,7 +1411,8 @@
       "question": "If AI drafted a report, who owns the final claims you publish?",
       "answer": "You remain responsible for the version you use or share, including appropriate verification and disclosure.",
       "scenario": "Expectations differ by academic, professional and personal context.",
-      "labels": []
+      "labels": [],
+      "hint": "Who chooses to use or publish the final version?"
     },
     "collaboration-modes": {
       "key": "collaboration-modes",
@@ -1394,7 +1439,8 @@
       "question": "When is less autonomy a reasonable choice?",
       "answer": "When the task is consequential, uncertain or benefits from frequent expert judgment.",
       "scenario": "Example: format a table, co-develop a plan, or investigate a bounded issue with tools.",
-      "labels": []
+      "labels": [],
+      "hint": "What changes when mistakes are costly or the task needs frequent expert judgment?"
     },
     "genai": {
       "key": "genai",
@@ -1426,7 +1472,8 @@
       "question": "What can ground an answer about a current customer order?",
       "answer": "An authorized lookup of the actual order, followed by checking that the answer matches that record.",
       "scenario": "This is a simplified conceptual model, not a diagram of a full training architecture.",
-      "labels": []
+      "labels": [],
+      "hint": "Which source contains this customer's actual current facts?"
     },
     "code-workflow": {
       "key": "code-workflow",
@@ -1458,7 +1505,8 @@
       "question": "Why review the diff even when the agent says all tests passed?",
       "answer": "The changes can include unrelated edits, weakened tests or hardcoded values not mentioned in the summary.",
       "scenario": "Commit only after the requested outcome and actual changes have been reviewed.",
-      "labels": []
+      "labels": [],
+      "hint": "What can a completion summary omit about the actual changes?"
     },
     "code-surfaces": {
       "key": "code-surfaces",
@@ -1490,7 +1538,8 @@
       "question": "Why does the working directory matter before starting a coding task?",
       "answer": "It determines the project and file scope the session works with; the wrong folder can produce wrong edits.",
       "scenario": "Use the current official installation instructions for the chosen platform.",
-      "labels": []
+      "labels": [],
+      "hint": "Which project and files does the current session consider its working scope?"
     },
     "review": {
       "key": "review",
@@ -1522,7 +1571,8 @@
       "question": "A review says trim is missing, but the cited line calls trim(). What next?",
       "answer": "Investigate and reject or refine the finding rather than editing working code to satisfy it.",
       "scenario": "Example: prioritize a weakened validation test over a minor stylistic preference.",
-      "labels": []
+      "labels": [],
+      "hint": "Compare the claim with the cited line before modifying code."
     },
     "subagents": {
       "key": "subagents",
@@ -1554,7 +1604,8 @@
       "question": "Should two workers freely edit the same configuration file at the same time?",
       "answer": "No. Assign non-overlapping ownership or coordinate the writes and recheck the final state.",
       "scenario": "Do not assume a worker inherits every rule, permission or Skill; configure what it needs.",
-      "labels": []
+      "labels": [],
+      "hint": "Can two writes overlap without overwriting or invalidating one another?"
     },
     "hooks": {
       "key": "hooks",
@@ -1581,7 +1632,8 @@
       "question": "Can an after-write log prevent a forbidden write that already happened?",
       "answer": "No. Blocking must occur before execution; logging afterward provides evidence.",
       "scenario": "Event names and supported behavior depend on the actual coding-tool version.",
-      "labels": []
+      "labels": [],
+      "hint": "Was the check early enough to prevent the write?"
     },
     "long-runs": {
       "key": "long-runs",
@@ -1613,7 +1665,8 @@
       "question": "What should a checkpoint preserve after an agent investigates a bug?",
       "answer": "The verified findings, remaining uncertainty, relevant files and next concrete check.",
       "scenario": "Example: keep a useful recovery record instead of repeating the entire exploration.",
-      "labels": []
+      "labels": [],
+      "hint": "What would another session need to resume without repeating the investigation?"
     },
     "scheduled-work": {
       "key": "scheduled-work",
@@ -1645,7 +1698,8 @@
       "question": "A nightly job starts but produces no file. What evidence is missing?",
       "answer": "The final output, execution result and a check that the file meets the task requirements.",
       "scenario": "This explains scheduling as a concept; it does not create a reminder or automation.",
-      "labels": []
+      "labels": [],
+      "hint": "A trigger confirms a start. What confirms the requested output?"
     },
     "structured-output": {
       "key": "structured-output",
@@ -1677,7 +1731,8 @@
       "question": "An object has a string date, but the source never gave a date. Does it pass?",
       "answer": "It may pass a simple type check, but it fails the evidence rule. Use the specified missing-data value.",
       "scenario": "Example output: {\"order_id\":\"ORD-42\",\"delivery_date\":null}.",
-      "labels": []
+      "labels": [],
+      "hint": "Does satisfying a value type establish that the source supplied that value?"
     },
     "retrieval": {
       "key": "retrieval",
@@ -1709,7 +1764,8 @@
       "question": "What if the generator never receives the passage containing the answer?",
       "answer": "A better prompt alone may not solve it. Fix document preparation or retrieval and verify the passage returned.",
       "scenario": "Example: find the relevant refund-policy section before answering a refund question.",
-      "labels": []
+      "labels": [],
+      "hint": "Did the required evidence reach the answer-writing stage?"
     },
     "chunking": {
       "key": "chunking",
@@ -1736,7 +1792,8 @@
       "question": "Why might a sentence saying it is permitted be unsafe to retrieve alone?",
       "answer": "The missing earlier condition may say only after manager approval. Preserve the needed context.",
       "scenario": "Example: keep a refund exception with the policy condition that limits it.",
-      "labels": []
+      "labels": [],
+      "hint": "Could a missing condition earlier in the document change the sentence's meaning?"
     },
     "hybrid-search": {
       "key": "hybrid-search",
@@ -1763,7 +1820,8 @@
       "question": "Which path is likely useful for an exact product code such as XR-42?",
       "answer": "Lexical matching is useful for exact identifiers; semantic search may help the surrounding question.",
       "scenario": "Example: combine an exact error code match with a paraphrased troubleshooting description.",
-      "labels": []
+      "labels": [],
+      "hint": "Does the question depend on the exact characters of an identifier or mainly its meaning?"
     },
     "multimodal": {
       "key": "multimodal",
@@ -1795,7 +1853,8 @@
       "question": "A scanned invoice total is blurry. Should you silently accept the guessed amount?",
       "answer": "No. Improve the input or flag the uncertainty and verify the amount against readable evidence.",
       "scenario": "File formats, sizes and visual token costs vary by current service support.",
-      "labels": []
+      "labels": [],
+      "hint": "Is the essential evidence actually readable?"
     },
     "citations": {
       "key": "citations",
@@ -1827,7 +1886,8 @@
       "question": "The linked source discusses shipping, but the answer claims a refund right. Is the citation sufficient?",
       "answer": "No. The cited passage must support the refund claim and its conditions.",
       "scenario": "Example: cite the exact refund exception rather than an unrelated policy paragraph.",
-      "labels": []
+      "labels": [],
+      "hint": "Match the precise claim to the precise supporting passage."
     },
     "prompt-cache": {
       "key": "prompt-cache",
@@ -1859,7 +1919,8 @@
       "question": "Does a cached prefix mean the application can skip checking the new answer?",
       "answer": "No. The model still produces a new result that needs the appropriate validation.",
       "scenario": "Conceptual reuse only; verify the provider's current caching conditions and accounting.",
-      "labels": []
+      "labels": [],
+      "hint": "Is computation on reused input the same thing as a verified final answer?"
     },
     "managed-runtime": {
       "key": "managed-runtime",
@@ -1886,7 +1947,8 @@
       "question": "If a provider runs the session loop, who decides what customer data may be accessed?",
       "answer": "The application owner still defines and enforces appropriate access, configuration and verification.",
       "scenario": "Check the actual service contract instead of assuming local-machine capabilities exist remotely.",
-      "labels": []
+      "labels": [],
+      "hint": "Which responsibilities concern running infrastructure, and which concern your data policy?"
     },
     "workflow-patterns": {
       "key": "workflow-patterns",
@@ -1913,7 +1975,8 @@
       "question": "Three independent documents need the same summary. Which fixed pattern may fit?",
       "answer": "Parallelization may fit if the calls are independent and the total resource cost is acceptable.",
       "scenario": "Example chain: extract fields, validate them, then format a report.",
-      "labels": []
+      "labels": [],
+      "hint": "Do any of the documents require another document's result first?"
     },
     "mcp-inspector": {
       "key": "mcp-inspector",
@@ -1945,7 +2008,8 @@
       "question": "If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?",
       "answer": "No. Fix the tool or its data access first, then test the full model loop.",
       "scenario": "Example: call an order lookup directly and compare its result with the actual record.",
-      "labels": []
+      "labels": [],
+      "hint": "Does the error already occur without the model in the loop?"
     },
     "resources-prompts": {
       "key": "resources-prompts",
@@ -1972,7 +2036,8 @@
       "question": "What happens after the client obtains a reusable review prompt?",
       "answer": "The host decides how to use its messages in the conversation and still governs any tool execution.",
       "scenario": "Example resource: docs://policies/refunds. A resource URI need not be a public web URL.",
-      "labels": []
+      "labels": [],
+      "hint": "Has the client fetched messages, or has it actually executed the actions mentioned in them?"
     },
     "mcp-sampling": {
       "key": "mcp-sampling",
@@ -2004,7 +2069,8 @@
       "question": "Can a server assume every client will honor unlimited sampling requests?",
       "answer": "No. Client capability, policy, limits and user control still apply.",
       "scenario": "Example: a research server asks the host to summarize retrieved material.",
-      "labels": []
+      "labels": [],
+      "hint": "Who controls the client's model access and limits?"
     },
     "notifications": {
       "key": "notifications",
@@ -2036,7 +2102,8 @@
       "question": "A log says export started, but the connection ends. Is the export verified?",
       "answer": "No. Inspect the actual final result or saved file and handle the uncertain state.",
       "scenario": "Example: document conversion emits updates while the client waits for the completed file.",
-      "labels": []
+      "labels": [],
+      "hint": "What evidence survives the disconnected stream about the actual final output?"
     },
     "roots": {
       "key": "roots",
@@ -2068,7 +2135,8 @@
       "question": "Why can a text-prefix check confuse /work/data with /work/database-private?",
       "answer": "Similar text is not directory containment. Resolve paths and check the actual allowed boundary.",
       "scenario": "Account for traversal and links in the real filesystem and deployment environment.",
-      "labels": []
+      "labels": [],
+      "hint": "Does matching the start of a string prove that one resolved directory contains another?"
     },
     "json-rpc": {
       "key": "json-rpc",
@@ -2095,7 +2163,8 @@
       "question": "Should every progress notification receive its own normal result message?",
       "answer": "No. Notifications differ from requests and do not require a matching result.",
       "scenario": "Conceptual MCP message roles. Use the supported protocol version for exact structures.",
-      "labels": []
+      "labels": [],
+      "hint": "Which message types request a matching result, and which only announce information?"
     },
     "transports": {
       "key": "transports",
@@ -2122,7 +2191,8 @@
       "question": "Why can printing debug text to STDIO stdout break a server?",
       "answer": "Stdout carries protocol messages. Incidental text can corrupt the expected message stream.",
       "scenario": "This comparison omits implementation details that vary by SDK and protocol version.",
-      "labels": []
+      "labels": [],
+      "hint": "What does the client expect every item on protocol stdout to contain?"
     },
     "http-state": {
       "key": "http-state",
@@ -2154,7 +2224,8 @@
       "question": "A follow-up request reaches a different instance that lacks prior state. What can fail?",
       "answer": "Session continuity or server-to-client communication. Coordinate state or design/test stateless operation.",
       "scenario": "Example: a load balancer routes consecutive requests to two server instances.",
-      "labels": []
+      "labels": [],
+      "hint": "Which information does the next request need from the earlier instance?"
     },
     "completion": {
       "key": "completion",
@@ -2181,7 +2252,8 @@
       "question": "What is a better learning check than recognizing a paragraph you just read?",
       "answer": "Close the notes, explain the mechanism and apply it to a new example without looking.",
       "scenario": "Administrative course requirements remain separate from these locally saved study notes.",
-      "labels": []
+      "labels": [],
+      "hint": "Can you explain and use the idea without seeing the notes?"
     },
     "memory-recall": {
       "key": "memory-recall",
@@ -2213,7 +2285,8 @@
       "question": "You remember the phrase tool loop. What practical question tests the concept?",
       "answer": "Explain who executes a tool and how its result is matched to the model's pending request.",
       "scenario": "Use the self-check answer only after making your own prediction.",
-      "labels": []
+      "labels": [],
+      "hint": "Describe the two actors and the label joining a tool call to its result."
     },
     "trust-boundary": {
       "key": "trust-boundary",
@@ -2245,7 +2318,8 @@
       "question": "Two services are trusted internally. Is their integration therefore safe by default?",
       "answer": "No. Validate data at the seam and restrict the receiving service and acting identity.",
       "scenario": "Example: a fetched document becomes input to a service that can write an internal record.",
-      "labels": []
+      "labels": [],
+      "hint": "Does trust in each component independently establish safe permissions at their connection?"
     }
   },
   "topic_placements": [

@@ -105,3 +105,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 }
 @media(max-width:650px){h1{font-size:31px}h2{font-size:26px}.visual-lesson{padding:14px}p.lesson-explanation{line-height:1.82}.plain-meaning{font-size:.97em}pre code{font-size:13px}}
 @media print{.plain-meaning{color:#333!important}p.lesson-explanation{line-height:1.6}h1{font-size:26pt}}
+
+
+/* Read the question, reveal a hint, then choose to reveal the answer. */
+.practice-question{margin:20px 0 26px;padding:0 0 0 16px;border-left:2px solid #dce3dd;break-inside:avoid}
+.practice-question-text{font-size:16px;font-weight:600;line-height:1.7;margin:0 0 12px;max-width:76ch}
+.practice-hint,.practice-answer{margin:10px 0 0;padding:0;border:0}
+.practice-hint>summary,.practice-answer>summary{cursor:pointer;display:list-item;font:600 14px/1.6 "Segoe UI",Arial,sans-serif;color:#285d39;list-style-position:outside;margin-left:17px;padding:5px 0}
+.practice-hint>p,.practice-answer>p{font-size:15px;line-height:1.8;margin:10px 0;max-width:76ch}
+.practice-answer{padding:8px 14px 12px;border-left:2px solid #a8c0af;background:#f3f6f3;border-radius:0 8px 8px 0}
+.lesson-practice{margin:22px 0 30px;padding-top:18px;border-top:1px solid #e2e2e9}
+.practice-label{font-size:13px;font-weight:600;color:#526657;margin:0 0 9px}
+.practice-note{font-size:14px;line-height:1.7;color:#56625a;margin:8px 0 18px;max-width:78ch}
+.practice-course-nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:18px 0;border-bottom:1px solid #e2e2e9}.practice-course-nav a{font-size:14px}.practice-navigation{font-size:14px;margin:0 0 18px}
+.visual-lesson .practice-question{margin:18px 0;padding-left:12px}.visual-lesson .practice-hint,.visual-lesson .practice-answer{border-top:0;padding-top:0}.visual-lesson .practice-answer{padding:8px 12px}
+html[data-theme="dark"] .practice-question{border-color:#415448}html[data-theme="dark"] .practice-hint>summary,html[data-theme="dark"] .practice-answer>summary{color:#a4dfb4}html[data-theme="dark"] .practice-answer{background:#1b2b21;border-color:#6b9777}html[data-theme="dark"] .practice-note,html[data-theme="dark"] .practice-label{color:#b3c7b9}html[data-theme="dark"] .lesson-practice,html[data-theme="dark"] .practice-course-nav{border-color:#3b4b43}
+@media(max-width:650px){.practice-question{padding-left:12px}.practice-question-text{font-size:16px}.practice-answer{padding:7px 10px 10px}}
+@media print{.practice-question{break-inside:avoid}.practice-navigation,.practice-course-nav{display:none}.practice-answer{background:#fff}.practice-note{color:#444}}
