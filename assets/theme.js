@@ -24,8 +24,39 @@
   });
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=next==='dark'?'#101714':'#f8f7f3';
  }
+
+ function setupDiagramViewer(){
+  var viewer=document.createElement('dialog');viewer.className='diagram-lightbox';viewer.id='diagram-lightbox';viewer.setAttribute('aria-labelledby','diagram-lightbox-title');viewer.setAttribute('aria-describedby','diagram-lightbox-help');
+  viewer.innerHTML='<div class="diagram-lightbox-toolbar"><h2 id="diagram-lightbox-title">Diagram</h2><div class="diagram-lightbox-controls" role="group" aria-label="Diagram zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" aria-label="Fit diagram to view">Fit</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div><button type="button" class="diagram-close" aria-label="Close diagram">×</button></div><div class="diagram-lightbox-stage"><div class="diagram-lightbox-canvas"><img alt="" draggable="false"></div></div><p class="diagram-lightbox-help" id="diagram-lightbox-help">Use + or − to zoom. Scroll to explore. Press Escape or click outside to close.</p>';
+  document.body.appendChild(viewer);
+  var image=viewer.querySelector('img'),stage=viewer.querySelector('.diagram-lightbox-stage'),canvas=viewer.querySelector('.diagram-lightbox-canvas'),title=viewer.querySelector('h2'),closeButton=viewer.querySelector('.diagram-close'),zoom=1,opener=null;
+  var zoomIn=viewer.querySelector('[data-zoom="in"]'),zoomOut=viewer.querySelector('[data-zoom="out"]');
+  function layout(){
+   if(!viewer.open||!image.naturalWidth)return;
+   var availableW=Math.max(1,stage.clientWidth-28),availableH=Math.max(1,stage.clientHeight-28);
+   var fit=Math.min(availableW/image.naturalWidth,availableH/image.naturalHeight),width=Math.round(image.naturalWidth*fit*zoom),height=Math.round(image.naturalHeight*fit*zoom);
+   image.style.width=width+'px';image.style.height=height+'px';canvas.style.width=Math.max(stage.clientWidth,width+24)+'px';canvas.style.height=Math.max(stage.clientHeight,height+24)+'px';
+   zoomIn.disabled=zoom>=3;zoomOut.disabled=zoom<=1;
+  }
+  function close(){if(viewer.open)viewer.close();}
+  function open(link){
+   opener=link;zoom=1;var figure=link.closest('figure'),thumb=figure&&figure.querySelector('img'),heading=figure&&figure.querySelector('h3,h4');
+   title.textContent=heading?heading.textContent:'Diagram';image.alt=thumb?thumb.alt:title.textContent;
+   delete image.dataset.lightSrc;image.src=link.href;
+   if(!viewer.open)viewer.showModal();document.documentElement.classList.add('diagram-viewer-open');layout();stage.scrollTo(0,0);closeButton.focus({preventScroll:true});
+  }
+  image.addEventListener('load',layout);
+  closeButton.addEventListener('click',close);
+  viewer.addEventListener('close',function(){document.documentElement.classList.remove('diagram-viewer-open');if(opener&&opener.isConnected)opener.focus({preventScroll:true});});
+  viewer.addEventListener('click',function(event){if(event.target!==viewer)return;var r=viewer.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();});
+  viewer.querySelectorAll('[data-zoom]').forEach(function(button){button.addEventListener('click',function(){var action=button.dataset.zoom;zoom=action==='fit'?1:Math.max(1,Math.min(3,zoom+(action==='in'?.5:-.5)));layout();if(zoom===1)stage.scrollTo(0,0);});});
+  window.addEventListener('resize',layout);
+  document.addEventListener('click',function(event){var target=event.target&&event.target.closest?event.target:null;var link=target&&target.closest('a[href*="assets/illustrations/"]');if(!link||link.hasAttribute('download'))return;event.preventDefault();open(link);});
+  document.querySelectorAll('a[href*="assets/illustrations/"]').forEach(function(link){if(link.hasAttribute('download'))return;link.removeAttribute('target');link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-controls','diagram-lightbox');});
+ }
+
  function ready(){
-  var button=document.createElement('button');button.id='study-theme-toggle';button.type='button';button.className='study-theme-control';button.addEventListener('click',function(){apply(theme==='dark'?'light':'dark',true);});document.body.appendChild(button);apply(theme,false);
+  var button=document.createElement('button');button.id='study-theme-toggle';button.type='button';button.className='study-theme-control';button.addEventListener('click',function(){apply(theme==='dark'?'light':'dark',true);});document.body.appendChild(button);apply(theme,false);setupDiagramViewer();
  }
  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ready,{once:true});}else{ready();}
  window.addEventListener('storage',function(e){if(e.key===key&&(e.newValue==='dark'||e.newValue==='light'))apply(e.newValue,false);});

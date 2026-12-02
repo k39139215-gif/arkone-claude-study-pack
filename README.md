@@ -77,3 +77,8 @@ Illustrations explain existing notes. They do not establish full original-course
 ## Light and dark themes
 
 Use the theme button in the top-right corner on any reading page. Your choice is remembered across pages; the initial theme follows your system preference. The diagrams have matching dark SVG versions. A direct dark link is [Open dark notes](https://k39139215-gif.github.io/arkone-claude-study-pack/?theme=dark). Both themes and all local assets are included in the offline ZIP. Printing uses the light presentation.
+
+
+## Focus a diagram
+
+Click a diagram or its zoom link to enlarge it in the current page with a blurred backdrop. Use +, minus, and Fit to adjust its size. Escape, the close button, or a click outside dismisses the viewer and restores focus. The viewer works in both themes and is included in the offline files.

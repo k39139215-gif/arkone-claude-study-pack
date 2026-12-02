@@ -36,3 +36,32 @@ html[data-theme="dark"]{color-scheme:dark}
 }
 @media(max-width:650px){.study-theme-control{top:9px;right:10px;padding:8px 11px;min-height:38px;font-size:13px}body:not(:has(aside)){padding-top:65px}body:has(aside) aside{padding-top:60px}}
 @media print{.study-theme-control{display:none!important}html{color-scheme:light!important}img[data-light-src]{print-color-adjust:exact}}
+
+
+/* Focused diagram viewer: native modal keeps keyboard focus inside. */
+.visual-image,.visual-open{cursor:zoom-in}
+.diagram-lightbox{box-sizing:border-box;width:min(96vw,1440px);max-width:96vw;max-height:94vh;max-height:94dvh;margin:auto;padding:0;border:1px solid #8ca994;border-radius:16px;background:#fafbf8;color:#243b32;box-shadow:0 24px 100px #0005;overflow:hidden}
+.diagram-lightbox[open]{display:flex;flex-direction:column;animation:diagram-focus-in 150ms ease-out}
+.diagram-lightbox::backdrop{background:rgba(8,17,12,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.diagram-lightbox-toolbar{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #c8d6ca;background:#e9eee7;flex:none}
+.diagram-lightbox h2{font:650 18px/1.3 system-ui,Segoe UI,sans-serif;min-width:0;margin:0;padding:0;border:0;flex:1}
+.diagram-lightbox-controls{display:flex;align-items:center;gap:7px;flex:none}
+.diagram-lightbox button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:7px 11px;border:1px solid #9aaf9f;border-radius:8px;background:#fff;color:#24492d;font:600 15px/1.1 system-ui,Segoe UI,sans-serif;cursor:pointer}
+.diagram-lightbox button:disabled{opacity:.4;cursor:default}
+.diagram-lightbox button:focus-visible{outline:3px solid #5c976b;outline-offset:2px}
+.diagram-lightbox .diagram-close{font-size:25px;padding:4px 10px;margin-left:5px}
+.diagram-lightbox-stage{height:74vh;height:74dvh;max-height:calc(94dvh - 130px);overflow:auto;overscroll-behavior:contain;background:#fafbf8;touch-action:pan-x pan-y pinch-zoom}
+.diagram-lightbox-canvas{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px}
+.diagram-lightbox-canvas img{display:block;flex:none;max-width:none;max-height:none;width:auto;height:auto;object-fit:contain;margin:0;user-select:none;-webkit-user-drag:none}
+.diagram-lightbox-help{flex:none;margin:0;padding:9px 18px;font:14px/1.5 system-ui,Segoe UI,sans-serif;color:#526a5a;border-top:1px solid #d5dfd6}
+html.diagram-viewer-open{overflow:hidden;scrollbar-gutter:stable}
+html[data-theme="dark"] .diagram-lightbox{background:#121b16;color:#e4eee7;border-color:#55705d;box-shadow:0 24px 100px #000a}
+html[data-theme="dark"] .diagram-lightbox-toolbar{background:#1c2c22;border-color:#3b5342}
+html[data-theme="dark"] .diagram-lightbox h2{color:#eef5ef;border:0}
+html[data-theme="dark"] .diagram-lightbox-stage{background:#121b16}
+html[data-theme="dark"] .diagram-lightbox button{background:#263c2e;color:#d8eedf;border-color:#65826d}
+html[data-theme="dark"] .diagram-lightbox-help{color:#b3c8b9;border-color:#3b5342}
+@keyframes diagram-focus-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.diagram-lightbox[open]{animation:none}}
+@media(max-width:650px){.diagram-lightbox-toolbar{padding:11px;gap:7px;flex-wrap:wrap}.diagram-lightbox h2{font-size:16px;flex-basis:calc(100% - 53px);order:0}.diagram-lightbox-controls{order:2;margin:0 auto}.diagram-lightbox .diagram-close{order:1;margin-left:auto}.diagram-lightbox-help{font-size:13px;padding:8px 11px}.diagram-lightbox-stage{height:67dvh;max-height:calc(94dvh - 180px)}}
+@media print{.diagram-lightbox{display:none!important}}
