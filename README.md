@@ -72,3 +72,8 @@ Course and lesson reading links now open the HTML notes included in this pack. T
 [Open the illustrated topic guide](ILLUSTRATIONS.html). The notes include 74 original SVG concept diagrams, placed at all 94 topic sections across 13 courses. Each of the 280 listed lessons links to its relevant illustration. Every visual includes an example and a self-check question with a hidden answer. SVGs and guide pages are included for offline use.
 
 Illustrations explain existing notes. They do not establish full original-course coverage or current product configuration details.
+
+
+## Light and dark themes
+
+Use the theme button in the top-right corner on any reading page. Your choice is remembered across pages; the initial theme follows your system preference. The diagrams have matching dark SVG versions. A direct dark link is [Open dark notes](https://k39139215-gif.github.io/arkone-claude-study-pack/?theme=dark). Both themes and all local assets are included in the offline ZIP. Printing uses the light presentation.
