@@ -9,7 +9,7 @@
 
 8 listed lessons/screens.
 
-**Source basis:** The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
+**Source basis:** The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
 
 [Official course/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -323,7 +323,7 @@ Keep track of tokens (small pieces of text or other input processed by a model),
 
 28 listed lessons/screens.
 
-**Source basis:** The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
+**Source basis:** The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
 
 [Official course/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -983,7 +983,7 @@ SDK means a library of ready-made code for a service. Schema means the rules for
 
 21 listed lessons/screens.
 
-**Source basis:** The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers. Earlier expanded integration notes describe a 22-screen version and unfinished checkpoints; that is not identical to the current 21-screen ArkOne outline.
+**Source basis:** The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers. Earlier expanded integration notes describe a 22-screen version and unfinished checkpoints; that is not identical to the captured 21-screen outline.
 
 [Official course/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration)
 
@@ -1486,7 +1486,7 @@ A mode sets default oversight. A gate asks approval for one action. A hook (code
 
 22 listed lessons/screens.
 
-**Source basis:** The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
+**Source basis:** The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
 
 [Official course/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -1923,7 +1923,7 @@ An eval measures quality across test cases. A judge grades the result. A trace r
 
 24 listed lessons/screens.
 
-**Source basis:** The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
+**Source basis:** The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.
 
 [Official course/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution)
 
@@ -2487,7 +2487,7 @@ An accelerator (a reusable starting package that helps another team build a solu
 
 14 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/claude-101)
 
@@ -2723,7 +2723,7 @@ This administrative item provides or displays the course certificate when the pr
 
 13 listed lessons/screens.
 
-**Source basis:** The live ArkOne list was matched to the course. The 12 instructional lesson pages were inspected in this comparison; the Skills page supplied a video and a dedicated-course link rather than a full text article. Its summary uses the captured outline and earlier integration notes. The quiz is indexed without reproducing questions or making a new submission.
+**Source basis:** The captured course list was matched to the course. The 12 instructional lesson pages were inspected in this comparison; the Skills page supplied a video and a dedicated-course link rather than a full text article. Its summary uses the captured outline and earlier integration notes. The quiz is indexed without reproducing questions or making a new submission.
 
 [Official course/module](https://anthropic-partners.skilljar.com/claude-code-101)
 
@@ -3031,7 +3031,7 @@ An audit record after the event cannot undo that event.
 
 14 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/claude-platform-101)
 
@@ -3370,7 +3370,7 @@ What can still be wrong even when code passes a language-level check?
 
 10 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/claude-code-in-action)
 
@@ -4020,7 +4020,7 @@ Make a personal fluency plan, save reusable prompts and collect examples of feed
 
 84 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. ArkOne indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. The captured course list indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.
 
 [Official course/module](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api)
 
@@ -5462,7 +5462,7 @@ Review the full path from a request to a verified application outcome. Use the e
 
 13 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol)
 
@@ -5746,7 +5746,7 @@ Tools perform actions, resources (in MCP, data the application can read as conte
 
 14 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics)
 

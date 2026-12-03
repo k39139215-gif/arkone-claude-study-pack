@@ -5,7 +5,7 @@
     "slug": "MSO-Foundations",
     "expected": 8,
     "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations",
-    "basis": "The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
+    "basis": "The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
     "refs": [
       "claude-certification-rapid-study-notes.md"
     ],
@@ -96,7 +96,7 @@
     "slug": "Production-Grade-Prompting-Agents-Tool-Use",
     "expected": 28,
     "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use",
-    "basis": "The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
+    "basis": "The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
     "refs": [
       "claude-api-study-notes.md",
       "claude-api-final-lessons.md",
@@ -334,7 +334,7 @@
     "slug": "Claude-Code-MCP-Integration",
     "expected": 21,
     "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration",
-    "basis": "The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers. Earlier expanded integration notes describe a 22-screen version and unfinished checkpoints; that is not identical to the current 21-screen ArkOne outline.",
+    "basis": "The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers. Earlier expanded integration notes describe a 22-screen version and unfinished checkpoints; that is not identical to the captured 21-screen outline.",
     "refs": [
       "claude-code-mcp-integration-notes.md",
       "claude-code-in-action-study-notes.md",
@@ -515,7 +515,7 @@
     "slug": "Production-Engineering-Evals-Security",
     "expected": 22,
     "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security",
-    "basis": "The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
+    "basis": "The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
     "refs": [
       "claude-certification-rapid-study-notes.md",
       "claude-api-study-notes.md"
@@ -701,7 +701,7 @@
     "slug": "Accelerators-IP-Contribution",
     "expected": 24,
     "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution",
-    "basis": "The lesson titles and learning objectives were checked against the live ArkOne outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
+    "basis": "The lesson titles and learning objectives were checked against the captured course outline. Explanations synthesize that outline and earlier saved revision notes. The full underlying partner-module screens were not newly read during this comparison. These are study summaries, not complete transcripts or official checkpoint answers.",
     "refs": [
       "claude-certification-rapid-study-notes.md"
     ],
@@ -903,7 +903,7 @@
     "slug": "Claude-101",
     "expected": 14,
     "url": "https://anthropic-partners.skilljar.com/claude-101",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
     "refs": [
       "claude-101-study-notes.md"
     ],
@@ -1025,7 +1025,7 @@
     "slug": "Claude-Code-101",
     "expected": 13,
     "url": "https://anthropic-partners.skilljar.com/claude-code-101",
-    "basis": "The live ArkOne list was matched to the course. The 12 instructional lesson pages were inspected in this comparison; the Skills page supplied a video and a dedicated-course link rather than a full text article. Its summary uses the captured outline and earlier integration notes. The quiz is indexed without reproducing questions or making a new submission.",
+    "basis": "The captured course list was matched to the course. The 12 instructional lesson pages were inspected in this comparison; the Skills page supplied a video and a dedicated-course link rather than a full text article. Its summary uses the captured outline and earlier integration notes. The quiz is indexed without reproducing questions or making a new submission.",
     "refs": [
       "claude-code-in-action-study-notes.md",
       "claude-code-mcp-integration-notes.md"
@@ -1142,7 +1142,7 @@
     "slug": "Claude-Platform-101",
     "expected": 14,
     "url": "https://anthropic-partners.skilljar.com/claude-platform-101",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
     "refs": [
       "claude-platform-101-study-notes.md",
       "claude-api-study-notes.md"
@@ -1270,7 +1270,7 @@
     "slug": "Claude-Code-in-Action",
     "expected": 10,
     "url": "https://anthropic-partners.skilljar.com/claude-code-in-action",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
     "refs": [
       "claude-code-in-action-study-notes.md",
       "claude-code-mcp-integration-notes.md"
@@ -1522,7 +1522,7 @@
     "slug": "Building-with-Claude-API",
     "expected": 84,
     "url": "https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. ArkOne indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced. The three earlier API/MCP surveys remain personal-feedback steps. The captured course list indexes 84 API items while the saved learning-platform overview counted 85 including its satisfaction survey.",
     "refs": [
       "claude-api-study-notes.md",
       "claude-api-final-lessons.md",
@@ -2106,7 +2106,7 @@
     "slug": "Introduction-to-MCP",
     "expected": 13,
     "url": "https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
     "refs": [
       "claude-mcp-study-notes.md",
       "claude-api-study-notes.md"
@@ -2218,7 +2218,7 @@
     "slug": "Advanced-MCP",
     "expected": 14,
     "url": "https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics",
-    "basis": "The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
+    "basis": "The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.",
     "refs": [
       "claude-mcp-study-notes.md"
     ],

@@ -1,16 +1,16 @@
-# Claude study notes
+# Claude Study Pack
 
-Unofficial study adaptation covering the captured 13-course ArkOne syllabus. Not affiliated with or endorsed by ArkOne or Anthropic.
+Unofficial study adaptation covering the captured 13-course study syllabus. Not affiliated with or endorsed by Anthropic.
 
-- [Read the notes online](https://k39139215-gif.github.io/arkone-claude-study-pack/)
-- [Download all notes and files](https://github.com/k39139215-gif/arkone-claude-study-pack/archive/refs/heads/main.zip)
+- [Read the notes online](https://k39139215-gif.github.io/claude-study-pack/)
+- [Download all notes and files](https://github.com/k39139215-gif/claude-study-pack/archive/refs/heads/main.zip)
 - [Read the source and coverage limitations](COVERAGE-REPORT.md)
 
-# ArkOne: all 13 listed courses
+# All 13 courses
 
 Open **START-HERE.html** in your browser for the combined reading view. Use **ALL-LESSONS.md** for one plain document, or open each numbered course folder's **NOTES.md**.
 
-The list was captured from the signed-in ArkOne preparation page on December 1, 2026. It contains **13 courses: 103 partner-module screens plus 177 other lesson items = 280 indexed items**. Assessments, introductions, certificates and recap screens are included in that count. It is not 280 distinct technical topics.
+The list was captured from the preparation dashboard on December 1, 2026. It contains **13 courses: 103 partner-module screens plus 177 other lesson items = 280 indexed items**. Assessments, introductions, certificates and recap screens are included in that count. It is not 280 distinct technical topics.
 
 Every captured title has a concise revision explanation and a source link. **This does not mean every original lesson detail has been downloaded or independently verified.** The first five partner modules use the captured outlines plus earlier saved revision material. Their full underlying screens were not newly read in this comparison. The remaining material uses earlier course notes and newly read AI Fluency/Claude Code 101 pages; see each source notice.
 
@@ -76,7 +76,7 @@ Illustrations explain existing notes. They do not establish full original-course
 
 ## Light and dark themes
 
-Use the theme button in the top-right corner on any reading page. Your choice is remembered across pages; the initial theme follows your system preference. The diagrams have matching dark SVG versions. A direct dark link is [Open dark notes](https://k39139215-gif.github.io/arkone-claude-study-pack/?theme=dark). Both themes and all local assets are included in the offline ZIP. Printing uses the light presentation.
+Use the theme button in the top-right corner on any reading page. Your choice is remembered across pages; the initial theme follows your system preference. The diagrams have matching dark SVG versions. A direct dark link is [Open dark notes](https://k39139215-gif.github.io/claude-study-pack/?theme=dark). Both themes and all local assets are included in the offline ZIP. Printing uses the light presentation.
 
 
 ## Focus a diagram

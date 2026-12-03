@@ -1,6 +1,6 @@
 # Exam areas and exam-day preparation
 
-Captured from ArkOne's prep checklist on December 1, 2026. These are preparation categories, not a statement that you have mastered or completed them. Use your current official booking instructions for actual exam rules.
+Captured from the captured preparation checklist on December 1, 2026. These are preparation categories, not a statement that you have mastered or completed them. Use your current official booking instructions for actual exam rules.
 
 ## Eight exam areas
 
@@ -13,12 +13,12 @@ Captured from ArkOne's prep checklist on December 1, 2026. These are preparation
 7. **Security and safety:** separate untrusted content from authority, enforce least privilege and validation, protect secrets and gate consequential actions. Review courses 3, 4 and 5.
 8. **Tools and MCP:** design distinct capabilities, shape useful outputs, manage the tool loop, connect servers and choose the appropriate mechanism. Review courses 2, 3, 8, 11, 12 and 13.
 
-## Four exam-day checklist items observed on ArkOne
+## Four exam-day checklist items from the captured preparation checklist
 
-1. **Pass Pearson's system test** on the actual computer and network. ArkOne says the link is in the booking email. Check that confirmation and the current official system requirements.
-2. **Verify the network setup.** ArkOne's checklist recommends home rather than an office/VPN network. Follow the exact official requirements for your booked delivery method; this note is not a newly verified universal Pearson rule.
-3. **Prepare the required ID.** ArkOne calls for a government photo ID whose legal name matches the exam profile. Verify accepted IDs and name rules in the actual booking instructions.
-4. **Prepare the room.** ArkOne lists being alone, one screen, a working camera/microphone, no headphones and a clear desk. Use the current official instructions for the exam you booked.
+1. **Pass Pearson's system test** on the actual computer and network. The captured checklist says the link is in the booking email. Check that confirmation and the current official system requirements.
+2. **Verify the network setup.** the captured checklist recommends home rather than an office/VPN network. Follow the exact official requirements for your booked delivery method; this note is not a newly verified universal Pearson rule.
+3. **Prepare the required ID.** The captured checklist calls for a government photo ID whose legal name matches the exam profile. Verify accepted IDs and name rules in the actual booking instructions.
+4. **Prepare the room.** The captured checklist lists being alone, one screen, a working camera/microphone, no headphones and a clear desk. Use the current official instructions for the exam you booked.
 
 ## Certification handoff
 

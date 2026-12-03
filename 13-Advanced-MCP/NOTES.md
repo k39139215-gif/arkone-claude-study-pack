@@ -2,7 +2,7 @@
 
 14 listed lessons/screens.
 
-**Source basis:** The lesson inventory was checked against the live ArkOne outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
+**Source basis:** The lesson inventory was checked against the captured course outline. Explanations consolidate the earlier saved course notes; those original pages were not all reopened during this comparison. Assessments and certificate items are indexed, not reproduced.
 
 [Official course/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics)
 

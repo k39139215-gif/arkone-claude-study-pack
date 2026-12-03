@@ -253,5 +253,5 @@ Which Claude surface is intended for inspecting and changing software projects?
 ## Course status
 - Verified 14 of 14 lessons completed (100%).
 - Certificate: [personal certificate link removed]
-- ArkOne course checklist updated to 6 of 13 courses completed (6 of 25 total prep items).
+- Preparation checklist updated to 6 of 13 courses completed (6 of 25 total prep items).
 

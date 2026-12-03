@@ -8,7 +8,7 @@ Three certificates were recorded earlier: Claude 101, Claude Platform 101, and C
 
 The final developer certification is still separate. Its page requires profile review and Pearson scheduling (the system that starts a job at a specified time or trigger)/checkout. See [the exact checkpoint](claude-course-progress.md).
 
-New notes: [MCP foundations and advanced topics](claude-mcp-study-notes.md) and [API final lessons](claude-api-final-lessons.md). AI Fluency is verified 15/15 and Claude Code 101 is verified 13/13, with certificate links saved in the progress record. ArkOne's full checklist still needs sign-in and verification.
+New notes: [MCP foundations and advanced topics](claude-mcp-study-notes.md) and [API final lessons](claude-api-final-lessons.md). AI Fluency is verified 15/15 and Claude Code 101 is verified 13/13, with certificate links saved in the progress record. The preparation checklist still needs sign-in and verification.
 
 ## Use the time you have
 
