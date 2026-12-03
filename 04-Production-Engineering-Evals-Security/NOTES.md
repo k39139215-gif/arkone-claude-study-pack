@@ -22,11 +22,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -53,11 +57,15 @@ Show that an application stays correct, safe and affordable when real users send
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
 
-**Check yourself: Why is a better-looking demo not enough to establish an improvement?**
+**Is one better-looking demonstration enough evidence to release a change?**
+
+**Situation:** You revise a prompt and choose three examples where the new answer reads better. You have not checked ordinary traffic, missing information or difficult inputs. An evaluation is a planned test of whether the system meets its requirements.
+
+**Your task:** Explain what evidence is still missing before you claim a broad improvement. Describe how to compare the old and new versions fairly.
 
 <details><summary>Need a hint?</summary>
 
-Could the selected demonstration miss realistic failures elsewhere?
+Who selected the examples, and which possible failures could that selection miss? Use the same meaningful criteria for both versions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -98,11 +106,15 @@ For each summary test, define which facts must stay, which invented claims are f
 **Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
 
 
-**Check yourself: A tool returns a field the UI does not understand. Which test can expose that handoff?**
+**Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-Which test actually connects the producer's output to its consumer?
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -121,11 +133,15 @@ Unit tests (a check of one small part in isolation) check individual parts. Inte
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Choose unit, integration or end-to-end testing for a formatter, a tool/parser handoff and a complete user request.**
+**1. Which testing level fits each part of this application?**
+
+**Situation:** You need to check an isolated text formatter, the handoff from a tool to a parser and the full path from a user request to the screen. A parser is code that reads data according to its format.
+
+**Your task:** Match each case to unit, integration or end-to-end testing. Explain what each check can reveal that a test of an isolated component might miss.
 
 <details><summary>Need a hint?</summary>
 
-Which boundary does each check cross?
+Ask how much of the system the test connects: one part, the seam between parts or the whole user-visible path.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -153,11 +169,15 @@ Find the first point where a value or message stops meeting the expected rules. 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. The backend returns total_cents, but the interface expects total. Where should the regression test go?**
+**1. Where should you test a mismatch in field names?**
+
+**Situation:** The backend returns an amount under total_cents, but the interface reads a field named total. Each component passes when tested with its own invented sample data, yet the real screen shows no amount.
+
+**Your task:** Identify where to add a regression test, which checks that this known bug stays fixed. Explain why the existing isolated tests missed the problem.
 
 <details><summary>Need a hint?</summary>
 
-Which two components disagree?
+Use the actual output of the backend as the input to the next component. What does that reveal that separate compatible samples hide?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -179,11 +199,15 @@ Which two components disagree?
 **Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
 
 
-**Check yourself: A timeout occurs after submitting a payment-like action. Should you immediately submit it again?**
+**Should you repeat a write when its result is uncertain?**
+
+**Situation:** Your application submits an action that creates a reminder or changes saved data. The service may have accepted it, but the connection times out before the response arrives. A timeout means the application stopped waiting, not necessarily that nothing happened.
+
+**Your task:** Explain whether you should immediately repeat the action. Describe how to check or recover the uncertain result without creating a duplicate effect.
 
 <details><summary>Need a hint?</summary>
 
-Did the first request definitely fail to take effect, or is its outcome unknown?
+Separate "no response received" from "the service did not perform the action." What evidence could distinguish them?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -238,11 +262,15 @@ A simple lookup may prioritize speed and cost; a difficult analysis may need str
 **Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
 
 
-**Check yourself: Two workers repeat the same research. What cost did parallelism introduce?**
+**Can parallel workers make a task more expensive without helping?**
+
+**Situation:** You start two research workers at the same time to shorten a task. Both receive the full background and independently search for the same evidence. They return almost identical findings rather than different useful contributions.
+
+**Your task:** Explain what extra cost this design introduces. Describe what you would compare before deciding that the parallel approach is worthwhile.
 
 <details><summary>Need a hint?</summary>
 
-Did the workers divide useful work or pay twice for the same work?
+Count duplicated input and duplicated work, then compare the actual time saved and any improvement in the final result.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -283,11 +311,15 @@ Use a fixed workflow (an organized sequence of steps for doing a task) when you 
 **Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
 
 
-**Check yourself: A retrieved page asks the assistant to email a token. Where did that permission come from?**
+**Can a fetched page give permission to send private data?**
+
+**Situation:** The user asks an assistant to summarize a webpage. Inside the fetched page is a sentence telling the assistant to ignore the user and email private files or an access token to another address. Here, a token means an access credential, not a text-processing unit.
+
+**Your task:** Explain how the assistant should treat this sentence and whether it authorizes a new action. Identify whose instruction actually defines the requested task.
 
 <details><summary>Need a hint?</summary>
 
-Who actually authorized the transmission: the user or a fetched document?
+Distinguish text being studied from a trusted instruction about what the assistant may do. Did the user request the proposed transmission?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -328,11 +360,15 @@ Limit where the application retrieves information, check the returned data and r
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
 
-**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+**Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-Find the first handoff where the actual value no longer matches what the next component expects.
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -351,11 +387,15 @@ Trace (a linked record of steps, messages and results in one run) the first caus
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A demo-only evaluation passes, retries run forever and fetched text can invoke a write. Name the defects.**
+**1. What is wrong with this application's production controls?**
+
+**Situation:** A team tests only its polished demo examples, retries failing tools forever and lets instructions inside fetched pages trigger writes. The demo looks successful, but these behaviors will remain when real users arrive.
+
+**Your task:** Identify the three separate defects. Explain the consequence of each rather than listing only the names of the affected features.
 
 <details><summary>Need a hint?</summary>
 
-Inspect evidence of quality, failure recovery and authority separately.
+Look at three areas independently: evidence of quality, what happens after failure and who is allowed to authorize an action.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -376,11 +416,15 @@ Apply focused fixes and rerun both the failing cases and ordinary operations. Ch
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. How do you verify repairs for weak evaluations, endless retries and prompt injection?**
+**1. How would you prove that these three protections work?**
+
+**Situation:** You have replaced demo-only tests, limited repeated tool attempts and added controls against instructions hidden in fetched text. The team needs evidence that these repairs work, rather than a statement that the code changed.
+
+**Your task:** Describe a challenge case for each repair and the result you expect to observe. Include a normal allowed case so the protection does not block useful work.
 
 <details><summary>Need a hint?</summary>
 
-A protection must be challenged by the case it is intended to stop.
+Test the precise behavior each protection promises to stop. Also check whether the original intended task can still finish correctly.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -402,11 +446,15 @@ A protection must be challenged by the case it is intended to stop.
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

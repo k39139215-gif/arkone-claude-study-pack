@@ -21,11 +21,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -73,11 +77,15 @@ Choose how to work together: exchange messages step by step, delegate (deciding 
 **Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
 
 
-**Check yourself: Where would a reusable review checklist differ from the report it reviews?**
+**How does a reusable review method differ from the report it reviews?**
+
+**Situation:** You have a checklist explaining how to review a document, the finished report produced for a client and background material used across related work. These items may all be files, but they play different roles.
+
+**Your task:** Identify which item is a reusable procedure, which is an output and which supplies shared knowledge. Explain why they should not be treated as interchangeable.
 
 <details><summary>Need a hint?</summary>
 
-Which item is a method, which is an output, and which supplies shared background?
+Ask what tells the assistant how to work, what the assistant produces and what supplies facts for the task.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -118,11 +126,15 @@ A Skill (a reusable set of task instructions and supporting files) combines a re
 **Example:** Example: compare deployment options using required-region and workload evidence.
 
 
-**Check yourself: Does a confident summary prove that the linked article says the same thing?**
+**Does a relevant-looking source actually support the claim being made?**
+
+**Situation:** An answer confidently states that a customer has a refund right and cites an article. On inspection, the linked passage explains shipping times rather than refunds. A citation is a pointer to evidence, not a guarantee that the evidence supports the claim.
+
+**Your task:** Explain how to judge this citation. State what you would need to see in the source before accepting the refund claim.
 
 <details><summary>Need a hint?</summary>
 
-Check what the cited passage actually establishes, including its conditions and date.
+Compare the precise statement in the answer with the precise passage and its conditions. Sharing a general topic is not the same as supporting the claim.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -163,11 +175,15 @@ Use research for a question that needs several sources and a considered conclusi
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
 
-**Check yourself: When is less autonomy a reasonable choice?**
+**When should an AI assistant have less freedom to act?**
+
+**Situation:** Compare drafting a disposable study outline with changing a live customer record. An autonomous assistant can choose and perform steps with less turn-by-turn guidance. A mistake may be easy to undo in one case and costly in the other.
+
+**Your task:** Explain when a more supervised approach is appropriate. Include the consequences of errors, reversibility and your ability to judge whether the result is correct.
 
 <details><summary>Need a hint?</summary>
 
-What changes when mistakes are costly or the task needs frequent expert judgment?
+Ask what could go wrong before the next human review. How much control would allow useful work while keeping the consequences manageable?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -201,11 +217,15 @@ Different Claude interfaces provide different environments and tools. Choose one
 **Example:** Administrative course requirements remain separate from these locally saved study notes.
 
 
-**Check yourself: What is a better learning check than recognizing a paragraph you just read?**
+**How can you check understanding beyond recognizing familiar notes?**
+
+**Situation:** You open a lesson and recognize its terminology. The course page displays a completion mark. You have not yet tried to explain the idea without looking or apply it to a new situation.
+
+**Your task:** Explain what the completion mark does and does not demonstrate. Propose a learning check that would show your own recall and ability to use the concept.
 
 <details><summary>Need a hint?</summary>
 
-Can you explain and use the idea without seeing the notes?
+Separate the platform's record from something you can personally demonstrate. Could you solve a new example without reading the answer first?
 
 <details><summary>Show answer and explanation</summary>
 

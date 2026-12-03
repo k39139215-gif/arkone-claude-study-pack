@@ -22,11 +22,15 @@
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
 
-**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+**What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-Does this response contain the requested answer or ask your application to do another step?
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -67,11 +71,15 @@ Compare quality, latency (the time you wait for a response) and total cost on ex
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
 
-**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+**What should stop an agent from repeating the same failed action forever?**
+
+**Situation:** An agent is trying to look up an order. The tool keeps returning the same error, but the agent repeatedly sends the same request and spends more time and money without obtaining new information.
+
+**Your task:** Identify the missing control. Explain what the application should detect and what choices it should make when repeated attempts are no longer producing progress.
 
 <details><summary>Need a hint?</summary>
 
-Which rule should detect repeated failure and decide when to stop or recover?
+Think about a maximum number of attempts, a way to recognize repeated failure and what the user should hear when the task cannot proceed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -112,11 +120,15 @@ Extra reasoning (the model working through a task before giving its answer) can 
 **Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
 
 
-**Check yourself: A user chooses a document from autocomplete. Which primitive best fits fetching its context?**
+**Which MCP feature supplies a selected document as context?**
+
+**Situation:** A user chooses an existing document from an autocomplete menu so the assistant can use it as background. The application needs to fetch the document's content. It is not being asked to edit the document or fetch a reusable message template.
+
+**Your task:** Choose the MCP primitive that best fits this interaction and explain why. Primitive means one of the protocol's basic building blocks.
 
 <details><summary>Need a hint?</summary>
 
-Is the interaction asking to perform an action, supply context or fetch reusable messages?
+Compare the jobs of an action, a piece of context and a reusable set of messages. Which one describes this document selection?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -164,11 +176,15 @@ A request has limited working context: instructions, history, tool descriptions,
 **Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
 
 
-**Check yourself: If a provider runs the session loop, who decides what customer data may be accessed?**
+**Who defines allowed data access when a provider operates the agent runtime?**
+
+**Situation:** A managed-agent service runs the execution environment and session loop for your application. Your business decides which users may access which customer records. The provider running the software does not automatically know every business permission.
+
+**Your task:** Explain which access-policy responsibilities remain with the application owner. Distinguish operating infrastructure from authorizing a particular customer-data action.
 
 <details><summary>Need a hint?</summary>
 
-Which responsibilities concern running infrastructure, and which concern your data policy?
+Ask who knows the customer's role and the purpose of the request. Hosting the loop and deciding what it may do are different responsibilities.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -202,11 +218,15 @@ Define the agent (an AI system that chooses actions and checks their results tow
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
 
-**Check yourself: Why review the diff even when the agent says all tests passed?**
+**Why review the actual changes after the assistant says tests passed?**
+
+**Situation:** A coding assistant completes a requested fix and reports that all tests passed. You have not inspected its diff, meaning the lines added, removed or changed. The report may not mention unrelated edits or changes to the tests themselves.
+
+**Your task:** Explain what you would review before accepting the work. Distinguish evidence that tests ran from evidence that the whole change stays within the request.
 
 <details><summary>Need a hint?</summary>
 
-What can a completion summary omit about the actual changes?
+Look at the actual files and the relevant test results. Could a test pass after its important assertion was weakened?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -233,11 +253,15 @@ Use Claude Code to inspect the project, connect the required service and run che
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -256,11 +280,15 @@ Review requests and responses, model choice, the agent loop (the repeated proces
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What does your application still own when it calls the Claude API?**
+**1. What remains your application's job after it calls the Claude API?**
+
+**Situation:** You add a Claude API call to a support application. The API accepts model requests and returns responses, but customers still need a complete service that handles identity, conversation state, records and failures.
+
+**Your task:** Name the main responsibilities your application must still handle. Explain why receiving a model response is only one stage of the user's task.
 
 <details><summary>Need a hint?</summary>
 
-The model response is only one part of the application.
+Follow the user journey before and after the model call. Who checks access, runs the application's tools, saves state and decides how errors appear to the user?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -271,11 +299,15 @@ The model response is only one part of the application.
 </details>
 </details>
 
-**2. How do client tools differ from supported provider-run tools?**
+**2. Who runs a client tool compared with a provider-run tool?**
+
+**Situation:** Your application defines a custom order lookup. A separate supported tool is operated by the model provider. Both can be described in a request, but their execution happens in different places.
+
+**Your task:** Explain the difference in execution ownership. State what you should verify about inputs, results, errors and data destinations for each kind.
 
 <details><summary>Need a hint?</summary>
 
-Who actually executes the requested operation?
+Describing a tool is not the same as running its implementation. Locate the code or service responsible for actually performing each operation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -286,11 +318,15 @@ Who actually executes the requested operation?
 </details>
 </details>
 
-**3. A model requests a protected update with correctly typed arguments. May your code execute it?**
+**3. Does a correctly formatted tool request have permission to change a record?**
+
+**Situation:** Claude requests an address update using a valid customer ID and a text value of the expected type. The schema, meaning rules for the input fields and types, accepts it. You have not checked whether this caller may edit that customer.
+
+**Your task:** Explain whether execution can proceed and what additional decision is required. Separate checking data shape from checking access to this specific action.
 
 <details><summary>Need a hint?</summary>
 
-A shape check and an access check answer different questions.
+A request can be structurally valid while belonging to the wrong user or target. Which check answers that second question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -301,11 +337,15 @@ A shape check and an access check answer different questions.
 </details>
 </details>
 
-**4. Do managed agents transfer responsibility for allowed customer-data access to the provider?**
+**4. Who defines allowed data access when a provider operates the agent runtime?**
+
+**Situation:** A managed-agent service runs the execution environment and session loop for your application. Your business decides which users may access which customer records. The provider running the software does not automatically know every business permission.
+
+**Your task:** Explain which access-policy responsibilities remain with the application owner. Distinguish operating infrastructure from authorizing a particular customer-data action.
 
 <details><summary>Need a hint?</summary>
 
-Operating the runtime differs from deciding the application's policy.
+Ask who knows the customer's role and the purpose of the request. Hosting the loop and deciding what it may do are different responsibilities.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -316,11 +356,15 @@ Operating the runtime differs from deciding the application's policy.
 </details>
 </details>
 
-**5. A generated API integration compiles. Is it ready for live use?**
+**5. Does compiling generated integration code prove it is ready for real users?**
+
+**Situation:** A coding assistant produces an API integration and the code compiles, meaning it passes the language's required translation or checking stage. You have not tested missing credentials, tool failures or actual user behavior.
+
+**Your task:** Explain what compilation establishes and what remains unproven. Describe the kinds of review and runtime checks needed before live use.
 
 <details><summary>Need a hint?</summary>
 
-What can still be wrong even when code passes a language-level check?
+Code can be syntactically acceptable but still do the wrong job, mishandle access or fail when a service returns an error.
 
 <details><summary>Show answer and explanation</summary>
 

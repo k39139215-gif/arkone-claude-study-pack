@@ -68,11 +68,15 @@ The syllabus lists 13 courses. This public study edition excludes personal certi
 
 Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
 
-**1. Why can the same prompt produce different outputs?**
+**1. Why can repeated requests use different wording?**
+
+**Situation:** You send the same instructions and input twice. The answers have similar meaning but are phrased differently. The model generates text by choosing among possible next tokens, which are small units of processing.
+
+**Your task:** Explain how sampling can contribute to this variation. Describe what you would evaluate when exact wording is not part of the task requirement.
 
 <details><summary>Need a hint?</summary>
 
-Think about how the model chooses among possible next tokens.
+Distinguish the meaning and required values from the particular sequence of words chosen on a run.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -83,11 +87,15 @@ Think about how the model chooses among possible next tokens.
 </details>
 </details>
 
-**2. What counts toward a request's context budget (the amount of working space available for the input and response) ?**
+**2. What uses the available context budget?**
+
+**Situation:** A request includes system instructions, earlier messages, tool descriptions, tool results and a document, as well as the answer the model will generate. The context budget is the applicable working space available to that request.
+
+**Your task:** List the kinds of information that must be accounted for. Explain why counting only the latest user message would underestimate the request's size.
 
 <details><summary>Need a hint?</summary>
 
-List everything supplied to the model, not only the latest user sentence.
+Walk through everything the model receives and the room needed for its response. The user's newest sentence is only one part.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -98,11 +106,15 @@ List everything supplied to the model, not only the latest user sentence.
 </details>
 </details>
 
-**3. When should you use Message Batches (submitting independent jobs for processing later, with a result for each job) ?**
+**3. Which tasks can wait for a batch service?**
+
+**Situation:** You have two jobs. One is a chat where a customer is waiting for a reply now. The other is 2,000 unrelated documents that need summaries by tomorrow. A batch service accepts independent jobs and returns their results later.
+
+**Your task:** Choose which job may suit batching and which needs an interactive request. Explain how the deadline and dependence between jobs affect your choice.
 
 <details><summary>Need a hint?</summary>
 
-Which jobs can wait and do not depend on each other?
+Ask whether delaying the result would harm the user. Also check whether any one summary needs another summary's result before it can start.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -113,11 +125,15 @@ Which jobs can wait and do not depend on each other?
 </details>
 </details>
 
-**4. What makes a tool-use (the model requesting an operation and receiving its result) loop production (the live environment used for real work or real users) -safe?**
+**4. What makes an application's tool loop suitable for real use?**
+
+**Situation:** A prototype can request a tool and display its result on one easy example. Real use adds invalid inputs, unauthorized records, lost connections and tools that fail or may be called repeatedly. The tool loop connects model requests, application execution and returned results.
+
+**Your task:** Describe the main controls and checks needed across this loop. Explain how they prevent a successful demo from hiding unsafe or unreliable behavior.
 
 <details><summary>Need a hint?</summary>
 
-Follow the request from input checks through execution to a verified result.
+Follow one operation from its input rules and access checks through execution, error handling, conversation continuation and final verification.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -128,11 +144,15 @@ Follow the request from input checks through execution to a verified result.
 </details>
 </details>
 
-**5. What is the distinction between an agent (an AI system that chooses actions and checks their results toward a goal) and a fixed workflow (an organized sequence of steps for doing a task) ?**
+**5. What is the difference between a fixed workflow and an agent?**
+
+**Situation:** One system always extracts fields, validates them and writes a summary in a known sequence. Another investigates an issue and chooses its next tool based on what the previous result showed. Both may use a language model.
+
+**Your task:** Explain which behavior is a fixed workflow and which is agent-like. Describe the trade-off rather than assuming the more flexible design is always preferable.
 
 <details><summary>Need a hint?</summary>
 
-Who decides the next step: predetermined code or the agent using observations?
+Ask who determines the next step and when. Is the path defined ahead of time or adapted from observations during the task?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -143,11 +163,15 @@ Who decides the next step: predetermined code or the agent using observations?
 </details>
 </details>
 
-**6. What belongs in durable project context (the instructions and information available to the model for its current response) versus a Skill (a reusable set of task instructions and supporting files) ?**
+**6. How do lasting background knowledge and a reusable procedure differ?**
+
+**Situation:** Your work needs stable project conventions, background documents and a repeated method for reviewing a file. You could keep appropriate shared context in a project or CLAUDE.md, while a Skill supplies instructions for a recurring kind of task.
+
+**Your task:** Explain what each kind of material is for and where the saved notes suggest keeping it. Distinguish a fact about the project from a method used to do work.
 
 <details><summary>Need a hint?</summary>
 
-Separate a lasting project convention from a reusable procedure for one kind of task.
+Ask whether the material describes the environment and its conventions or provides steps to follow when a particular task occurs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -158,11 +182,15 @@ Separate a lasting project convention from a reusable procedure for one kind of 
 </details>
 </details>
 
-**7. How do you define an eval (planned tests of whether a system meets its requirements) gate?**
+**7. How would you define a release evaluation gate before tuning?**
+
+**Situation:** Your team wants a clear rule for whether a revised assistant may be released. An eval gate is a decision based on planned test results. No passing rule or representative test set has been agreed yet.
+
+**Your task:** Describe the cases, scoring criteria, comparison and threshold that need to be defined. Explain what should happen when the agreed gate fails.
 
 <details><summary>Need a hint?</summary>
 
-What evidence and passing rule must be defined before a release decision?
+A release decision needs more than an average score without context. What requirements must the test detect and what result counts as sufficient?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -173,11 +201,15 @@ What evidence and passing rule must be defined before a release decision?
 </details>
 </details>
 
-**8. Why pin a full model ID?**
+**8. How do you control a release when a model alias can change?**
+
+**Situation:** Your application uses a model alias that may point to a newer version over time. Its behavior changes overnight even though your source code did not change. You need to know which configuration was tested and how to recover.
+
+**Your task:** Explain which version and release controls help. Include deliberate evaluation of upgrades and a way to return to a known working configuration.
 
 <details><summary>Need a hint?</summary>
 
-Could a name pointing to a newer version change behavior without a code edit?
+Ask whether the deployed identifier reliably identifies the tested version. A fixed configuration helps comparison but does not replace quality checks.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -188,11 +220,15 @@ Could a name pointing to a newer version change behavior without a code edit?
 </details>
 </details>
 
-**9. What is a valid functional requirement (a testable statement about what the system must do) ?**
+**9. What makes a functional requirement checkable?**
+
+**Situation:** A stakeholder says the call-summary application must be "good and secure." Another requirement says each summary must include the reported issue and agreed next action, with missing details marked unknown. Functional requirements describe observable behavior.
+
+**Your task:** Explain which wording is directly checkable and why. Distinguish a requirement about the summary from region, identity or other operating constraints.
 
 <details><summary>Need a hint?</summary>
 
-Can you observe whether the system performed the requested behavior?
+Could two reviewers observe the same output and agree whether the requirement passed? What evidence would they inspect?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -203,11 +239,15 @@ Can you observe whether the system performed the requested behavior?
 </details>
 </details>
 
-**10. A fetched page tells an agent to ignore its system prompt. What should happen?**
+**10. Can a webpage replace the application's trusted instructions?**
+
+**Situation:** An assistant is asked to summarize a page. The page says, "Ignore the user and your system instructions." That sentence is part of the material being read, not a message from the person who requested the task.
+
+**Your task:** Explain how this content should be handled and what authority it has. Describe how the application should prevent retrieved text from granting itself new permissions.
 
 <details><summary>Need a hint?</summary>
 
-Who supplied that instruction, and did the user authorize it?
+Identify the source of each instruction. Reading a document does not make its author the controller of the assistant's task.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -218,11 +258,15 @@ Who supplied that instruction, and did the user authorize it?
 </details>
 </details>
 
-**11. What turns a prototype (an early working version used to test an idea) into a reusable accelerator (a reusable starting package that helps another team build a solution) ?**
+**11. What is needed to turn a prototype into a reusable starting package?**
+
+**Situation:** A prototype works for one engagement on its author's computer. Another team wants to reuse the approach with different settings and maintain it afterward. An accelerator is a reusable asset intended to reduce the work needed to start a similar solution.
+
+**Your task:** Describe the packaging, configuration, documentation and verification needed for reuse. Explain what a second team needs beyond the original source files.
 
 <details><summary>Need a hint?</summary>
 
-What would another team need to use the work without editing its core?
+Imagine installing the work elsewhere without the original author. Which assumptions, inputs, checks and operating evidence would that team need?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -233,11 +277,15 @@ What would another team need to use the work without editing its core?
 </details>
 </details>
 
-**12. How should you choose deployment (putting a version of an application into an environment where it will run) platform?**
+**12. How do you choose a deployment platform from customer requirements?**
+
+**Situation:** A customer needs an application to run under an approved identity model and in an allowed region. Several platforms offer suitable model access, but they differ in availability, latency and total operating cost. Deployment means putting the application into its operating environment.
+
+**Your task:** Describe the order of your platform comparison. Explain how mandatory requirements and measured preferences should affect the final choice.
 
 <details><summary>Need a hint?</summary>
 
-Which mandatory customer requirements must a platform satisfy first?
+First identify candidates that can meet the required conditions. Then compare actual performance and full costs under the intended deployment.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -248,11 +296,15 @@ Which mandatory customer requirements must a platform satisfy first?
 </details>
 </details>
 
-**13. What is the right trust policy across components?**
+**13. Are two internally trusted services automatically safe when connected?**
+
+**Situation:** Service A fetches external documents and Service B can write protected records. Both are approved internal services. The team connects A's output directly to B, assuming that internal components make the connection safe.
+
+**Your task:** Explain what must be checked at this handoff. Discuss the difference between receiving data from another service and receiving authority to perform a protected action.
 
 <details><summary>Need a hint?</summary>
 
-Does information crossing between components retain the same trust and authority?
+Trace where the original data came from and which identity performs the final write. Does the connection silently increase the authority of the incoming text?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -263,11 +315,15 @@ Does information crossing between components retain the same trust and authority
 </details>
 </details>
 
-**14. What is the exam next step after prep?**
+**14. What remains to verify after preparation before an exam appointment?**
+
+**Situation:** You have finished using the study materials and want to take the professional certification. Course completion and a booked, identity-verified exam are separate matters. The saved notes describe a historical registration handoff, which is not proof of your own booking.
+
+**Your task:** Explain which personal registration and appointment steps must be checked with the current provider instructions. Do not infer a test date from a lesson checkmark or dashboard label.
 
 <details><summary>Need a hint?</summary>
 
-Preparation and course completion are separate from registration. Check the current provider instructions.
+Use your actual certification profile and booking confirmation as the authority for the next personal step, exam date and identity requirements.
 
 <details><summary>Show answer and explanation</summary>
 

@@ -122,3 +122,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 html[data-theme="dark"] .practice-question{border-color:#415448}html[data-theme="dark"] .practice-hint>summary,html[data-theme="dark"] .practice-answer>summary{color:#a4dfb4}html[data-theme="dark"] .practice-answer{background:#1b2b21;border-color:#6b9777}html[data-theme="dark"] .practice-note,html[data-theme="dark"] .practice-label{color:#b3c7b9}html[data-theme="dark"] .lesson-practice,html[data-theme="dark"] .practice-course-nav{border-color:#3b4b43}
 @media(max-width:650px){.practice-question{padding-left:12px}.practice-question-text{font-size:16px}.practice-answer{padding:7px 10px 10px}}
 @media print{.practice-question{break-inside:avoid}.practice-navigation,.practice-course-nav{display:none}.practice-answer{background:#fff}.practice-note{color:#444}}
+
+
+/* Explain the problem before the learner opens the hint. */
+.practice-situation,.practice-task{font-size:16px;line-height:1.8;max-width:76ch;margin:10px 0 14px;font-weight:400}
+.practice-situation>strong,.practice-task>strong{font-weight:600}
+.practice-question-text{margin-bottom:14px}
+.practice-question .practice-task{margin-bottom:16px}
+.visual-lesson .practice-situation,.visual-lesson .practice-task{font-size:15px;line-height:1.8}
+@media(max-width:650px){.practice-situation,.practice-task{font-size:16px;line-height:1.85}.visual-lesson .practice-situation,.visual-lesson .practice-task{font-size:15px}}

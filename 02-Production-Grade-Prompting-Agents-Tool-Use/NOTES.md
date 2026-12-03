@@ -23,11 +23,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -54,11 +58,15 @@ Build an application that handles real input, tool calls, interrupted responses,
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
 
-**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+**What should an extractor do when the source has no delivery date?**
+
+**Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
+
+**Your task:** Rewrite the rule for the delivery-date field. Explain how to keep a predictable output format while representing information that the source does not provide.
 
 <details><summary>Need a hint?</summary>
 
-What should the model return when a field has no supporting evidence?
+The output can still include a named field without inventing its value. Decide what the agreed missing-information value should mean.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -91,11 +99,15 @@ Check whether the prompt is missing a schema (rules describing data fields, type
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.**
+**1. What should an extractor do when the source has no delivery date?**
+
+**Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
+
+**Your task:** Rewrite the rule for the delivery-date field. Explain how to keep a predictable output format while representing information that the source does not provide.
 
 <details><summary>Need a hint?</summary>
 
-Does requiring a field mean inventing its value?
+The output can still include a named field without inventing its value. Decide what the agreed missing-information value should mean.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -117,11 +129,15 @@ Does requiring a field mean inventing its value?
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
 
 
-**Check yourself: Should a known order ID lookup automatically use the largest reasoning budget?**
+**Does a straightforward lookup need the largest reasoning setting?**
+
+**Situation:** The user supplies an exact order ID and only wants its saved delivery status. Your application has a tool that can retrieve that record. You can choose different models and reasoning effort, which means how much extra model work to spend on the task.
+
+**Your task:** Explain how you would choose a model and reasoning setting. Say what evidence would justify paying more or making the user wait longer.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the extra effort improves this particular task?
+Ask what work actually requires reasoning here and what is already determined by the saved record. Compare measured results rather than assuming bigger is better.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -147,11 +163,15 @@ A simple lookup may not need extra reasoning (the model working through a task b
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Task A looks up a known order ID. Task B compares conflicting policies under several requirements. How do you choose reasoning effort?**
+**1. How would you choose reasoning effort for two very different tasks?**
+
+**Situation:** Task A retrieves a delivery status using an exact order ID. Task B compares two conflicting policies and must satisfy several conditions at once. Reasoning effort is the extra work the model spends considering a problem before answering.
+
+**Your task:** Describe a sensible starting choice for each task and how you would test that choice. Include accuracy, waiting time and cost in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Which task might need additional analysis, and how would you measure its value?
+One task mainly needs a known record. The other needs a comparison under competing requirements. What measurements would show whether extra reasoning is useful?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -173,11 +193,15 @@ Which task might need additional analysis, and how would you measure its value?
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
 
-**Check yourself: Where should an unauthorized record update be blocked?**
+**Where must an unauthorized record update be stopped?**
+
+**Situation:** Claude requests a change to customer B's address while the signed-in user may edit only customer A. The request is correctly formatted. Your prompt already says, "Only make permitted changes."
+
+**Your task:** Explain where the application must check access and when it must block this operation. Say why a sentence in the prompt is not the only protection needed.
 
 <details><summary>Need a hint?</summary>
 
-Which part of the system can enforce a restriction before execution?
+Identify the component that actually writes the saved record. Which enforced check can stop that write even if the model requests it?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -210,11 +234,15 @@ Check message roles (the label indicating who a message comes from, such as user
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. The model asks for tool call abc. Your application returns a result for xyz. The tool itself succeeded. What is broken?**
+**1. Why must a tool result use the same ID as its request?**
+
+**Situation:** Claude requests a lookup with the tool-call ID abc. The lookup succeeds, but your application sends the result back under ID xyz. The ID is the label that connects one tool request to its corresponding result.
+
+**Your task:** Identify what is wrong with this conversation exchange. Explain what must be preserved or corrected before Claude can reliably continue.
 
 <details><summary>Need a hint?</summary>
 
-Follow the request label through the exchange.
+The lookup code and the conversation format are separate parts of the system. Which pending request would a result labelled xyz appear to answer?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -236,11 +264,15 @@ Follow the request label through the exchange.
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
 
 
-**Check yourself: The stream ends halfway through JSON arguments. Should the write tool run?**
+**Can an interrupted tool request be executed safely?**
+
+**Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
+
+**Your task:** Explain whether the update should run at this point. State what should happen to the incomplete request and what must be checked before any later execution.
 
 <details><summary>Need a hint?</summary>
 
-Has the complete request arrived and passed the checks yet?
+Ask whether you have the whole instruction or only a fragment. An unfinished fragment may not identify the final target or value correctly.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -273,11 +305,15 @@ Save a conversation turn only when the message has finished successfully. Handle
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A connection drops halfway through a write tool's arguments. What history and side-effect behavior should your test expect?**
+**1. How would you test a broken connection during a tool call?**
+
+**Situation:** You are testing an application that saves conversation history and can update customer records. Deliberately disconnect the response stream while the update tool's arguments are still arriving. The arguments are not yet complete.
+
+**Your task:** Describe what the test should observe in the saved conversation and in the customer database. Explain what would count as an unsafe result.
 
 <details><summary>Need a hint?</summary>
 
-Distinguish a temporary buffer from completed history.
+Check two independent outcomes: whether unfinished content entered completed history, and whether a change happened before a complete request was available.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -299,11 +335,15 @@ Distinguish a temporary buffer from completed history.
 **Example:** Example: a support session should not repeatedly load every past tool response.
 
 
-**Check yourself: What should happen to a final approved address that must survive a new session?**
+**Where should an approved address be saved for a future session?**
+
+**Situation:** A customer confirms a new delivery address today. A separate session next week must use that address. The current conversation is temporary working context, meaning the information available to the model for this exchange.
+
+**Your task:** Explain where the approved address should be stored and how a later session should obtain it. Include who is allowed to read or change that saved fact.
 
 <details><summary>Need a hint?</summary>
 
-How long must the fact survive, and where is that lifetime supported?
+Choose storage based on how long the fact must last. Do not assume that a new independent conversation receives every earlier message.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -336,11 +376,15 @@ Measure input size at each turn and identify its source. Check for oversized too
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A session fits during development but fails after a real search returns thousands of rows. What do you measure and change?**
+**1. Why does a session fail when real search results are much larger?**
+
+**Situation:** During development, a search tool returns five short records and the application works. With real data, the same tool returns thousands of full records. The next request exceeds the model's usable working space.
+
+**Your task:** Say what you would measure to find the source of growth. Describe changes to the tool result or information-selection process that preserve the evidence actually needed.
 
 <details><summary>Need a hint?</summary>
 
-Identify the first unexpectedly large input instead of cutting arbitrary text.
+Compare the input size from each source and each turn. Is the task asking about every record, or only a small selection?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -362,11 +406,15 @@ Identify the first unexpectedly large input instead of cutting arbitrary text.
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
 
-**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+**What should stop an agent from repeating the same failed action forever?**
+
+**Situation:** An agent is trying to look up an order. The tool keeps returning the same error, but the agent repeatedly sends the same request and spends more time and money without obtaining new information.
+
+**Your task:** Identify the missing control. Explain what the application should detect and what choices it should make when repeated attempts are no longer producing progress.
 
 <details><summary>Need a hint?</summary>
 
-Which rule should detect repeated failure and decide when to stop or recover?
+Think about a maximum number of attempts, a way to recognize repeated failure and what the user should hear when the task cannot proceed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -399,11 +447,15 @@ Describe exactly what the update tool changes. Check the caller's identity, the 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Place these steps in order: read back, approve protected change, inspect target and caller, perform update.**
+**1. In what order should a protected update happen?**
+
+**Situation:** Your application can change a sensitive customer record. Four steps are available: inspect the caller and target, obtain approval for the proposed change, perform the write and read the saved result again. A protected write must not happen before it is authorized.
+
+**Your task:** Put the four steps in order. Explain what each step establishes and why a success message alone is not the last check.
 
 <details><summary>Need a hint?</summary>
 
-Which check has value only before the action?
+Place the action that changes data on a timeline. Which checks must happen before it, and which observation can happen only after it?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -425,11 +477,15 @@ Which check has value only before the action?
 **Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
 
 
-**Check yourself: Which scope suits a customer preference needed next week?**
+**How should a preference survive until next week?**
+
+**Situation:** A customer asks your service to remember a preferred delivery time for future orders. The next conversation may start with an empty history. Replaying every old chat would add private and irrelevant material to each request.
+
+**Your task:** Describe a suitable way to save and later retrieve the approved preference. Explain why its lifetime and access rules matter.
 
 <details><summary>Need a hint?</summary>
 
-Will current working context still be available at the required future time?
+Separate one selected fact from the entire conversation in which it appeared. What does the future task actually need?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -462,11 +518,15 @@ Use stateless (processing a request from supplied inputs without relying on save
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Choose storage for three cases: a one-off text cleanup, a short shared investigation, and an approved preference needed next week.**
+**1. Which information needs no memory, short-term context or lasting storage?**
+
+**Situation:** Consider three jobs: correcting one paragraph once, investigating a bug across a short conversation and saving an approved customer preference for next week. These jobs need information for different lengths of time.
+
+**Your task:** Choose a storage or context pattern for each job. Explain your choice in terms of the information needed by the next step or future session.
 
 <details><summary>Need a hint?</summary>
 
-Ask how long each fact must last.
+Ask whether a task is independent, needs the ongoing conversation or needs a selected fact after that conversation has ended.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -488,11 +548,15 @@ Ask how long each fact must last.
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
 
-**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+**Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-Find the first handoff where the actual value no longer matches what the next component expects.
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -511,11 +575,15 @@ Inspect each part separately: tool and schema (rules describing data fields, typ
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A program mismatches tool IDs, saves partial streams and resends its entire history. Are these one bug?**
+**1. Are these conversation problems one defect or several?**
+
+**Situation:** An application labels tool results with the wrong IDs, saves unfinished streamed messages as complete and resends every old tool result on each turn. Users only report that "the assistant fails," so the symptoms may seem related.
+
+**Your task:** Identify the separate failure mechanisms you would investigate. Explain why repairing one of them would not automatically prove that the other two are fixed.
 
 <details><summary>Need a hint?</summary>
 
-Check each interface and what evidence would isolate its failure.
+Follow message pairing, stream completion and input growth as separate paths. What evidence would distinguish a failure in each path?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -536,11 +604,15 @@ Repair the message structure, save only complete streamed (delivering output in 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What verification cases should accompany fixes for tool IDs, partial streams and unbounded context?**
+**1. What tests would demonstrate that three conversation repairs work?**
+
+**Situation:** You have changed code to correct tool-call IDs, stop unfinished streamed messages from being saved and prevent unlimited context growth. A normal short conversation now succeeds.
+
+**Your task:** Describe a targeted verification case for each repair. Also explain why you should run an ordinary successful case after testing the failures.
 
 <details><summary>Need a hint?</summary>
 
-For each repair, create the failure it is meant to prevent.
+Deliberately challenge the condition each repair handles: a wrong label, a disconnection during arguments and a realistic large result over several turns.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -562,11 +634,15 @@ For each repair, create the failure it is meant to prevent.
 **Example:** Verify supported formats, limits and pricing before choosing an actual API route.
 
 
-**Check yourself: Does putting 500 synchronous calls in a for-loop make them a provider batch job?**
+**Is a loop of ordinary API calls the same as a batch job?**
+
+**Situation:** Your code sends 500 ordinary requests one after another in a for-loop. A teammate calls this "using the provider's batch service." A supported batch service is a separate facility that accepts jobs for later processing.
+
+**Your task:** Decide whether the teammate's description is accurate. Explain what you would need to use and track for a genuine supported batch job.
 
 <details><summary>Need a hint?</summary>
 
-Does the code use the provider's delayed-job facility or ordinary immediate requests?
+Look at which service endpoint or facility the code actually uses, not how many times the loop runs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -599,11 +675,15 @@ A small image used once may fit inline input (data included directly in a reques
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Choose an input route for a small one-use image, a reused large file and 500 independent reports needed later.**
+**1. How would you send a one-use image, a reused file and many delayed jobs?**
+
+**Situation:** You need to process a small image once, reuse one large file in several tasks and generate 500 independent reports that can finish later. An inline input includes the data directly in a request; a file reference points to separately stored content.
+
+**Your task:** Choose an appropriate supported input or processing route for each case. Explain which differences in size, reuse and response deadline affect your decision.
 
 <details><summary>Need a hint?</summary>
 
-Compare size, reuse and deadline rather than treating all work the same.
+Do not assume that one route is best for every case. Ask whether the same content is needed repeatedly and whether the result must arrive immediately.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -625,11 +705,15 @@ Compare size, reuse and deadline rather than treating all work the same.
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

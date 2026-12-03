@@ -22,11 +22,15 @@
 **Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
 
 
-**Check yourself: What should a checkpoint preserve after an agent investigates a bug?**
+**What should a useful checkpoint save for a later session?**
+
+**Situation:** An agent has spent a long session investigating a bug and must stop before the repair is complete. The next session may not retain every earlier message. A checkpoint is a concise record that allows useful work to resume.
+
+**Your task:** Describe what to preserve about the goal, findings, evidence, changes and remaining work. Explain how this differs from merely copying the entire conversation.
 
 <details><summary>Need a hint?</summary>
 
-What would another session need to resume without repeating the investigation?
+Imagine resuming with only the checkpoint. What would prevent you from repeating failed investigations or losing an important constraint?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -53,11 +57,15 @@ Before a long run, state the outcome, plan, constraints and checks. Keep a short
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
 
-**Check yourself: Where does an always-enforced production-path restriction belong?**
+**Where should a restriction live if it must always block a write?**
+
+**Situation:** The team writes "Never edit production files" in its project instructions. The assistant still has a tool with broad write access. The restriction must hold even if the model misunderstands a request or reads hostile content.
+
+**Your task:** Explain which type of enforced control is needed in addition to written guidance. State when that control must act to prevent the write.
 
 <details><summary>Need a hint?</summary>
 
-Can this mechanism merely advise the agent, or can it block an operation?
+Can the mechanism only advise the assistant, or can it refuse the operation before the filesystem changes?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -105,11 +113,15 @@ Hooks (code that runs at a named event, such as before or after a tool action) a
 **Example:** This explains scheduling as a concept; it does not create a reminder or automation.
 
 
-**Check yourself: A nightly job starts but produces no file. What evidence is missing?**
+**Does a scheduled job starting prove that its report was produced?**
+
+**Situation:** A nightly schedule successfully starts your reporting task. The log records that it began, but the expected output file is absent. A trigger is an event that starts work; the user asked for the finished report.
+
+**Your task:** Decide whether the task has been shown to succeed. Explain what evidence you need about the final result and failures after startup.
 
 <details><summary>Need a hint?</summary>
 
-A trigger confirms a start. What confirms the requested output?
+Follow the task beyond its start event. Which observation would show that the requested file exists and contains the intended information?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -143,11 +155,15 @@ Managed review and a GitHub Actions (GitHub's system for running configured auto
 **Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
 
 
-**Check yourself: A review says trim is missing, but the cited line calls trim(). What next?**
+**What should you do when a review claim conflicts with its cited code?**
+
+**Situation:** A review says that user input is never trimmed, meaning leading and trailing spaces are not removed. The review cites a line that visibly calls trim(). You have not yet examined the surrounding execution path.
+
+**Your task:** Explain how to investigate the finding before accepting or dismissing it. Say why neither a confident review nor one function name alone settles every case.
 
 <details><summary>Need a hint?</summary>
 
-Compare the claim with the cited line before modifying code.
+Check whether the cited operation runs on the relevant value before it is used. Compare the exact claim with the actual path through the code.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -181,11 +197,15 @@ A plugin (a distributable package of related capabilities, instructions or setti
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -204,11 +224,15 @@ Explain how clear steering, focused context (the instructions and information av
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. An unattended run has been active for an hour. What evidence establishes progress?**
+**1. How do you tell useful progress from a long-running process?**
+
+**Situation:** You delegate a coding task and the run has remained active for an hour. The activity log contains many actions, but you have not seen a relevant change, a test result or a completed deliverable.
+
+**Your task:** Describe what evidence would demonstrate progress toward the original goal. Explain why elapsed time and a busy log are insufficient by themselves.
 
 <details><summary>Need a hint?</summary>
 
-Elapsed time is not a completed outcome.
+Connect each claimed step to a changed file, resolved uncertainty or checked result that the task actually needs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -219,11 +243,15 @@ Elapsed time is not a completed outcome.
 </details>
 </details>
 
-**2. What should a useful checkpoint preserve for a long run?**
+**2. What should a useful checkpoint save for a later session?**
+
+**Situation:** An agent has spent a long session investigating a bug and must stop before the repair is complete. The next session may not retain every earlier message. A checkpoint is a concise record that allows useful work to resume.
+
+**Your task:** Describe what to preserve about the goal, findings, evidence, changes and remaining work. Explain how this differs from merely copying the entire conversation.
 
 <details><summary>Need a hint?</summary>
 
-Imagine another session resuming without the original conversation.
+Imagine resuming with only the checkpoint. What would prevent you from repeating failed investigations or losing an important constraint?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -234,11 +262,15 @@ Imagine another session resuming without the original conversation.
 </details>
 </details>
 
-**3. A nightly trigger fires but the report file is absent. Was the task successful?**
+**3. Does a scheduled job starting prove that its report was produced?**
+
+**Situation:** A nightly schedule successfully starts your reporting task. The log records that it began, but the expected output file is absent. A trigger is an event that starts work; the user asked for the finished report.
+
+**Your task:** Decide whether the task has been shown to succeed. Explain what evidence you need about the final result and failures after startup.
 
 <details><summary>Need a hint?</summary>
 
-Starting and finishing are different events.
+Follow the task beyond its start event. Which observation would show that the requested file exists and contains the intended information?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -249,11 +281,15 @@ Starting and finishing are different events.
 </details>
 </details>
 
-**4. An after-write log reports that a protected file was edited. What protection was missing?**
+**4. What was missing if the first warning came after a protected edit?**
+
+**Situation:** An automated run changes a protected file. An after-write audit log records the change accurately, but no check stopped it. The team expected that file to remain untouched unless specifically approved.
+
+**Your task:** Explain which kind of protection was missing and where it should operate. Distinguish recording what happened from preventing an unauthorized action.
 
 <details><summary>Need a hint?</summary>
 
-At what point could the action still have been prevented?
+Ask when the operation could still have been refused. A useful audit trail and a blocking access control solve different problems.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -264,11 +300,15 @@ At what point could the action still have been prevented?
 </details>
 </details>
 
-**5. A plugin works on its author's machine. What team-readiness test remains?**
+**5. What should you test before calling a plugin ready for the team?**
+
+**Situation:** A plugin works on its author's laptop, which already has helper scripts, packages and local settings installed. Other team members will install it in a clean project and may use different working directories.
+
+**Your task:** Describe the remaining readiness test and the assumptions it should reveal. Explain what must be packaged or declared for another intended user.
 
 <details><summary>Need a hint?</summary>
 
-What hidden files, paths or packages may the author already have?
+Try the procedure without relying on anything silently present on the author's machine. Which files, paths and dependencies are essential?
 
 <details><summary>Show answer and explanation</summary>
 

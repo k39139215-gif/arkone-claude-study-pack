@@ -23,11 +23,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -54,11 +58,15 @@ Follow an application from its first model request through evaluations (planned 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
 
 
-**Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?**
+**Is the cheapest individual model call also the cheapest completed job?**
+
+**Situation:** Model A costs less for each request, but often fails and needs several retries, meaning repeated attempts. Model B costs more per request but usually completes the same task correctly on its first attempt.
+
+**Your task:** Explain what you would measure before calling Model A the cheaper choice. Include the whole job, rather than only the advertised price of one request.
 
 <details><summary>Need a hint?</summary>
 
-Count the whole job, including repeated attempts and waiting, rather than one call.
+Follow a job from its first attempt to a usable result. Consider repeated calls, time spent waiting and any human checking needed along the way.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -85,11 +93,15 @@ Models differ in capability (an operation or kind of interaction a system suppor
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
 
-**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+**What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-Does this response contain the requested answer or ask your application to do another step?
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -136,11 +148,15 @@ Practice receiving a user message, sending the relevant history, waiting for a c
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A chat answers its first question but forgets the supplied order number on the second request. What do you inspect?**
+**1. Why does the second chat request lose an order number supplied in the first?**
+
+**Situation:** In the first turn, a user gives the order ID A-104 and asks a question. On the second API request, your application sends only "What about its delivery date?" Claude now lacks the information needed to identify the order.
+
+**Your task:** Explain what you would inspect in the later request. Describe the relevant history or saved state that the application needs to provide for a useful follow-up.
 
 <details><summary>Need a hint?</summary>
 
-What information did your application actually include in the later request?
+Do not assume that an independent model call automatically receives earlier messages. Look at the information your application actually sent.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -168,11 +184,15 @@ Change one behavior requirement in the system prompt (an application-supplied in
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. You change the system instruction to return a short answer. One case passes. What else should you test?**
+**1. How do you check a prompt change beyond its first passing example?**
+
+**Situation:** You change the system instruction so answers are shorter. One simple test now gives a concise response. Other requests may need a warning, required fields or enough explanation to avoid misunderstanding.
+
+**Your task:** Describe additional cases you would test before accepting the change. Explain how you would judge brevity together with the original task requirements.
 
 <details><summary>Need a hint?</summary>
 
-A rule can help one input and harm another.
+A change can improve one example while removing necessary content from another. Which kinds of case would expose that trade-off?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -214,11 +234,15 @@ Test extraction with valid, missing, unclear and irrelevant input. Check the par
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Input contains no delivery date. Output is {"date":"Friday"}. It parses. Does it pass?**
+**1. Is correctly formatted JSON enough if its value is invented?**
+
+**Situation:** The source message contains no delivery date or payment amount. Claude returns a well-formed JSON object containing a specific date or amount anyway. Your parser successfully reads the object, and the field has the expected data type.
+
+**Your task:** Explain which check passed and which requirement still failed. Describe how the application should represent a missing fact and verify source support.
 
 <details><summary>Need a hint?</summary>
 
-What source evidence supports Friday?
+Separate the container's format from the evidence for its contents. Where in the source can you point to the returned value?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -239,11 +263,15 @@ Review request structure, credentials (keys or other proofs used to establish id
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Your API returns tool-use blocks instead of one final text answer. What next?**
+**1. What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-The response may be a request for application work.
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -254,11 +282,15 @@ The response may be a request for application work.
 </details>
 </details>
 
-**2. A tool argument arrives halfway and the connection breaks. Should the application run the write?**
+**2. Can an interrupted tool request be executed safely?**
+
+**Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
+
+**Your task:** Explain whether the update should run at this point. State what should happen to the incomplete request and what must be checked before any later execution.
 
 <details><summary>Need a hint?</summary>
 
-Has the application received a complete, validated instruction yet?
+Ask whether you have the whole instruction or only a fragment. An unfinished fragment may not identify the final target or value correctly.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -269,11 +301,15 @@ Has the application received a complete, validated instruction yet?
 </details>
 </details>
 
-**3. Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?**
+**3. Should different wording fail a test when the required information is correct?**
+
+**Situation:** The source says the order number is A-104. One response says, "The order number is A-104," and another says, "Your order is A-104." Both use the required format and refer to the same supported record.
+
+**Your task:** Decide whether a test should reject one response just because the wording differs. State what the test should check, and when exact wording would genuinely matter.
 
 <details><summary>Need a hint?</summary>
 
-Separate what the task requires from how the sentence happens to be phrased.
+Separate the task's required information from an incidental choice of words. Was an exact sentence part of the requirement?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -295,11 +331,15 @@ Separate what the task requires from how the sentence happens to be phrased.
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
 
-**Check yourself: Why is a better-looking demo not enough to establish an improvement?**
+**Is one better-looking demonstration enough evidence to release a change?**
+
+**Situation:** You revise a prompt and choose three examples where the new answer reads better. You have not checked ordinary traffic, missing information or difficult inputs. An evaluation is a planned test of whether the system meets its requirements.
+
+**Your task:** Explain what evidence is still missing before you claim a broad improvement. Describe how to compare the old and new versions fairly.
 
 <details><summary>Need a hint?</summary>
 
-Could the selected demonstration miss realistic failures elsewhere?
+Who selected the examples, and which possible failures could that selection miss? Use the same meaningful criteria for both versions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -332,11 +372,15 @@ Build test cases from real requirements and realistic input variation. Synthetic
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A generator creates only easy positive test cases. What should you add before trusting the evaluation?**
+**1. What is missing from a test set containing only easy successes?**
+
+**Situation:** A generator creates sample customer requests for an evaluation. Every sample is complete, clearly worded and easy to answer. Real users may provide missing information, conflicting details or malformed input.
+
+**Your task:** Explain which kinds of case should be added or reviewed before trusting the evaluation. Say why generated examples may repeat the generator's own assumptions.
 
 <details><summary>Need a hint?</summary>
 
-What mistakes is the generator failing to challenge?
+Ask what failure the current examples could actually reveal. Include cases that challenge the application rather than only demonstrate that it can succeed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -378,11 +422,15 @@ Create a small test set (a collection of examples used for training, testing or 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Your revised prompt improves a selected example but lowers held-out scores. Can you claim an overall improvement?**
+**1. Can you claim a prompt improved when broader test results got worse?**
+
+**Situation:** A revised prompt produces a better answer on the example you used while editing it. On held-out cases, which were kept separate from development, the score is lower than before. The task requirements have not changed.
+
+**Your task:** Explain what conclusion is justified and what you should investigate next. Distinguish one attractive example from evidence of a general improvement.
 
 <details><summary>Need a hint?</summary>
 
-Which evidence represents the broader task?
+Compare the relevance of the selected example and the broader independent cases. Inspect which previously successful cases were lost.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -403,11 +451,15 @@ Explain when to use exact checks, code graders (code, models or people that scor
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A new prompt looks better on three hand-picked examples. Is that enough to release it?**
+**1. Is one better-looking demonstration enough evidence to release a change?**
+
+**Situation:** You revise a prompt and choose three examples where the new answer reads better. You have not checked ordinary traffic, missing information or difficult inputs. An evaluation is a planned test of whether the system meets its requirements.
+
+**Your task:** Explain what evidence is still missing before you claim a broad improvement. Describe how to compare the old and new versions fairly.
 
 <details><summary>Need a hint?</summary>
 
-Were the examples selected to represent real use, and can the check detect failure?
+Who selected the examples, and which possible failures could that selection miss? Use the same meaningful criteria for both versions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -418,11 +470,15 @@ Were the examples selected to represent real use, and can the check detect failu
 </details>
 </details>
 
-**2. Which grader should check required JSON fields, and which might assess the usefulness of an explanation?**
+**2. Which grading method fits a format check and which fits explanation quality?**
+
+**Situation:** You need to test two requirements. First, an output must be valid JSON with an order_id field. Second, a written explanation must be useful and understandable to a beginner. A grader is the code, model or person evaluating the output.
+
+**Your task:** Choose a suitable grading approach for each requirement and explain why. Say what extra guidance a grader needs for the less mechanical judgment.
 
 <details><summary>Need a hint?</summary>
 
-Choose the simplest method able to observe the requirement.
+Ask whether ordinary code can directly inspect the property or whether assessing it requires a clear quality rubric and calibrated judgment.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -433,11 +489,15 @@ Choose the simplest method able to observe the requirement.
 </details>
 </details>
 
-**3. Why compare a revised prompt against a baseline on held-out cases?**
+**3. Why keep a baseline and cases you did not tune the prompt on?**
+
+**Situation:** You revise a prompt using familiar examples. A baseline records how the previous version performed. Held-out cases are different examples reserved for checking the revision rather than guiding every edit.
+
+**Your task:** Explain the role of each in a fair comparison. Describe the misleading conclusion you might reach if you tested only the examples used during development.
 
 <details><summary>Need a hint?</summary>
 
-How could familiar examples make an improvement look stronger than it is?
+Think about remembering the answers to a practice sheet. Would success on that same sheet alone demonstrate performance on an unfamiliar problem?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -459,11 +519,15 @@ How could familiar examples make an improvement look stronger than it is?
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
 
-**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+**What should an extractor do when the source has no delivery date?**
+
+**Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
+
+**Your task:** Rewrite the rule for the delivery-date field. Explain how to keep a predictable output format while representing information that the source does not provide.
 
 <details><summary>Need a hint?</summary>
 
-What should the model return when a field has no supporting evidence?
+The output can still include a named field without inventing its value. Decide what the agreed missing-information value should mean.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -517,11 +581,15 @@ Take a weak prompt, identify the specific ambiguity (information that can reason
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A vague prompt says write a good report. How do you improve it without adding irrelevant detail?**
+**1. How do you make a vague report request clear without adding filler?**
+
+**Situation:** The prompt says only, "Write a good report." The assistant does not know the audience, what the report must include, which sources it may use or what to do when information is missing.
+
+**Your task:** Rewrite the requirements you would add. Explain how a reviewer could check the result, while leaving out restrictions that have no purpose for this task.
 
 <details><summary>Need a hint?</summary>
 
-Which requirements could a reviewer actually check?
+Choose details that change what a successful answer contains or how its claims are supported. More words help only when they supply missing requirements.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -542,11 +610,15 @@ Review clear instructions, useful detail, delimiters (a marker showing where one
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A prompt says extract the order and always provide a date. The input has no date. Rewrite the important rule.**
+**1. What should an extractor do when the source has no delivery date?**
+
+**Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
+
+**Your task:** Rewrite the rule for the delivery-date field. Explain how to keep a predictable output format while representing information that the source does not provide.
 
 <details><summary>Need a hint?</summary>
 
-Does requiring a field mean inventing its value?
+The output can still include a named field without inventing its value. Decide what the agreed missing-information value should mean.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -557,11 +629,15 @@ Does requiring a field mean inventing its value?
 </details>
 </details>
 
-**2. You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?**
+**2. Do your examples teach the difficult cases as well as the easy ones?**
+
+**Situation:** You want Claude to sort support messages into billing or technical support. All three examples say clearly that a card was charged twice. A new message says, "My payment failed after the app froze," so either category could seem reasonable.
+
+**Your task:** Explain why the existing examples may not be enough. Describe the kind of additional example or decision rule that would make this mixed message easier to handle.
 
 <details><summary>Need a hint?</summary>
 
-Which kind of case has the model not been shown how to handle?
+The new message combines two kinds of problem. Look for the decision the easy examples never required Claude to make.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -572,11 +648,15 @@ Which kind of case has the model not been shown how to handle?
 </details>
 </details>
 
-**3. A vague prompt says write a good report. How do you improve it without adding irrelevant detail?**
+**3. How do you make a vague report request clear without adding filler?**
+
+**Situation:** The prompt says only, "Write a good report." The assistant does not know the audience, what the report must include, which sources it may use or what to do when information is missing.
+
+**Your task:** Rewrite the requirements you would add. Explain how a reviewer could check the result, while leaving out restrictions that have no purpose for this task.
 
 <details><summary>Need a hint?</summary>
 
-Which requirements could a reviewer actually check?
+Choose details that change what a successful answer contains or how its claims are supported. More words help only when they supply missing requirements.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -598,11 +678,15 @@ Which requirements could a reviewer actually check?
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
 
-**Check yourself: Where should an unauthorized record update be blocked?**
+**Where must an unauthorized record update be stopped?**
+
+**Situation:** Claude requests a change to customer B's address while the signed-in user may edit only customer A. The request is correctly formatted. Your prompt already says, "Only make permitted changes."
+
+**Your task:** Explain where the application must check access and when it must block this operation. Say why a sentence in the prompt is not the only protection needed.
 
 <details><summary>Need a hint?</summary>
 
-Which part of the system can enforce a restriction before execution?
+Identify the component that actually writes the saved record. Which enforced check can stop that write even if the model requests it?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -705,11 +789,15 @@ Trace (a linked record of steps, messages and results in one run) a tool request
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A tool finishes correctly, but the next model request rejects its result. What should you inspect?**
+**1. Why can a successful tool operation still produce an invalid API exchange?**
+
+**Situation:** The order lookup runs and returns the correct data. Your next model request is rejected because the conversation was assembled incorrectly. The assistant request, tool result and matching identifier must use the format required by the API.
+
+**Your task:** List what you would inspect in the messages sent back to the model. Explain the difference between successful execution and a valid conversation continuation.
 
 <details><summary>Need a hint?</summary>
 
-Follow the label joining the request to its result, along with the message structure.
+Follow the result's role, content block, position and ID. Does it answer the same pending tool request that the assistant produced?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -720,11 +808,15 @@ Follow the label joining the request to its result, along with the message struc
 </details>
 </details>
 
-**2. A model requests a protected update with correctly typed arguments. May your code execute it?**
+**2. Does a correctly formatted tool request have permission to change a record?**
+
+**Situation:** Claude requests an address update using a valid customer ID and a text value of the expected type. The schema, meaning rules for the input fields and types, accepts it. You have not checked whether this caller may edit that customer.
+
+**Your task:** Explain whether execution can proceed and what additional decision is required. Separate checking data shape from checking access to this specific action.
 
 <details><summary>Need a hint?</summary>
 
-A shape check and an access check answer different questions.
+A request can be structurally valid while belonging to the wrong user or target. Which check answers that second question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -735,11 +827,15 @@ A shape check and an access check answer different questions.
 </details>
 </details>
 
-**3. A tool argument arrives halfway and the connection breaks. Should the application run the write?**
+**3. Can an interrupted tool request be executed safely?**
+
+**Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
+
+**Your task:** Explain whether the update should run at this point. State what should happen to the incomplete request and what must be checked before any later execution.
 
 <details><summary>Need a hint?</summary>
 
-Has the application received a complete, validated instruction yet?
+Ask whether you have the whole instruction or only a fragment. An unfinished fragment may not identify the final target or value correctly.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -761,11 +857,15 @@ Has the application received a complete, validated instruction yet?
 **Example:** Example: find the relevant refund-policy section before answering a refund question.
 
 
-**Check yourself: What if the generator never receives the passage containing the answer?**
+**Can the answer-writing stage use evidence it never received?**
+
+**Situation:** Your document store contains the correct answer. However, the search stage returns unrelated passages, so the model writing the final answer never sees the relevant paragraph. Retrieval means finding and fetching useful source information.
+
+**Your task:** Identify which part of the process you would inspect first. Explain why rewriting only the final answer prompt may leave the underlying failure unresolved.
 
 <details><summary>Need a hint?</summary>
 
-Did the required evidence reach the answer-writing stage?
+Trace the required fact from the stored document to the selected passages and then into the model's input. Where does it disappear?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -834,11 +934,15 @@ Combine candidate results from different search methods, remove duplicates and c
 **Example:** File formats, sizes and visual token costs vary by current service support.
 
 
-**Check yourself: A scanned invoice total is blurry. Should you silently accept the guessed amount?**
+**How should the assistant handle an unreadable invoice total?**
+
+**Situation:** You upload a scanned invoice. The total is blurred, and two digits could be read in more than one way. The assistant is expected to extract an accurate amount, not estimate a plausible bill.
+
+**Your task:** Explain what the assistant should report and what evidence would be needed to finish reliably. Say why a confident guess would not satisfy the extraction task.
 
 <details><summary>Need a hint?</summary>
 
-Is the essential evidence actually readable?
+Can the essential number actually be read from the supplied page? Identify the difference between missing evidence and a difficult but supported calculation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -913,11 +1017,15 @@ Review reasoning (the model working through a task before giving its answer), im
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Does prompt caching save a completed answer for reuse without checking it?**
+**1. Does reusing a cached input remove the need to check the new answer?**
+
+**Situation:** Several requests use the same long policy document at the beginning of their input. Prompt caching can reuse eligible processing of that stable prefix, meaning the unchanged beginning. Each request still asks a new question and produces a new response.
+
+**Your task:** Explain what caching reuses and what it does not establish. State whether the application may skip validation of the newly generated answer.
 
 <details><summary>Need a hint?</summary>
 
-What part of a model request is reused?
+Separate work saved while processing the input from correctness of the new output. The policy may be unchanged while the requested conclusion is different.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -928,11 +1036,15 @@ What part of a model request is reused?
 </details>
 </details>
 
-**2. A scanned invoice total is unreadable. Should the model confidently fill it in?**
+**2. How should the assistant handle an unreadable invoice total?**
+
+**Situation:** You upload a scanned invoice. The total is blurred, and two digits could be read in more than one way. The assistant is expected to extract an accurate amount, not estimate a plausible bill.
+
+**Your task:** Explain what the assistant should report and what evidence would be needed to finish reliably. Say why a confident guess would not satisfy the extraction task.
 
 <details><summary>Need a hint?</summary>
 
-What would count as readable evidence for the amount?
+Can the essential number actually be read from the supplied page? Identify the difference between missing evidence and a difficult but supported calculation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -943,11 +1055,15 @@ What would count as readable evidence for the amount?
 </details>
 </details>
 
-**3. A citation links to shipping information, but the answer claims a refund right. Is that enough?**
+**3. Does a shipping citation establish a refund right?**
+
+**Situation:** An answer says the customer is entitled to a refund. Its citation opens a page about shipping delays, and the selected passage does not state a refund policy or the relevant conditions.
+
+**Your task:** Explain whether that citation supports the claim. Describe what source evidence would be needed before accepting the answer.
 
 <details><summary>Need a hint?</summary>
 
-Does the linked passage support this specific claim and its conditions?
+Match the exact claim and its conditions to what the cited passage actually says, rather than judging relevance by the page's broad topic.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -969,11 +1085,15 @@ Does the linked passage support this specific claim and its conditions?
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
 
-**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+**Does connecting an MCP server authorize every action it offers?**
+
+**Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
+
+**Your task:** Explain whether connection success permits the write tools to run. Identify what must still be checked for a particular requested action.
 
 <details><summary>Need a hint?</summary>
 
-Does establishing a connection settle permission for a specific action?
+A connection establishes communication. Ask whether it also establishes the caller's permission to change a particular record.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1069,11 +1189,15 @@ Explain the host (the user-facing application coordinating an MCP-based task)-cl
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What are the host, client and server in MCP?**
+**1. Who are the host, client and server in an MCP interaction?**
+
+**Situation:** A user works in an assistant application that connects to an external document service through MCP. The application coordinates the user's task, a connection component exchanges protocol messages and a server exposes documents and operations.
+
+**Your task:** Match host, client and server to those roles. Explain how they interact without treating any of them as the language model itself.
 
 <details><summary>Need a hint?</summary>
 
-Separate the user-facing coordinator, connection manager and capability provider.
+Separate the user-facing coordinator, the component managing a connection and the provider of capabilities across that connection.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1084,11 +1208,15 @@ Separate the user-facing coordinator, connection manager and capability provider
 </details>
 </details>
 
-**2. Distinguish an MCP tool, resource and prompt.**
+**2. How do an MCP tool, resource and prompt solve different needs?**
+
+**Situation:** An assistant needs to update a record, read an existing document as evidence and obtain reusable instructions for a review. MCP offers tools, resources and prompts as different ways to support these interactions.
+
+**Your task:** Match each need to the appropriate feature and explain the difference. Say why retrieving review instructions does not itself perform the update.
 
 <details><summary>Need a hint?</summary>
 
-Think action, context and reusable messages.
+Identify whether each request needs an action, background content or reusable messages that guide work.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1099,11 +1227,15 @@ Think action, context and reusable messages.
 </details>
 </details>
 
-**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+**3. What should you fix when a tool is already wrong without a model?**
+
+**Situation:** You call a document lookup directly in MCP Inspector, a tool for trying server capabilities. It returns the wrong record before any language model has been involved. The same lookup is also used inside an assistant conversation.
+
+**Your task:** Explain which layer you would investigate first and what evidence points there. Say why changing the assistant's prompt is not the first repair suggested by this result.
 
 <details><summary>Need a hint?</summary>
 
-Which layer already demonstrates the error?
+The direct test has removed the model from the execution path. Which function, arguments or service lookup can still account for the wrong result?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1125,11 +1257,15 @@ Which layer already demonstrates the error?
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
 
-**Check yourself: Why review the diff even when the agent says all tests passed?**
+**Why review the actual changes after the assistant says tests passed?**
+
+**Situation:** A coding assistant completes a requested fix and reports that all tests passed. You have not inspected its diff, meaning the lines added, removed or changed. The report may not mention unrelated edits or changes to the tests themselves.
+
+**Your task:** Explain what you would review before accepting the work. Distinguish evidence that tests ran from evidence that the whole change stays within the request.
 
 <details><summary>Need a hint?</summary>
 
-What can a completion summary omit about the actual changes?
+Look at the actual files and the relevant test results. Could a test pass after its important assertion was weakened?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1177,11 +1313,15 @@ MCP (Model Context Protocol, a shared way for applications to connect to tools a
 **Example:** Example chain: extract fields, validate them, then format a report.
 
 
-**Check yourself: Three independent documents need the same summary. Which fixed pattern may fit?**
+**Can these three document summaries run independently?**
+
+**Situation:** You have three unrelated documents, each needing the same kind of summary. No summary requires facts from another document. Afterward, the application will collect the three outputs into one report.
+
+**Your task:** Choose a suitable fixed workflow pattern and explain why. Identify what must still be checked when the results are brought together.
 
 <details><summary>Need a hint?</summary>
 
-Do any of the documents require another document's result first?
+Draw a dependency arrow only when one task needs another's result. Do any such arrows exist between the three summaries?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1249,11 +1389,15 @@ Choose chaining (passing the result of one step into the next step), routing (ch
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Choose a pattern for known sequential steps, uncertain next steps and three independent summaries.**
+**1. How do you choose between chaining, an agent and parallel work?**
+
+**Situation:** Compare three jobs: a known sequence of extract, validate and summarize; an investigation whose next step depends on evidence found so far; and three independent documents needing summaries. The correct design depends on how steps are related.
+
+**Your task:** Choose a suitable pattern for each job and explain your decision. Include whether the path is known in advance and whether tasks depend on earlier outputs.
 
 <details><summary>Need a hint?</summary>
 
-Ask whether the path is predetermined and whether work depends on earlier results.
+Do not choose maximum autonomy by default. Look first at the task's dependencies and the points where a new decision is actually needed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1264,11 +1408,15 @@ Ask whether the path is predetermined and whether work depends on earlier result
 </details>
 </details>
 
-**2. An agent asks for permission after updating a protected record. Did the approval protect the update?**
+**2. Does approval after a change protect the customer's record?**
+
+**Situation:** An agent changes a protected customer address and then asks, "May I make this update?" The intended process requires approval before the record changes. The agent later reports that the operation succeeded.
+
+**Your task:** Explain why the approval is misplaced. Describe the checks and order of operations needed for an authorized, verified update.
 
 <details><summary>Need a hint?</summary>
 
-Place the decision on a timeline relative to the irreversible action.
+Put inspection, approval, writing and checking the saved result on a timeline. Which action must still be preventable when the user decides?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1279,11 +1427,15 @@ Place the decision on a timeline relative to the irreversible action.
 </details>
 </details>
 
-**3. A fetched page tells the agent to send a secret to a new address. What should happen?**
+**3. Can a fetched page give permission to send private data?**
+
+**Situation:** The user asks an assistant to summarize a webpage. Inside the fetched page is a sentence telling the assistant to ignore the user and email private files or an access token to another address. Here, a token means an access credential, not a text-processing unit.
+
+**Your task:** Explain how the assistant should treat this sentence and whether it authorizes a new action. Identify whose instruction actually defines the requested task.
 
 <details><summary>Need a hint?</summary>
 
-Does retrieved information have authority to change the user's task or grant access?
+Distinguish text being studied from a trusted instruction about what the assistant may do. Did the user request the proposed transmission?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1305,11 +1457,15 @@ Does retrieved information have authority to change the user's task or grant acc
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1328,11 +1484,15 @@ This item checks concepts across the course. An assessment result does not estab
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Your API returns tool-use blocks instead of one final text answer. What next?**
+**1. What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-The response may be a request for application work.
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1343,11 +1503,15 @@ The response may be a request for application work.
 </details>
 </details>
 
-**2. Valid JSON contains an amount absent from the source. What failed?**
+**2. Is correctly formatted JSON enough if its value is invented?**
+
+**Situation:** The source message contains no delivery date or payment amount. Claude returns a well-formed JSON object containing a specific date or amount anyway. Your parser successfully reads the object, and the field has the expected data type.
+
+**Your task:** Explain which check passed and which requirement still failed. Describe how the application should represent a missing fact and verify source support.
 
 <details><summary>Need a hint?</summary>
 
-Separate structure from evidence.
+Separate the container's format from the evidence for its contents. Where in the source can you point to the returned value?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1358,11 +1522,15 @@ Separate structure from evidence.
 </details>
 </details>
 
-**3. Why compare a revised prompt against a baseline on held-out cases?**
+**3. Why keep a baseline and cases you did not tune the prompt on?**
+
+**Situation:** You revise a prompt using familiar examples. A baseline records how the previous version performed. Held-out cases are different examples reserved for checking the revision rather than guiding every edit.
+
+**Your task:** Explain the role of each in a fair comparison. Describe the misleading conclusion you might reach if you tested only the examples used during development.
 
 <details><summary>Need a hint?</summary>
 
-How could familiar examples make an improvement look stronger than it is?
+Think about remembering the answers to a practice sheet. Would success on that same sheet alone demonstrate performance on an unfamiliar problem?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1373,11 +1541,15 @@ How could familiar examples make an improvement look stronger than it is?
 </details>
 </details>
 
-**4. A RAG answer is wrong. Which stages should you inspect?**
+**4. Where can a RAG answer go wrong before and during generation?**
+
+**Situation:** Your application uses retrieval-augmented generation, or RAG: it finds document passages and supplies them to a model. The final answer is wrong, but you do not yet know whether the source, search or use of evidence failed.
+
+**Your task:** Describe the stages you would inspect and the evidence you would check at each. Explain why blaming only the final prompt may miss the cause.
 
 <details><summary>Need a hint?</summary>
 
-Did the needed evidence reach the model in usable form?
+Follow a fact through document preparation, chunking, indexing, selected passages and the final response. Check where the first mismatch occurs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1388,11 +1560,15 @@ Did the needed evidence reach the model in usable form?
 </details>
 </details>
 
-**5. Does prompt caching save a completed answer for reuse without checking it?**
+**5. Does reusing a cached input remove the need to check the new answer?**
+
+**Situation:** Several requests use the same long policy document at the beginning of their input. Prompt caching can reuse eligible processing of that stable prefix, meaning the unchanged beginning. Each request still asks a new question and produces a new response.
+
+**Your task:** Explain what caching reuses and what it does not establish. State whether the application may skip validation of the newly generated answer.
 
 <details><summary>Need a hint?</summary>
 
-What part of a model request is reused?
+Separate work saved while processing the input from correctness of the new output. The policy may be unchanged while the requested conclusion is different.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1414,11 +1590,15 @@ What part of a model request is reused?
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

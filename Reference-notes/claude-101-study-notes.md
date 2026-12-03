@@ -101,11 +101,15 @@
 
 Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
 
-**1. What kinds of work can Claude help with?**
+**1. Which kinds of task can a general AI assistant help with?**
+
+**Situation:** A classmate thinks Claude is only a search box or only a coding tool. You want to explain the broader kinds of work discussed in the introductory notes, while remembering that useful outputs still need suitable information and checks.
+
+**Your task:** Describe several task categories Claude can help with and give a concrete example. Avoid implying that every session has every tool or that every answer is automatically accurate.
 
 <details><summary>Need a hint?</summary>
 
-Think of the general kinds of work the assistant supports.
+Think beyond a product label. What tasks involve writing, understanding language, research, analysis, programming or problem-solving?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -116,11 +120,15 @@ Think of the general kinds of work the assistant supports.
 </details>
 </details>
 
-**2. What three parts make the saved note's effective prompt?**
+**2. What information makes a request easier to understand?**
+
+**Situation:** Your first request is "Help me with this." Claude does not know the situation, the action you want or what a satisfactory result looks like. The saved introductory note organizes effective prompts into three broad parts.
+
+**Your task:** Name the three parts and show how you would use them in a request for study notes. Explain what each part adds to the otherwise vague request.
 
 <details><summary>Need a hint?</summary>
 
-What background, action and limits does a useful request supply?
+Consider background that sets the scene, the action to perform and the rules or limits governing the result.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -131,11 +139,15 @@ What background, action and limits does a useful request supply?
 </details>
 </details>
 
-**3. A response is too generic. Which details can you add?**
+**3. How would you ask for a beginner explanation more precisely?**
+
+**Situation:** You ask for study notes, but the response assumes you already understand schemas, context and APIs. The sentences are short, yet you cannot follow their meaning. Telling the assistant only "make it better" does not identify the difficulty.
+
+**Your task:** Write feedback that states your starting knowledge and the change you need. Include how terms and examples should be explained without removing the real exam vocabulary.
 
 <details><summary>Need a hint?</summary>
 
-Which missing details would make the intended audience and result clear?
+Point to one confusing term or sentence and name the audience. Ask for the missing explanation rather than only asking for greater length.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -146,11 +158,15 @@ Which missing details would make the intended audience and result clear?
 </details>
 </details>
 
-**4. What did the saved course example say about retrieving project knowledge?**
+**4. How did the saved course example describe using project knowledge?**
+
+**Situation:** You have supplied background documents to a project and later ask a question needing one passage. The saved course example discusses finding relevant project knowledge rather than treating every old chat as universally available memory.
+
+**Your task:** Explain the mechanism described by that historical note. Keep any numeric capacity claim separate from a currently verified product specification.
 
 <details><summary>Need a hint?</summary>
 
-Recall what the historical note said about retrieving relevant project knowledge; do not treat its numeric claim as current.
+Focus on selecting useful evidence for the task. Do not infer a universal present-day limit from a number mentioned in an older example.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -161,11 +177,15 @@ Recall what the historical note said about retrieving relevant project knowledge
 </details>
 </details>
 
-**5. How may a published artifact be shared?**
+**5. What does it mean to share a published artifact?**
+
+**Situation:** You create a substantial output such as an interactive page or report in an artifact surface. A classmate wants to view the published version. Sharing options can depend on the product's current plan and permissions.
+
+**Your task:** Explain the sharing approach described by the saved introductory note and what should be checked before sharing. Distinguish the published output from all your private source material.
 
 <details><summary>Need a hint?</summary>
 
-How can someone else view a published output, subject to the product's sharing controls?
+Ask which version the link exposes and who can view or interact with it under the available sharing controls.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -176,11 +196,15 @@ How can someone else view a published output, subject to the product's sharing c
 </details>
 </details>
 
-**6. How do projects and Skills differ in purpose?**
+**6. How do lasting background knowledge and a reusable procedure differ?**
+
+**Situation:** Your work needs stable project conventions, background documents and a repeated method for reviewing a file. You could keep appropriate shared context in a project or CLAUDE.md, while a Skill supplies instructions for a recurring kind of task.
+
+**Your task:** Explain what each kind of material is for and where the saved notes suggest keeping it. Distinguish a fact about the project from a method used to do work.
 
 <details><summary>Need a hint?</summary>
 
-Separate a collection of background knowledge from a reusable task procedure.
+Ask whether the material describes the environment and its conventions or provides steps to follow when a particular task occurs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -191,11 +215,15 @@ Separate a collection of background knowledge from a reusable task procedure.
 </details>
 </details>
 
-**7. Which access boundary applies when Claude uses connected data?**
+**7. Which access limit still applies when data is connected to Claude?**
+
+**Situation:** An organization connects internal documents so employees can search them through an assistant. Different employees have different permissions in the original source. Connecting the source should not make every document public to every user.
+
+**Your task:** Explain the access boundary that must remain in place. Describe whose permission should determine whether a document may be returned.
 
 <details><summary>Need a hint?</summary>
 
-A connection should not grant more access than the user is permitted to have.
+Think about the user's rights in the underlying source. Does the existence of a connector change which records that person should see?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -206,11 +234,15 @@ A connection should not grant more access than the user is permitted to have.
 </details>
 </details>
 
-**8. Who performs the initial organization-level Enterprise Search setup in the saved note?**
+**8. Who sets up organization-level Enterprise Search in the saved example?**
+
+**Situation:** An employee wants to search company sources from Claude, but the organization has not completed the initial Enterprise Search configuration. This question concerns the administrative role described in the saved course note, not a new check of current account settings.
+
+**Your task:** Identify who performs that initial setup in the note. Distinguish organization-wide configuration from an individual employee asking a search question.
 
 <details><summary>Need a hint?</summary>
 
-Who configures an organization-wide service before individual users use it?
+Ask who has authority to configure a shared service for the organization before ordinary users can use it.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -221,11 +253,15 @@ Who configures an organization-wide service before individual users use it?
 </details>
 </details>
 
-**9. What kind of task suits multi-source research?**
+**9. When is multi-source research a suitable approach?**
+
+**Situation:** Compare correcting one sentence with preparing a market analysis that needs current evidence from several sources. Research involves gathering relevant material, comparing it and forming a supported account.
+
+**Your task:** Choose the task that fits a deeper research process and explain why. Say what a useful research request should specify about scope and evidence.
 
 <details><summary>Need a hint?</summary>
 
-Which task requires gathering and comparing evidence from multiple sources?
+Does the question need one direct transformation, or a comparison of claims and evidence across multiple sources?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -236,11 +272,15 @@ Which task requires gathering and comparing evidence from multiple sources?
 </details>
 </details>
 
-**10. Which Claude surface suits work in an unfamiliar codebase?**
+**10. Which working surface suits inspecting and changing a codebase?**
+
+**Situation:** You join an unfamiliar software project and need to read files, understand conventions, edit a bug and run checks. A codebase is the collection of source files forming the project. The introductory course compares different ways to work with Claude.
+
+**Your task:** Identify the surface discussed for this kind of coding work and explain the fit. Include the need to confirm the environment and review the resulting changes.
 
 <details><summary>Need a hint?</summary>
 
-Which Claude surface is intended for inspecting and changing software projects?
+The task needs operations on an actual software project, not only a conversational description of code.
 
 <details><summary>Show answer and explanation</summary>
 

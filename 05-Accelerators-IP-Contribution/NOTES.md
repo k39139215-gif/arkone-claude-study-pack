@@ -21,11 +21,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -52,11 +56,15 @@ Turn a working prototype (an early working version used to test an idea) into so
 **Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
 
 
-**Check yourself: A template runs only with the original customer ID. What is missing?**
+**What makes a template reusable for another customer?**
+
+**Situation:** A template works for customer A because its source code contains A's account ID and folder names. Customer B wants the same functionality, but the developer must edit the core code before it can run.
+
+**Your task:** Explain what is missing from the template design. Describe how another customer should provide their values and how you would verify reuse.
 
 <details><summary>Need a hint?</summary>
 
-What needs to vary between customers without changes to core code?
+Separate the common behavior from the settings that legitimately differ between customers. Which part should a second user need to change?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -89,11 +97,15 @@ Replace customer-specific values with named configuration (settings controlling 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A template contains one customer's ID and a real key. What changes make it reusable?**
+**1. How do you prepare a customer-specific template for safe reuse?**
+
+**Situation:** A working template contains one customer's account ID and a real access key. You want to share it as a starting package for another engagement. Some values are ordinary customer settings, while the key grants access to a service.
+
+**Your task:** Explain how to handle those two kinds of value differently. Describe what a new user should supply without editing the reusable core logic.
 
 <details><summary>Need a hint?</summary>
 
-Separate ordinary settings from secrets and reusable logic.
+Ask which values are configurable and which must remain secret. If a real key was exposed, consider whether removing its text is sufficient.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -115,11 +127,15 @@ Separate ordinary settings from secrets and reusable logic.
 **Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
 
 
-**Check yourself: What should accompany a fix that only the author has tested?**
+**What does a maintainer need to verify your proposed fix?**
+
+**Situation:** You fix a bug locally and send the code to a maintainer, who is responsible for accepting changes. The maintainer does not have your machine, private files or account and cannot reproduce the problem.
+
+**Your task:** Describe what evidence and setup information should accompany the fix. Explain how the maintainer could independently confirm both the bug and the repair.
 
 <details><summary>Need a hint?</summary>
 
-What would an independent reviewer need to reproduce the problem and check the fix?
+Imagine repeating the check from a clean environment. What steps, sample input, dependencies and observable results would be missing?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -152,11 +168,15 @@ Decide whether the asset belongs in an internal package, a partner contribution 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A useful fix is ready locally but has unclear ownership rights and no setup guide. Is choosing the right repository enough?**
+**1. Is choosing a contribution repository enough to make work ready to share?**
+
+**Situation:** A useful fix runs on your laptop. You are unsure who owns the reusable material, have not checked permission to distribute it and have no setup guide or repeatable verification. You have identified a possible repository for submission.
+
+**Your task:** Explain what must be resolved before submitting the contribution. Distinguish choosing a destination from making the contribution reviewable and permitted to share.
 
 <details><summary>Need a hint?</summary>
 
-What does the receiving maintainer need before accepting it?
+Consider both the right to share the material and the receiving maintainer's ability to understand and test it.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -178,11 +198,15 @@ What does the receiving maintainer need before accepting it?
 **Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
 
 
-**Check yourself: Is use the customer-approved region a summary-format requirement?**
+**Is a required processing region a feature of the summary itself?**
+
+**Situation:** A call-summary tool must include the caller's issue and agreed next action. The customer also requires all processing to happen in an approved region. A functional requirement describes what the application does; an operating constraint limits how or where it runs.
+
+**Your task:** Separate one functional requirement from the region requirement. Explain how you would check each without confusing output content with deployment conditions.
 
 <details><summary>Need a hint?</summary>
 
-Does this rule describe the output or the environment where the application may run?
+One check reads the summary. The other inspects the actual service and processing location. Are they measuring the same thing?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -208,11 +232,15 @@ For a regulated call-summary application, specify the required summary fields an
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Write one functional and three operating requirements for a regulated call-summary tool.**
+**1. How do you turn a call-summary request into checkable requirements?**
+
+**Situation:** A customer requests an application that summarizes regulated service calls. The summary needs useful fields, but the application must also meet rules about processing location, user identity and how long recordings or outputs are kept.
+
+**Your task:** Write one functional requirement about the summary and three operating requirements about handling the data. Make each specific enough that a reviewer could check it.
 
 <details><summary>Need a hint?</summary>
 
-Separate what the summary contains from how data is handled.
+Separate what a user sees in the output from the conditions under which the application stores, processes or grants access to the input.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -240,11 +268,15 @@ Decide data residency (requirements about where data is stored or processed) dur
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. When should residency, version selection, release evaluation and monitoring be addressed?**
+**1. When should requirements, release checks and operating checks be addressed?**
+
+**Situation:** A team is planning a Claude application. It must choose an allowed region, record which model version is tested, decide whether a release passes its quality requirements and monitor problems after launch.
+
+**Your task:** Place these decisions in the relevant parts of the system lifecycle: requirements and design, build and release, or operation. Explain why none should be left to chance.
 
 <details><summary>Need a hint?</summary>
 
-Which decisions must be settled before the application can safely launch?
+Ask which decisions must shape the design, which support a deliberate release and which require ongoing observation once users depend on the system.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -266,11 +298,15 @@ Which decisions must be settled before the application can safely launch?
 **Example:** Version pinning is change control, not a guarantee that a model is correct.
 
 
-**Check yourself: What evidence is missing if a team changes model aliases and only checks that requests return 200?**
+**Does a successful network response prove a model upgrade is safe?**
+
+**Situation:** A team uses a moving model alias, which is a name that can point to a newer model version. When its behavior changes, the team checks only that requests return HTTP 200, meaning the network request succeeded.
+
+**Your task:** Explain what this check does and does not establish. Describe the quality and release evidence needed to judge the changed behavior.
 
 <details><summary>Need a hint?</summary>
 
-A successful connection checks less than the complete behavior of an upgraded application.
+A response can arrive successfully and still contain the wrong answer. Compare connectivity with the application's actual success requirements.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -303,11 +339,15 @@ Match the customer's cloud setup, allowed identity and required region, then ver
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A provider offers the right model globally but not in the customer's required region. Is the model name enough?**
+**1. Does global model availability satisfy a required region?**
+
+**Situation:** A customer requires processing in one specific approved region. A provider advertises the desired model, but that particular model is not available in the required service region. The team recognizes the model name and wants to proceed.
+
+**Your task:** Explain what must be verified before accepting this deployment. Say why the model name by itself does not settle the customer's requirement.
 
 <details><summary>Need a hint?</summary>
 
-Check the actual deployed service, region and identity combination.
+Check the exact combination being deployed: service, model, region and allowed identity. A broad availability statement can omit an important condition.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -329,11 +369,15 @@ Check the actual deployed service, region and identity combination.
 **Example:** No current provider availability or compliance certification is implied by this decision flow.
 
 
-**Check yourself: A familiar platform is cheapest but lacks the required region. Should it win?**
+**Can a cheaper familiar platform win if it fails a mandatory requirement?**
+
+**Situation:** Your team knows Platform A well and its quoted cost is lower. The customer requires data processing in an approved region, but Platform A cannot provide that deployment. Another candidate meets the requirement.
+
+**Your task:** Explain how the comparison should handle Platform A before ranking cost or familiarity. Identify the first decision that needs correction.
 
 <details><summary>Need a hint?</summary>
 
-Must every candidate satisfy mandatory constraints before preferences are compared?
+Separate requirements that every candidate must pass from preferences used to rank the candidates that remain.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -366,11 +410,15 @@ Identify the requirement the selected platform fails, then make the smallest cha
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A platform comparison recommends a familiar service that violates a mandatory region rule. What do you fix first?**
+**1. Can a cheaper familiar platform win if it fails a mandatory requirement?**
+
+**Situation:** Your team knows Platform A well and its quoted cost is lower. The customer requires data processing in an approved region, but Platform A cannot provide that deployment. Another candidate meets the requirement.
+
+**Your task:** Explain how the comparison should handle Platform A before ranking cost or familiarity. Identify the first decision that needs correction.
 
 <details><summary>Need a hint?</summary>
 
-Some constraints eliminate an option before price is compared.
+Separate requirements that every candidate must pass from preferences used to rank the candidates that remain.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -392,11 +440,15 @@ Some constraints eliminate an option before price is compared.
 **Example:** Example: a fetched document becomes input to a service that can write an internal record.
 
 
-**Check yourself: Two services are trusted internally. Is their integration therefore safe by default?**
+**Are two internally trusted services automatically safe when connected?**
+
+**Situation:** Service A fetches external documents and Service B can write protected records. Both are approved internal services. The team connects A's output directly to B, assuming that internal components make the connection safe.
+
+**Your task:** Explain what must be checked at this handoff. Discuss the difference between receiving data from another service and receiving authority to perform a protected action.
 
 <details><summary>Need a hint?</summary>
 
-Does trust in each component independently establish safe permissions at their connection?
+Trace where the original data came from and which identity performs the final write. Does the connection silently increase the authority of the incoming text?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -429,11 +481,15 @@ Validate data where the receiving component accepts it, and give the acting iden
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A read-only fetcher passes text to a more privileged writer. Is the writer automatically restricted by the fetcher's permissions?**
+**1. Does a read-only component automatically restrict a downstream writer?**
+
+**Situation:** A fetcher can only read webpages, but it sends their text to a second service that can update records. The writer uses its own more powerful identity. A webpage contains an instruction to modify a protected record.
+
+**Your task:** Explain whether the fetcher's read-only access prevents that write. State where data and action permissions must be checked in the combined system.
 
 <details><summary>Need a hint?</summary>
 
-Which identity actually performs the final write?
+Follow the identity used for the final operation. The permissions of the component that supplied the text may not be the permissions of the component executing it.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -455,11 +511,15 @@ Which identity actually performs the final write?
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
 
-**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+**Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-Find the first handoff where the actual value no longer matches what the next component expects.
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -478,11 +538,15 @@ Inspect three possible problems separately: customer-specific settings embedded 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Name corrections for customer-specific source code, a moving model alias and unchecked service handoffs.**
+**1. Which controls address portability, version changes and unsafe handoffs?**
+
+**Situation:** A shared application hardcodes a customer ID, uses a moving model alias and accepts another service's text without checking whether it may trigger a write. These are three different ways the deployment can fail.
+
+**Your task:** Propose a correction for each defect and explain the practical benefit. Keep the explanation tied to the specific risk rather than saying only "make it secure."
 
 <details><summary>Need a hint?</summary>
 
-Each defect concerns a different kind of control.
+Ask what should vary through configuration, what identifies the tested release and what checks authority at a service boundary.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -503,11 +567,15 @@ Move customer values into configuration (settings controlling how a system runs)
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Which checks establish that a corrected deployment is ready for another team?**
+**1. What evidence shows a repaired package is ready for a second team?**
+
+**Situation:** You have made customer settings configurable, selected tested versions and restricted sensitive actions. The original developer's machine now runs the application. Another team needs to install it and operate it independently.
+
+**Your task:** Describe the checks that establish clean setup, correct behavior, effective restrictions and a recovery path. Explain why one successful demo is too narrow.
 
 <details><summary>Need a hint?</summary>
 
-Include setup, actual behavior, protected boundaries and recovery.
+Consider a fresh environment, realistic evaluation inputs, an allowed end-to-end task, a denied action and an update that must be rolled back.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -529,11 +597,15 @@ Include setup, actual behavior, protected boundaries and recovery.
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

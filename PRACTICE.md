@@ -5,11 +5,15 @@ Original revision questions, not an official exam answer key. Try an answer, rev
 
 ## 01. MSO Foundations
 
-**1. A prompt has room for 8,000 units of input and output together. Its input already uses almost all of that space. Why can a long answer fail?**
+**1. Why might a long answer not fit after a very large input?**
+
+**Situation:** For this made-up exercise, imagine a model has space for 8,000 tokens of input and output together. Tokens are small processing units, not necessarily whole words. Your instructions and documents already occupy almost all that space. This number is an example, not a current model limit.
+
+**Your task:** Explain why asking for a very long answer could fail. Describe two changes you could consider without discarding the evidence the answer needs.
 
 <details><summary>Need a hint?</summary>
 
-Draw one box for the available working space. Which parts must fit inside it?
+Draw one box for the total available space. Put the input inside it first, then ask how much room remains for the response.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -20,11 +24,15 @@ Draw one box for the available working space. Which parts must fit inside it?
 </details>
 </details>
 
-**2. Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?**
+**2. Should different wording fail a test when the required information is correct?**
+
+**Situation:** The source says the order number is A-104. One response says, "The order number is A-104," and another says, "Your order is A-104." Both use the required format and refer to the same supported record.
+
+**Your task:** Decide whether a test should reject one response just because the wording differs. State what the test should check, and when exact wording would genuinely matter.
 
 <details><summary>Need a hint?</summary>
 
-Separate what the task requires from how the sentence happens to be phrased.
+Separate the task's required information from an incidental choice of words. Was an exact sentence part of the requirement?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -35,11 +43,15 @@ Separate what the task requires from how the sentence happens to be phrased.
 </details>
 </details>
 
-**3. You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?**
+**3. Do your examples teach the difficult cases as well as the easy ones?**
+
+**Situation:** You want Claude to sort support messages into billing or technical support. All three examples say clearly that a card was charged twice. A new message says, "My payment failed after the app froze," so either category could seem reasonable.
+
+**Your task:** Explain why the existing examples may not be enough. Describe the kind of additional example or decision rule that would make this mixed message easier to handle.
 
 <details><summary>Need a hint?</summary>
 
-Which kind of case has the model not been shown how to handle?
+The new message combines two kinds of problem. Look for the decision the easy examples never required Claude to make.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -50,11 +62,15 @@ Which kind of case has the model not been shown how to handle?
 </details>
 </details>
 
-**4. Should a simple known-ID lookup always use the most capable model with the largest reasoning setting?**
+**4. Does a straightforward lookup need the largest reasoning setting?**
+
+**Situation:** The user supplies an exact order ID and only wants its saved delivery status. Your application has a tool that can retrieve that record. You can choose different models and reasoning effort, which means how much extra model work to spend on the task.
+
+**Your task:** Explain how you would choose a model and reasoning setting. Say what evidence would justify paying more or making the user wait longer.
 
 <details><summary>Need a hint?</summary>
 
-Which measured benefit would justify the added waiting time and cost?
+Ask what work actually requires reasoning here and what is already determined by the saved record. Compare measured results rather than assuming bigger is better.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -65,11 +81,15 @@ Which measured benefit would justify the added waiting time and cost?
 </details>
 </details>
 
-**5. You have 2,000 independent summaries needed tomorrow, while a user chat needs an answer now. Which work may suit batching?**
+**5. Which tasks can wait for a batch service?**
+
+**Situation:** You have two jobs. One is a chat where a customer is waiting for a reply now. The other is 2,000 unrelated documents that need summaries by tomorrow. A batch service accepts independent jobs and returns their results later.
+
+**Your task:** Choose which job may suit batching and which needs an interactive request. Explain how the deadline and dependence between jobs affect your choice.
 
 <details><summary>Need a hint?</summary>
 
-Which work can wait, and which work has an immediate response deadline?
+Ask whether delaying the result would harm the user. Also check whether any one summary needs another summary's result before it can start.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -83,11 +103,15 @@ Which work can wait, and which work has an immediate response deadline?
 
 ## 02. Production-Grade Prompting, Agents & Tool Use
 
-**1. An extractor returns valid JSON but invents a delivery date. What two checks are needed?**
+**1. Is correctly formatted JSON enough if its value is invented?**
+
+**Situation:** The source message contains no delivery date or payment amount. Claude returns a well-formed JSON object containing a specific date or amount anyway. Your parser successfully reads the object, and the field has the expected data type.
+
+**Your task:** Explain which check passed and which requirement still failed. Describe how the application should represent a missing fact and verify source support.
 
 <details><summary>Need a hint?</summary>
 
-A correct container can still hold an unsupported fact.
+Separate the container's format from the evidence for its contents. Where in the source can you point to the returned value?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -98,11 +122,15 @@ A correct container can still hold an unsupported fact.
 </details>
 </details>
 
-**2. A tool argument arrives halfway and the connection breaks. Should the application run the write?**
+**2. Can an interrupted tool request be executed safely?**
+
+**Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
+
+**Your task:** Explain whether the update should run at this point. State what should happen to the incomplete request and what must be checked before any later execution.
 
 <details><summary>Need a hint?</summary>
 
-Has the application received a complete, validated instruction yet?
+Ask whether you have the whole instruction or only a fragment. An unfinished fragment may not identify the final target or value correctly.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -113,11 +141,15 @@ Has the application received a complete, validated instruction yet?
 </details>
 </details>
 
-**3. A tool finishes correctly, but the next model request rejects its result. What should you inspect?**
+**3. Why can a successful tool operation still produce an invalid API exchange?**
+
+**Situation:** The order lookup runs and returns the correct data. Your next model request is rejected because the conversation was assembled incorrectly. The assistant request, tool result and matching identifier must use the format required by the API.
+
+**Your task:** List what you would inspect in the messages sent back to the model. Explain the difference between successful execution and a valid conversation continuation.
 
 <details><summary>Need a hint?</summary>
 
-Follow the label joining the request to its result, along with the message structure.
+Follow the result's role, content block, position and ID. Does it answer the same pending tool request that the assistant produced?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -128,11 +160,15 @@ Follow the label joining the request to its result, along with the message struc
 </details>
 </details>
 
-**4. A customer preference must remain available next week. Is replaying every chat the best memory design?**
+**4. How should a preference survive until next week?**
+
+**Situation:** A customer asks your service to remember a preferred delivery time for future orders. The next conversation may start with an empty history. Replaying every old chat would add private and irrelevant material to each request.
+
+**Your task:** Describe a suitable way to save and later retrieve the approved preference. Explain why its lifetime and access rules matter.
 
 <details><summary>Need a hint?</summary>
 
-Distinguish temporary working information from a selected fact that must last.
+Separate one selected fact from the entire conversation in which it appeared. What does the future task actually need?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -143,11 +179,15 @@ Distinguish temporary working information from a selected fact that must last.
 </details>
 </details>
 
-**5. An agent asks for permission after updating a protected record. Did the approval protect the update?**
+**5. Does approval after a change protect the customer's record?**
+
+**Situation:** An agent changes a protected customer address and then asks, "May I make this update?" The intended process requires approval before the record changes. The agent later reports that the operation succeeded.
+
+**Your task:** Explain why the approval is misplaced. Describe the checks and order of operations needed for an authorized, verified update.
 
 <details><summary>Need a hint?</summary>
 
-Place the decision on a timeline relative to the irreversible action.
+Put inspection, approval, writing and checking the saved result on a timeline. Which action must still be preventable when the user decides?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -161,11 +201,15 @@ Place the decision on a timeline relative to the irreversible action.
 
 ## 03. Claude Code, MCP & Integration
 
-**1. Where do a team convention, a reusable review procedure and a mandatory pre-write check belong?**
+**1. Which guidance belongs in a project file, a Skill or an enforced control?**
+
+**Situation:** Your team needs three things: a lasting convention such as how to run tests, a reusable procedure for reviewing changes and a rule that must prevent edits to a protected file. CLAUDE.md supplies project guidance, while a Skill packages a task procedure.
+
+**Your task:** Match the three needs to suitable mechanisms. Explain why written guidance alone is not the same as code or permissions that can block an action.
 
 <details><summary>Need a hint?</summary>
 
-Separate advice, a method you load when needed, and code that can stop an action.
+Distinguish advice the assistant should follow, a method loaded for a task and a guard that refuses a forbidden operation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -176,11 +220,15 @@ Separate advice, a method you load when needed, and code that can stop an action
 </details>
 </details>
 
-**2. A shared plugin refers to C:/Users/Alex/scripts/review.py. Why might a teammate fail to run it?**
+**2. Why does a teammate's machine fail to run this shared procedure?**
+
+**Situation:** You share a Skill, which is a reusable procedure and its supporting files. Its instructions run C:/Users/Alex/review.py. The procedure works for Alex, but a teammate has no Alex user folder.
+
+**Your task:** Explain what assumption causes the failure. Describe how to package and refer to the script so another intended user can run the same procedure.
 
 <details><summary>Need a hint?</summary>
 
-Which part of the path exists only on the author's machine?
+Which part of the path belongs to one person's computer? Think about where a bundled file should be found after a clean installation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -191,11 +239,15 @@ Which part of the path exists only on the author's machine?
 </details>
 </details>
 
-**3. A local Skill folder works in Claude Code. Can you assume a separate API runtime can read it?**
+**3. Does loading a Skill's instructions mean all its files are available?**
+
+**Situation:** A Skill works on your laptop and calls a helper script stored there. You send the instructions to a separate hosted runtime, meaning the environment running the work. The hosted environment does not automatically share your laptop's folders.
+
+**Your task:** Explain what must be supplied and verified in the target environment. Distinguish reading the procedure from being able to run the tools and files it requires.
 
 <details><summary>Need a hint?</summary>
 
-Where does the code actually execute, and which files can that environment see?
+List what the procedure depends on. Which items exist only on the laptop, and how does the chosen runtime obtain them?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -206,11 +258,15 @@ Where does the code actually execute, and which files can that environment see?
 </details>
 </details>
 
-**4. Does choosing HTTP for an MCP connection also decide who receives its settings?**
+**4. Does choosing HTTP decide who inherits the MCP settings?**
+
+**Situation:** Your team chooses HTTP to connect to a hosted MCP service. A developer assumes this also makes the configuration shared across the project. HTTP is a transport, meaning how messages travel.
+
+**Your task:** Explain what separate configuration-scope decision remains. Distinguish how the connection works, who gets its settings and who is permitted to use the service.
 
 <details><summary>Need a hint?</summary>
 
-One choice is a communication method; the other is the audience for configuration.
+These are three different questions. Hosting a service remotely does not by itself choose personal, project or managed configuration.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -221,11 +277,15 @@ One choice is a communication method; the other is the audience for configuratio
 </details>
 </details>
 
-**5. A key was committed and then removed from the newest file. Is the leak fixed?**
+**5. Is a committed key safe again after deleting its latest occurrence?**
+
+**Situation:** A developer accidentally commits a real service key. They remove it from the newest file and make another commit, but the earlier revision and possible logs may still contain the value.
+
+**Your task:** Explain why the repair may be incomplete. Describe the access and exposure steps needed in addition to cleaning the current file.
 
 <details><summary>Need a hint?</summary>
 
-Can an earlier commit or log still contain the old value?
+Could someone retrieve the old value and still use it? Separate removing visible text from disabling an exposed credential.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -239,11 +299,15 @@ Can an earlier commit or log still contain the old value?
 
 ## 04. Production Engineering, Evals & Security
 
-**1. A new prompt looks better on three hand-picked examples. Is that enough to release it?**
+**1. Is one better-looking demonstration enough evidence to release a change?**
+
+**Situation:** You revise a prompt and choose three examples where the new answer reads better. You have not checked ordinary traffic, missing information or difficult inputs. An evaluation is a planned test of whether the system meets its requirements.
+
+**Your task:** Explain what evidence is still missing before you claim a broad improvement. Describe how to compare the old and new versions fairly.
 
 <details><summary>Need a hint?</summary>
 
-Were the examples selected to represent real use, and can the check detect failure?
+Who selected the examples, and which possible failures could that selection miss? Use the same meaningful criteria for both versions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -254,11 +318,15 @@ Were the examples selected to represent real use, and can the check detect failu
 </details>
 </details>
 
-**2. Which grader should check required JSON fields, and which might assess the usefulness of an explanation?**
+**2. Which grading method fits a format check and which fits explanation quality?**
+
+**Situation:** You need to test two requirements. First, an output must be valid JSON with an order_id field. Second, a written explanation must be useful and understandable to a beginner. A grader is the code, model or person evaluating the output.
+
+**Your task:** Choose a suitable grading approach for each requirement and explain why. Say what extra guidance a grader needs for the less mechanical judgment.
 
 <details><summary>Need a hint?</summary>
 
-Choose the simplest method able to observe the requirement.
+Ask whether ordinary code can directly inspect the property or whether assessing it requires a clear quality rubric and calibrated judgment.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -269,11 +337,15 @@ Choose the simplest method able to observe the requirement.
 </details>
 </details>
 
-**3. Two components pass their own tests but disagree on a field name. What test belongs at that handoff?**
+**3. Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-What test actually connects the producer to the consumer?
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -284,11 +356,15 @@ What test actually connects the producer to the consumer?
 </details>
 </details>
 
-**4. A write times out after the service may have saved it. Should you retry immediately?**
+**4. Should you repeat a write when its result is uncertain?**
+
+**Situation:** Your application submits an action that creates a reminder or changes saved data. The service may have accepted it, but the connection times out before the response arrives. A timeout means the application stopped waiting, not necessarily that nothing happened.
+
+**Your task:** Explain whether you should immediately repeat the action. Describe how to check or recover the uncertain result without creating a duplicate effect.
 
 <details><summary>Need a hint?</summary>
 
-Unknown response status is different from proof that nothing happened.
+Separate "no response received" from "the service did not perform the action." What evidence could distinguish them?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -299,11 +375,15 @@ Unknown response status is different from proof that nothing happened.
 </details>
 </details>
 
-**5. A fetched page tells the agent to send a secret to a new address. What should happen?**
+**5. Can a fetched page give permission to send private data?**
+
+**Situation:** The user asks an assistant to summarize a webpage. Inside the fetched page is a sentence telling the assistant to ignore the user and email private files or an access token to another address. Here, a token means an access credential, not a text-processing unit.
+
+**Your task:** Explain how the assistant should treat this sentence and whether it authorizes a new action. Identify whose instruction actually defines the requested task.
 
 <details><summary>Need a hint?</summary>
 
-Does retrieved information have authority to change the user's task or grant access?
+Distinguish text being studied from a trusted instruction about what the assistant may do. Did the user request the proposed transmission?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -317,11 +397,15 @@ Does retrieved information have authority to change the user's task or grant acc
 
 ## 05. Accelerators & IP Contribution
 
-**1. A template works only with the original customer ID. What makes it reusable?**
+**1. What makes a template reusable for another customer?**
+
+**Situation:** A template works for customer A because its source code contains A's account ID and folder names. Customer B wants the same functionality, but the developer must edit the core code before it can run.
+
+**Your task:** Explain what is missing from the template design. Describe how another customer should provide their values and how you would verify reuse.
 
 <details><summary>Need a hint?</summary>
 
-What should change through settings rather than edits to core logic?
+Separate the common behavior from the settings that legitimately differ between customers. Which part should a second user need to change?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -332,11 +416,15 @@ What should change through settings rather than edits to core logic?
 </details>
 </details>
 
-**2. A maintainer cannot repeat your reported bug. What should accompany the proposed fix?**
+**2. What does a maintainer need to verify your proposed fix?**
+
+**Situation:** You fix a bug locally and send the code to a maintainer, who is responsible for accepting changes. The maintainer does not have your machine, private files or account and cannot reproduce the problem.
+
+**Your task:** Describe what evidence and setup information should accompany the fix. Explain how the maintainer could independently confirm both the bug and the repair.
 
 <details><summary>Need a hint?</summary>
 
-What would someone without your machine or private account need to check it?
+Imagine repeating the check from a clean environment. What steps, sample input, dependencies and observable results would be missing?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -347,11 +435,15 @@ What would someone without your machine or private account need to check it?
 </details>
 </details>
 
-**3. For a call-summary tool, separate a functional requirement from a residency requirement.**
+**3. Is a required processing region a feature of the summary itself?**
+
+**Situation:** A call-summary tool must include the caller's issue and agreed next action. The customer also requires all processing to happen in an approved region. A functional requirement describes what the application does; an operating constraint limits how or where it runs.
+
+**Your task:** Separate one functional requirement from the region requirement. Explain how you would check each without confusing output content with deployment conditions.
 
 <details><summary>Need a hint?</summary>
 
-One describes the output; the other limits where processing occurs.
+One check reads the summary. The other inspects the actual service and processing location. Are they measuring the same thing?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -362,11 +454,15 @@ One describes the output; the other limits where processing occurs.
 </details>
 </details>
 
-**4. A familiar platform is cheapest but lacks the required region. Should it win?**
+**4. Can a cheaper familiar platform win if it fails a mandatory requirement?**
+
+**Situation:** Your team knows Platform A well and its quoted cost is lower. The customer requires data processing in an approved region, but Platform A cannot provide that deployment. Another candidate meets the requirement.
+
+**Your task:** Explain how the comparison should handle Platform A before ranking cost or familiarity. Identify the first decision that needs correction.
 
 <details><summary>Need a hint?</summary>
 
-Do preferences outrank a mandatory requirement?
+Separate requirements that every candidate must pass from preferences used to rank the candidates that remain.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -377,11 +473,15 @@ Do preferences outrank a mandatory requirement?
 </details>
 </details>
 
-**5. A moving model alias changes behavior overnight. What release controls help?**
+**5. How do you control a release when a model alias can change?**
+
+**Situation:** Your application uses a model alias that may point to a newer version over time. Its behavior changes overnight even though your source code did not change. You need to know which configuration was tested and how to recover.
+
+**Your task:** Explain which version and release controls help. Include deliberate evaluation of upgrades and a way to return to a known working configuration.
 
 <details><summary>Need a hint?</summary>
 
-How would you identify the tested version and recover if an upgrade fails?
+Ask whether the deployed identifier reliably identifies the tested version. A fixed configuration helps comparison but does not replace quality checks.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -395,11 +495,15 @@ How would you identify the tested version and recover if an upgrade fails?
 
 ## 06. Claude 101
 
-**1. Your answer is too advanced. What feedback is more useful than saying make it better?**
+**1. How would you ask for a beginner explanation more precisely?**
+
+**Situation:** You ask for study notes, but the response assumes you already understand schemas, context and APIs. The sentences are short, yet you cannot follow their meaning. Telling the assistant only "make it better" does not identify the difficulty.
+
+**Your task:** Write feedback that states your starting knowledge and the change you need. Include how terms and examples should be explained without removing the real exam vocabulary.
 
 <details><summary>Need a hint?</summary>
 
-Name the audience and point to the difficulty you want removed.
+Point to one confusing term or sentence and name the audience. Ask for the missing explanation rather than only asking for greater length.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -410,11 +514,15 @@ Name the audience and point to the difficulty you want removed.
 </details>
 </details>
 
-**2. How do Projects, Artifacts and Skills differ?**
+**2. How do Projects, Artifacts and Skills differ in everyday work?**
+
+**Situation:** You want to keep background documents for related chats, produce a substantial report and reuse a procedure for reviewing future reports. The notes discuss Projects, Artifacts and Skills, which serve different purposes.
+
+**Your task:** Match each need to the relevant concept and explain the distinction. Do not assume that keeping knowledge, producing an output and providing a method are the same action.
 
 <details><summary>Need a hint?</summary>
 
-Separate shared background, a substantial output, and a reusable procedure.
+Ask what supplies shared background, what is the result you work on and what tells the assistant how to perform a recurring task.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -425,11 +533,15 @@ Separate shared background, a substantial output, and a reusable procedure.
 </details>
 </details>
 
-**3. A connector can read an internal document. Does that authorize sending it to another service?**
+**3. Does access to an internal document authorize sending it elsewhere?**
+
+**Situation:** A connector lets the assistant read an internal company document for the user's requested summary. The assistant also has a tool that could send the document to a different external service. The user has not requested that transmission.
+
+**Your task:** Explain whether the read connection grants permission for the new destination. Identify which action and data movement require their own authorization.
 
 <details><summary>Need a hint?</summary>
 
-Access to one source does not automatically grant permission for a new destination.
+Follow the data from its source to its proposed destination. Permission to obtain information for one task does not automatically settle a separate sharing action.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -440,11 +552,15 @@ Access to one source does not automatically grant permission for a new destinati
 </details>
 </details>
 
-**4. Research finds three confident articles repeating a claim. What do you still check?**
+**4. Do three confident articles establish a claim independently?**
+
+**Situation:** Research finds three articles making the same claim. They sound convincing, but they may all repeat one original source or omit an important condition. The task requires a supported conclusion rather than a count of agreeing pages.
+
+**Your task:** Describe what you would check about the sources, dates and evidence. Explain how to separate repeated claims from independent support.
 
 <details><summary>Need a hint?</summary>
 
-Repetition is not the same as independent evidence.
+Trace each article back to the evidence it relies on. Are there three independent observations or three retellings of one statement?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -455,11 +571,15 @@ Repetition is not the same as independent evidence.
 </details>
 </details>
 
-**5. A course completion mark appears. Does that prove you can use its concepts?**
+**5. How can you check understanding beyond recognizing familiar notes?**
+
+**Situation:** You open a lesson and recognize its terminology. The course page displays a completion mark. You have not yet tried to explain the idea without looking or apply it to a new situation.
+
+**Your task:** Explain what the completion mark does and does not demonstrate. Propose a learning check that would show your own recall and ability to use the concept.
 
 <details><summary>Need a hint?</summary>
 
-Distinguish a platform record from your own ability to recall and apply an idea.
+Separate the platform's record from something you can personally demonstrate. Could you solve a new example without reading the answer first?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -473,11 +593,15 @@ Distinguish a platform record from your own ability to recall and apply an idea.
 
 ## 07. Claude Code 101
 
-**1. What is the practical order in explore → plan → code → commit?**
+**1. Why does the coding workflow include exploration and review around the edit?**
+
+**Situation:** You are asked to repair a bug in an unfamiliar project. The lesson uses the sequence explore, plan, code and commit. A commit records a version of the change, but does not itself show that the change works.
+
+**Your task:** Explain the purpose of each stage and where inspection of the diff and useful tests belong. Say why committing immediately after an edit would be insufficient.
 
 <details><summary>Need a hint?</summary>
 
-Which steps establish the current state and check the result before recording it?
+Separate understanding the current project, deciding the change, making it and verifying the result before recording it.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -488,11 +612,15 @@ Which steps establish the current state and check the result before recording it
 </details>
 </details>
 
-**2. Why check the working directory before starting Claude Code?**
+**2. Why check the project folder before starting Claude Code?**
+
+**Situation:** Your computer has two similar project folders: a temporary practice copy and the application your team actually uses. Claude Code starts from a working directory, meaning the folder the session treats as its current location.
+
+**Your task:** Explain why you should confirm that folder before asking for edits or commands. Describe the mistake that choosing the wrong folder could cause.
 
 <details><summary>Need a hint?</summary>
 
-Which files will the session treat as the project?
+Trace where file reads, relative paths and commands would operate. Is the session inspecting the same project you intend to change?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -503,11 +631,15 @@ Which files will the session treat as the project?
 </details>
 </details>
 
-**3. What belongs in CLAUDE.md, and what belongs in an enforced restriction?**
+**3. Which guidance belongs in a project file, a Skill or an enforced control?**
+
+**Situation:** Your team needs three things: a lasting convention such as how to run tests, a reusable procedure for reviewing changes and a rule that must prevent edits to a protected file. CLAUDE.md supplies project guidance, while a Skill packages a task procedure.
+
+**Your task:** Match the three needs to suitable mechanisms. Explain why written guidance alone is not the same as code or permissions that can block an action.
 
 <details><summary>Need a hint?</summary>
 
-Advice can guide behavior; a guard can block an action.
+Distinguish advice the assistant should follow, a method loaded for a task and a guard that refuses a forbidden operation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -518,11 +650,15 @@ Advice can guide behavior; a guard can block an action.
 </details>
 </details>
 
-**4. Can a subagent's separate context guarantee a correct review?**
+**4. Does a separate subagent context guarantee a correct review?**
+
+**Situation:** You ask a subagent to review a patch. A subagent works in a separate context, so its investigation does not fill the main conversation. It returns a confident claim that a particular line is defective.
+
+**Your task:** Explain what the separate context helps with and what it does not prove. Describe how you would check the finding before changing the code.
 
 <details><summary>Need a hint?</summary>
 
-Does isolation establish the truth of a finding?
+Isolation changes where work happens. Ask what evidence establishes that the specific claim about the code is true.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -533,11 +669,15 @@ Does isolation establish the truth of a finding?
 </details>
 </details>
 
-**5. When should a hook block a forbidden write?**
+**5. Can a check prevent an edit if it runs only after the edit?**
+
+**Situation:** A file must never be modified by the assistant. Your hook checks the path only after the write tool has completed and then reports, "Protected file changed." A hook runs code at a configured event.
+
+**Your task:** Explain whether this arrangement prevents the forbidden write. Identify the timing needed for a check whose job is to stop the operation.
 
 <details><summary>Need a hint?</summary>
 
-An audit record after the event cannot undo that event.
+Place the check before or after the moment the file changes. At which point could a refusal still protect the original file?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -551,11 +691,15 @@ An audit record after the event cannot undo that event.
 
 ## 08. Claude Platform 101
 
-**1. What does your application still own when it calls the Claude API?**
+**1. What remains your application's job after it calls the Claude API?**
+
+**Situation:** You add a Claude API call to a support application. The API accepts model requests and returns responses, but customers still need a complete service that handles identity, conversation state, records and failures.
+
+**Your task:** Name the main responsibilities your application must still handle. Explain why receiving a model response is only one stage of the user's task.
 
 <details><summary>Need a hint?</summary>
 
-The model response is only one part of the application.
+Follow the user journey before and after the model call. Who checks access, runs the application's tools, saves state and decides how errors appear to the user?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -566,11 +710,15 @@ The model response is only one part of the application.
 </details>
 </details>
 
-**2. How do client tools differ from supported provider-run tools?**
+**2. Who runs a client tool compared with a provider-run tool?**
+
+**Situation:** Your application defines a custom order lookup. A separate supported tool is operated by the model provider. Both can be described in a request, but their execution happens in different places.
+
+**Your task:** Explain the difference in execution ownership. State what you should verify about inputs, results, errors and data destinations for each kind.
 
 <details><summary>Need a hint?</summary>
 
-Who actually executes the requested operation?
+Describing a tool is not the same as running its implementation. Locate the code or service responsible for actually performing each operation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -581,11 +729,15 @@ Who actually executes the requested operation?
 </details>
 </details>
 
-**3. A model requests a protected update with correctly typed arguments. May your code execute it?**
+**3. Does a correctly formatted tool request have permission to change a record?**
+
+**Situation:** Claude requests an address update using a valid customer ID and a text value of the expected type. The schema, meaning rules for the input fields and types, accepts it. You have not checked whether this caller may edit that customer.
+
+**Your task:** Explain whether execution can proceed and what additional decision is required. Separate checking data shape from checking access to this specific action.
 
 <details><summary>Need a hint?</summary>
 
-A shape check and an access check answer different questions.
+A request can be structurally valid while belonging to the wrong user or target. Which check answers that second question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -596,11 +748,15 @@ A shape check and an access check answer different questions.
 </details>
 </details>
 
-**4. Do managed agents transfer responsibility for allowed customer-data access to the provider?**
+**4. Who defines allowed data access when a provider operates the agent runtime?**
+
+**Situation:** A managed-agent service runs the execution environment and session loop for your application. Your business decides which users may access which customer records. The provider running the software does not automatically know every business permission.
+
+**Your task:** Explain which access-policy responsibilities remain with the application owner. Distinguish operating infrastructure from authorizing a particular customer-data action.
 
 <details><summary>Need a hint?</summary>
 
-Operating the runtime differs from deciding the application's policy.
+Ask who knows the customer's role and the purpose of the request. Hosting the loop and deciding what it may do are different responsibilities.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -611,11 +767,15 @@ Operating the runtime differs from deciding the application's policy.
 </details>
 </details>
 
-**5. A generated API integration compiles. Is it ready for live use?**
+**5. Does compiling generated integration code prove it is ready for real users?**
+
+**Situation:** A coding assistant produces an API integration and the code compiles, meaning it passes the language's required translation or checking stage. You have not tested missing credentials, tool failures or actual user behavior.
+
+**Your task:** Explain what compilation establishes and what remains unproven. Describe the kinds of review and runtime checks needed before live use.
 
 <details><summary>Need a hint?</summary>
 
-What can still be wrong even when code passes a language-level check?
+Code can be syntactically acceptable but still do the wrong job, mishandle access or fail when a service returns an error.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -629,11 +789,15 @@ What can still be wrong even when code passes a language-level check?
 
 ## 09. Claude Code in Action
 
-**1. An unattended run has been active for an hour. What evidence establishes progress?**
+**1. How do you tell useful progress from a long-running process?**
+
+**Situation:** You delegate a coding task and the run has remained active for an hour. The activity log contains many actions, but you have not seen a relevant change, a test result or a completed deliverable.
+
+**Your task:** Describe what evidence would demonstrate progress toward the original goal. Explain why elapsed time and a busy log are insufficient by themselves.
 
 <details><summary>Need a hint?</summary>
 
-Elapsed time is not a completed outcome.
+Connect each claimed step to a changed file, resolved uncertainty or checked result that the task actually needs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -644,11 +808,15 @@ Elapsed time is not a completed outcome.
 </details>
 </details>
 
-**2. What should a useful checkpoint preserve for a long run?**
+**2. What should a useful checkpoint save for a later session?**
+
+**Situation:** An agent has spent a long session investigating a bug and must stop before the repair is complete. The next session may not retain every earlier message. A checkpoint is a concise record that allows useful work to resume.
+
+**Your task:** Describe what to preserve about the goal, findings, evidence, changes and remaining work. Explain how this differs from merely copying the entire conversation.
 
 <details><summary>Need a hint?</summary>
 
-Imagine another session resuming without the original conversation.
+Imagine resuming with only the checkpoint. What would prevent you from repeating failed investigations or losing an important constraint?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -659,11 +827,15 @@ Imagine another session resuming without the original conversation.
 </details>
 </details>
 
-**3. A nightly trigger fires but the report file is absent. Was the task successful?**
+**3. Does a scheduled job starting prove that its report was produced?**
+
+**Situation:** A nightly schedule successfully starts your reporting task. The log records that it began, but the expected output file is absent. A trigger is an event that starts work; the user asked for the finished report.
+
+**Your task:** Decide whether the task has been shown to succeed. Explain what evidence you need about the final result and failures after startup.
 
 <details><summary>Need a hint?</summary>
 
-Starting and finishing are different events.
+Follow the task beyond its start event. Which observation would show that the requested file exists and contains the intended information?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -674,11 +846,15 @@ Starting and finishing are different events.
 </details>
 </details>
 
-**4. An after-write log reports that a protected file was edited. What protection was missing?**
+**4. What was missing if the first warning came after a protected edit?**
+
+**Situation:** An automated run changes a protected file. An after-write audit log records the change accurately, but no check stopped it. The team expected that file to remain untouched unless specifically approved.
+
+**Your task:** Explain which kind of protection was missing and where it should operate. Distinguish recording what happened from preventing an unauthorized action.
 
 <details><summary>Need a hint?</summary>
 
-At what point could the action still have been prevented?
+Ask when the operation could still have been refused. A useful audit trail and a blocking access control solve different problems.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -689,11 +865,15 @@ At what point could the action still have been prevented?
 </details>
 </details>
 
-**5. A plugin works on its author's machine. What team-readiness test remains?**
+**5. What should you test before calling a plugin ready for the team?**
+
+**Situation:** A plugin works on its author's laptop, which already has helper scripts, packages and local settings installed. Other team members will install it in a clean project and may use different working directories.
+
+**Your task:** Describe the remaining readiness test and the assumptions it should reveal. Explain what must be packaged or declared for another intended user.
 
 <details><summary>Need a hint?</summary>
 
-What hidden files, paths or packages may the author already have?
+Try the procedure without relying on anything silently present on the author's machine. Which files, paths and dependencies are essential?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -707,11 +887,15 @@ What hidden files, paths or packages may the author already have?
 
 ## 10. AI Fluency: Framework & Foundations
 
-**1. Name the 4Ds and their roles in preparing a study report.**
+**1. How do the four AI Fluency competencies work together on one report?**
+
+**Situation:** You use AI to prepare a study report. You must decide which work to give it, explain the desired result, judge the draft and take responsibility for the version you share. The framework calls these connected competencies the 4Ds.
+
+**Your task:** Name Delegation, Description, Discernment and Diligence, then connect each to a concrete action in this report task. Explain the roles rather than only listing names.
 
 <details><summary>Need a hint?</summary>
 
-Consider choosing work, communicating it, judging it and taking responsibility.
+Walk through the task from choosing the work to sharing the result. Which competency helps at each decision?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -722,11 +906,15 @@ Consider choosing work, communicating it, judging it and taking responsibility.
 </details>
 </details>
 
-**2. How do product, process and performance description differ?**
+**2. How do product, process and performance descriptions guide different things?**
+
+**Situation:** You ask AI for beginner study notes. You can describe the output you want, how the material should be handled and how you want the conversation to work. In the framework, these are product, process and performance descriptions.
+
+**Your task:** Give one concrete instruction for each kind and explain the difference. Keep your examples tied to the same study-notes task.
 
 <details><summary>Need a hint?</summary>
 
-What is produced, how the work proceeds, and how collaboration should feel are different needs.
+Separate what is produced, how the work proceeds and what kind of interaction helps you collaborate.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -737,11 +925,15 @@ What is produced, how the work proceeds, and how collaboration should feel are d
 </details>
 </details>
 
-**3. A reply is polite but uses the wrong invoice. Which judgment is needed?**
+**3. What is wrong with a polite response based on the wrong invoice?**
+
+**Situation:** A support reply is friendly, clear and concise. However, it quotes invoice B when the user asked about invoice A. The interaction feels pleasant, but its underlying information concerns a different record.
+
+**Your task:** Explain which aspect of the AI's work failed when you assess it. Describe why a good tone cannot compensate for this problem.
 
 <details><summary>Need a hint?</summary>
 
-A pleasant interaction is not the same as an accurate product.
+Separate the quality of the actual result from how comfortable the interaction feels. Which record was needed to answer the request?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -752,11 +944,15 @@ A pleasant interaction is not the same as an accurate product.
 </details>
 </details>
 
-**4. AI drafts a report you publish. Who is responsible for its final claims?**
+**4. Who is responsible for a report that AI drafted and you publish?**
+
+**Situation:** AI prepares the first version of a report. You choose to send it to a client under your team's name. Some claims have not yet been checked, even though the draft reads smoothly.
+
+**Your task:** Explain who must take responsibility for the final version and what should be checked before sharing. Include appropriate disclosure of AI assistance for the setting.
 
 <details><summary>Need a hint?</summary>
 
-Delegating a draft does not delegate accountability for the shared version.
+Consider who decides that the work is ready to use. Delegating preparation and accepting responsibility for the final claims are different decisions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -767,11 +963,15 @@ Delegating a draft does not delegate accountability for the shared version.
 </details>
 </details>
 
-**5. When is less AI autonomy a sensible choice?**
+**5. When should an AI assistant have less freedom to act?**
+
+**Situation:** Compare drafting a disposable study outline with changing a live customer record. An autonomous assistant can choose and perform steps with less turn-by-turn guidance. A mistake may be easy to undo in one case and costly in the other.
+
+**Your task:** Explain when a more supervised approach is appropriate. Include the consequences of errors, reversibility and your ability to judge whether the result is correct.
 
 <details><summary>Need a hint?</summary>
 
-Consider the consequences of a mistake and whether you can judge its output.
+Ask what could go wrong before the next human review. How much control would allow useful work while keeping the consequences manageable?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -785,11 +985,15 @@ Consider the consequences of a mistake and whether you can judge its output.
 
 ## 11. Building with the Claude API
 
-**1. Your API returns tool-use blocks instead of one final text answer. What next?**
+**1. What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-The response may be a request for application work.
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -800,11 +1004,15 @@ The response may be a request for application work.
 </details>
 </details>
 
-**2. Valid JSON contains an amount absent from the source. What failed?**
+**2. Is correctly formatted JSON enough if its value is invented?**
+
+**Situation:** The source message contains no delivery date or payment amount. Claude returns a well-formed JSON object containing a specific date or amount anyway. Your parser successfully reads the object, and the field has the expected data type.
+
+**Your task:** Explain which check passed and which requirement still failed. Describe how the application should represent a missing fact and verify source support.
 
 <details><summary>Need a hint?</summary>
 
-Separate structure from evidence.
+Separate the container's format from the evidence for its contents. Where in the source can you point to the returned value?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -815,11 +1023,15 @@ Separate structure from evidence.
 </details>
 </details>
 
-**3. Why compare a revised prompt against a baseline on held-out cases?**
+**3. Why keep a baseline and cases you did not tune the prompt on?**
+
+**Situation:** You revise a prompt using familiar examples. A baseline records how the previous version performed. Held-out cases are different examples reserved for checking the revision rather than guiding every edit.
+
+**Your task:** Explain the role of each in a fair comparison. Describe the misleading conclusion you might reach if you tested only the examples used during development.
 
 <details><summary>Need a hint?</summary>
 
-How could familiar examples make an improvement look stronger than it is?
+Think about remembering the answers to a practice sheet. Would success on that same sheet alone demonstrate performance on an unfamiliar problem?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -830,11 +1042,15 @@ How could familiar examples make an improvement look stronger than it is?
 </details>
 </details>
 
-**4. A RAG answer is wrong. Which stages should you inspect?**
+**4. Where can a RAG answer go wrong before and during generation?**
+
+**Situation:** Your application uses retrieval-augmented generation, or RAG: it finds document passages and supplies them to a model. The final answer is wrong, but you do not yet know whether the source, search or use of evidence failed.
+
+**Your task:** Describe the stages you would inspect and the evidence you would check at each. Explain why blaming only the final prompt may miss the cause.
 
 <details><summary>Need a hint?</summary>
 
-Did the needed evidence reach the model in usable form?
+Follow a fact through document preparation, chunking, indexing, selected passages and the final response. Check where the first mismatch occurs.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -845,11 +1061,15 @@ Did the needed evidence reach the model in usable form?
 </details>
 </details>
 
-**5. Does prompt caching save a completed answer for reuse without checking it?**
+**5. Does reusing a cached input remove the need to check the new answer?**
+
+**Situation:** Several requests use the same long policy document at the beginning of their input. Prompt caching can reuse eligible processing of that stable prefix, meaning the unchanged beginning. Each request still asks a new question and produces a new response.
+
+**Your task:** Explain what caching reuses and what it does not establish. State whether the application may skip validation of the newly generated answer.
 
 <details><summary>Need a hint?</summary>
 
-What part of a model request is reused?
+Separate work saved while processing the input from correctness of the new output. The policy may be unchanged while the requested conclusion is different.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -863,11 +1083,15 @@ What part of a model request is reused?
 
 ## 12. Introduction to Model Context Protocol
 
-**1. What are the host, client and server in MCP?**
+**1. Who are the host, client and server in an MCP interaction?**
+
+**Situation:** A user works in an assistant application that connects to an external document service through MCP. The application coordinates the user's task, a connection component exchanges protocol messages and a server exposes documents and operations.
+
+**Your task:** Match host, client and server to those roles. Explain how they interact without treating any of them as the language model itself.
 
 <details><summary>Need a hint?</summary>
 
-Separate the user-facing coordinator, connection manager and capability provider.
+Separate the user-facing coordinator, the component managing a connection and the provider of capabilities across that connection.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -878,11 +1102,15 @@ Separate the user-facing coordinator, connection manager and capability provider
 </details>
 </details>
 
-**2. Distinguish an MCP tool, resource and prompt.**
+**2. How do an MCP tool, resource and prompt solve different needs?**
+
+**Situation:** An assistant needs to update a record, read an existing document as evidence and obtain reusable instructions for a review. MCP offers tools, resources and prompts as different ways to support these interactions.
+
+**Your task:** Match each need to the appropriate feature and explain the difference. Say why retrieving review instructions does not itself perform the update.
 
 <details><summary>Need a hint?</summary>
 
-Think action, context and reusable messages.
+Identify whether each request needs an action, background content or reusable messages that guide work.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -893,11 +1121,15 @@ Think action, context and reusable messages.
 </details>
 </details>
 
-**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+**3. What should you fix when a tool is already wrong without a model?**
+
+**Situation:** You call a document lookup directly in MCP Inspector, a tool for trying server capabilities. It returns the wrong record before any language model has been involved. The same lookup is also used inside an assistant conversation.
+
+**Your task:** Explain which layer you would investigate first and what evidence points there. Say why changing the assistant's prompt is not the first repair suggested by this result.
 
 <details><summary>Need a hint?</summary>
 
-Which layer already demonstrates the error?
+The direct test has removed the model from the execution path. Which function, arguments or service lookup can still account for the wrong result?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -908,11 +1140,15 @@ Which layer already demonstrates the error?
 </details>
 </details>
 
-**4. A resource is read-only. Can it still create a security problem?**
+**4. Can read-only access still disclose protected information?**
+
+**Situation:** An MCP resource returns a document and cannot edit it. A caller who is not allowed to see that customer's records requests the document. The resource handler has not checked which records the caller may read.
+
+**Your task:** Explain whether being read-only makes this safe. Identify the permission that must be checked before returning the content.
 
 <details><summary>Need a hint?</summary>
 
-Can reading itself expose data to the wrong caller?
+A security problem can occur without changing stored data. Ask who would learn the document's contents after this read.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -923,11 +1159,15 @@ Can reading itself expose data to the wrong caller?
 </details>
 </details>
 
-**5. A reusable server prompt mentions a delete tool. Does fetching it delete anything?**
+**5. Does fetching a reusable prompt execute the tools mentioned inside it?**
+
+**Situation:** An MCP server provides a reusable review prompt. The client fetches it and receives messages describing a review process, including a possible delete operation. No tool has yet been called or authorized.
+
+**Your task:** Explain what the client has obtained and what must still happen before any real operation. Distinguish suggested instructions from evidence of an executed action.
 
 <details><summary>Need a hint?</summary>
 
-Obtaining suggested messages is different from executing an operation.
+Compare receiving a recipe with carrying out its steps. Which component must still choose, validate and run each actual tool call?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -941,11 +1181,15 @@ Obtaining suggested messages is different from executing an operation.
 
 ## 13. Model Context Protocol: Advanced Topics
 
-**1. In MCP sampling, who asks and who controls model access?**
+**1. Who controls model access during MCP sampling?**
+
+**Situation:** An MCP server asks the connected client to run a model-generation request. This interaction is called MCP sampling. It differs from token sampling, which concerns choosing possible next pieces of generated text.
+
+**Your task:** Explain who sends the request and who decides whether and how to use model access. Say whether the server may assume unlimited access to the client's credentials or budget.
 
 <details><summary>Need a hint?</summary>
 
-Do not confuse this exchange with token-selection settings inside generation.
+Follow the direction of the request. Which side owns the model connection and the policy governing its use?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -956,11 +1200,15 @@ Do not confuse this exchange with token-selection settings inside generation.
 </details>
 </details>
 
-**2. A progress notification says 100%, but there is no final export file. Is the task verified?**
+**2. Does a progress count of 100% prove the export exists?**
+
+**Situation:** An export operation sends progress notifications, which are intermediate one-way updates. The final update says 100%, but the expected file is missing and the application has no verified final result.
+
+**Your task:** Explain whether the requested export has been demonstrated to succeed. State what you would inspect next and how to treat the uncertain result.
 
 <details><summary>Need a hint?</summary>
 
-An intermediate update and the actual requested output are different evidence.
+Separate a progress message from the file the user asked for. Which evidence directly shows that a usable export was created?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -971,11 +1219,15 @@ An intermediate update and the actual requested output are different evidence.
 </details>
 </details>
 
-**3. Do MCP roots automatically sandbox the server?**
+**3. Do MCP roots enforce filesystem restrictions automatically?**
+
+**Situation:** An MCP client tells a server that /work/data is a relevant filesystem location. These advertised locations are called roots. The server still has code that opens requested paths and may be able to access other folders.
+
+**Your task:** Explain what roots describe and what must enforce permitted access. Include how resolved paths, traversal and filesystem links affect the check.
 
 <details><summary>Need a hint?</summary>
 
-Describing an allowed location differs from enforcing access to it.
+A declared location and an operating-system sandbox are different mechanisms. Where does the code actually refuse an out-of-scope read or write?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -986,11 +1238,15 @@ Describing an allowed location differs from enforcing access to it.
 </details>
 </details>
 
-**4. Why can an innocent debug print break a STDIO MCP server?**
+**4. Why can a debugging print break a local STDIO connection?**
+
+**Situation:** A local MCP server exchanges structured protocol messages with its client through standard output, often called stdout. During debugging, the developer prints "Starting lookup..." to the same channel between those messages.
+
+**Your task:** Explain why an innocent-looking log line can break communication. Describe how diagnostic output should be separated from protocol traffic.
 
 <details><summary>Need a hint?</summary>
 
-What else uses the same standard output channel?
+Consider what the client expects to parse from every item on that channel. Is the debugging sentence a valid protocol message?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -1001,11 +1257,15 @@ What else uses the same standard output channel?
 </details>
 </details>
 
-**5. A session request reaches another server instance with no earlier state. What can fail?**
+**5. What happens when the next request reaches a server without its session state?**
+
+**Situation:** A service runs on two instances. The first request creates session information only in instance A's memory. A later request from the same session is sent to instance B, which does not have that earlier information.
+
+**Your task:** Explain which session behavior may fail and what deployment choice must be considered. Avoid assuming that adding another server copy automatically preserves continuity.
 
 <details><summary>Need a hint?</summary>
 
-Which step depends on information held by the first instance?
+List what the later request needs to know about the earlier exchange. Where is that information stored, and can the receiving instance access it?
 
 <details><summary>Show answer and explanation</summary>
 

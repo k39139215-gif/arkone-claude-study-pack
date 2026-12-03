@@ -125,11 +125,15 @@ For legacy modernization, start with three questions:
 
 Try each recall prompt before opening its hint. Saved historical course examples retain their original source/version limits.
 
-**1. Study checkpoint 1: explain the approach before revealing the saved course-example guidance.**
+**1. How can routine edits stay convenient while sensitive actions remain protected?**
+
+**Situation:** A developer wants the assistant to edit ordinary files and run the intended npm command without repeated interruptions. The file .env.production contains secrets, destructive shell commands are forbidden and changing live deployment settings requires human approval.
+
+**Your task:** Describe the permission and approval layers you would configure. Explain how you would test allowed and blocked behavior using harmless cases.
 
 <details><summary>Need a hint?</summary>
 
-Separate allowed routine operations, explicit denials and the approval before a protected write.
+Separate routine operations, actions that must be denied and the specific live change that needs a pause before execution.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -140,11 +144,15 @@ Separate allowed routine operations, explicit denials and the approval before a 
 </details>
 </details>
 
-**2. Study checkpoint 2: explain the approach before revealing the saved course-example guidance.**
+**2. How should a hook stop access to a forbidden file?**
+
+**Situation:** A hook is code run at a named event in an agent's work. You want to prevent a tool from reading or changing .env.production. A check that runs after the tool finishes would see the operation too late.
+
+**Your task:** Choose the relevant timing and describe what the check must inspect. Explain how you would test both a forbidden target and an ordinary allowed file.
 
 <details><summary>Need a hint?</summary>
 
-Which lifecycle event occurs before the tool can touch the protected file?
+Look at the moment before execution and the actual path the tool will reach. A filename fragment alone may not establish the real target.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -155,11 +163,15 @@ Which lifecycle event occurs before the tool can touch the protected file?
 </details>
 </details>
 
-**3. Study checkpoint 3: explain the approach before revealing the saved course-example guidance.**
+**3. Does loading a Skill's instructions mean all its files are available?**
+
+**Situation:** A Skill works on your laptop and calls a helper script stored there. You send the instructions to a separate hosted runtime, meaning the environment running the work. The hosted environment does not automatically share your laptop's folders.
+
+**Your task:** Explain what must be supplied and verified in the target environment. Distinguish reading the procedure from being able to run the tools and files it requires.
 
 <details><summary>Need a hint?</summary>
 
-Where does each runtime obtain its instructions and required files?
+List what the procedure depends on. Which items exist only on the laptop, and how does the chosen runtime obtain them?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -170,11 +182,15 @@ Where does each runtime obtain its instructions and required files?
 </details>
 </details>
 
-**4. Study checkpoint 4: explain the approach before revealing the saved course-example guidance.**
+**4. How do you remove a machine-specific path from a plugin?**
+
+**Situation:** A plugin bundles reusable instructions and tools for a team. Its configuration points to a private absolute path on the author's machine. The configuration is valid text, but a clean installation cannot find the script.
+
+**Your task:** Describe the packaging and path changes needed. Say what environment you would use to verify that the repair no longer depends on the author's setup.
 
 <details><summary>Need a hint?</summary>
 
-Would the absolute path exist on a teammate's clean machine?
+Passing a syntax check does not create a missing file. Follow the file from the distributed bundle to the location the configuration actually refers to.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -185,11 +201,15 @@ Would the absolute path exist on a teammate's clean machine?
 </details>
 </details>
 
-**5. Study checkpoint 5: explain the approach before revealing the saved course-example guidance.**
+**5. How do connection method and configuration audience differ?**
+
+**Situation:** You are configuring two MCP services: a database running only on one developer's computer and a hosted search service used by a team. Transport means how messages travel. Configuration scope means who receives the settings.
+
+**Your task:** Choose a suitable transport and configuration scope for each service. Explain why those are separate choices from the service's actual access permissions.
 
 <details><summary>Need a hint?</summary>
 
-Choose the connection method separately from who inherits its settings.
+First decide how the application reaches each service. Then decide whether the settings belong to one person or the shared project.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -200,11 +220,15 @@ Choose the connection method separately from who inherits its settings.
 </details>
 </details>
 
-**6. Study checkpoint 6: explain the approach before revealing the saved course-example guidance.**
+**6. How do you repair a rejected credential without broadening access?**
+
+**Situation:** A production integration rejects its access key. The key is stored directly in a credentials file that may be shared, and a CI job needs the replacement at runtime. CI is the automated environment running the project's checks or jobs.
+
+**Your task:** Explain the credential-handling repair shown by the saved example. Include how the new secret reaches the runtime and how shared configuration should refer to it.
 
 <details><summary>Need a hint?</summary>
 
-A rejected or exposed secret needs a credential repair, not broader permissions.
+Separate disabling or replacing the rejected secret from supplying it securely. Giving extra permissions does not repair an invalid or exposed key.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -215,11 +239,15 @@ A rejected or exposed secret needs a credential repair, not broader permissions.
 </details>
 </details>
 
-**7. Study checkpoint 7: explain the approach before revealing the saved course-example guidance.**
+**7. Can you identify three different defects in this shared setup?**
+
+**Situation:** A team setup bypasses ordinary permission prompts by default, calls a script using its author's private path and includes an access credential directly in shared configuration. The team wants a portable setup with controlled access.
+
+**Your task:** For each defect, explain the practical consequence and propose the type of correction needed. Keep permission handling, file portability and secret storage separate.
 
 <details><summary>Need a hint?</summary>
 
-Look independently at permission defaults, portable paths and secret storage.
+Ask three questions: what could run without oversight, what file might be missing for another user and what secret might another person obtain?
 
 <details><summary>Show answer and explanation</summary>
 

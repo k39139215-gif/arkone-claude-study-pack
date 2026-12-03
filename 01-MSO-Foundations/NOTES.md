@@ -21,11 +21,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -52,11 +56,15 @@ Learn how tokens (small pieces of text or other input processed by a model), con
 **Example:** Conceptual space allocation only. The segment widths are not real token counts or model limits.
 
 
-**Check yourself: If a tool returns an entire database dump, what part of the request gets crowded out?**
+**What happens when a tool sends far more information than you need?**
+
+**Situation:** You ask about one order. A database tool returns thousands of unrelated order records. The context window is the limited working space shared by the instructions, conversation, tool results and response.
+
+**Your task:** Explain what this oversized tool result does to the available working space. Suggest what information the tool should return for this specific request.
 
 <details><summary>Need a hint?</summary>
 
-Which other information and future output must share the same limited working space?
+Imagine packing the useful instructions, the required evidence and the eventual answer into one limited space. What is the unrelated data competing with?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -83,11 +91,15 @@ Tokens are small pieces of text or other input that a model processes; a token i
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
 
 
-**Check yourself: The cheapest call needs five retries. Is it necessarily the cheapest workflow?**
+**Is the cheapest individual model call also the cheapest completed job?**
+
+**Situation:** Model A costs less for each request, but often fails and needs several retries, meaning repeated attempts. Model B costs more per request but usually completes the same task correctly on its first attempt.
+
+**Your task:** Explain what you would measure before calling Model A the cheaper choice. Include the whole job, rather than only the advertised price of one request.
 
 <details><summary>Need a hint?</summary>
 
-Count the whole job, including repeated attempts and waiting, rather than one call.
+Follow a job from its first attempt to a usable result. Consider repeated calls, time spent waiting and any human checking needed along the way.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -114,11 +126,15 @@ Choose a model by comparing answer quality, latency (the time you wait for a res
 **Example:** Example: route tickets into billing, technical support or an explicit unknown category.
 
 
-**Check yourself: Why can three nearly identical easy examples fail on an ambiguous ticket?**
+**Do your examples teach the difficult cases as well as the easy ones?**
+
+**Situation:** You want Claude to sort support messages into billing or technical support. All three examples say clearly that a card was charged twice. A new message says, "My payment failed after the app froze," so either category could seem reasonable.
+
+**Your task:** Explain why the existing examples may not be enough. Describe the kind of additional example or decision rule that would make this mixed message easier to handle.
 
 <details><summary>Need a hint?</summary>
 
-Which difficult type of input do the examples never demonstrate?
+The new message combines two kinds of problem. Look for the decision the easy examples never required Claude to make.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -145,11 +161,15 @@ Zero-shot (giving instructions without a worked example) prompting gives instruc
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
 
-**Check yourself: A valid response asks to use a tool. Should the application return it as the final answer?**
+**What should the application do when Claude requests a tool?**
+
+**Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
+
+**Your task:** Describe what your application must do after receiving this response and before giving the user a final answer. Name the checks and the information that must return to Claude.
 
 <details><summary>Need a hint?</summary>
 
-Does this response contain the requested answer or ask your application to do another step?
+A successful network response is not always a finished user answer. Follow the requested operation through execution and back into the conversation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -176,11 +196,15 @@ REST (an approach to web APIs that commonly uses HTTP to access or change resour
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -199,11 +223,15 @@ Review tokens (small pieces of text or other input processed by a model) versus 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A prompt has room for 8,000 units of input and output together. Its input already uses almost all of that space. Why can a long answer fail?**
+**1. Why might a long answer not fit after a very large input?**
+
+**Situation:** For this made-up exercise, imagine a model has space for 8,000 tokens of input and output together. Tokens are small processing units, not necessarily whole words. Your instructions and documents already occupy almost all that space. This number is an example, not a current model limit.
+
+**Your task:** Explain why asking for a very long answer could fail. Describe two changes you could consider without discarding the evidence the answer needs.
 
 <details><summary>Need a hint?</summary>
 
-Draw one box for the available working space. Which parts must fit inside it?
+Draw one box for the total available space. Put the input inside it first, then ask how much room remains for the response.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -214,11 +242,15 @@ Draw one box for the available working space. Which parts must fit inside it?
 </details>
 </details>
 
-**2. Two runs extract the same correct order number but explain it differently. Should an exact-wording test reject one?**
+**2. Should different wording fail a test when the required information is correct?**
+
+**Situation:** The source says the order number is A-104. One response says, "The order number is A-104," and another says, "Your order is A-104." Both use the required format and refer to the same supported record.
+
+**Your task:** Decide whether a test should reject one response just because the wording differs. State what the test should check, and when exact wording would genuinely matter.
 
 <details><summary>Need a hint?</summary>
 
-Separate what the task requires from how the sentence happens to be phrased.
+Separate the task's required information from an incidental choice of words. Was an exact sentence part of the requirement?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -229,11 +261,15 @@ Separate what the task requires from how the sentence happens to be phrased.
 </details>
 </details>
 
-**3. You need to classify tickets, including unclear complaints. Are three almost identical easy examples enough?**
+**3. Do your examples teach the difficult cases as well as the easy ones?**
+
+**Situation:** You want Claude to sort support messages into billing or technical support. All three examples say clearly that a card was charged twice. A new message says, "My payment failed after the app froze," so either category could seem reasonable.
+
+**Your task:** Explain why the existing examples may not be enough. Describe the kind of additional example or decision rule that would make this mixed message easier to handle.
 
 <details><summary>Need a hint?</summary>
 
-Which kind of case has the model not been shown how to handle?
+The new message combines two kinds of problem. Look for the decision the easy examples never required Claude to make.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -244,11 +280,15 @@ Which kind of case has the model not been shown how to handle?
 </details>
 </details>
 
-**4. Should a simple known-ID lookup always use the most capable model with the largest reasoning setting?**
+**4. Does a straightforward lookup need the largest reasoning setting?**
+
+**Situation:** The user supplies an exact order ID and only wants its saved delivery status. Your application has a tool that can retrieve that record. You can choose different models and reasoning effort, which means how much extra model work to spend on the task.
+
+**Your task:** Explain how you would choose a model and reasoning setting. Say what evidence would justify paying more or making the user wait longer.
 
 <details><summary>Need a hint?</summary>
 
-Which measured benefit would justify the added waiting time and cost?
+Ask what work actually requires reasoning here and what is already determined by the saved record. Compare measured results rather than assuming bigger is better.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -259,11 +299,15 @@ Which measured benefit would justify the added waiting time and cost?
 </details>
 </details>
 
-**5. You have 2,000 independent summaries needed tomorrow, while a user chat needs an answer now. Which work may suit batching?**
+**5. Which tasks can wait for a batch service?**
+
+**Situation:** You have two jobs. One is a chat where a customer is waiting for a reply now. The other is 2,000 unrelated documents that need summaries by tomorrow. A batch service accepts independent jobs and returns their results later.
+
+**Your task:** Choose which job may suit batching and which needs an interactive request. Explain how the deadline and dependence between jobs affect your choice.
 
 <details><summary>Need a hint?</summary>
 
-Which work can wait, and which work has an immediate response deadline?
+Ask whether delaying the result would harm the user. Also check whether any one summary needs another summary's result before it can start.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -284,11 +328,15 @@ Predict what happens in four situations: too much context (the instructions and 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Match these failures to their causes: an answer is cut short; follow-up requests grow; exact-text tests reject equivalent answers.**
+**1. Can you distinguish three different causes of bad output?**
+
+**Situation:** Three failures appear during testing: an answer stops halfway through a sentence; each follow-up request becomes much larger; and a test rejects two answers that contain the same correct value but use different wording.
+
+**Your task:** For each failure, name the first setting, input or test rule you would inspect. Explain why you would not treat all three failures as one prompt-writing problem.
 
 <details><summary>Need a hint?</summary>
 
-Consider output space, accumulated history and variation in phrasing separately.
+Compare the output allowance, the amount of information carried into later requests and the rule used to grade the final text.
 
 <details><summary>Show answer and explanation</summary>
 

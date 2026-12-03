@@ -21,11 +21,15 @@
 **Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
 
 
-**Check yourself: Which competency is used when you verify a generated explanation before sharing it?**
+**How do judging an answer and taking responsibility for it differ?**
+
+**Situation:** AI drafts an explanation that you plan to share. You check whether its facts and examples are accurate, then decide what you will publish and whether to disclose the assistance. The AI Fluency framework calls its four competencies the 4Ds.
+
+**Your task:** Explain which parts of this situation involve Discernment and which involve Diligence. Describe the difference in ordinary language rather than only naming the terms.
 
 <details><summary>Need a hint?</summary>
 
-Separate judging quality from taking responsibility for the version you share.
+One activity evaluates the quality of the work. The other concerns responsible use, disclosure and ownership of the version you share.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -52,11 +56,15 @@ AI Fluency means working with AI effectively, efficiently, ethically and safely.
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
 
-**Check yourself: When is less autonomy a reasonable choice?**
+**When should an AI assistant have less freedom to act?**
+
+**Situation:** Compare drafting a disposable study outline with changing a live customer record. An autonomous assistant can choose and perform steps with less turn-by-turn guidance. A mistake may be easy to undo in one case and costly in the other.
+
+**Your task:** Explain when a more supervised approach is appropriate. Include the consequences of errors, reversibility and your ability to judge whether the result is correct.
 
 <details><summary>Need a hint?</summary>
 
-What changes when mistakes are costly or the task needs frequent expert judgment?
+Ask what could go wrong before the next human review. How much control would allow useful work while keeping the consequences manageable?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -90,11 +98,15 @@ Delegation (deciding which work to give AI, keep yourself or do together) decide
 **Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
 
 
-**Check yourself: What can ground an answer about a current customer order?**
+**What can support an answer about a customer's current order?**
+
+**Situation:** A customer asks whether today's order has shipped. The model knows general patterns about deliveries, but the order's current status is saved in your company's order system. Grounding means connecting a claim to supporting evidence.
+
+**Your task:** Identify what information or tool the assistant needs before answering. Explain why general learned knowledge is not enough for this particular fact.
 
 <details><summary>Need a hint?</summary>
 
-Which source contains this customer's actual current facts?
+Ask where this customer's current record lives and how the application can obtain the relevant evidence with the right access.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -128,11 +140,15 @@ AI can work with language and adapt to a conversation, but it can hallucinate (a
 **Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
 
 
-**Check yourself: Can you safely judge an AI result in a domain you do not understand?**
+**How do you check an AI answer in a subject you do not understand?**
+
+**Situation:** You ask AI to explain a specialist topic that is unfamiliar to you. The answer sounds confident and uses technical language. Because you do not know the subject, subtle mistakes may not look wrong.
+
+**Your task:** Explain what would make evaluation of this answer reliable. State when sources, a qualified reviewer or narrower claims would be needed.
 
 <details><summary>Need a hint?</summary>
 
-What makes you able to recognize an error in the result?
+Confidence and fluency do not establish accuracy. Think about which independent evidence or expertise could reveal a plausible mistake.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -166,11 +182,15 @@ Choose a manageable project, define success and divide it into tasks. For each t
 **Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
 
 
-**Check yourself: Give one example of process description for a study-notes task.**
+**What does process description look like for a study-notes request?**
+
+**Situation:** You want beginner notes from several lessons. Saying "give me a study guide" describes the output but says little about how the material should be handled. In the 4D framework, process description guides the working method.
+
+**Your task:** Write an example of process guidance for creating these notes. Distinguish your instruction about the method from one about the final format or collaboration style.
 
 <details><summary>Need a hint?</summary>
 
-Describe a useful method for producing the notes, rather than only their final format.
+Think about how the material should be read, organized, explained and checked, rather than only how many pages the output should contain.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -197,11 +217,15 @@ Product description (in the 4D framework, communicating the result and working i
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
 
-**Check yourself: An extractor invents a delivery date absent from the input. What constraint is missing?**
+**What should an extractor do when the source has no delivery date?**
+
+**Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
+
+**Your task:** Rewrite the rule for the delivery-date field. Explain how to keep a predictable output format while representing information that the source does not provide.
 
 <details><summary>Need a hint?</summary>
 
-What should the model return when a field has no supporting evidence?
+The output can still include a named field without inventing its value. Decide what the agreed missing-information value should mean.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -228,11 +252,15 @@ Provide useful context (the instructions and information available to the model 
 **Example:** Assess evidence and concise explanations, not private hidden reasoning.
 
 
-**Check yourself: A reply is polite but cites the wrong invoice. Which judgment fails?**
+**What is wrong with a polite response based on the wrong invoice?**
+
+**Situation:** A support reply is friendly, clear and concise. However, it quotes invoice B when the user asked about invoice A. The interaction feels pleasant, but its underlying information concerns a different record.
+
+**Your task:** Explain which aspect of the AI's work failed when you assess it. Describe why a good tone cannot compensate for this problem.
 
 <details><summary>Need a hint?</summary>
 
-Does a pleasant tone compensate for using the wrong evidence?
+Separate the quality of the actual result from how comfortable the interaction feels. Which record was needed to answer the request?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -259,11 +287,15 @@ Product discernment (judging the result, visible method and usefulness of the in
 **Example:** Example: turn an API explanation into notes for someone making their first request.
 
 
-**Check yourself: The explanation is too advanced. What feedback helps?**
+**How would you ask for a beginner explanation more precisely?**
+
+**Situation:** You ask for study notes, but the response assumes you already understand schemas, context and APIs. The sentences are short, yet you cannot follow their meaning. Telling the assistant only "make it better" does not identify the difficulty.
+
+**Your task:** Write feedback that states your starting knowledge and the change you need. Include how terms and examples should be explained without removing the real exam vocabulary.
 
 <details><summary>Need a hint?</summary>
 
-Name exactly who the explanation is for and which part is too difficult.
+Point to one confusing term or sentence and name the audience. Ask for the missing explanation rather than only asking for greater length.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -290,11 +322,15 @@ Describe the task, inspect the response, give precise feedback and improve the i
 **Example:** Expectations differ by academic, professional and personal context.
 
 
-**Check yourself: If AI drafted a report, who owns the final claims you publish?**
+**Who is responsible for a report that AI drafted and you publish?**
+
+**Situation:** AI prepares the first version of a report. You choose to send it to a client under your team's name. Some claims have not yet been checked, even though the draft reads smoothly.
+
+**Your task:** Explain who must take responsibility for the final version and what should be checked before sharing. Include appropriate disclosure of AI assistance for the setting.
 
 <details><summary>Need a hint?</summary>
 
-Who chooses to use or publish the final version?
+Consider who decides that the work is ready to use. Delegating preparation and accepting responsibility for the final claims are different decisions.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -321,11 +357,15 @@ Creation diligence (taking responsibility for the systems, disclosure and work y
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

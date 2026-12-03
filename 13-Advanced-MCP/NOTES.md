@@ -21,11 +21,15 @@
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
 
-**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+**Does connecting an MCP server authorize every action it offers?**
+
+**Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
+
+**Your task:** Explain whether connection success permits the write tools to run. Identify what must still be checked for a particular requested action.
 
 <details><summary>Need a hint?</summary>
 
-Does establishing a connection settle permission for a specific action?
+A connection establishes communication. Ask whether it also establishes the caller's permission to change a particular record.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -52,11 +56,15 @@ These lessons add MCP (Model Context Protocol, a shared way for applications to 
 **Example:** Example: a research server asks the host to summarize retrieved material.
 
 
-**Check yourself: Can a server assume every client will honor unlimited sampling requests?**
+**Who controls model access during MCP sampling?**
+
+**Situation:** An MCP server asks the connected client to run a model-generation request. This interaction is called MCP sampling. It differs from token sampling, which concerns choosing possible next pieces of generated text.
+
+**Your task:** Explain who sends the request and who decides whether and how to use model access. Say whether the server may assume unlimited access to the client's credentials or budget.
 
 <details><summary>Need a hint?</summary>
 
-Who controls the client's model access and limits?
+Follow the direction of the request. Which side owns the model connection and the policy governing its use?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -118,11 +126,15 @@ The example uses root URIs (identifiers for resources; they need not be public w
 **Example:** This comparison omits implementation details that vary by SDK and protocol version.
 
 
-**Check yourself: Why can printing debug text to STDIO stdout break a server?**
+**Why can a debugging print break a local STDIO connection?**
+
+**Situation:** A local MCP server exchanges structured protocol messages with its client through standard output, often called stdout. During debugging, the developer prints "Starting lookup..." to the same channel between those messages.
+
+**Your task:** Explain why an innocent-looking log line can break communication. Describe how diagnostic output should be separated from protocol traffic.
 
 <details><summary>Need a hint?</summary>
 
-What does the client expect every item on protocol stdout to contain?
+Consider what the client expects to parse from every item on that channel. Is the debugging sentence a valid protocol message?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -177,11 +189,15 @@ Stateful (keeping session information that later requests rely on) sessions may 
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -200,11 +216,15 @@ Explain MCP (Model Context Protocol, a shared way for applications to connect to
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. In MCP sampling, who asks and who controls model access?**
+**1. Who controls model access during MCP sampling?**
+
+**Situation:** An MCP server asks the connected client to run a model-generation request. This interaction is called MCP sampling. It differs from token sampling, which concerns choosing possible next pieces of generated text.
+
+**Your task:** Explain who sends the request and who decides whether and how to use model access. Say whether the server may assume unlimited access to the client's credentials or budget.
 
 <details><summary>Need a hint?</summary>
 
-Do not confuse this exchange with token-selection settings inside generation.
+Follow the direction of the request. Which side owns the model connection and the policy governing its use?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -215,11 +235,15 @@ Do not confuse this exchange with token-selection settings inside generation.
 </details>
 </details>
 
-**2. A progress notification says 100%, but there is no final export file. Is the task verified?**
+**2. Does a progress count of 100% prove the export exists?**
+
+**Situation:** An export operation sends progress notifications, which are intermediate one-way updates. The final update says 100%, but the expected file is missing and the application has no verified final result.
+
+**Your task:** Explain whether the requested export has been demonstrated to succeed. State what you would inspect next and how to treat the uncertain result.
 
 <details><summary>Need a hint?</summary>
 
-An intermediate update and the actual requested output are different evidence.
+Separate a progress message from the file the user asked for. Which evidence directly shows that a usable export was created?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -230,11 +254,15 @@ An intermediate update and the actual requested output are different evidence.
 </details>
 </details>
 
-**3. Do MCP roots automatically sandbox the server?**
+**3. Do MCP roots enforce filesystem restrictions automatically?**
+
+**Situation:** An MCP client tells a server that /work/data is a relevant filesystem location. These advertised locations are called roots. The server still has code that opens requested paths and may be able to access other folders.
+
+**Your task:** Explain what roots describe and what must enforce permitted access. Include how resolved paths, traversal and filesystem links affect the check.
 
 <details><summary>Need a hint?</summary>
 
-Describing an allowed location differs from enforcing access to it.
+A declared location and an operating-system sandbox are different mechanisms. Where does the code actually refuse an out-of-scope read or write?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -245,11 +273,15 @@ Describing an allowed location differs from enforcing access to it.
 </details>
 </details>
 
-**4. Why can an innocent debug print break a STDIO MCP server?**
+**4. Why can a debugging print break a local STDIO connection?**
+
+**Situation:** A local MCP server exchanges structured protocol messages with its client through standard output, often called stdout. During debugging, the developer prints "Starting lookup..." to the same channel between those messages.
+
+**Your task:** Explain why an innocent-looking log line can break communication. Describe how diagnostic output should be separated from protocol traffic.
 
 <details><summary>Need a hint?</summary>
 
-What else uses the same standard output channel?
+Consider what the client expects to parse from every item on that channel. Is the debugging sentence a valid protocol message?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -260,11 +292,15 @@ What else uses the same standard output channel?
 </details>
 </details>
 
-**5. A session request reaches another server instance with no earlier state. What can fail?**
+**5. What happens when the next request reaches a server without its session state?**
+
+**Situation:** A service runs on two instances. The first request creates session information only in instance A's memory. A later request from the same session is sent to instance B, which does not have that earlier information.
+
+**Your task:** Explain which session behavior may fail and what deployment choice must be considered. Avoid assuming that adding another server copy automatically preserves continuity.
 
 <details><summary>Need a hint?</summary>
 
-Which step depends on information held by the first instance?
+List what the later request needs to know about the earlier exchange. Where is that information stored, and can the receiving instance access it?
 
 <details><summary>Show answer and explanation</summary>
 

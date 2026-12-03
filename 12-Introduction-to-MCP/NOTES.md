@@ -22,11 +22,15 @@
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
 
-**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+**Does connecting an MCP server authorize every action it offers?**
+
+**Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
+
+**Your task:** Explain whether connection success permits the write tools to run. Identify what must still be checked for a particular requested action.
 
 <details><summary>Need a hint?</summary>
 
-Does establishing a connection settle permission for a specific action?
+A connection establishes communication. Ask whether it also establishes the caller's permission to change a particular record.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -67,11 +71,15 @@ An MCP (Model Context Protocol, a shared way for applications to connect to tool
 **Example:** Example: call an order lookup directly and compare its result with the actual record.
 
 
-**Check yourself: If a tool returns the wrong record in Inspector, should you first rewrite the model prompt?**
+**What should you fix when a tool is already wrong without a model?**
+
+**Situation:** You call a document lookup directly in MCP Inspector, a tool for trying server capabilities. It returns the wrong record before any language model has been involved. The same lookup is also used inside an assistant conversation.
+
+**Your task:** Explain which layer you would investigate first and what evidence points there. Say why changing the assistant's prompt is not the first repair suggested by this result.
 
 <details><summary>Need a hint?</summary>
 
-Does the error already occur without the model in the loop?
+The direct test has removed the model from the execution path. Which function, arguments or service lookup can still account for the wrong result?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -112,11 +120,15 @@ Use MCP Inspector (a tool for connecting to an MCP server and trying its capabil
 **Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
 
 
-**Check yourself: What happens after the client obtains a reusable review prompt?**
+**Does fetching a reusable prompt execute the tools mentioned inside it?**
+
+**Situation:** An MCP server provides a reusable review prompt. The client fetches it and receives messages describing a review process, including a possible delete operation. No tool has yet been called or authorized.
+
+**Your task:** Explain what the client has obtained and what must still happen before any real operation. Distinguish suggested instructions from evidence of an executed action.
 
 <details><summary>Need a hint?</summary>
 
-Has the client fetched messages, or has it actually executed the actions mentioned in them?
+Compare receiving a recipe with carrying out its steps. Which component must still choose, validate and run each actual tool call?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -171,11 +183,15 @@ List available templates (a reusable starting structure filled with task-specifi
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -194,11 +210,15 @@ Review host (the user-facing application coordinating an MCP-based task), client
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What are the host, client and server in MCP?**
+**1. Who are the host, client and server in an MCP interaction?**
+
+**Situation:** A user works in an assistant application that connects to an external document service through MCP. The application coordinates the user's task, a connection component exchanges protocol messages and a server exposes documents and operations.
+
+**Your task:** Match host, client and server to those roles. Explain how they interact without treating any of them as the language model itself.
 
 <details><summary>Need a hint?</summary>
 
-Separate the user-facing coordinator, connection manager and capability provider.
+Separate the user-facing coordinator, the component managing a connection and the provider of capabilities across that connection.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -209,11 +229,15 @@ Separate the user-facing coordinator, connection manager and capability provider
 </details>
 </details>
 
-**2. Distinguish an MCP tool, resource and prompt.**
+**2. How do an MCP tool, resource and prompt solve different needs?**
+
+**Situation:** An assistant needs to update a record, read an existing document as evidence and obtain reusable instructions for a review. MCP offers tools, resources and prompts as different ways to support these interactions.
+
+**Your task:** Match each need to the appropriate feature and explain the difference. Say why retrieving review instructions does not itself perform the update.
 
 <details><summary>Need a hint?</summary>
 
-Think action, context and reusable messages.
+Identify whether each request needs an action, background content or reusable messages that guide work.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -224,11 +248,15 @@ Think action, context and reusable messages.
 </details>
 </details>
 
-**3. Inspector returns the wrong record before any model is involved. What do you fix first?**
+**3. What should you fix when a tool is already wrong without a model?**
+
+**Situation:** You call a document lookup directly in MCP Inspector, a tool for trying server capabilities. It returns the wrong record before any language model has been involved. The same lookup is also used inside an assistant conversation.
+
+**Your task:** Explain which layer you would investigate first and what evidence points there. Say why changing the assistant's prompt is not the first repair suggested by this result.
 
 <details><summary>Need a hint?</summary>
 
-Which layer already demonstrates the error?
+The direct test has removed the model from the execution path. Which function, arguments or service lookup can still account for the wrong result?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -239,11 +267,15 @@ Which layer already demonstrates the error?
 </details>
 </details>
 
-**4. A resource is read-only. Can it still create a security problem?**
+**4. Can read-only access still disclose protected information?**
+
+**Situation:** An MCP resource returns a document and cannot edit it. A caller who is not allowed to see that customer's records requests the document. The resource handler has not checked which records the caller may read.
+
+**Your task:** Explain whether being read-only makes this safe. Identify the permission that must be checked before returning the content.
 
 <details><summary>Need a hint?</summary>
 
-Can reading itself expose data to the wrong caller?
+A security problem can occur without changing stored data. Ask who would learn the document's contents after this read.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -254,11 +286,15 @@ Can reading itself expose data to the wrong caller?
 </details>
 </details>
 
-**5. A reusable server prompt mentions a delete tool. Does fetching it delete anything?**
+**5. Does fetching a reusable prompt execute the tools mentioned inside it?**
+
+**Situation:** An MCP server provides a reusable review prompt. The client fetches it and receives messages describing a review process, including a possible delete operation. No tool has yet been called or authorized.
+
+**Your task:** Explain what the client has obtained and what must still happen before any real operation. Distinguish suggested instructions from evidence of an executed action.
 
 <details><summary>Need a hint?</summary>
 
-Obtaining suggested messages is different from executing an operation.
+Compare receiving a recipe with carrying out its steps. Which component must still choose, validate and run each actual tool call?
 
 <details><summary>Show answer and explanation</summary>
 

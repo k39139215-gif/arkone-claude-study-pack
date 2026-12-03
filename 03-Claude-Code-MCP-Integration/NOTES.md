@@ -23,11 +23,15 @@
 **Example:** Example: answer a customer question using the correct order record.
 
 
-**Check yourself: A support assistant replies fluently but never checks the order. Is the task complete?**
+**Has the assistant actually checked this order?**
+
+**Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
+
+**Your task:** Decide whether the request is complete. Explain what evidence the assistant would need before it could give a reliable answer about A-104.
 
 <details><summary>Need a hint?</summary>
 
-What evidence would show that the customer's actual request was fulfilled?
+Compare a general statement about deliveries with information from the record for this particular order. Which one answers the customer's actual question?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -54,11 +58,15 @@ Learn the separate jobs of permission (rules controlling which actions or data c
 **Example:** Use the actual version and environment settings when configuring permission behavior.
 
 
-**Check yourself: If edits are accepted automatically, should a production credential become readable?**
+**Does automatic approval for routine edits also permit reading secrets?**
+
+**Situation:** A coding assistant can automatically make ordinary source-code edits. The project also contains a production credential, meaning a key for the live system. That secret is not needed for the editing task.
+
+**Your task:** Explain whether the editing setting should make the credential readable. Describe the separate boundary that should still apply.
 
 <details><summary>Need a hint?</summary>
 
-Are permission to edit and permission to read a secret the same rule?
+Permission to edit source files and permission to read a live secret are different actions. Which one did the task actually require?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -91,11 +99,15 @@ Allow the intended edits and builds while protecting secrets (a private access v
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A developer wants automatic routine edits but protection for a secret file and live configuration. What layers do you set?**
+**1. How can routine edits stay convenient while sensitive actions remain protected?**
+
+**Situation:** A developer wants the assistant to edit ordinary files and run the intended npm command without repeated interruptions. The file .env.production contains secrets, destructive shell commands are forbidden and changing live deployment settings requires human approval.
+
+**Your task:** Describe the permission and approval layers you would configure. Explain how you would test allowed and blocked behavior using harmless cases.
 
 <details><summary>Need a hint?</summary>
 
-Routine convenience and protected access need separate decisions.
+Separate routine operations, actions that must be denied and the specific live change that needs a pause before execution.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -117,11 +129,15 @@ Routine convenience and protected access need separate decisions.
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
 
-**Check yourself: Where does an always-enforced production-path restriction belong?**
+**Where should a restriction live if it must always block a write?**
+
+**Situation:** The team writes "Never edit production files" in its project instructions. The assistant still has a tool with broad write access. The restriction must hold even if the model misunderstands a request or reads hostile content.
+
+**Your task:** Explain which type of enforced control is needed in addition to written guidance. State when that control must act to prevent the write.
 
 <details><summary>Need a hint?</summary>
 
-Can this mechanism merely advise the agent, or can it block an operation?
+Can the mechanism only advise the assistant, or can it refuse the operation before the filesystem changes?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -154,11 +170,15 @@ A pre-tool hook (code that runs at a named event, such as before or after a tool
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Which hook timing can reject a forbidden path, and what should the rule inspect?**
+**1. How should a hook stop access to a forbidden file?**
+
+**Situation:** A hook is code run at a named event in an agent's work. You want to prevent a tool from reading or changing .env.production. A check that runs after the tool finishes would see the operation too late.
+
+**Your task:** Choose the relevant timing and describe what the check must inspect. Explain how you would test both a forbidden target and an ordinary allowed file.
 
 <details><summary>Need a hint?</summary>
 
-Can a check after execution stop the original action?
+Look at the moment before execution and the actual path the tool will reach. A filename fragment alone may not establish the real target.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -180,11 +200,15 @@ Can a check after execution stop the original action?
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
 
 
-**Check yourself: Why is C:/Users/Alex/review.py a problem in a shared Skill?**
+**Why does a teammate's machine fail to run this shared procedure?**
+
+**Situation:** You share a Skill, which is a reusable procedure and its supporting files. Its instructions run C:/Users/Alex/review.py. The procedure works for Alex, but a teammate has no Alex user folder.
+
+**Your task:** Explain what assumption causes the failure. Describe how to package and refer to the script so another intended user can run the same procedure.
 
 <details><summary>Need a hint?</summary>
 
-Would that exact folder exist for another person on a clean machine?
+Which part of the path belongs to one person's computer? Think about where a bundled file should be found after a clean installation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -210,11 +234,15 @@ A Skill (a reusable set of task instructions and supporting files) folder on you
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A Skill file loads in a remote runtime but its helper script is absent. Is the Skill fully usable?**
+**1. Does loading a Skill's instructions mean all its files are available?**
+
+**Situation:** A Skill works on your laptop and calls a helper script stored there. You send the instructions to a separate hosted runtime, meaning the environment running the work. The hosted environment does not automatically share your laptop's folders.
+
+**Your task:** Explain what must be supplied and verified in the target environment. Distinguish reading the procedure from being able to run the tools and files it requires.
 
 <details><summary>Need a hint?</summary>
 
-Instructions and executable dependencies are different pieces.
+List what the procedure depends on. Which items exist only on the laptop, and how does the chosen runtime obtain them?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -242,11 +270,15 @@ Replace paths tied to the author's machine with supported paths relative to the 
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. A plugin uses a private absolute path. What should you change and test?**
+**1. How do you remove a machine-specific path from a plugin?**
+
+**Situation:** A plugin bundles reusable instructions and tools for a team. Its configuration points to a private absolute path on the author's machine. The configuration is valid text, but a clean installation cannot find the script.
+
+**Your task:** Describe the packaging and path changes needed. Say what environment you would use to verify that the repair no longer depends on the author's setup.
 
 <details><summary>Need a hint?</summary>
 
-What must remain valid when the author's home folder is gone?
+Passing a syntax check does not create a missing file. Follow the file from the distributed bundle to the location the configuration actually refers to.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -268,11 +300,15 @@ What must remain valid when the author's home folder is gone?
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
 
-**Check yourself: Does connecting an MCP server automatically authorize every exposed write tool?**
+**Does connecting an MCP server authorize every action it offers?**
+
+**Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
+
+**Your task:** Explain whether connection success permits the write tools to run. Identify what must still be checked for a particular requested action.
 
 <details><summary>Need a hint?</summary>
 
-Does establishing a connection settle permission for a specific action?
+A connection establishes communication. Ask whether it also establishes the caller's permission to change a particular record.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -305,11 +341,15 @@ A personal local database may fit a local process with personal settings. A team
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Separate transport and configuration scope for a personal local database and a hosted team search service.**
+**1. How do connection method and configuration audience differ?**
+
+**Situation:** You are configuring two MCP services: a database running only on one developer's computer and a hosted search service used by a team. Transport means how messages travel. Configuration scope means who receives the settings.
+
+**Your task:** Choose a suitable transport and configuration scope for each service. Explain why those are separate choices from the service's actual access permissions.
 
 <details><summary>Need a hint?</summary>
 
-Where messages travel is separate from who receives the settings.
+First decide how the application reaches each service. Then decide whether the settings belong to one person or the shared project.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -331,11 +371,15 @@ Where messages travel is separate from who receives the settings.
 **Example:** Use the service-supported authentication method and least privilege for the deployment.
 
 
-**Check yourself: OAuth works in staging but not production. What environment-specific detail might differ?**
+**Why might sign-in work in staging but fail in production?**
+
+**Situation:** An OAuth connection works in the test environment, called staging, but fails in the live production environment. OAuth grants an application limited access. The two environments may have different app registrations, callback addresses or token expectations.
+
+**Your task:** Name the environment-specific details you would compare and the stage of sign-in you would investigate. Explain why granting every permission is not a suitable first repair.
 
 <details><summary>Need a hint?</summary>
 
-Compare the exact production registration and token expectations with staging.
+Follow login, token exchange, token checks and access to the service separately. Use the observed error to decide which stage failed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -368,11 +412,15 @@ Locate the failed step: login, token (a small piece of text or other input proce
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. OAuth works in staging but a production call fails. Should you grant every permission to fix it?**
+**1. Why might sign-in work in staging but fail in production?**
+
+**Situation:** An OAuth connection works in the test environment, called staging, but fails in the live production environment. OAuth grants an application limited access. The two environments may have different app registrations, callback addresses or token expectations.
+
+**Your task:** Name the environment-specific details you would compare and the stage of sign-in you would investigate. Explain why granting every permission is not a suitable first repair.
 
 <details><summary>Need a hint?</summary>
 
-Locate the failed step before changing access.
+Follow login, token exchange, token checks and access to the service separately. Use the observed error to decide which stage failed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -394,11 +442,15 @@ Locate the failed step before changing access.
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
 
-**Check yourself: Unit tests pass but the UI fails after parsing a result. Where do you inspect first?**
+**Which test can catch a mismatch between two connected components?**
+
+**Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
+
+**Your task:** Explain where you would inspect the failure and what test should cover this handoff. Distinguish checking each part alone from checking the parts working together.
 
 <details><summary>Need a hint?</summary>
 
-Find the first handoff where the actual value no longer matches what the next component expects.
+Inspect the actual value leaving the producer and the exact format expected by its consumer. Do the isolated tests ever connect those two real formats?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -417,11 +469,15 @@ Check permission (rules controlling which actions or data can be accessed) setti
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. Find the three defects: broad permission bypass, an author-only script path and an inline shared credential.**
+**1. Can you identify three different defects in this shared setup?**
+
+**Situation:** A team setup bypasses ordinary permission prompts by default, calls a script using its author's private path and includes an access credential directly in shared configuration. The team wants a portable setup with controlled access.
+
+**Your task:** For each defect, explain the practical consequence and propose the type of correction needed. Keep permission handling, file portability and secret storage separate.
 
 <details><summary>Need a hint?</summary>
 
-Consider access, portability and secret handling separately.
+Ask three questions: what could run without oversight, what file might be missing for another user and what secret might another person obtain?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -442,11 +498,15 @@ Build the smallest configuration (settings controlling how a system runs) that p
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What proves a corrected integration setup beyond a successful connection?**
+**1. What checks are needed beyond a successful integration connection?**
+
+**Situation:** After a configuration repair, your application can connect to its tools. The team also needs the setup to work on another machine, keep secrets protected and refuse forbidden actions. One successful connection does not test all those requirements.
+
+**Your task:** Describe a small verification plan covering setup, allowed behavior, denied behavior and the final result. State what evidence would demonstrate each part.
 
 <details><summary>Need a hint?</summary>
 
-Can the intended work run while protected work remains blocked?
+Imagine a fresh teammate using the setup for one harmless task. Also test the boundary with an operation that should be refused.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -468,11 +528,15 @@ Can the intended work run while protected work remains blocked?
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 

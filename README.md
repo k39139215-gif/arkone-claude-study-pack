@@ -92,3 +92,8 @@ All 280 lesson explanations were rewritten for a beginner, keeping technical nam
 ## Practice with hints
 
 Open PRACTICE.html for five original revision questions per course. Quiz, checkpoint, exercise and test lessons also include relevant original practice. The question is visible, its hint is closed, and the answer plus explanation is inside another closed control. Diagram self-checks and older saved self-tests use the same sequence. These are study questions, not an official exam answer key. All practice works in the offline files.
+
+
+## Understand the question before answering
+
+Each practice question now has a concrete situation and a separate Your task paragraph explaining what to answer. Necessary terms are explained in the situation. Hints guide your approach without revealing the answer, and the answer remains inside its own closed control. This format covers the practice page, lesson checkpoints, diagram self-checks and saved-reference self-tests.

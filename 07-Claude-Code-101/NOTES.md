@@ -22,11 +22,15 @@
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
 
-**Check yourself: If an agent keeps calling the same failing tool, what control is missing?**
+**What should stop an agent from repeating the same failed action forever?**
+
+**Situation:** An agent is trying to look up an order. The tool keeps returning the same error, but the agent repeatedly sends the same request and spends more time and money without obtaining new information.
+
+**Your task:** Identify the missing control. Explain what the application should detect and what choices it should make when repeated attempts are no longer producing progress.
 
 <details><summary>Need a hint?</summary>
 
-Which rule should detect repeated failure and decide when to stop or recover?
+Think about a maximum number of attempts, a way to recognize repeated failure and what the user should hear when the task cannot proceed.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -60,11 +64,15 @@ Claude Code gathers information, takes an action, observes the result and checks
 **Example:** Use the current official installation instructions for the chosen platform.
 
 
-**Check yourself: Why does the working directory matter before starting a coding task?**
+**Why check the project folder before starting Claude Code?**
+
+**Situation:** Your computer has two similar project folders: a temporary practice copy and the application your team actually uses. Claude Code starts from a working directory, meaning the folder the session treats as its current location.
+
+**Your task:** Explain why you should confirm that folder before asking for edits or commands. Describe the mistake that choosing the wrong folder could cause.
 
 <details><summary>Need a hint?</summary>
 
-Which project and files does the current session consider its working scope?
+Trace where file reads, relative paths and commands would operate. Is the session inspecting the same project you intend to change?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -98,11 +106,15 @@ A prompt is the request and instructions you give Claude. Describe the behavior 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
 
-**Check yourself: Why review the diff even when the agent says all tests passed?**
+**Why review the actual changes after the assistant says tests passed?**
+
+**Situation:** A coding assistant completes a requested fix and reports that all tests passed. You have not inspected its diff, meaning the lines added, removed or changed. The report may not mention unrelated edits or changes to the tests themselves.
+
+**Your task:** Explain what you would review before accepting the work. Distinguish evidence that tests ran from evidence that the whole change stays within the request.
 
 <details><summary>Need a hint?</summary>
 
-What can a completion summary omit about the actual changes?
+Look at the actual files and the relevant test results. Could a test pass after its important assertion was weakened?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -143,11 +155,15 @@ Inspect the diff (the exact lines or content added, removed or changed) itself, 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
 
-**Check yourself: Where does an always-enforced production-path restriction belong?**
+**Where should a restriction live if it must always block a write?**
+
+**Situation:** The team writes "Never edit production files" in its project instructions. The assistant still has a tool with broad write access. The restriction must hold even if the model misunderstands a request or reads hostile content.
+
+**Your task:** Explain which type of enforced control is needed in addition to written guidance. State when that control must act to prevent the write.
 
 <details><summary>Need a hint?</summary>
 
-Can this mechanism merely advise the agent, or can it block an operation?
+Can the mechanism only advise the assistant, or can it refuse the operation before the filesystem changes?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -202,11 +218,15 @@ Hooks (code that runs at a named event, such as before or after a tool action) r
 **Example:** Use the self-check answer only after making your own prediction.
 
 
-**Check yourself: You remember the phrase tool loop. What practical question tests the concept?**
+**Can you explain the tool loop without only repeating its name?**
+
+**Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
+
+**Your task:** Explain who chooses the operation, who actually runs it and how the returned result is matched to the correct request. Use the lookup example in your explanation.
 
 <details><summary>Need a hint?</summary>
 
-Describe the two actors and the label joining a tool call to its result.
+Draw two actors: the model and the application. Put an arrow for the request and another for the result, and label what links those two messages.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -225,11 +245,15 @@ Review the agent loop (the repeated process of choosing an action, running it an
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
-**1. What is the practical order in explore → plan → code → commit?**
+**1. Why does the coding workflow include exploration and review around the edit?**
+
+**Situation:** You are asked to repair a bug in an unfamiliar project. The lesson uses the sequence explore, plan, code and commit. A commit records a version of the change, but does not itself show that the change works.
+
+**Your task:** Explain the purpose of each stage and where inspection of the diff and useful tests belong. Say why committing immediately after an edit would be insufficient.
 
 <details><summary>Need a hint?</summary>
 
-Which steps establish the current state and check the result before recording it?
+Separate understanding the current project, deciding the change, making it and verifying the result before recording it.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -240,11 +264,15 @@ Which steps establish the current state and check the result before recording it
 </details>
 </details>
 
-**2. Why check the working directory before starting Claude Code?**
+**2. Why check the project folder before starting Claude Code?**
+
+**Situation:** Your computer has two similar project folders: a temporary practice copy and the application your team actually uses. Claude Code starts from a working directory, meaning the folder the session treats as its current location.
+
+**Your task:** Explain why you should confirm that folder before asking for edits or commands. Describe the mistake that choosing the wrong folder could cause.
 
 <details><summary>Need a hint?</summary>
 
-Which files will the session treat as the project?
+Trace where file reads, relative paths and commands would operate. Is the session inspecting the same project you intend to change?
 
 <details><summary>Show answer and explanation</summary>
 
@@ -255,11 +283,15 @@ Which files will the session treat as the project?
 </details>
 </details>
 
-**3. What belongs in CLAUDE.md, and what belongs in an enforced restriction?**
+**3. Which guidance belongs in a project file, a Skill or an enforced control?**
+
+**Situation:** Your team needs three things: a lasting convention such as how to run tests, a reusable procedure for reviewing changes and a rule that must prevent edits to a protected file. CLAUDE.md supplies project guidance, while a Skill packages a task procedure.
+
+**Your task:** Match the three needs to suitable mechanisms. Explain why written guidance alone is not the same as code or permissions that can block an action.
 
 <details><summary>Need a hint?</summary>
 
-Advice can guide behavior; a guard can block an action.
+Distinguish advice the assistant should follow, a method loaded for a task and a guard that refuses a forbidden operation.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -270,11 +302,15 @@ Advice can guide behavior; a guard can block an action.
 </details>
 </details>
 
-**4. Can a subagent's separate context guarantee a correct review?**
+**4. Does a separate subagent context guarantee a correct review?**
+
+**Situation:** You ask a subagent to review a patch. A subagent works in a separate context, so its investigation does not fill the main conversation. It returns a confident claim that a particular line is defective.
+
+**Your task:** Explain what the separate context helps with and what it does not prove. Describe how you would check the finding before changing the code.
 
 <details><summary>Need a hint?</summary>
 
-Does isolation establish the truth of a finding?
+Isolation changes where work happens. Ask what evidence establishes that the specific claim about the code is true.
 
 <details><summary>Show answer and explanation</summary>
 
@@ -285,11 +321,15 @@ Does isolation establish the truth of a finding?
 </details>
 </details>
 
-**5. When should a hook block a forbidden write?**
+**5. Can a check prevent an edit if it runs only after the edit?**
+
+**Situation:** A file must never be modified by the assistant. Your hook checks the path only after the write tool has completed and then reports, "Protected file changed." A hook runs code at a configured event.
+
+**Your task:** Explain whether this arrangement prevents the forbidden write. Identify the timing needed for a check whose job is to stop the operation.
 
 <details><summary>Need a hint?</summary>
 
-An audit record after the event cannot undo that event.
+Place the check before or after the moment the file changes. At which point could a refusal still protect the original file?
 
 <details><summary>Show answer and explanation</summary>
 
