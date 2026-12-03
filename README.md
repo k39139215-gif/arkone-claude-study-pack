@@ -97,3 +97,8 @@ Open PRACTICE.html for five original revision questions per course. Quiz, checkp
 ## Understand the question before answering
 
 Each practice question now has a concrete situation and a separate Your task paragraph explaining what to answer. Necessary terms are explained in the situation. Hints guide your approach without revealing the answer, and the answer remains inside its own closed control. This format covers the practice page, lesson checkpoints, diagram self-checks and saved-reference self-tests.
+
+
+## Fuller topic explanations
+
+All 280 indexed lessons now have three connected paragraphs covering meaning, a concrete example and the practical distinction to remember. Correct technical terms are explained in the text rather than followed by repeated dictionary-style brackets. The illustrated library also includes fuller explanations beside every diagram. These remain study adaptations, not complete official transcripts or newly verified product specifications.

@@ -43,7 +43,11 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c01-l001"></a>
 #### 001. What you will be able to do by the end
 
-Learn how tokens (small pieces of text or other input processed by a model), context (the instructions and information available to the model for its current response), sampling (choosing among possible next tokens, which can produce different wording), model choice, examples and request patterns affect a Claude application. Explain why a result happened, rather than remembering only the name of a setting. For example, a request can fail because it contains too much text, even when the instructions are clear.
+A useful foundation is understanding why an AI application behaves as it does. A prompt supplies instructions, but the result also depends on the model, the information it receives, and the way the application sends the request. Learning these separate parts helps you diagnose a weak answer instead of changing random settings.
+
+Imagine a support assistant that must explain an order delay. It needs the customer's question, the relevant order record, and a clear rule about what it may promise. A stronger model cannot recover an order record that was never supplied. A longer prompt can also crowd out useful information if the request becomes too large.
+
+By the end, you should connect a symptom to a likely cause. An unfinished answer may need a different output limit. Inconsistent wording may be normal variation. An incorrect fact may need better evidence. The goal is to make a reasoned choice and then check whether that choice improved the actual task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -78,7 +82,11 @@ Other useful context and response space. Retrieve the needed rows or fields inst
 <a id="c01-l002"></a>
 #### 002. How LLMs behave: tokens, context, sampling, non-determinism
 
-Tokens are small pieces of text or other input that a model processes; a token is not always a whole word. Instructions, earlier messages, tool descriptions, tool results and the response all use the available context budget (the amount of working space available for the input and response). Sampling chooses among possible next tokens, so repeated runs can use different wording. Check the required behavior and the stop reason (the response field explaining why generation paused or ended), including whether the answer was cut short. Non-determinism means the possibility of different outputs from repeated runs with the same input.
+A language model processes input as tokens, which are small units such as word fragments, punctuation, or parts of other supported input. Tokens are not the same as words. The context window is the amount of working information available for a request, including instructions, conversation history, tool information, and space needed for the response.
+
+Suppose a customer asks about order A-104. The assistant may need your support rules, earlier messages, and a tool result showing the delivery date. All of that occupies context. When the model writes its answer, sampling selects among possible next tokens. Two runs may explain the same delay using different sentences.
+
+Non-determinism means repeated runs can produce different outputs even when the input is unchanged. Test whether the answer follows the rules and uses the correct evidence, rather than requiring identical wording. Also inspect the stop reason, which explains why generation ended. An answer cut off by a limit needs different handling from a finished answer.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -113,7 +121,11 @@ No. Compare total cost, success rate and latency across the complete workflow.
 <a id="c01-l003"></a>
 #### 003. Model options and reasoning modes
 
-Choose a model by comparing answer quality, latency (the time you wait for a response) and total cost. Choosing extra reasoning (the model working through a task before giving its answer) is a separate decision: it can use more time and tokens (small pieces of text or other input processed by a model) without improving a simple task. Compare models on examples similar to your real work. Before copying a course example into code, check the current model identifiers and supported reasoning settings.
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -148,7 +160,11 @@ They never demonstrate the ambiguous boundary. Add a representative edge case an
 <a id="c01-l004"></a>
 #### 004. Prompting modes: zero-shot, one-shot, multi-shot
 
-Zero-shot (giving instructions without a worked example) prompting gives instructions without an example. One-shot (giving one worked example along with the instructions) adds one example; multi-shot (giving several worked examples along with the instructions) adds several. Examples show the required format and how to handle unclear cases, but they also use tokens (small pieces of text or other input processed by a model). Keep examples consistent with the instructions. If every example is easy, the model may not learn what to do with a difficult case.
+An example can communicate a pattern more clearly than a long description. Zero-shot prompting gives the task without a worked example. One-shot prompting adds one example, while multi-shot prompting adds several. The word shot refers to an example in the prompt, not to a separate training process that permanently changes the model.
+
+Suppose you want support messages sorted as billing, delivery, or account access. Instructions alone may work for obvious cases. An example can show that “I paid but cannot sign in” belongs to account access when access is the customer's main problem. Several carefully chosen examples can show how to handle overlapping categories and missing information.
+
+Examples use context and can teach the wrong pattern if they conflict with your instructions. Include realistic difficult cases, not only obvious ones, and keep labels consistent. After adding examples, test on new messages that were not included in the prompt. Copying an example's answer is weaker evidence than applying the rule to a different situation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -183,7 +199,11 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c01-l005"></a>
 #### 005. The technical substrate: SDKs, REST, streaming, async
 
-REST (an approach to web APIs that commonly uses HTTP to access or change resources) is a way for an application to communicate with a service through HTTP (the communication protocol commonly used by websites and web APIs) requests. SDKs (a package of ready-made programming helpers for working with a service) provide ready-made code for sending requests and reading responses. Streaming delivers a response in pieces. Async (letting a program do other work while an operation waits) code can do other work while a request waits. A batch service accepts independent jobs for later processing; sending ordinary requests one after another is different.
+An application needs a way to send information to a model service and receive its answer. REST uses HTTP requests for that communication. An SDK is a software library that supplies convenient functions for common tasks, such as creating a request and reading a response. Both routes still depend on valid inputs, authentication, and error handling.
+
+Streaming returns the response in pieces, allowing an interface to display text before the full answer is ready. Async code lets the program do other work while it waits for a request. For example, a chat page can remain responsive while a model writes. Neither technique means the application has received a complete, checked result yet.
+
+Batch processing serves a different need: it groups independent jobs for later completion. Overnight classification of many documents may suit a batch service, while a person waiting in a conversation usually needs an interactive request. Sending ordinary calls one after another is not automatically batching. Choose the method according to waiting time, independence, and the service's supported behavior.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 
@@ -218,8 +238,11 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c01-l006"></a>
 #### 006. Module quiz
 
-Review tokens (small pieces of text or other input processed by a model) versus words, current context (the instructions and information available to the model for its current response) versus saved memory, and model choice versus reasoning (the model working through a task before giving its answer) settings. Explain the difference between streaming (delivering output in pieces as it becomes available) and batching (submitting independent jobs for processing later, with a result for each job) in your own words. The original scored quiz questions are not included here. These notes help you revise; they do not submit an assessment for you.
+This quiz checkpoint asks you to distinguish concepts that are easy to confuse. A token is a unit the model processes, while a word is a unit of ordinary language. Context is information available for the current request. Saved memory, where a product supports it, has separate rules and does not mean every past detail is present.
 
+Test yourself with a support application that must answer now and classify a large archive overnight. Explain why the live conversation might use streaming, while the archive might use a batch service. Then explain why selecting a different model and enabling more reasoning are two separate choices, even if both can affect quality and waiting time.
+
+Use these notes to check your explanation after making your own attempt. The provider's original scored questions are not reproduced here, and reading a study checkpoint does not submit an assessment. You understand the material when you can explain the differences in a new example and identify which evidence would confirm that your application worked.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -323,8 +346,11 @@ Ask whether delaying the result would harm the user. Also check whether any one 
 <a id="c01-l007"></a>
 #### 007. Exercise: predict the behavior
 
-Predict what happens in four situations: too much context (the instructions and information available to the model for its current response) leaves less room for useful evidence; an output limit cuts off an answer; changing wording makes exact-text tests unreliable; and independent jobs that can wait may suit batching (submitting independent jobs for processing later, with a result for each job). Explain the cause of each result rather than remembering only the preferred setting.
+Predicting behavior means using a concept to explain what is likely to happen before you run the application. This exercise concerns four different causes: too much context, a limited response length, normal variation in wording, and work that can wait. Keep the causes separate so that one familiar setting does not become your answer to every problem.
 
+Imagine an assistant receives an entire customer archive but needs only one invoice. Irrelevant material uses space and can obscure useful evidence. Now imagine a correct explanation ends halfway through a sentence: inspect the output limit and stop reason. If the same facts appear in different wording across runs, an exact-text comparison may reject valid answers.
+
+Finally, consider thousands of independent documents that are not needed until tomorrow. A supported batch service may fit that workload better than interactive handling. For each situation, state the symptom, your likely explanation, and the check that could prove you wrong. That last step prevents a plausible guess from being treated as a confirmed diagnosis.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -352,7 +378,11 @@ Compare the output allowance, the amount of information carried into later reque
 <a id="c01-l008"></a>
 #### 008. Recap: five takeaways
 
-Keep track of tokens (small pieces of text or other input processed by a model), read stop reasons (the response field explaining why generation paused or ended), expect some variation, choose the model and reasoning (the model working through a task before giving its answer) settings separately, and match the request method to the task. A fluent answer can still be wrong. Check important facts against evidence and check that an action actually produced the requested result.
+The main ideas fit together as a practical way to evaluate a model request. Count the information you send as tokens, allow for limited context, and inspect why the response stopped. Expect some variation in language. Choose the model and any extra reasoning according to the task, rather than assuming the largest setting is always best.
+
+For a customer-support answer, first provide the relevant order evidence and the rules the assistant must follow. If the response is incomplete, check the stop reason. If it uses the wrong fact, inspect the evidence and instructions. If it takes too long, compare suitable models and request methods using the same realistic cases.
+
+Match the check to the promise you intend to make. Readable text does not establish factual accuracy, and a claim that an action succeeded does not establish that the action happened. Confirm important information against a source and verify external results directly. These habits are more useful than memorizing settings without understanding what those settings change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations)
 

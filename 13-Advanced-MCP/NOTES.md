@@ -43,7 +43,11 @@ No. The host and server must enforce the intended access and action rules.
 <a id="c13-l001"></a>
 #### 001. Let's get started!
 
-These lessons add MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope) and transport (the communication channel carrying protocol messages) behavior to the basic server (software that offers operations or information to connected clients) capabilities (operations or kinds of interaction a system supports). Keep the protocol (agreed rules for how systems exchange messages) concept separate from a Python SDK (a package of ready-made programming helpers for working with a service) option used to demonstrate it. A local example does not prove that the same setup behaves identically when hosted remotely with different authentication (checking who a caller is), sessions and deployment (putting a version of an application into an environment where it will run) conditions.
+Advanced MCP topics extend the basic tools, resources, and prompts with more ways to communicate. This course introduces sampling, notifications, roots, and transports. Each concept answers a different question: requesting model work, reporting updates, describing relevant folders, or carrying the messages between the two sides.
+
+Start by identifying the sender, receiver, and purpose of each exchange. For example, a server requesting model assistance is different from a server reporting progress on an operation. Understanding that direction is more durable than memorising the name of a Python SDK helper used in one lesson.
+
+Also separate a local teaching setup from a hosted service. Moving the server to another environment introduces questions about identity, connections, sessions, and operation under real traffic. The same example code does not prove identical behaviour there. Test the exact capabilities and deployment arrangement you intend to use together.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296349)
 
@@ -78,42 +82,66 @@ No. Client capability, policy, limits and user control still apply.
 <a id="c13-l002"></a>
 #### 002. Sampling
 
-In MCP (Model Context Protocol, a shared way for applications to connect to tools and data), sampling means a server (software that offers operations or information to connected clients) asking the connected client (software that manages a connection to a server) to run a model generation request. The client controls model access and decides how to handle the request. This differs from sampling choices within text generation. It does not give the server unlimited use of the client's credentials (keys or other proofs used to establish identity or access) or a way around the client's policy.
+In MCP, sampling means a server asking its connected client to run a model-generation request. This is different from sampling within text generation, where settings affect how output is selected. The same word has two meanings, so use the surrounding task to identify which one the lesson discusses.
+
+For example, a server handling a document task might ask the client for a short model-generated summary as part of its work. The client decides how to handle that request through its supported model access and returns an appropriate result. The server does not receive unrestricted possession of the client's credentials.
+
+The client's policies and supported capabilities still apply. A server request cannot bypass access rules merely by being part of the protocol. Keep the requested model work, its authorization, and the returned result visible so you can explain who was responsible for each step.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296288)
 
 <a id="c13-l003"></a>
 #### 003. Sampling walkthrough
 
-The example server (software that offers operations or information to connected clients) sends a generation request. A client (software that manages a connection to a server) callback (a function another part of the program calls when an event or request occurs) converts the messages to the client's model API (an interface that lets one program request work or data from another) and returns a result in the supported format. Preserve roles and content and handle failures. Exact helper names and options depend on the SDK (a package of ready-made programming helpers for working with a service) version; understand the direction of the exchange before memorizing a function name. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling means an MCP server asking its client to run a model request.
+The sampling walkthrough follows a model request from server to client and back. The server prepares a generation request. The client receives it through a callback, which is a function invoked when that event occurs. The callback translates the supported messages into a request for the client's model service and returns the result.
+
+Follow one small example, such as asking for a summary of supplied text. Identify the input the server sends, how roles and content are preserved, and how the generated response is represented on the way back. A failed model request must return a meaningful failure rather than a fabricated summary.
+
+Exact SDK helper names and options can change. Learn the direction and responsibility of the exchange first, then check the version-specific implementation. Successful communication also does not establish that the generated summary is correct; the application still needs checks suited to the task and its evidence.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295172)
 
 <a id="c13-l004"></a>
 #### 004. Log and progress notifications
 
-Logs describe diagnostic events. Progress updates report how far an operation has advanced. Notifications (one-way messages that do not require matching responses) do not require matching response messages. Neither 'started' in a log nor a completed progress count proves that the requested output is correct. Wait for and inspect the final result or error.
+Logs and progress notifications both report information, but they serve different purposes. A log describes a diagnostic event, such as a connection attempt or an error. A progress update reports how far an operation has advanced. A notification is a one-way message that does not require a matching response.
+
+For a job processing documents, a progress update might report that several items have been processed. A log may explain why one item could not be read. Neither message is the same as the final result of the original request. “Started” proves less than completion, and completion counts do not establish correct content.
+
+Use updates to understand activity while still waiting for the operation's result or error. Preserve their relationship to the relevant job. When correctness matters, inspect the actual output rather than treating a full progress bar or an optimistic log message as sufficient evidence.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296284)
 
 <a id="c13-l005"></a>
 #### 005. Notifications walkthrough
 
-Connect client (software that manages a connection to a server) handlers (code responsible for responding to a particular event or request) that display logs and progress. Associate each update with the relevant operation and still wait for its final result. The course distinguishes a session-wide logging callback (a function another part of the program calls when an event or request occurs) from progress callbacks for individual calls. Test disconnections and failures as well as the case where every update arrives normally. Notification means a one-way message that does not require a matching response.
+The notifications walkthrough connects client functions that receive and display updates from the server. A handler is code that responds to an incoming event. The lesson distinguishes a logging callback associated with the session from progress callbacks associated with individual calls. Each update needs enough context to be interpreted correctly.
+
+Imagine two document operations running at once. Their progress messages must remain associated with the appropriate operation; otherwise, one job's update could appear to describe the other. Even when the display reports full progress, wait for the final result and check what the operation produced.
+
+Test missing updates, failed calls, and disconnections as well as normal operation. A client should not remain stuck displaying “running” forever after a connection is lost. Notifications improve visibility into the work, but they do not replace final results, error handling, or a check that the user's intended outcome occurred.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/291036)
 
 <a id="c13-l006"></a>
 #### 006. Roots
 
-Roots (MCP client-supplied locations describing relevant filesystem scope) tell an MCP (Model Context Protocol, a shared way for applications to connect to tools and data) server (software that offers operations or information to connected clients) which filesystem locations are relevant. They describe scope but are not an operating-system sandbox (an enforced isolated environment that restricts what code can access or change). The server must enforce which paths it may read, write or resolve. Advertising an allowed folder is not the same as code that blocks access outside it.
+Roots describe filesystem locations relevant to an MCP interaction. The client tells the server which locations are in scope for the task. This helps the server understand where useful work belongs, but the description is not an operating-system sandbox. A sandbox is an enforced restriction on what a program can access.
+
+For example, announcing a project folder does not by itself stop server code from opening a file elsewhere. The implementation must check requested paths and enforce the intended read or write limits. A model following a polite instruction is different from code that rejects an out-of-scope operation.
+
+Keep declared scope and enforced permission separate when explaining roots. They can support careful operation, but they do not replace access controls. Verify both the intended folder and the actual path used for an operation, especially when the task can change files or expose private contents.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296289)
 
 <a id="c13-l007"></a>
 #### 007. Roots walkthrough
 
-The example uses root URIs (identifiers for resources; they need not be public web addresses) and messages asking for the available roots (MCP client-supplied locations describing relevant filesystem scope). Resolve the actual path and validate access before reading or writing. Account for traversal (using path components such as .. to try to reach outside the intended folder) and filesystem links (a filesystem entry that points to another path). A text starts-with check can confuse similarly named folders; matching the beginning of a string does not establish that a path stays inside the permitted directory.
+The roots walkthrough uses URIs to identify relevant locations and messages that request the available roots. Before reading or writing, resolve the actual filesystem path and check that it stays inside the permitted area. A textual folder name alone may not reveal where the operating system will ultimately access data.
+
+Path traversal uses components such as two dots to move toward a parent folder. Filesystem links can point from one location to another. A basic string-prefix test also confuses similarly named folders: a name beginning with the allowed folder's text is not necessarily inside that folder.
+
+Use path handling that understands the filesystem and apply the caller's access rules. Test attempts to leave the intended area as well as normal files inside it. Roots communicate scope, while implementation checks enforce that scope. A listed root does not establish that every possible path argument is safe.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/295839)
 
@@ -148,35 +176,55 @@ Stdout carries protocol messages. Incidental text can corrupt the expected messa
 <a id="c13-l008"></a>
 #### 008. JSON message types
 
-Requests have IDs and receive a matching result or error. Notifications (one-way messages that do not require matching responses) are one-way updates without a matching response. Initialization (the opening setup exchange that prepares a connection for ordinary operations) exchanges protocol (agreed rules for how systems exchange messages) and capability (an operation or kind of interaction a system supports) information before ordinary operations begin. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) supports messages in both directions when the relevant capabilities are supported. Distinguish the kind of message before deciding how to handle it.
+MCP messages use structured JSON data and distinguish requests, responses, and notifications. JSON is a text format for named fields, values, and lists. A request carries an ID so its response can be matched to it. The response supplies a result or an error. A notification does not require a matching response.
+
+If several operations are active, matching IDs prevent one result from being mistaken for another. Before ordinary work begins, initialization exchanges protocol and capability information. Capabilities describe supported kinds of interaction, helping both sides understand what the connection can actually do.
+
+MCP can support messages in both directions when the relevant capabilities are available. Determine the message kind and direction before deciding how to handle it. Receiving a notification does not create an unanswered request, and receiving a well-formed response does not by itself establish that the underlying business result is correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296290)
 
 <a id="c13-l009"></a>
 #### 009. The STDIO transport
 
-With STDIO (communication through a program's standard input and standard output streams), a local client (software that manages a connection to a server) starts a server (software that offers operations or information to connected clients) as a subprocess (a separate program started and managed by another program) and exchanges protocol (agreed rules for how systems exchange messages) messages through standard input and standard output (the standard output channel a program writes to). Keep unrelated logs off protocol stdout. A process starting successfully does not prove that initialization (the opening setup exchange that prepares a connection for ordinary operations) completed or that a service operation returned a valid result. Check each stage separately. Transport means the communication channel carrying protocol messages.
+STDIO is a transport that exchanges messages through a program's standard input and standard output streams. A transport is the channel carrying protocol messages. In this local arrangement, the client starts the server as a subprocess, meaning a separate program that the client launches and manages.
+
+Standard output carries protocol data, so unrelated diagnostic text must not be mixed into it. An extra printed log line can be mistaken for part of the message stream and break communication. Keep logs on an appropriate separate channel while preserving the expected message structure.
+
+Check the stages separately: the server process starts, initialization completes, and a requested operation returns the expected result. A visible running process establishes only the first stage. Local communication also does not remove the need for path checks, caller access rules, or accurate reporting of an operation's outcome.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296291)
 
 <a id="c13-l010"></a>
 #### 010. The StreamableHTTP transport
 
-Streamable HTTP (the MCP transport for exchanging messages with a hosted server over HTTP) supports connections to remotely hosted MCP (Model Context Protocol, a shared way for applications to connect to tools and data) servers (software that offers operations or information to connected clients) through the protocol (agreed rules for how systems exchange messages)'s supported response and streaming (delivering output in pieces as it becomes available) patterns. Add suitable authentication (checking who a caller is) and deployment (putting a version of an application into an environment where it will run) controls. A remote service needs deliberate connection and session handling. Moving local process code to a server does not automatically supply those operating requirements. Transport means the communication channel carrying protocol messages.
+Streamable HTTP is an MCP transport for communicating with a hosted server over HTTP. HTTP is the request-and-response protocol commonly used by websites and web APIs. Unlike a local STDIO process, a remote service needs deliberate handling of network connections, identity, and the supported response or streaming patterns.
+
+For example, several application instances may connect to the same hosted document service. The service must identify callers, apply their access limits, and manage connections in the way its chosen implementation supports. Starting an old local example on a remote computer does not automatically provide these controls.
+
+Keep transport behaviour separate from the work offered by the server. A reachable endpoint proves communication is possible, while a successful authenticated operation and verified result prove more. Confirm the protocol and SDK behaviour used by the actual deployment, and test failures as well as the ordinary case before relying on the connection.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296287)
 
 <a id="c13-l011"></a>
 #### 011. StreamableHTTP in depth
 
-An established HTTP (the communication protocol commonly used by websites and web APIs) response stream (delivering output in pieces as it becomes available) can carry server (software that offers operations or information to connected clients) messages. The server does not need a general ability to call an unknown URL (the address used to locate a page or other reachable resource) on the client (software that manages a connection to a server). Distinguish POST (an HTTP request method used to send data to a service) responses, event streams and request IDs. Verify the protocol (agreed rules for how systems exchange messages) and SDK (a package of ready-made programming helpers for working with a service) version before treating the example's exact routing (choosing which model, tool or process should handle a request) behavior as a rule for every implementation. Streamable HTTP means the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) transport (the communication channel carrying protocol messages) for exchanging messages with a hosted server over HTTP.
+Streamable HTTP can carry server messages over an established HTTP response stream. A stream delivers pieces over time rather than waiting to return everything together. This lets the two sides exchange supported messages without giving the server a general ability to open arbitrary connections to an unknown client address.
+
+Distinguish the HTTP exchange from the MCP message inside it. POST is an HTTP method for sending data to a service. An event stream can carry updates, while request IDs associate protocol responses with requests. These details answer different questions about how the communication travels and which operation it belongs to.
+
+The exact handling shown in a walkthrough depends on the protocol and SDK version. Understand the communication direction before treating a particular routing arrangement as universal. Test the real connection, including interrupted streams and errors, rather than assuming every hosted implementation uses the example's precise behaviour.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296286)
 
 <a id="c13-l012"></a>
 #### 012. State and the StreamableHTTP transport
 
-Stateful (keeping session information that later requests rely on) sessions may require coordination when requests reach different server (software that offers operations or information to connected clients) replicas (another running instance of the same service). Stateless (processing a request from supplied inputs without relying on saved session state) operation can simplify scaling but may change the server-initiated behavior shown in an example. SDK (a package of ready-made programming helpers for working with a service) options for JSON (a common text format for data made of named fields, lists and values) responses, streaming (delivering output in pieces as it becomes available) and session state depend on implementation. Test the actual deployment (putting a version of an application into an environment where it will run) mode and features you intend to use together. Streamable HTTP means the MCP (Model Context Protocol, a shared way for applications to connect to tools and data) transport (the communication channel carrying protocol messages) for exchanging messages with a hosted server over HTTP (the communication protocol commonly used by websites and web APIs). Transport means the communication channel carrying protocol (agreed rules for how systems exchange messages) messages.
+State is information retained between related requests. A stateful session relies on some retained session information; a stateless arrangement processes a request from its supplied inputs without depending on that saved session state. These choices affect how a hosted MCP service manages connections and scales across running instances.
+
+A replica is another running instance of the same service. If related requests reach different replicas, a stateful design may need coordination so the next instance has the required information. Stateless operation can simplify some scaling concerns, but it may change the server-initiated interactions demonstrated by a particular example.
+
+SDK options for session state, JSON responses, and streaming depend on the implementation. Do not combine settings merely because each works separately in a different demonstration. Test the exact deployment mode and capabilities you intend to use together, including failures and reconnects, and verify what state each operation actually requires.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296285)
 
@@ -211,8 +259,11 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c13-l013"></a>
 #### 013. Assessment on MCP concepts
 
-Explain MCP (Model Context Protocol, a shared way for applications to connect to tools and data) sampling (an MCP server asking its client to run a model request), notifications (one-way messages that do not require matching responses), roots (MCP client-supplied locations describing relevant filesystem scope), JSON (a common text format for data made of named fields, lists and values) messages and the trade-offs between local and remote transports (the communication channel carrying protocol messages). Earlier saved records report an assistant-submitted 10/10 result with the survey still outstanding. A recorded score does not replace your own practice on new situations. No new assessment is submitted by reading these notes.
+This review connects the advanced MCP concepts to realistic interactions. Explain how a server requests model work through sampling, how notifications report information without matching responses, and how roots describe relevant folders without enforcing a sandbox. Then distinguish protocol message types from the transport that carries those messages.
 
+Try comparing a local document server using STDIO with a hosted service using Streamable HTTP. Identify how the connection starts, who manages it, what access checks are needed, and what happens when an operation fails. Explain why a completed progress count does not prove a document was updated correctly.
+
+Earlier saved records report an assistant-submitted 10/10 result with a survey still outstanding. That historical record does not replace your own practice on unfamiliar situations. These notes do not reproduce the scored questions or submit a new assessment. Use your explanation to identify concepts that still need review.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -316,7 +367,11 @@ List what the later request needs to know about the earlier exchange. Where is t
 <a id="c13-l014"></a>
 #### 014. Wrapping up
 
-Combine protocol (agreed rules for how systems exchange messages) knowledge with authentication (checking who a caller is), path validation, observability (being able to inspect behavior through useful logs, measurements and traces) and realistic transport (the communication channel carrying protocol messages) tests. Use the expanded MCP (Model Context Protocol, a shared way for applications to connect to tools and data) notes for further diagrams and explanations. The professional certification remains a separate process from these course items. Check understanding by explaining who sends each message, who authorizes the action and how the result is verified.
+Advanced protocol knowledge becomes useful when it helps you build and diagnose a dependable connection. Combine message direction and transport concepts with authentication, path validation, and observability. Observability means being able to inspect useful logs, measurements, and traces to understand what happened, rather than guessing from a final success message.
+
+For any operation, explain who sends the request, who authorizes access, who performs the action, and how the outcome is checked. For a file change, that chain ends with evidence of the saved content. For a model request, it includes checking whether the answer follows the supplied evidence and requirements.
+
+Use the expanded MCP notes for diagrams and further explanations, then practise with new scenarios without looking. Course items and professional certification are separate processes. Completing a lesson or survey does not by itself settle external registration requirements or demonstrate independent technical understanding.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/model-context-protocol-advanced-topics/296350)
 

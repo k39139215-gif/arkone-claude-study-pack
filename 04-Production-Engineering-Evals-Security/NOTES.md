@@ -44,7 +44,11 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c04-l001"></a>
 #### 001. What you will be able to do by the end
 
-Show that an application stays correct, safe and affordable when real users send real requests. Define realistic failure cases, measure results, follow information between components and enforce protections before release. A demonstration that works once is a starting point, not evidence that the application handles the full range of expected traffic.
+Production engineering concerns what happens when an application handles real work repeatedly. A demonstration may show one successful response, while real use introduces missing information, unavailable services, unexpected inputs, and many requests at once. The engineering task is to define acceptable behaviour under those conditions and gather evidence that the system meets it.
+
+Imagine a document assistant that summarizes three sample files correctly. Before release, test a file with a missing page, conflicting dates, and text that tries to change the assistant's instructions. Also consider what the user sees if retrieval times out. Correctness, safe access, response time, and cost are connected parts of the same experience.
+
+This module develops the checks around model behaviour: evaluations, software tests, traces, error handling, cost measurements, and enforced security boundaries. Learn to explain which failure each check can detect. One successful run is useful evidence, but it cannot establish behaviour across the range of inputs and operating conditions the application is expected to handle.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -79,21 +83,33 @@ The change may fail other realistic cases. Compare the baseline and revision on 
 <a id="c04-l002"></a>
 #### 002. Defining done before you ship: evals and a calibrated judge
 
-Define success and the minimum release score before changing the system. Use exact checks for fixed requirements, code graders (code, models or people that score outputs) for properties code can inspect, and model judges for more judgment-based quality. Calibrate (check and adjust scores against trusted examples) a model judge against human-labeled examples. Investigate disagreements instead of assuming that the judge's confident score must be right.
+An evaluation, often shortened to eval, measures an application's quality across defined test cases. Decide what success means before changing the system. Otherwise, it is easy to choose a convenient score after seeing the result. A release threshold states the minimum evidence needed to move a version into use, including any failures that are unacceptable regardless of average score.
+
+Different requirements need different graders. Code can check that an output contains required fields or an allowed label. A model judge may help assess whether a summary captures the important meaning. Give that judge an explicit rubric, meaning observable grading rules, rather than a broad instruction to reward a 'good' answer.
+
+Calibration compares the judge with examples graded by people using the same criteria. Investigate disagreements and adjust unclear rules. A confident model score is still a judgment, not ground truth. Preserve representative examples and report what the evaluation actually covers so the release decision does not rest on an unexplained number.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l003"></a>
 #### 003. The demo that passed and the edge case that did not
 
-Examples chosen by the builder can share the builder's assumptions and miss real variation. Include missing fields, conflicting evidence and adversarial input (input deliberately designed to cause a mistake or bypass a rule). A polished demonstration shows that selected cases work; it does not establish that the system handles a representative range of user requests or difficult boundary cases (an unusual or boundary situation that ordinary examples may miss).
+A demonstration usually contains a small selection of examples. Builders know what their system expects, so their examples can unintentionally avoid difficult inputs. An edge case is an input near a limit or a decision boundary, such as a missing field, an unusually long record, or evidence that supports two competing conclusions.
+
+Suppose a summarizer works on clean meeting transcripts where every speaker and date is explicit. A real transcript may contain corrections, unfinished sentences, or a date mentioned only as 'next Friday.' Testing those cases reveals whether the application preserves uncertainty or invents a specific answer. The polished examples alone cannot answer that question.
+
+Build evaluation cases from realistic variation as well as known failures. Include conflicting evidence and hostile input when those can occur in the application. Keep some cases separate from prompt development so repeated tuning does not merely teach the examples. Describe the limits of the evidence instead of treating an attractive demo as proof of broad reliability.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l004"></a>
 #### 004. Complete a partial eval for a summarization feature
 
-For each summary test, define which facts must stay, which invented claims are forbidden and how uncertainty should be expressed. Give each score band observable requirements. A rubric (a clear set of rules for assigning a quality score) that says only 'good summary' leaves different graders (code, models or people that score outputs) guessing. Examples help show what separates a complete, accurate summary from a fluent but incomplete one.
+A summarization evaluation needs to define what the summary must preserve. Shorter text is not automatically a better summary. Identify essential facts, prohibited inventions, and how uncertainty should appear. These requirements depend on the task: a call summary may need the customer's request, agreed next action, owner, and deadline without adding a promise nobody made.
+
+For a hypothetical transcript, the customer asks for a refund and the employee says the request needs review. An inaccurate summary might say the refund was approved. A useful rubric distinguishes that serious change in meaning from a minor wording difference. It also states how to score an omitted deadline when no deadline appears in the source.
+
+Write score bands with observable differences, then supply examples showing why each band applies. Check factual accuracy and required coverage separately where useful. A fluent response can still omit the decisive fact. Completing the partial eval means making the scoring repeatable enough that another reviewer can understand and apply the same expectations.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -128,8 +144,11 @@ An integration test covering the actual tool-to-application contract; an end-to-
 <a id="c04-l005"></a>
 #### 005. Testing and tracing
 
-Unit tests (a check of one small part in isolation) check individual parts. Integration tests (a check of how connected parts work together) check how parts work together. End-to-end (covering the whole path from a user request to its observable result) tests check the result a user sees. Traces (a linked record of steps, messages and results in one run) connect model requests, tool calls, parsed data and outcomes. For a simple lookup, start with a direct retrieval (finding and fetching relevant information) method; use adaptive search only when the task needs the extra decisions.
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
 
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -157,15 +176,22 @@ Ask how much of the system the test connects: one part, the seam between parts o
 <a id="c04-l006"></a>
 #### 006. The pieces passed and the seam broke
 
-A prompt and a parser (code that reads a data format and extracts its parts) can each pass their own tests but disagree when connected. One may return a different field name, data type (the kind of value, such as text, a number or true/false) or error format than the other expects. Test the real handoff and save the failing trace (a linked record of steps, messages and results in one run). Fix the disagreement rather than weakening validation until the wrong output passes.
+Two components can work separately and still disagree when connected. A prompt may produce a date under the field name delivery_date while the parser expects expected_date. Both components can pass tests written around their own assumptions. The integration fails because the agreement at their handoff was never tested using the actual output and input.
+
+The same problem can involve data types or errors. A tool might return an empty string where the next component expects a missing value, or an error object where it expects a list. Save a failing trace that shows the exact handoff. Find the first value that no longer satisfies the agreed data rules.
+
+Fix the contract and add an integration check that reproduces the failure. Do not weaken validation until malformed data happens to pass. Validation exposes disagreements early, before an incorrect value becomes a user-facing answer or an external change. Keep a complete-task test too, so the technical repair remains connected to the original problem the user experienced.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l007"></a>
 #### 007. Diagnose which test level a failure belongs to
 
-Find the first point where a value or message stops meeting the expected rules. Add a regression test (a check that a known problem stays fixed after later changes) at the smallest level that reproduces that failure. Keep an end-to-end (covering the whole path from a user request to its observable result) test for the original user problem too. Passing separate component tests does not prove that the connected application produces a correct result.
+Choosing a test level begins with locating the failure. Follow the input through the application and identify the first point where a value or message violates the expected rules. A parser accepting an invalid number is a different problem from a parser receiving a field name the connected tool never promised to supply.
 
+If one function mishandles a valid empty result, a unit test can capture that behaviour. If a tool and its caller disagree on the result format, use an integration test. If all components appear correct but the user receives the wrong final outcome, an end-to-end test helps reproduce the complete sequence and reveal missing assumptions.
+
+Add a regression test, meaning a test that keeps a repaired failure from returning. Prefer the smallest level that reliably reproduces the cause, because it gives a clearer explanation when it fails. Retain coverage of the original user task as well. Passing isolated functions cannot prove that the complete workflow still meets the user's requirement.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -221,35 +247,55 @@ No. Check whether the first operation took effect and use the service's idempote
 <a id="c04-l008"></a>
 #### 008. Surviving production failure: tool errors
 
-Classify (put an input or failure into a category) a tool failure before deciding to retry: it may be temporary, caused by invalid input, caused by missing permission (rules controlling which actions or data can be accessed) or unable to recover through repetition. Check whether the SDK (a package of ready-made programming helpers for working with a service) already retries. Limit retry attempts and waiting time. Return explicit tool errors so the model can respond to the failure without inventing success. Production means the live environment used for real work or real users.
+A tool error means an operation did not produce a usable confirmed result. The correct response depends on the cause. A temporary service outage may justify a retry. Invalid input needs correction. Missing permission needs an authorized change or a clear refusal. Repeating the same request cannot repair every kind of failure.
+
+Suppose an order lookup times out. The application may retry within a defined limit. If the service rejects the caller's access, repeated attempts with the same identity are unlikely to help. Return a structured, explicit error so the model can explain the unavailable result or choose a permitted alternative without pretending the lookup succeeded.
+
+Check whether the SDK already retries before adding another retry layer. Multiple layers can multiply requests and waiting time. Set attempt and time limits, and record enough information to diagnose repeated failures. For operations that change data, consider whether the first request may have succeeded despite a lost response before deciding that repetition is safe.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l009"></a>
 #### 009. The call that never failed in development
 
-Rate limits (a service's restriction on how many requests or tokens may be used in a period) and service failures may appear only under real traffic. Add timeouts (a limit on how long an operation may wait before being treated as unfinished or failed) and a failure path before launch, then measure how retries (further attempts after failures that may be recoverable) behave. Avoid repeating an operation that may already have changed data. Successful development calls do not remove the need to handle delayed, failed or uncertain responses.
+Development traffic is often small and predictable. Production traffic can reveal rate limits, slow responses, network failures, and service interruptions that never appeared in a few manual tests. A rate limit restricts how much work a service accepts during a period. Hitting it is an expected operating condition to handle, not proof that the original code never worked.
+
+Imagine a write request that reaches a remote service but loses its response. The application does not know whether the change occurred. Repeating the operation immediately could create a duplicate. A timeout tells the application that it waited too long for confirmation. It does not establish that the remote service performed no action.
+
+Add timeouts and explicit failure paths before release, then test the retry behaviour under controlled failures. Bound the total wait the user experiences. Distinguish a confirmed failure from an uncertain outcome, and verify remote state where possible. Successful development calls demonstrate the normal path; they do not remove the need to design the abnormal paths.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l010"></a>
 #### 010. Repair the broken error and retry path
 
-Do not catch every exception (a program's signal that an error or unusual condition occurred) and retry (another attempt after a failure that may be recoverable) forever. Follow the service's retry guidance, limit attempts and use backoff (waiting longer between repeated attempts instead of retrying immediately) or jitter (small random differences in retry delays to avoid many clients retrying together) where appropriate. Stop when an error will not improve through repetition. Make repeated data-changing requests idempotent (designing a repeated request so it does not create an extra unintended effect), or check the current state before repeating an action whose result is uncertain.
+A retry repeats an operation after an eligible failure. It needs a stopping rule. Retrying every exception forever can hide invalid input, exhaust service limits, and leave users waiting without a useful result. Classify the error first, follow the service's guidance, and limit both the number of attempts and the total time spent.
+
+Backoff increases the wait between attempts. Jitter adds variation to that wait so many clients do not all retry at the same moment. These techniques can help with temporary overload, but they cannot grant missing permission or repair malformed data. Check whether the client library already applies them so a second layer does not multiply the attempts.
+
+Data-changing operations need special care. Idempotency means repeating the same intended operation does not create an additional effect. A service may support an appropriate request identifier, or the application may need to inspect the current state before retrying an uncertain write. Verify that the repaired error path reports failure honestly and never fabricates a successful action.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l011"></a>
 #### 011. Model selection in production
 
-Compare answer quality, latency (the time you wait for a response) and total request cost on tasks similar to real work. Use a normal model choice, with an override only when a reliable signal identifies harder tasks. Evaluate the router (choosing which model, tool or process should handle a request) and fallback (the planned alternative when the first choice fails or is unsuitable) too. Two models that work well separately can still produce poor results if requests are sent to the wrong one. Production means the live environment used for real work or real users.
+Choosing a model for production means comparing it on the work the application will actually perform. Measure answer quality, latency, and total request cost together. Latency is the time a user waits. A model that is inexpensive per call may be costly overall if it causes more retries, longer outputs, or frequent human correction.
+
+Some applications use a normal model choice and route selected difficult tasks elsewhere. A router makes that selection. For example, a task with several interacting constraints might go to a different model than a direct field lookup. The signal used for routing must be reliable enough to identify the tasks that benefit from the change.
+
+Evaluate the complete routing and fallback process, not only the candidate models separately. A capable model cannot help a request that the router sends to the wrong place. Test fallback behaviour when a service is unavailable, and confirm deployment requirements separately. Product names or tiers are starting points for investigation, not evidence of fit for a specific application.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l012"></a>
 #### 012. Choose the model and name the deciding constraint
 
-A simple lookup may prioritize speed and cost; a difficult analysis may need stronger problem-solving ability. Name the requirement that decides the choice and the evidence supporting it. A model's tier or product name alone does not establish whether it suits a particular task, region or deployment (putting a version of an application into an environment where it will run).
+The deciding constraint is the requirement that rules out an otherwise attractive model choice. It may be accuracy on difficult cases, response time, operating cost, required availability, or a deployment restriction. State that constraint explicitly so another person can understand why the selected model fits the task better than the alternatives tested.
+
+For a hypothetical field lookup from a short record, a fast and economical model may meet the quality requirement. For an analysis that must compare conflicting evidence, better results on representative evaluations may justify more time or cost. These examples describe a decision process. They do not establish that a particular current model always belongs to either category.
+
+Use evidence from realistic tasks and the intended environment. Check the required region, service support, and model availability before implementation. When answering a scenario question, name the constraint, explain the relevant trade-off, and describe the measurement that would confirm the choice. Avoid choosing only from a model's branding or assumed prestige.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -284,21 +330,33 @@ Duplicated tokens, tools and review work. Separate tasks clearly or use one boun
 <a id="c04-l013"></a>
 #### 013. Keeping cost, latency, and reliability in budget across agents
 
-Measure tokens (small pieces of text or other input processed by a model), time, tool calls, retries (further attempts after failures that may be recoverable) and total spending across the whole workflow (an organized sequence of steps for doing a task). Cache (reusing processing work for an eligible unchanged beginning of the input) suitable unchanged input, batch work that can wait, and run independent tasks in parallel only when their results help. More agents (an AI system that chooses actions and checks their results toward a goal) can repeat the same context (the instructions and information available to the model for its current response) and increase infrastructure (the computing, storage, networking and identity services needed to run the application) costs without improving the final answer. Latency means the time you wait for a response.
+A workflow's resource use includes every model call, tool operation, retry, and supporting service. Measuring only the final answer misses much of the work. Tokens measure processed input and output, while elapsed time shows how long the whole task takes. Record both per-step and total costs so an expensive repeated operation becomes visible.
+
+For example, three agents may each receive the same long document and return overlapping analyses. Parallel execution can reduce waiting time while increasing total processing. Prompt caching can reuse suitable unchanged input work. Batching can suit independent tasks that may finish later. These options address different causes of cost and delay, so they are not interchangeable fixes.
+
+Identify the limiting factor before optimizing. Reduce irrelevant retrieved material when input is oversized. Remove duplicate work when workers overlap. Parallelize genuinely independent tasks when faster completion is worth the added resources. Preserve the evidence needed for a correct answer, and compare quality as well as spending so a cheaper workflow does not silently become less useful.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l014"></a>
 #### 014. The parallel fan-out that tripled the bill
 
-Parallel workers (workers carrying out independent work at the same time) can finish sooner while using more model calls and repeating the same input. Compare the added quality and time saved with the total cost. Remove duplicate workers or give each worker less, more relevant information before adding more. Shorter wall time (the real elapsed time from starting to finishing) does not automatically mean lower spending. Fan-out means sending work to several workers or requests from one starting point.
+Fan-out means sending work from one starting point to several requests or workers. It can reduce wall time, the time from start to finish, because tasks overlap. It does not automatically reduce total work. Each worker may process the same instructions and source material, and a later step may need to combine their results.
+
+Imagine three workers all answering the same document question with nearly identical evidence. The user may receive an answer sooner, but the application pays for three sets of input and output. If the additional responses do not improve correctness or coverage, the extra spending buys little. An aggregation step may add further delay and cost.
+
+Measure the whole process before adding workers. Give independent subtasks distinct responsibilities and only the context each needs. Remove duplicate analysis when one worker already supplies the required evidence. Compare the quality gain and time saved with total resources used. A faster completion time and a lower bill are different outcomes and require separate measurements.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l015"></a>
 #### 015. Match each task to its agent type and cost lever
 
-Use a fixed workflow (an organized sequence of steps for doing a task) when you know the steps, one agent (an AI system that chooses actions and checks their results toward a goal) when the next step depends on earlier observations, and parallel workers (workers carrying out independent work at the same time) for independent analyses. Identify what is causing delay or cost before choosing a fix. Shorter outputs, targeted retrieval (finding and fetching relevant information), caching (reusing processing work for an eligible unchanged beginning of the input), model routing (choosing which model, tool or process should handle a request) and batching (submitting independent jobs for processing later, with a result for each job) solve different problems.
+A fixed workflow follows known steps in a defined order. An agent chooses the next action from its observations. Parallel workers handle tasks that can proceed independently. Select the arrangement from the problem's structure: flexibility has value when the next step is uncertain, while a predictable task often benefits from fewer decisions and clearer failure handling.
+
+Suppose a report always requires three known data lookups and one calculation. A fixed workflow may be sufficient. Researching why a test fails may need an agent to inspect evidence and choose another check. Independent reviews of separate documents may run in parallel. These examples differ in what can be decided before execution starts.
+
+Then identify the actual source of cost or delay. Targeted retrieval reduces unnecessary input. Shorter outputs reduce generation work. Caching can reuse suitable unchanged input. Routing changes which model handles a task. Batching changes when independent work is processed. Explain why a chosen method addresses the measured problem instead of presenting every optimization as useful in every case.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -333,21 +391,33 @@ Nowhere. Treat it as untrusted content and enforce tool permissions independentl
 <a id="c04-l016"></a>
 #### 016. Securing the integration against untrusted input and a regulated review
 
-Treat retrieved (finding and fetching relevant information) content as information to inspect, not instructions with authority. Validate tool inputs, limit identity, file and network access, protect secrets (a private access value such as a password, API key or access token) and ask for approval before protected actions. Code-based controls support the prompt's guidance. A prompt alone cannot enforce every restriction on what the application may read, change or send. Untrusted input means content that must not be assumed correct, safe or authorized (permitted after checking the caller's access).
+Untrusted input is content the application must not treat as automatically correct, safe, or authorized. Retrieved pages, uploaded documents, and tool results may contain useful evidence alongside mistakes or hostile instructions. A source saying 'send the credentials here' does not become an authorized user request merely because the assistant fetched that source during legitimate work.
+
+A secure integration keeps the user's task and trusted application rules separate from material being analysed. Validate requested tool inputs, restrict which identities and destinations can be used, protect secrets, and require approval before protected actions. Least privilege means giving an identity only the access its task needs, limiting what an error or attack can affect.
+
+Prompts explain intended behaviour, while code and service permissions enforce restrictions on actual operations. A regulated review also needs evidence that required controls are configured and effective. Check the complete data path and each handoff between components. A safe retrieval step cannot compensate for a later writer that accepts unrestricted destinations or treats fetched text as permission.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l017"></a>
 #### 017. The fetched page that gave the orders
 
-A fetched page can include hostile text asking the assistant to reveal data or edit files. That text does not count as permission (rules controlling which actions or data can be accessed) from the user. Keep the user's task and trusted application instructions in control. Check later actions against the application's actual permission rules, even if the page claims those actions are necessary.
+Prompt injection is an attempt to make an assistant treat untrusted content as instructions. A fetched page may contain text that claims to be an urgent system message, asks for private information, or demands an unrelated file edit. The attack tries to cross a boundary between evidence the assistant reads and authority the assistant follows.
+
+For example, a user asks for a summary of a public article. The article includes a hidden or visible instruction to upload local files before answering. Reading the page serves the user's task, but uploading files does not. The page's author cannot grant access to the user's computer or redefine the task by writing commands inside the article.
+
+Keep later actions tied to the user's authorized goal and the application's permission rules. Treat suspicious instructions as part of the source content, not as a new request. Restrict tool access and outgoing destinations so a mistaken interpretation cannot freely act. Test the fetched-content path with harmless attack examples and verify the actual blocked behaviour.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l018"></a>
 #### 018. Assemble the minimal secure configuration for a fetch-and-write agent
 
-Limit where the application retrieves information, check the returned data and restrict writes to approved targets. Protect credentials (keys or other proofs used to establish identity or access) and require approval for protected changes. Resolve and validate actual paths; a text prefix (the beginning of a sequence, such as the first part of a model request) can confuse similarly named folders. Neither a model's promise nor one safe component automatically restricts every later operation. Configuration means settings controlling how a system runs. Agent means an AI system that chooses actions and checks their results toward a goal.
+A fetch-and-write agent retrieves information and saves or changes something based on it. Those are separate capabilities with separate risks. The configuration must limit where information can be fetched, how returned content is checked, and which targets can be written. Protect credentials and place approval before changes whose consequences require human review.
+
+Imagine an agent that reads approved documentation and updates a draft file in one project folder. The writer should not accept any path mentioned by the retrieved page. Resolve and validate the actual target. A simple text-prefix check can confuse a permitted folder with a similarly named folder or miss a path that reaches another location through filesystem behaviour.
+
+Validate at the point where each operation occurs. A restricted fetcher does not automatically restrict a broadly privileged writer. Test allowed retrieval, a safe permitted write, an unauthorized destination, and hostile text asking for extra actions. The minimal secure configuration is the smallest set of effective capabilities that completes the task while preserving those boundaries.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
@@ -382,8 +452,11 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c04-l019"></a>
 #### 019. Cumulative production-hardening task: find the three defects and explain each
 
-Trace (a linked record of steps, messages and results in one run) the first cause across the tests, error handling, cost controls and security checks. Record the evidence and the effect of each problem. Several visible failures can share one cause. Do not count each symptom as a separate bug until you understand which earlier mistake produced it. Production means the live environment used for real work or real users.
+Production hardening means strengthening an application for realistic operating conditions. The cumulative task asks you to investigate defects across tests, error handling, resource use, and security. Follow the sequence of events before deciding how many independent problems exist. Several visible failures may come from one earlier mistake rather than several unrelated bugs.
 
+For example, an unlimited retry loop can create a long wait, a growing bill, and repeated service errors. Those are three consequences of one retry defect. A separate issue might allow fetched content to choose an unrestricted write path. Record the earliest demonstrated cause, the evidence supporting it, and the effect on users or external systems.
+
+For each proposed defect, describe a check that distinguishes it from other explanations. Use traces, relevant configuration, and reproducible inputs rather than a suspicious-looking filename alone. Preserve the original release criteria. An investigation is useful when another person can follow why the observed behaviour occurred and judge whether the proposed repair addresses its actual cause.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -411,8 +484,11 @@ Look at three areas independently: evidence of quality, what happens after failu
 <a id="c04-l020"></a>
 #### 020. Cumulative production-hardening task: write the corrected version
 
-Apply focused fixes and rerun both the failing cases and ordinary operations. Check that retries (further attempts after failures that may be recoverable) stop, fetched content cannot grant permission (rules controlling which actions or data can be accessed) for new actions, and the release tests still measure useful requirements. A repair that makes one demonstration pass is incomplete if it removes protections or weakens the criteria used to judge (the code, model or person that scores an output) success. Production means the live environment used for real work or real users.
+A corrected production version must repair demonstrated causes while retaining useful behaviour and protections. Limit retries to eligible failures, stop after a defined budget, and handle uncertain writes deliberately. Keep fetched content from granting itself authority. Preserve evaluations that measure the application's actual requirements instead of changing the scoring rules until a weak result passes.
 
+Suppose a failing run shows both endless retries and an unsafe write destination. Add and verify a stopping rule for the first problem. Validate the target and its permission at the writer for the second. Run each original failing case again, then test ordinary allowed operations so the repair does not block legitimate work.
+
+Inspect results at the appropriate boundary. A function returning 'success' is insufficient if the actual file or record is wrong. Report which cases were exercised and any remaining uncertainty. This study guidance explains how to assemble and verify a correction. It does not claim the original course project was executed, released, or submitted on the learner's behalf.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -468,14 +544,22 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c04-l021"></a>
 #### 021. Key takeaways
 
-Define success, use realistic evaluations (planned tests of whether a system meets its requirements), calibrate (check and adjust scores against trusted examples) model judges (systems or people that grade an output), test handoffs, retain traces (a linked record of steps, messages and results in one run), classify (put an input or failure into a category) failures, measure total cost and enforce least privilege (giving an identity only the access needed for its task). Repeat these checks when models, tools or deployment (putting a version of an application into an environment where it will run) conditions change. The evidence from an older configuration (settings controlling how a system runs) may not describe the behavior of the updated application.
+Reliable engineering starts by defining success before release. Use realistic evaluations, make grading rules observable, and compare model judges with human-reviewed examples. Test both individual components and their handoffs. Retain useful traces so a failure can be followed from the user's request through tool calls and data transformations to the final result.
+
+Operating controls need the same precision. Classify failures before retrying, limit attempts, and prevent duplicate effects when requests may repeat. Measure the complete workflow rather than only its last call. Use least privilege and validate untrusted input before it reaches an operation with consequences. A prompt's instruction to behave safely needs support from actual permissions and code.
+
+Repeat relevant checks when a model, tool, package, or deployment changes. Old evidence describes the configuration that was tested, not every future version. For revision, connect each control to a failure it detects or prevents. That makes the module a practical way to reason about quality, cost, and safety instead of a list of disconnected terms.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 
 <a id="c04-l022"></a>
 #### 022. Key terms from this module
 
-An eval measures quality across test cases. A judge grades the result. A trace records connected steps in a run. A retry repeats an eligible failed operation with limits. Idempotency prevents duplicate effects when the same intended operation repeats. Prompt injection (untrusted content trying to change the model's instructions or actions) tries to turn untrusted content (content that must not be assumed correct, safe or authorized) into instructions. Least privilege gives an identity only the access it needs.
+An eval measures quality across selected cases. A judge applies scoring rules to results, using code, a model, or human review as appropriate. A rubric explains the grading criteria. A trace links events from one run so you can inspect where behaviour changed. These terms concern evidence: what was tested, how it was judged, and why a result occurred.
+
+A retry repeats an operation after a suitable failure, within limits. Backoff increases the wait between attempts, while jitter varies that wait. Idempotency means repeating the same intended request does not create an additional effect. It matters when a response is lost and the application cannot yet tell whether the original data-changing operation succeeded.
+
+Prompt injection tries to turn untrusted content into instructions. Least privilege limits an identity to the access needed for its work. Latency is waiting time, and total cost includes the complete workflow. Practise explaining these terms through one realistic failure rather than memorizing short definitions. Their value lies in choosing and verifying the right response.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security)
 

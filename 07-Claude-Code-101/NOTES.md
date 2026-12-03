@@ -44,14 +44,22 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c07-l001"></a>
 #### 001. What is Claude Code?
 
-Claude Code works on a codebase (the collection of source files making up a software project) with tools: operations that read files, edit them and run commands. Because it can change the environment, state the goal, allowed scope and success criteria. Its context (the instructions and information available to the model for its current response) is limited and its permissions (rules controlling which actions or data can be accessed) matter. Review the actual changes before treating a completed run as a correct solution.
+Claude Code is an assistant that works with a codebase, meaning the files that make up a software project. It can use tools to inspect those files, make changes, and run commands when the environment allows them. That ability makes its work different from a conversation that only suggests code for you to copy.
+
+Suppose a search form accepts an empty query and produces an error. You can ask Claude Code to find the relevant code, add validation, and check that valid searches still work. Give the location of the project and define the desired behavior. State any boundary, such as preserving the existing design or avoiding unrelated file changes.
+
+Check the saved changes and the resulting behavior before accepting the task as complete. A successful run can still misunderstand the requirement or alter something unnecessary. Context and permissions are limited, so provide relevant information and suitable access. The useful question is whether the project now does what you requested, with evidence that nearby behavior still works.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469788)
 
 <a id="c07-l002"></a>
 #### 002. How Claude Code works
 
-Claude Code gathers information, takes an action, observes the result and checks whether the goal is met. It can repeat the loop or change its approach based on tool feedback. You can steer the work. A command returning without an error is weaker evidence than checking that the requested feature now works.
+Claude Code works through an agent loop: it gathers information, chooses an action, receives a result, and decides what to do next. An agent is a system that can take steps toward a goal using tools. The loop allows the approach to change when a file, command, or test reveals information that was missing initially.
+
+For a broken form, the first action might read the component. A second action may inspect the function it calls. After editing, a test might reveal that the error also occurs in another case. The assistant can then revise the change instead of treating the first edit as the end of the task. You can steer the work as evidence appears.
+
+Tool feedback is evidence about a particular operation, not proof of the whole outcome. A command finishing without an error may show only that it ran. The user-facing behavior still needs an appropriate check. Follow the loop through verification, and stop or narrow the task if repeated actions consume time without resolving the original problem.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469789)
 
@@ -86,14 +94,22 @@ It determines the project and file scope the session works with; the wrong folde
 <a id="c07-l003"></a>
 #### 003. Installing Claude Code
 
-The course describes terminal, editor, desktop and web options. Install through the official supported route, open the intended project and sign in appropriately. Installation and updates differ across platforms and packages. Check the working directory (the folder a running program treats as its current location) before starting: it affects which files the session can inspect and change.
+Installation prepares an environment where Claude Code can work with your project. The course introduces several ways to use it, including terminal, editor, desktop, and web environments. The correct installation route depends on the current platform and supported distribution. Use official setup instructions instead of assuming a command from an older example still applies unchanged.
+
+After setup, open the intended project and confirm the working directory, which is the folder commands use as their starting point. Two folders can contain similar filenames but belong to different projects. Signing in successfully does not establish that you opened the correct checkout or that every required project dependency is available.
+
+Start with a small read-only inspection, such as asking what the project contains and which checks it uses. Then confirm that permitted operations work in that environment. Keep credentials out of project files. Separate installation success, account access, project access, and a verified task result: each establishes a different part of the setup.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469790)
 
 <a id="c07-l004"></a>
 #### 004. Your first prompt
 
-A prompt is the request and instructions you give Claude. Describe the behavior you want, the files or actions it may use, the limits it must respect and how to check success. The lesson shows choosing a permission (rules controlling which actions or data can be accessed) mode and using Plan Mode to explore before editing. Available modes and shortcuts depend on version. Check the active mode rather than assuming that the session uses the default you expect.
+Your first prompt should describe an observable result, not only a broad instruction to improve the project. Include the behavior to change, the relevant location, any boundaries, and how success can be checked. A permission mode controls aspects of tool access. It does not supply the missing meaning of an unclear task.
+
+For example, ask Claude Code to show a helpful error when a user submits an empty search, preserve the existing layout, and check both empty and valid input. If the project is unfamiliar, an exploration or planning mode can help establish where the change belongs before editing. Mode names and shortcuts depend on the installed version.
+
+Inspect the active mode and available permissions rather than assuming the session has the defaults you expect. A clear prompt also states what evidence you need, such as the affected files and a relevant check. The assistant can then connect each action to the goal, and you can judge the completed change against a concrete requirement.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469791)
 
@@ -128,21 +144,33 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c07-l005"></a>
 #### 005. The explore → plan → code → commit workflow
 
-Explore relevant files and dependencies, plan a focused change, write the code, then inspect the diff (the exact lines or content added, removed or changed) and run useful checks. Review before making a commit (a saved version-control record of a set of changes). Planning is a chance to correct a wrong assumption before it spreads into edits across the project. A commit records a change; it does not prove the change is correct. Workflow means an organized sequence of steps for doing a task.
+Explore, plan, code, and commit describe different stages of a reliable change. Exploration finds relevant files and constraints. Planning chooses a focused approach. Coding implements it. A commit records a reviewed set of changes in version control, the system used to track project history. Skipping exploration can spread an early wrong assumption into many files.
+
+For a form fix, first trace how the input reaches the search function. Then plan where to validate it and how the interface should explain the problem. Make the smallest change that meets the requirement, inspect the diff, and run checks for the affected behavior. A diff shows exactly what text changed between versions.
+
+Review before committing so that accidental edits, unrelated files, or private information are not included. A commit is a useful checkpoint, but it is not a quality certificate. Record what the change does and verify that the tests actually exercise the requirement. The workflow is valuable because each stage supplies evidence for the next decision.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469792)
 
 <a id="c07-l006"></a>
 #### 006. Context management
 
-Messages, file reads, command output and tool interactions all use context (the instructions and information available to the model for its current response). The lesson uses /context to inspect usage, /compact to summarize ongoing work and /clear to begin a new task. Summaries can lose details. Save important decisions in appropriate project records and avoid loading large amounts of irrelevant output.
+Context is the working information available to the assistant during a task. Messages, file contents, command output, and tool results all use it. Keeping context focused helps the assistant retain the goal and relevant evidence. A larger context window does not make every old log or file useful to the next decision.
+
+The course introduces commands such as /context for inspecting usage, /compact for summarizing ongoing work, and /clear for beginning a new task. Check current support before relying on a command. A summary can preserve the goal, decisions, changed files, and remaining checks. It can also omit a detail that later becomes important.
+
+Save lasting project decisions in an appropriate file and keep short checkpoints for interrupted work. Avoid flooding the conversation with large outputs when a targeted excerpt will answer the question. After a summary or restart, verify critical state against the actual files. A remembered description of a change is weaker evidence than the current code and checks.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469793)
 
 <a id="c07-l007"></a>
 #### 007. Code review
 
-Inspect the diff (the exact lines or content added, removed or changed) itself, not only the assistant's summary. Look for changes you did not request, weakened tests, unnecessary dependencies and settings tied to one machine. A reviewer with a fresh context (the instructions and information available to the model for its current response) can help, but check its findings. Separate fixes needed now from issues needing investigation or later work, and verify accepted fixes.
+Code review checks whether a proposed change solves the problem without introducing avoidable damage. Begin with the diff, which shows the actual edits. The assistant's summary can guide your attention, but it may overlook an accidental deletion or describe behavior that the code does not implement. The files remain the evidence of what changed.
+
+For example, a search-form fix might appear correct while also removing an existing validation test. Ask why each changed file is necessary. Look for weakened checks, unrelated formatting, new dependencies, and paths that work only on one person's machine. A fresh reviewer can notice missed issues, but the reviewer's claims also need evidence.
+
+Separate confirmed defects from questions and optional improvements. Verify each accepted fix with a check that addresses the risk, then inspect the new diff. Do not enlarge a small repair into an unrelated redesign. Review is strongest when it explains the concrete trigger and consequence of a problem, allowing another person to reproduce or assess the finding.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469794)
 
@@ -177,35 +205,55 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 <a id="c07-l008"></a>
 #### 008. The CLAUDE.md file
 
-CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds lasting project guidance such as the stack (the main languages, libraries and services used by a project), common commands and team conventions. Keep it short and useful. Share team guidance through version control (a system that records file changes and their history) and keep personal preferences separate. Add recurring corrections, but put restrictions that must always hold into permissions (rules controlling which actions or data can be accessed) or hooks (code that runs at a named event, such as before or after a tool action) rather than relying on prose alone.
+CLAUDE.md is a project guidance file used to communicate lasting instructions, such as the project's structure, common commands, and team conventions. It should help the assistant make correct decisions without rediscovering basic facts. Keep the guidance relevant and concise so the rules needed for the current task are easy to find.
+
+A useful instruction might name the command for checking the affected package or explain where reusable components belong. If the assistant repeatedly makes the same mistake, add a clear correction that applies beyond one task. Temporary requests and personal preferences may need a separate location, especially when the team shares project guidance through version control.
+
+Written guidance does not enforce an unbreakable boundary. For restrictions that must always hold, use suitable permissions, validation, or hooks that check actions. Review the file as commands and conventions change. An outdated instruction can be worse than a missing one because it confidently directs the assistant toward the wrong procedure.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469795)
 
 <a id="c07-l009"></a>
 #### 009. Subagents
 
-Subagents (a separate AI worker handling a limited task and returning its findings) work on limited tasks in separate contexts and return results to the main task. They can keep exploration from crowding the main conversation and run independent work at the same time. Specify the expected output and allowed access. A separate context (the instructions and information available to the model for its current response) does not guarantee a correct finding; inspect the evidence returned.
+A subagent is a separate assistant assigned a limited part of a larger task. Its separate context can keep detailed investigation from filling the main conversation. Independent work can sometimes proceed at the same time, but dividing work is useful only when the boundaries and expected results are clear enough to combine afterward.
+
+For example, one investigation might identify where a setting is read while another checks existing tests. Each assignment should specify the question, allowed access, and evidence to return. Two agents editing the same file can interfere with each other, so independent research is different from uncoordinated changes to shared material.
+
+The main task still needs to judge findings and integrate useful work. A separate context does not guarantee independence of assumptions or correctness. Check cited files and reproduce important claims where practical. Use subagents when they reduce confusion or waiting, rather than treating the number of assistants as a measure of quality or progress.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469796)
 
 <a id="c07-l010"></a>
 #### 010. Skills
 
-The inspected Skills (a reusable set of task instructions and supporting files) lesson contains a video and a dedicated-course link rather than a full text article. This revision explanation combines the captured outline with earlier notes: a Skill packages a procedure and supporting files. MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a connection to tools or data, while hooks (code that runs at a named event, such as before or after a tool action) run code at specific events. These are different jobs.
+A Skill packages a reusable method and supporting files for a type of task. It can explain the steps for reviewing a change, producing a report, or applying a project convention. The captured lesson contains a video and a dedicated-course link rather than a complete text article, so this explanation is a study synthesis, not a transcript.
+
+Consider a verification Skill that names useful checks and explains how to interpret their results. The Skill supplies the procedure. A tool actually runs a command or reads a file. MCP can connect the assistant to external capabilities. A hook runs configured code at a particular event. These mechanisms can work together, but they have different responsibilities.
+
+Before applying a Skill, check when it is intended to be used and what files, tools, or dependencies it requires. A folder of instructions cannot create a missing connection or permission. Then inspect a real result from the procedure. Reusability saves repeated explanation, while verification establishes whether the method worked for this particular task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469848)
 
 <a id="c07-l011"></a>
 #### 011. MCP
 
-MCP (Model Context Protocol, a shared way for applications to connect to tools and data) connects Claude Code to external tools and data. Local subprocess (a separate program started and managed by another program) servers (software that offers operations or information to connected clients) and hosted HTTP (the communication protocol commonly used by websites and web APIs) services use different connection methods. Personal, project and managed settings decide who receives the configuration (settings controlling how a system runs). Shared configuration can describe a connection, but secret (a private access value such as a password, API key or access token) keys belong outside committed files. Disable irrelevant services and account for the context (the instructions and information available to the model for its current response) their descriptions and results use.
+MCP, the Model Context Protocol, provides a common way for an assistant to communicate with servers that expose tools and information. A server might offer a document search or a project service. MCP describes how the connection works. It does not decide whether every operation is authorized or whether the returned information is reliable.
+
+A local server can run as a subprocess on the machine, while a hosted service can communicate over HTTP. These use different connection arrangements. Configuration may apply to one person, one project, or a managed organization. A shared project file can describe a connection, but private keys and account secrets should remain outside committed source files.
+
+Enable the services the task needs and verify a real operation after setup. A visible configuration entry does not prove that authentication, access, and tool execution all work. Tool descriptions and results also consume context. Keep connections relevant, protect credentials, and validate inputs and outputs just as you would for any other external service.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469797)
 
 <a id="c07-l012"></a>
 #### 012. Hooks
 
-Hooks (code that runs at a named event, such as before or after a tool action) run configured code at lifecycle (the stages in a process, such as setup, operation, updates and shutdown) events. The lesson uses PreToolUse before an action and PostToolUse after one. Its example uses the documented blocking result to reject an action. Test the hook and the inputs it matches. A script can run consistently and still enforce the wrong rule or miss a protected path.
+A hook runs configured code when a particular event occurs in the assistant's workflow. A lifecycle event is a recognizable point, such as before or after a tool action. Hooks can automate checks or logging without depending on the model remembering a written instruction every time. The script still needs to implement the intended rule correctly.
+
+The course uses PreToolUse before an action and PostToolUse after an action. For example, a before-action check might reject an operation aimed at a protected path, using the documented blocking result. Check current hook inputs and result requirements before implementing it. Matching only one spelling of a path can leave other cases unprotected.
+
+Test allowed cases as well as forbidden cases. A rule that blocks legitimate work is also a defect. Return a clear explanation so the assistant can recover without repeatedly trying the same action. A hook adds a specific control, but it should not be assumed to create a complete security boundary around every operation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-code-101/469798)
 
@@ -240,8 +288,11 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c07-l013"></a>
 #### 013. Course quiz
 
-Review the agent loop (the repeated process of choosing an action, running it and inspecting the result), the explore-plan-code-commit (a saved version-control record of a set of changes) workflow (an organized sequence of steps for doing a task), limited context (the instructions and information available to the model for its current response), focused CLAUDE.md (a Markdown file containing project guidance for Claude Code) guidance, subagents (a separate AI worker handling a limited task and returning its findings), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data) and hooks (code that runs at a named event, such as before or after a tool action). The earlier course overview showed 13/13 items complete. That is a prior course record, not proof of your recall today. These notes do not reproduce (repeat the setup and steps to check the result) the scored questions or submit another attempt.
+This checkpoint brings together how Claude Code chooses actions and how you keep those actions useful. Explain the agent loop, then describe why exploration and planning precede a code change. Connect limited context to focused file reads and lasting project guidance. Distinguish a Skill's procedure, an MCP connection, and a hook's event-driven script.
 
+Use a concrete scenario: an assistant must repair an error in an unfamiliar repository. Describe the scope you would give, the evidence it should gather, the change you expect to review, and the checks needed before a commit. Explain when a subagent might help and why its findings still need verification.
+
+An earlier course overview recorded 13 of 13 items complete. That historical record does not establish what you can recall or apply today. These notes do not reproduce official scored questions or submit an assessment. Attempt an explanation before revealing study answers, and use any gap to choose the exact concept you need to revisit.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 

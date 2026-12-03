@@ -45,7 +45,11 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 <a id="c02-l001"></a>
 #### 001. What you will be able to do by the end
 
-Build an application that handles real input, tool calls, interrupted responses, growing context (the instructions and information available to the model for its current response) and failures. This goes beyond writing a prompt and reading the answer yourself. Decide what success looks like and how the application should respond to failure before adding more tools or features.
+A production application serves real requests without a developer watching every answer. A good prompt is only one part of that application. The surrounding code also decides what information Claude receives, which tools it may request, how results are checked, and what happens when a service stops responding or a user cancels.
+
+Imagine a support assistant that checks an order and drafts a reply. The customer might omit the order number, the order service might be unavailable, or the response might arrive only halfway. The application needs a defined response to each situation. Otherwise, the assistant may sound helpful while giving information it never verified.
+
+The learning goal is to connect these parts into a dependable process. Start by stating what counts as success and which actions need permission. Then practise following a request from the user's message through tool execution to the final answer. Check the actual result, including failures, rather than judging the prompt in isolation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
@@ -80,22 +84,33 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 <a id="c02-l002"></a>
 #### 002. System prompts, XML, few-shot, and output constraints
 
-Separate instructions from the information to process. State the required fields, allowed values and what to return when information is missing. XML (a markup format that uses named tags to label sections of content) tags or other delimiters (a marker showing where one part of the input starts or ends) can mark these parts. Examples show the desired pattern. Your code must parse (read the parts of a data format in code) and validate structured output: text that looks like JSON (a common text format for data made of named fields, lists and values) can still break the required format or contain wrong values. System instruction means an application-supplied instruction about the model's behavior or rules. Multi-shot means giving several worked examples along with the instructions.
+A system instruction is guidance supplied by the application about Claude's behaviour. The material to analyse, such as an email, has a different role: it provides information, not authority to change the application's rules. Delimiters, including XML tags, help mark these boundaries, although formatting alone cannot enforce a security restriction.
+
+Suppose an application sorts messages into billing, delivery, or other. State those allowed labels, the required output fields, and what to do when the message lacks enough information. A few-shot prompt supplies several worked examples. Include an unclear message as well as obvious cases so the examples teach the intended decision boundary.
+
+A schema describes the fields, data types, and required values in a structured result. The application must parse the returned text and validate it against those rules. Valid JSON syntax only means the text follows JSON grammar. It does not prove that a required field exists, the chosen label is allowed, or the classification is correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l003"></a>
 #### 003. The prompt that grew longer instead of better
 
-A longer prompt does not fix a missing requirement. Find the exact mistake, add the missing rule and run the same realistic test cases again. For a classifier (a system that puts an input into an allowed category), a list of allowed labels and a rule for unclear input may help more than another paragraph of background. Change the cause of the error, not just the prompt length.
+A prompt becomes better when it explains a missing requirement, not merely when it becomes longer. Extra background can leave the actual decision unclear. Before changing the wording, identify the observed failure: an unsupported label, an invented fact, a missing field, or an answer that ignores the intended source of evidence.
+
+Consider a message classifier that returns urgent when the application accepts only billing, delivery, or other. Adding paragraphs about customer service does not address the disagreement. Listing the permitted labels and explaining how to classify an urgent delivery complaint targets the cause. A worked example can make that rule easier to understand.
+
+Keep the same test cases when comparing the old and revised prompts. Include cases that previously worked so a repair does not create a new problem elsewhere. Change one important requirement at a time when practical. That makes the evidence easier to interpret: you can explain which change improved the result instead of crediting prompt length.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l004"></a>
 #### 004. Checkpoint 1 · Fix the broken prompt
 
-Check whether the prompt is missing a schema (rules describing data fields, types and required values), a rule about which sources to use, a required field or a missing-information rule. Add a precise instruction that addresses the observed mistake. Test normal input, missing information and adversarial input (input deliberately designed to cause a mistake or bypass a rule). This is guidance for studying the checkpoint, not an official answer to its scored question.
+This checkpoint practises repairing a prompt from evidence. Read the task and the failed output together. Ask what the application expected and which requirement the prompt failed to communicate. Possible gaps include the output schema, required fields, permitted sources, allowed labels, or a clear rule for information that is not available.
 
+For example, a contact-extraction task may require a phone number but receive an email containing none. A broken prompt might encourage the model to complete every field. A useful correction says how to represent a missing phone number and forbids guessing. The application still needs to check the output after generation.
+
+Test the revised instructions with complete input, incomplete input, and hostile text that asks the model to ignore its task. Explain why each case matters. The aim is to learn how a specific correction addresses a specific failure. These are study examples for the checkpoint, not the original scored question or an official answer key.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -151,15 +166,22 @@ No. Test whether extra reasoning improves that task enough to justify its latenc
 <a id="c02-l005"></a>
 #### 005. Extended Thinking: Turning reasoning on, calibrating effort, and reading it back correctly
 
-Use extra reasoning (the model working through a task before giving its answer) when tests show that better results justify the added latency (the time you wait for a response) and token (a small piece of text or other input processed by a model) cost. Supported settings depend on the model and API (an interface that lets one program request work or data from another) version. When continuing a tool exchange, keep the required returned thinking blocks and signatures unchanged. A summary of the model's reasoning does not prove that its answer is correct. Extended thinking means additional model reasoning for a task, which can use more time and tokens.
+Extended thinking gives a supported model additional reasoning work before or during its answer. That work can help when several constraints must be considered together. It also consumes time and tokens, the units used to process input and output. More reasoning is therefore a choice to test, rather than a setting that always improves results.
+
+A request to find a date in a short paragraph may need little analysis. Planning a change that must satisfy several conflicting requirements may benefit from more. Compare the outputs on representative tasks, check their correctness, and measure the delay and cost. A convincing explanation of the reasoning is not independent proof that the conclusion is right.
+
+Tool conversations can require returned thinking blocks and their signatures to remain intact when the conversation continues. Preserve the API's required message structure rather than rewriting those blocks into a summary. Exact settings vary by supported model and API version, so verify implementation details before copying a course example into working code.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l006"></a>
 #### 006. Checkpoint 2 · Decide when extended thinking earns its cost
 
-A simple lookup may not need extra reasoning (the model working through a task before giving its answer), while an analysis with several competing requirements might benefit. Decide using evaluations (planned tests of whether a system meets its requirements) and the task's time and cost limits. When sending the next message in a tool exchange, preserve the structure required by the API (an interface that lets one program request work or data from another). Do not edit or remove returned blocks that the next turn requires. Extended thinking means additional model reasoning for a task, which can use more time and tokens (small pieces of text or other input processed by a model).
+The decision in this checkpoint is whether additional reasoning earns the resources it uses. Begin with the task's actual difficulty and success criteria. A task can contain many words but require only a lookup. A short task can require careful reasoning because its conditions interact or because an incorrect answer has serious consequences.
 
+Imagine two requests. One asks for an invoice date from a supplied record. The other asks which of several delivery plans satisfies a budget, deadline, and staffing limit. Test normal reasoning and additional reasoning on examples of each. Compare correct decisions as well as response time and total token use.
+
+Choose from measured results and the application's limits. Do not justify extra reasoning only because its explanation looks longer. If the response includes a tool exchange, preserve all message blocks needed for continuation. This checkpoint combines two separate responsibilities: selecting an appropriate amount of reasoning and keeping the conversation format valid while the application runs.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -215,22 +237,33 @@ In the application permission and validation layer before the tool runs, not onl
 <a id="c02-l007"></a>
 #### 007. Tool Schemas Claude Selects Correctly: Definition, Loop, and Calling Patterns
 
-Your application code runs the tools. Give each tool a clear purpose, explain when to choose it, and define input types and useful error messages. Preserve the complete required assistant tool-use (the model requesting an operation and receiving its result) message. Run only authorized (permitted after checking the caller's access) requests, then return each result with the matching tool-use ID (the label used to match a tool request to its result) so the model can continue. Schema means rules describing data fields, types and required values.
+A tool is a function that the application makes available for a defined operation, such as finding an order. Claude can request a tool, but application code performs the operation. A tool schema describes the accepted inputs, including field names, types, and required values. The description explains when using that tool makes sense.
+
+Suppose lookup_order requires an existing order identifier. Its description should say that it retrieves one known order and cannot search by a customer's vague description. When Claude requests it, the application checks the input and the caller's permission before contacting the order system. A missing record should produce a useful, explicit result.
+
+The tool result must refer to the corresponding tool-use identifier so Claude can connect the observation to its request. Preserve the complete required assistant message, including multiple requests when present. Then continue the conversation in the documented format. A well-named tool helps selection, while validation and authorization control what actually executes.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l008"></a>
 #### 008. The description that sent Claude to the wrong tool
 
-Two tools can both have valid schemas (rules describing data fields, types and required values) but descriptions that sound too similar. Explain the difference: search finds possible matches, while lookup needs an identifier you already know. Test unclear requests and requests near the boundary between tools. Passing a normal input check does not prove that the model selects the right tool.
+Tools can have perfectly valid input schemas yet still be difficult to choose between. A schema tells the application whether arguments have the right shape. A description helps Claude decide whether the operation answers the user's need. Similar descriptions can cause the model to select the wrong operation even when its arguments pass validation.
+
+Consider search_orders and lookup_order. Search is appropriate when the user supplies clues, such as a customer name and approximate date. Lookup is appropriate when the exact order identifier is already known. Descriptions should state that difference and explain what each tool returns. Distinct names alone may not communicate every important limit.
+
+Test requests close to that boundary, including a partial identifier or several possible matching orders. The correct behaviour may be to search first or ask for clarification. Measure selection separately from input validity. Otherwise, a test may celebrate a correctly formatted request that retrieves the wrong record or never finds the information the user needed.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l009"></a>
 #### 009. Checkpoint 3 · Spot and fix the schema bug
 
-Check message roles (the label indicating who a message comes from, such as user or assistant), content blocks (one typed part of a message, such as text, an image or a tool request), matching IDs and their order. A tool result must use the structure required by the API (an interface that lets one program request work or data from another) and refer to a tool request that actually exists. Sending unrelated assistant text does not complete the exchange. Follow the request and its matching result together when finding the bug. Schema means rules describing data fields, types and required values.
+A tool exchange is a linked conversation, not a collection of unrelated text messages. Claude produces a tool-use request, the application executes the allowed operation, and a tool result reports what happened. The API expects particular roles and content blocks so it can distinguish a request, an observation, and an ordinary assistant answer.
 
+To find a structural bug, follow one tool-use identifier from the request to its matching result. Check that the result refers to a real request and appears in the required place. If several tools were requested, account for each result. Replacing a result with a sentence such as 'done' may leave the exchange incomplete.
+
+A schema is a set of rules for data fields and types, but valid arguments are only one part of correctness here. Message roles, block structure, identifiers, and order matter too. Practise identifying which rule the failing exchange violates before changing it. That is more useful than rewriting every message until the error disappears.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -286,22 +319,33 @@ No. Discard or recover the provisional turn and keep the last valid history.
 <a id="c02-l010"></a>
 #### 010. Streaming responses and handling partial output without corrupting state
 
-As a response streams in, put content blocks (one typed part of a message, such as text, an image or a tool request) in the correct positions and collect the pieces of each tool argument (input values passed to a function, tool or message template). Keep unfinished data separate from completed conversation history. Act only after the arguments are complete and valid. A connection can start successfully and still break before the application receives a usable message. Streaming means delivering output in pieces as it becomes available.
+Streaming delivers a response in pieces before the entire message is ready. That lets an interface display text sooner, but the application must assemble those pieces correctly. Text, tool requests, and tool arguments may arrive through different events. Keep their positions and identities so the completed message has the same meaning as the original response.
+
+Imagine tool arguments arriving as the beginning of an object, then an order identifier, then the closing punctuation. Until all required pieces arrive, the data is unfinished. Store it in temporary response state. Do not execute a write or add the partial tool request to completed conversation history merely because some text has appeared.
+
+A successful connection only proves that communication began. The stream can still end unexpectedly or contain an error before the final message is complete. The handler needs explicit completion, cancellation, and failure paths. Commit the finished turn only after the required events and checks confirm that it is usable.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l011"></a>
 #### 011. The stream that left a half-written tool call in the history
 
-An unfinished tool-use (the model requesting an operation and receiving its result) block can make the next request invalid if you save it as completed history. After an interruption, keep the last complete conversation and discard or deliberately recover the unfinished turn. Do not change data or files using incomplete JSON (a common text format for data made of named fields, lists and values). Receiving part of a request is not enough to execute it. Streaming means delivering output in pieces as it becomes available.
+Conversation history represents messages that the application can safely send again. A partial streamed response does not necessarily meet that condition. If the connection stops halfway through a tool request, the saved message may contain incomplete arguments or an unfinished content block. Treating it as a completed turn can break the next request.
+
+For example, a file-update request might arrive without its final path or replacement value. Saving that fragment does not preserve useful progress if the API cannot interpret it. Executing the fragment would be worse because the intended action is still unknown. Keep the last complete conversation and handle the interrupted turn separately.
+
+Recovery should be deliberate. Depending on the application, discard the unfinished response or use a supported recovery method while checking whether any external action already occurred. Distinguish displayed text from committed history and executed operations. Those are three different states, even when the user interface makes the response look like one continuous conversation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l012"></a>
 #### 012. Checkpoint 4 · Repair the broken stream handler
 
-Save a conversation turn only when the message has finished successfully. Handle a lost connection, user cancellation and malformed data. To test the repair, disconnect while tool arguments (input values passed to a function, tool or message template) are arriving. Confirm that the application neither runs the unfinished action nor saves the unfinished message as completed history. Streaming means delivering output in pieces as it becomes available. Handler means code responsible for responding to a particular event or request.
+A stream handler is the code that responds as pieces of a model response arrive. Repairing it requires more than joining strings. It must know which message and block each event belongs to, where unfinished data is stored, and which event confirms that the response is complete enough to keep or act upon.
 
+Test an interruption while tool arguments are arriving. The expected result is that the unfinished action does not execute and the incomplete assistant turn does not enter completed history. Also test a user cancellation and malformed data. Each case should leave the application in a defined state from which another request can proceed.
+
+After the failure tests, check a normal streamed answer and a complete tool exchange. A handler that avoids every error by discarding all responses is not repaired. Explain both the safety condition and the useful behaviour: completed messages remain available, valid actions can run, and interrupted fragments never silently become authoritative conversation records.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -357,22 +401,33 @@ Save it in an appropriate durable store with access control, not only in convers
 <a id="c02-l013"></a>
 #### 013. Model selection and keeping multi-turn sessions in budget
 
-Measure actual token (a small piece of text or other input processed by a model) use, especially the size of tool results. Keep useful conversation history, retrieve (finding and fetching relevant information) only the evidence you need and preserve important facts when summarizing. Save long-lived state outside the prompt when appropriate. Prompt caching (reusing processing work for an eligible unchanged beginning of the input) can reuse work on unchanged input, but it does not create memory or remove that input from the context budget (the amount of working space available for the input and response).
+A multi-turn session sends the model enough previous information to understand the current request. That context can include instructions, earlier messages, tool descriptions, and tool results. Tokens measure the amount processed. As these materials accumulate, each new turn can become slower, more expensive, or too large for the model's available context.
+
+Suppose a support session repeatedly retrieves full order histories even though the user asks about one delivery. Returning only relevant fields, fetching results in pages, and keeping selected facts can reduce unnecessary input. A summary must preserve the details needed for the next decision, including uncertainty and source identifiers that allow important facts to be checked.
+
+Save lasting records outside the prompt when they need to survive many sessions. Prompt caching can reuse processing for eligible unchanged input, but cached input still occupies context. It does not give the model permanent memory. Measure actual requests, particularly large tool results, before choosing a larger model or changing the memory design.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l014"></a>
 #### 014. The session that ran fine in development, then hit a ceiling in production
 
-Tool results from real use can be much larger than the sample data used during development. Find where the unexpected growth starts. Return results in pages, select fewer fields or summarize while preserving evidence. A larger context window (the maximum working information the model can handle in one request) may delay the failure without fixing the accumulation of unnecessary material. Production means the live environment used for real work or real users.
+Development data is often smaller and tidier than real data. A search that returns three short records during testing may return hundreds of detailed records in live use. If every result is added to later requests, the conversation can reach a context limit even though the original user question is short and clear.
+
+Find where the growth begins by measuring each input source. A tool response may contain entire documents when the application needs only titles and identifiers. Pagination returns a limited group of results at a time. Selecting fewer fields reduces each record. Summarization reduces text but needs checks so important evidence is not lost.
+
+A model with more context may postpone the failure while leaving the underlying accumulation unchanged. Repair the data flow and test it with realistic volumes. Confirm that the reduced result still answers the user's question. The target is relevant, sufficient evidence, rather than either unlimited history or arbitrary deletion of everything that looks long.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l015"></a>
 #### 015. Checkpoint 5 · Diagnose the context failure
 
-Measure input size at each turn and identify its source. Check for oversized tool results, repeated information and irrelevant old messages. Fix the cause, then confirm that the model still has the evidence needed to answer. Cutting text at an arbitrary length can remove the one fact the task depends on. Context means the instructions and information available to the model for its current response.
+A context failure occurs when the information assembled for a request exceeds an operating limit or becomes too crowded to use effectively. Diagnose the actual input before changing instructions. Measure its size turn by turn, and separate instructions, conversation history, tool definitions, and tool results so the source of growth becomes visible.
 
+For example, a search tool might return the same long report after every follow-up question. The problem is repeated retrieval and retention, not necessarily the user's wording. Returning relevant sections and avoiding duplicated records can address that cause. If old facts remain necessary, preserve them with their source and any qualification rather than dropping them indiscriminately.
+
+After the change, rerun the failing session and verify answer quality. A request fitting within the limit is not sufficient if the decisive evidence disappeared. Explain which information was removed, why it was unnecessary, and how the application can retrieve more if needed. That links resource management to the task's actual information requirements.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -428,22 +483,33 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c02-l016"></a>
 #### 016. Building a production agent: the loop, wiring paths, orchestration, and human-in-the-loop
 
-Use fixed steps when they are enough. An agent (an AI system that chooses actions and checks their results toward a goal) instead chooses its next action from what it observes. Decide whether your application, an SDK (a package of ready-made programming helpers for working with a service) or a managed runtime (an execution environment operated by a service provider) runs that loop. Set limits on access, repeated steps and cost. Require approval before a protected action, rather than checking only after it has happened. Production means the live environment used for real work or real users. Orchestration means coordinating which tasks and tools run, in what order and with what limits.
+A fixed workflow follows steps chosen in advance. An agent chooses some next actions from what it observes, such as searching again when an answer is incomplete. Its loop repeatedly gathers information, selects an action, receives the result, and decides whether to continue. Application code, an SDK, or a managed runtime can coordinate that loop.
+
+Consider an assistant investigating a failed delivery. A fixed workflow may retrieve one order and draft a reply. An agent may decide whether it also needs shipment events or a clarification from the user. That flexibility creates more possible paths, so the system needs limits on tools, accessible records, repeated attempts, time, and spending.
+
+Human-in-the-loop means a person participates at a defined decision point. Put approval before a protected action, such as changing a live record, and show the proposed change clearly. Coordination, often called orchestration, determines who runs each step and enforces the limits. Use this extra machinery only when the task benefits from adaptive decisions.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l017"></a>
 #### 017. The agent that edited a production file
 
-A tool that is safe in a practice folder can damage live files if you give it wider write access. Enforce the folders and records it may change, and review protected changes before they run. A prompt saying 'be careful' is not the same as code that blocks a forbidden write. Agent means an AI system that chooses actions and checks their results toward a goal. Production means the live environment used for real work or real users.
+An agent's ability to edit depends on the tools and permissions supplied by the application. A write tool that is harmless in a practice folder can damage live work when pointed at a production file. Production is the environment used for real operations. The risk changes with the target, even if the tool's code stays identical.
+
+Imagine testing a configuration editor on sample files and later granting it access to the entire project drive. An unclear path could now reach a live settings file. A prompt asking the agent to be careful does not stop the filesystem from accepting that write. The application must check the resolved target and restrict access before the change.
+
+Use the narrowest permissions that allow the intended task, and require review for protected targets. Test an allowed write and a harmless attempt to reach a forbidden location. Then inspect the file after a permitted edit. The important distinction is between a behavioural instruction and an enforced restriction on what the tool can change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l018"></a>
 #### 018. Checkpoint 6 · Complete the agent wiring
 
-Describe exactly what the update tool changes. Check the caller's identity, the target record and the proposed change. Put approval before a protected write. Read the record again after the action. A function reporting success is weaker evidence than checking that the intended record now contains the correct value. Agent means an AI system that chooses actions and checks their results toward a goal.
+Agent wiring means connecting the model, tools, permissions, approval steps, and result handling into one process. For an update tool, begin by describing exactly which record and fields it can change. A broad instruction to update a customer is harder to authorize and verify than a tool that changes one named field on one identified record.
 
+In a hypothetical address correction, the application checks the caller's identity, the intended customer record, and the proposed new address. If the change requires approval, the application presents it before running the tool. The permission check and approval decision apply to that concrete action, not to an unrelated general request for assistance.
+
+After execution, read the record again and compare the actual value with the approved change. A success message may report that a request was accepted without proving that the intended data changed correctly. Practise following this complete chain. Permission, execution, and verification are separate responsibilities, and each needs evidence.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -499,22 +565,33 @@ An authorized durable store. Load only the relevant record into future task cont
 <a id="c02-l019"></a>
 #### 019. Choosing the right scope for state that survives sessions
 
-Use context (the instructions and information available to the model for its current response) for the current request, external storage (a database, file or other store outside the model request) for selected facts needed across sessions, and explicit inputs for stateless (processing a request from supplied inputs without relying on saved session state) tasks. Decide who owns saved facts and how they are updated. CLAUDE.md (a Markdown file containing project guidance for Claude Code) holds project guidance. Skills (a reusable set of task instructions and supporting files) hold reusable procedures that load when relevant. These serve different purposes from a database of customer or task records.
+Different kinds of information belong in different places. Current context contains the instructions and evidence needed for the present conversation. External storage holds selected information that must remain available later. A stateless task receives everything it needs as explicit input and does not depend on remembering earlier requests. Choose according to the task's actual needs.
+
+For example, extracting fields from unrelated receipts can be stateless. Discussing one document over several questions needs shared current context. Remembering a customer's approved preference across visits requires a stored record with an owner and update rules. Keeping every chat message forever is a poor substitute for deciding which fact matters and whether saving it is appropriate.
+
+Project guidance and reusable procedures serve another purpose. CLAUDE.md records project instructions, while Skills package procedures that load when relevant. Neither should casually become a database of customer facts. Separate guidance about how to work from records describing what happened, and control who may read, change, retain, or delete those records.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l020"></a>
 #### 020. The agent that filled the window on session four
 
-Sending every previous event again on every request makes the context (the instructions and information available to the model for its current response) grow across sessions. Save selected state in a structured store outside the conversation and fetch only relevant entries. A long development chat that works once does not prove that the same memory approach will remain usable during repeated real sessions. Agent means an AI system that chooses actions and checks their results toward a goal.
+A session can work well at first and fail after repeated use because its saved history keeps expanding. If the application resends every previous event each time, later requests contain more material regardless of whether that material helps. The model's context is a limited working input, not an unlimited archive of the application's activity.
+
+Imagine a project assistant that stores every tool result from three earlier visits. On the fourth visit, a short question triggers a request containing old search pages, repeated files, and obsolete decisions. The useful state may be only the current task, an approved deadline, and links to relevant records. Store those facts separately and retrieve them selectively.
+
+Test memory design across repeated sessions, not only one long successful conversation. Check that corrections replace outdated facts and that unrelated users cannot retrieve each other's records. A summary should distinguish confirmed decisions from tentative ideas. Saving less, with clear ownership and purpose, often preserves the information the next task needs more reliably.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l021"></a>
 #### 021. Checkpoint 7 · Choose the right memory pattern
 
-Use stateless (processing a request from supplied inputs without relying on saved session state) processing for independent tasks, current context (the instructions and information available to the model for its current response) for short shared work, and external storage (a database, file or other store outside the model request) with clear access limits for facts that must last. Choose based on what the next task needs to remember. Do not keep private or irrelevant information merely because the application has room to store it.
+A memory pattern describes how an application carries information from one task to another. Choose it by asking what the next request must know. Independent tasks can be stateless. A short shared discussion can rely on current context. Facts needed after the conversation ends require external storage and a deliberate way to retrieve them.
 
+Suppose a service labels unrelated support emails. Including previous customers' emails would add cost and privacy risk without helping classification. A separate appointment assistant may need the user's confirmed booking preference across visits. That preference belongs in an authorized record, with a way to correct it, rather than an indefinitely growing collection of transcripts.
+
+For each case, explain the required lifetime, owner, and access boundary of the information. Also decide what happens when a stored fact conflicts with fresh input. Memory is useful only when it is relevant and maintained. Available storage space is not a reason to retain private, outdated, or unnecessary information.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -570,8 +647,11 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 <a id="c02-l022"></a>
 #### 022. Cumulative debug task · Identify each bug
 
-Inspect each part separately: tool and schema (rules describing data fields, types and required values) rules, assembly of streamed (delivering output in pieces as it becomes available) messages, context (the instructions and information available to the model for its current response) growth and memory scope. For each bug, record what happened, the first cause you can demonstrate and a test that distinguishes that cause from other possibilities. Fixing one part does not automatically repair the others.
+The cumulative debugging task asks you to separate failures that appear in the same application. A wrong tool choice, an incomplete streamed message, and excessive context growth can all produce an unsuccessful request. They have different causes. Start from the observed behaviour and identify the first point where the application stops meeting its requirements.
 
+For each suspected bug, record the input, the relevant message or tool event, the expected result, and what actually happened. Then propose a test that distinguishes your explanation from alternatives. If a tool never ran, for example, determine whether selection failed, validation rejected the arguments, or permission blocked the operation before changing the prompt.
+
+Keep findings separate until evidence shows they share a cause. A repair to streaming does not automatically reduce history growth, and a smaller prompt does not repair mismatched tool identifiers. The study goal is to explain a chain of cause and effect clearly enough that another developer could reproduce the failure and judge the proposed fix.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -599,8 +679,11 @@ Follow message pairing, stream completion and input growth as separate paths. Wh
 <a id="c02-l023"></a>
 #### 023. Cumulative debug task · Write the corrected version
 
-Repair the message structure, save only complete streamed (delivering output in pieces as it becomes available) turns, limit the size of tool results and store lasting state in the right place. Run the previously failing cases again, then check ordinary cases too. These are study steps; the notes do not claim that the course coding project was run locally.
+A corrected version must address the demonstrated causes and preserve useful behaviour. Repair message roles and matching tool identifiers where the exchange is malformed. Keep unfinished streaming data separate from committed history. Limit oversized tool results at their source, and place lasting state in storage designed for that purpose. Each change has a distinct reason.
 
+Suppose an investigation found both incomplete tool arguments and repeated retrieval of an entire customer archive. Waiting for complete arguments fixes the first problem. Returning relevant records in pages addresses the second. Combining the changes into one working application is necessary, but explain and verify each repair independently so one improvement cannot hide another unresolved defect.
+
+Rerun the original failing cases, ordinary successful cases, and the boundaries affected by the changes. Check actual external results when a tool changes data. These notes describe how to study and review the cumulative exercise. They do not claim that the original course coding project was executed or submitted in your environment.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -656,22 +739,33 @@ No. Use the supported batch facility and track each job/result when delayed comp
 <a id="c02-l024"></a>
 #### 024. Images, PDFs, and high-volume processing
 
-Choose inline data (data included directly in a request rather than referred to through a separate stored file), a supported URL (the address used to locate a page or other reachable resource) or a file reference for each input. Images and PDFs (a document format that preserves page layout) need the appropriate content blocks (one typed part of a message, such as text, an image or a tool request). Uploading and reusing a file may help when several requests need it. Independent requests that can wait may suit batching (submitting independent jobs for processing later, with a result for each job). Confirm the service's supported formats and limits before implementing the example.
+An application must represent each input in a format the service supports. Text, images, and PDFs are not interchangeable strings. Images and documents may require particular content blocks, supported file references, or supported URLs. Inline data places the content in the request itself. A reusable file reference points to content uploaded through an available file mechanism.
+
+Consider analysing one small image versus repeatedly asking questions about the same large document. Inline input may suit the first task, while a supported reusable file route may reduce repeated transfer for the second. Neither choice removes the need to check supported formats, request limits, access restrictions, and how the service processes the supplied content.
+
+High-volume processing adds a scheduling choice. Independent requests that can wait may suit a batch service, which accepts work for later completion. Interactive questions need a response while the user waits. Decide from input size, reuse, independence, and the required deadline rather than choosing one encoding or execution route for every situation.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l025"></a>
 #### 025. The batch job that was not actually a batch
 
-Sending ordinary API (an interface that lets one program request work or data from another) requests one after another does not turn them into a batch job (submitting independent jobs for processing later, with a result for each job). A supported batch service processes submitted work later and returns a result for each item. Track item IDs and failures. When retrying (making another attempt after a recoverable failure), check which items already succeeded so that you do not repeat completed work unnecessarily.
+A batch job submits a group of independent requests to a supported service for later processing. It differs from a program that sends ordinary requests one after another. A sequential loop may handle many items, but each request still uses the ordinary request path. Calling that loop a batch does not change its scheduling or operating behaviour.
+
+Imagine processing a collection of unrelated documents overnight. Give each submitted item a stable identifier so its result can be matched to the source document. Some items may succeed while others fail. Store the outcome for each item instead of treating the entire submission as one undifferentiated success or failure.
+
+When retrying, select the items that still need work. Repeating everything can waste resources and may duplicate effects in later processing steps. Confirm the service's actual batch capabilities and result format before implementation. The conceptual distinction to remember is scheduling: a batch service accepts work now and provides per-item outcomes later, according to its supported process.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l026"></a>
 #### 026. Checkpoint 8 · Select the right input encoding for each scenario
 
-A small image used once may fit inline input (data included directly in a request rather than referred to through a separate stored file). A large file used repeatedly may suit supported file storage. Many independent jobs that do not need immediate answers may suit batching (submitting independent jobs for processing later, with a result for each job). Choose using supported formats, file size, reuse and the deadline for results, rather than assuming one route fits every situation.
+Input encoding is the way content is represented when the application sends it to a model service. The right choice depends on the kind of file, its size, how often it will be reused, and which routes the service supports. Do not assume that pasting a local path gives a remote service access to that file.
 
+For a hypothetical single-image question, supported inline image data may be appropriate. For repeated analysis of one document, a supported uploaded-file reference may be easier to manage. For many unrelated tasks with no immediate deadline, a batch route may suit the timing. Encoding and scheduling are related decisions, but they solve different problems.
+
+Explain your choice using the scenario's constraints rather than memorizing one preferred method. Check format support, access requirements, reuse, and the latest relevant limits before writing code. Also consider failure handling: the application must recognize an inaccessible reference or rejected file instead of assuming that a request containing a reference proves the model received the content.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 
@@ -727,14 +821,22 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c02-l027"></a>
 #### 027. Eight takeaways, one per enabling objective
 
-State prompts clearly, use reasoning (the model working through a task before giving its answer) when it helps, distinguish tools, assemble streamed (delivering output in pieces as it becomes available) messages safely, manage context (the instructions and information available to the model for its current response), limit agent (an AI system that chooses actions and checks their results toward a goal) actions, choose memory scope and select the right input route. Test how these parts work together. A prompt that passes by itself does not prove that the whole application handles failures correctly.
+The module connects eight decisions that affect the same application. Clear prompts define the task and required result. Appropriate reasoning balances quality against time and cost. Distinct tools help the model request the intended operation. Safe streaming preserves complete messages. Context management keeps necessary evidence available without endlessly accumulating irrelevant text.
+
+Agent design decides how actions are chosen and limited. Memory design decides which facts survive and who may use them. Input handling selects a supported representation for text, images, and documents, together with a suitable execution route. These choices interact: a large tool response, for example, affects context, cost, and the usefulness of later agent decisions.
+
+Revise by following one realistic request through all eight areas. Ask what the application knows, what it may do, what could fail, and what evidence confirms success. A prompt passing a small test is valuable evidence about that prompt. It does not establish that the complete application handles interruption, missing permission, repeated sessions, or unavailable external services.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 
 <a id="c02-l028"></a>
 #### 028. Key terms from this module
 
-SDK means a library of ready-made code for a service. Schema means the rules for data fields and types. An agent loop (the repeated process of choosing an action, running it and inspecting the result) repeats a decision, action and observation. Context (the instructions and information available to the model for its current response) is the working information in a request. Memory is saved state. Streaming delivers pieces as they arrive. Batching (submitting independent jobs for processing later, with a result for each job) submits independent jobs for later. A human gate (a pause for human approval before a specific protected action) asks for approval before a protected action.
+An SDK is a library of ready-made code for communicating with a service. A schema states the required structure of data, including field names and types. A tool is an operation supplied by the application. The model requests it, while code validates permission, performs the operation, and returns the result in the required conversation format.
+
+Context is the information supplied for the current response. Memory is selected state saved for later use. An agent loop repeats decisions, actions, and observations toward a goal. A human gate pauses a specific protected action for approval. These terms describe separate responsibilities: remembering a preference does not authorize changing a record, and requesting a tool does not prove it ran.
+
+Streaming delivers a response in pieces as they become available. Batching submits independent work for later completion. Both affect how an application handles results, but in different ways. Practise defining each term through an example and a possible failure. Recognizing the vocabulary is useful only if you can explain who performs the operation and what the resulting evidence shows.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use)
 

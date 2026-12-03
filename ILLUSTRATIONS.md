@@ -14,6 +14,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -38,6 +44,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 Keep useful evidence and reserve room for the response. More history is not always better.
 
 **Example:** Conceptual space allocation only. The segment widths are not real token counts or model limits.
+
+A context window is the amount of information a model can work with in a request. Instructions, relevant earlier messages, tool descriptions, retrieved documents and the response all need to fit within the applicable limits. Tokens are the small units used to measure that material. A token is not necessarily a word, so a word count is only a rough guide.
+
+Suppose a user asks about one order, but the database tool returns thousands of unrelated records. Those records take up space without helping answer the question. They can also make the important row harder to find. Returning the required fields for the correct order gives the model more useful input with less distraction.
+
+Manage the input according to the task. Keep the instructions and supporting evidence, remove irrelevant repetition and allow space for a complete response. A long conversation is not permanent memory: selected facts that must survive later sessions need an appropriate saved store. The diagram shows competing uses of space, not real model limits or measured proportions.
 
 **What happens when a tool sends far more information than you need?**
 
@@ -64,6 +76,12 @@ Grade the required meaning and behavior; use exact text only when exact text is 
 
 **Example:** Example: summarize the same support ticket several times.
 
+A language model processes input as tokens, which are small units such as word fragments, punctuation, or parts of other supported input. Tokens are not the same as words. The context window is the amount of working information available for a request, including instructions, conversation history, tool information, and space needed for the response.
+
+Suppose a customer asks about order A-104. The assistant may need your support rules, earlier messages, and a tool result showing the delivery date. All of that occupies context. When the model writes its answer, sampling selects among possible next tokens. Two runs may explain the same delay using different sentences.
+
+Non-determinism means repeated runs can produce different outputs even when the input is unchanged. Test whether the answer follows the rules and uses the correct evidence, rather than requiring identical wording. Also inspect the stop reason, which explains why generation ended. An answer cut off by a limit needs different handling from a finished answer.
+
 **Should different wording fail a test when the required information is correct?**
 
 **Situation:** The source says the order number is A-104. One response says, "The order number is A-104," and another says, "Your order is A-104." Both use the required format and refer to the same supported record.
@@ -88,6 +106,12 @@ Not for wording alone. Grade the required ID, schema and evidence, not incidenta
 Compare configurations on the same representative tasks before choosing a default.
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
 
 **Is the cheapest individual model call also the cheapest completed job?**
 
@@ -114,6 +138,12 @@ Use examples to clarify the pattern and edge cases; every example also occupies 
 
 **Example:** Example: route tickets into billing, technical support or an explicit unknown category.
 
+An example can communicate a pattern more clearly than a long description. Zero-shot prompting gives the task without a worked example. One-shot prompting adds one example, while multi-shot prompting adds several. The word shot refers to an example in the prompt, not to a separate training process that permanently changes the model.
+
+Suppose you want support messages sorted as billing, delivery, or account access. Instructions alone may work for obvious cases. An example can show that “I paid but cannot sign in” belongs to account access when access is the customer's main problem. Several carefully chosen examples can show how to handle overlapping categories and missing information.
+
+Examples use context and can teach the wrong pattern if they conflict with your instructions. Include realistic difficult cases, not only obvious ones, and keep labels consistent. After adding examples, test on new messages that were not included in the prompt. Copying an example's answer is weaker evidence than applying the rule to a different situation.
+
 **Do your examples teach the difficult cases as well as the easy ones?**
 
 **Situation:** You want Claude to sort support messages into billing or technical support. All three examples say clearly that a card was charged twice. A new message says, "My payment failed after the app froze," so either category could seem reasonable.
@@ -138,6 +168,12 @@ They never demonstrate the ambiguous boundary. Add a representative edge case an
 Do not assume every response is one finished text answer.
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
+
+An API request tells the service what work you want the model to do. It includes the chosen model, the relevant messages, and supported settings. The output allowance limits how much the model may generate. A response includes content and information about why generation stopped, rather than necessarily containing one complete text answer.
+
+Suppose your application asks for an order status. Claude may return a tool request asking your code to look up the order. That is a valid intermediate response. Your application must inspect it, run the permitted lookup, and continue the exchange with its result.
+
+Read the stop reason and the types of content returned. Also record usage when you need to understand consumption or cost. Distinguish an unsuccessful network request, a response cut short, and a deliberate pause for tool execution; they need different handling.
 
 **What should the application do when Claude requests a tool?**
 
@@ -164,6 +200,12 @@ A disconnected stream must not leave a half-written tool call in committed histo
 
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
 
+Streaming delivers a response in pieces before the entire message is ready. That lets an interface display text sooner, but the application must assemble those pieces correctly. Text, tool requests, and tool arguments may arrive through different events. Keep their positions and identities so the completed message has the same meaning as the original response.
+
+Imagine tool arguments arriving as the beginning of an object, then an order identifier, then the closing punctuation. Until all required pieces arrive, the data is unfinished. Store it in temporary response state. Do not execute a write or add the partial tool request to completed conversation history merely because some text has appeared.
+
+A successful connection only proves that communication began. The stream can still end unexpectedly or contain an error before the final message is complete. The handler needs explicit completion, cancellation, and failure paths. Commit the finished turn only after the required events and checks confirm that it is usable.
+
 **Can an interrupted tool request be executed safely?**
 
 **Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
@@ -188,6 +230,12 @@ No. Discard or recover the provisional turn and keep the last valid history.
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -216,6 +264,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -240,6 +294,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 Improve the missing requirement instead of adding more words everywhere.
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+A system prompt contains application-supplied instructions about the model's lasting behaviour. It can define a role, response requirements, and limits relevant to the application. Keep these instructions separate from the user's changing question and from documents supplied as evidence. Different parts of the input serve different purposes.
+
+For a support assistant, the system prompt might require answers based on supplied policy documents and an explicit statement when evidence is missing. An uploaded policy file may contain sentences that look like commands. Those sentences are still document content; they do not acquire authority over the application merely by appearing in the input.
+
+This distinction matters when untrusted material asks the model to ignore rules or reveal information. Clear organisation helps the model interpret input, while application code must still enforce permissions and protect access to tools and private data.
 
 **What should an extractor do when the source has no delivery date?**
 
@@ -266,6 +326,12 @@ Reasoning settings and model choice are separate decisions; extra effort is not 
 
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
 
+Extended thinking gives a supported model additional reasoning work before or during its answer. That work can help when several constraints must be considered together. It also consumes time and tokens, the units used to process input and output. More reasoning is therefore a choice to test, rather than a setting that always improves results.
+
+A request to find a date in a short paragraph may need little analysis. Planning a change that must satisfy several conflicting requirements may benefit from more. Compare the outputs on representative tasks, check their correctness, and measure the delay and cost. A convincing explanation of the reasoning is not independent proof that the conclusion is right.
+
+Tool conversations can require returned thinking blocks and their signatures to remain intact when the conversation continues. Preserve the API's required message structure rather than rewriting those blocks into a summary. Exact settings vary by supported model and API version, so verify implementation details before copying a course example into working code.
+
 **Does a straightforward lookup need the largest reasoning setting?**
 
 **Situation:** The user supplies an exact order ID and only wants its saved delivery status. Your application has a tool that can retrieve that record. You can choose different models and reasoning effort, which means how much extra model work to spend on the task.
@@ -290,6 +356,12 @@ No. Test whether extra reasoning improves that task enough to justify its latenc
 Keep the complete assistant tool-use turn and return results with matching IDs.
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+Tool use allows a model to request an operation outside text generation. A tool might look up an order, calculate a value, or edit a file. The model describes the requested operation, while application code checks the request and performs the actual work. Keeping these responsibilities distinct prevents unsupported claims about what happened.
+
+For example, an assistant may request an order lookup with an order ID. The application checks the ID and the caller's access, runs the lookup, and returns the result. Claude can then explain that result to the user. Saying “I will check” is only an intention until execution supplies evidence.
+
+A tool connection does not grant permission for every possible use. Validate arguments, enforce access rules, and inspect important outcomes. A useful answer depends on both the model choosing a suitable action and the surrounding code carrying it out correctly.
 
 **Where must an unauthorized record update be stopped?**
 
@@ -316,6 +388,12 @@ Good tool descriptions improve selection. Server-side checks decide whether a ca
 
 **Example:** Example argument: {"order_id":"ORD-42"}. Shape and permission are separate checks.
 
+A tool schema describes the input structure a tool accepts. Together with the name and description, it helps the model recognise when to choose the tool and which arguments to provide. Define field meanings, required values, allowed choices, and important preconditions clearly. Similar tools need descriptions that explain their differences.
+
+For example, “search orders” and “update order” serve different purposes. A search phrase is not necessarily a unique order ID. If the update tool requires an ID from a verified lookup, explain that requirement. Otherwise, a plausible-looking value may reach the wrong operation or target the wrong record.
+
+A schema can check that an ID is text without proving the ID belongs to the user. The implementation must still apply business rules and access checks. Good descriptions improve tool selection; they do not replace the code responsible for safe and correct execution.
+
 **Does a valid order_id prove that the caller may read that order?**
 
 **Situation:** A lookup request contains valid JSON and an order_id string in the expected format. The identifier belongs to a different customer. Your input schema checks field names and types but has not checked access.
@@ -340,6 +418,12 @@ No. Schema validation checks shape. Authorization checks access to that particul
 A result for call_8 cannot satisfy a pending request identified as call_7.
 
 **Example:** Conceptual message-block order for a custom tool exchange; preserve required blocks unchanged.
+
+After the application executes a requested tool, it sends the result back in the required message structure. The tool-use ID connects that result to the particular request that caused it. Matching IDs matters when several calls occur, because the model needs to know which evidence answers which request.
+
+Suppose one call looks up an order and another checks a refund policy. Each result must remain associated with its own request. If the order lookup fails, return that failure honestly instead of supplying a success-shaped placeholder or unrelated assistant text. The model can then explain the limitation or choose an appropriate next step.
+
+Returning a result is a continuation of the tool exchange, not a new user request. Preserve the required roles and content blocks. A function finishing, its result reaching the model, and the final answer satisfying the user are separate stages that need separate checks.
 
 **Why can a successful tool operation still produce an invalid API exchange?**
 
@@ -366,6 +450,12 @@ A disconnected stream must not leave a half-written tool call in committed histo
 
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
 
+Streaming delivers a response in pieces before the entire message is ready. That lets an interface display text sooner, but the application must assemble those pieces correctly. Text, tool requests, and tool arguments may arrive through different events. Keep their positions and identities so the completed message has the same meaning as the original response.
+
+Imagine tool arguments arriving as the beginning of an object, then an order identifier, then the closing punctuation. Until all required pieces arrive, the data is unfinished. Store it in temporary response state. Do not execute a write or add the partial tool request to completed conversation history merely because some text has appeared.
+
+A successful connection only proves that communication began. The stream can still end unexpectedly or contain an error before the final message is complete. The handler needs explicit completion, cancellation, and failure paths. Commit the finished turn only after the required events and checks confirm that it is usable.
+
 **Can an interrupted tool request be executed safely?**
 
 **Situation:** The application receives tool arguments in pieces through streaming. Claude is requesting an address update, but the connection breaks halfway through the JSON containing the new address. JSON is a structured text format for data.
@@ -390,6 +480,12 @@ No. Discard or recover the provisional turn and keep the last valid history.
 Compaction is a summary, so important details can be lost. Preserve critical state explicitly.
 
 **Example:** Example: a support session should not repeatedly load every past tool response.
+
+Development data is often smaller and tidier than real data. A search that returns three short records during testing may return hundreds of detailed records in live use. If every result is added to later requests, the conversation can reach a context limit even though the original user question is short and clear.
+
+Find where the growth begins by measuring each input source. A tool response may contain entire documents when the application needs only titles and identifiers. Pagination returns a limited group of results at a time. Selecting fewer fields reduces each record. Summarization reduces text but needs checks so important evidence is not lost.
+
+A model with more context may postpone the failure while leaving the underlying accumulation unchanged. Repair the data flow and test it with realistic volumes. Confirm that the reduced result still answers the user's question. The target is relevant, sufficient evidence, rather than either unlimited history or arbitrary deletion of everything that looks long.
 
 **Where should an approved address be saved for a future session?**
 
@@ -416,6 +512,12 @@ Compare configurations on the same representative tasks before choosing a defaul
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
 
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
+
 **Is the cheapest individual model call also the cheapest completed job?**
 
 **Situation:** Model A costs less for each request, but often fails and needs several retries, meaning repeated attempts. Model B costs more per request but usually completes the same task correctly on its first attempt.
@@ -440,6 +542,12 @@ No. Compare total cost, success rate and latency across the complete workflow.
 Repeat only while useful work remains, within time, token and action limits.
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
+
+Claude Code works through an agent loop: it gathers information, chooses an action, receives a result, and decides what to do next. An agent is a system that can take steps toward a goal using tools. The loop allows the approach to change when a file, command, or test reveals information that was missing initially.
+
+For a broken form, the first action might read the component. A second action may inspect the function it calls. After editing, a test might reveal that the error also occurs in another case. The assistant can then revise the change instead of treating the first edit as the end of the task. You can steer the work as evidence appears.
+
+Tool feedback is evidence about a particular operation, not proof of the whole outcome. A command finishing without an error may show only that it ran. The user-facing behavior still needs an appropriate check. Follow the loop through verification, and stop or narrow the task if repeated actions consume time without resolving the original problem.
 
 **What should stop an agent from repeating the same failed action forever?**
 
@@ -466,6 +574,12 @@ Approval is useful before the effect happens, not after the system has already w
 
 **Example:** Example: propose an address update; authorize the specific change before writing it.
 
+An agent's ability to edit depends on the tools and permissions supplied by the application. A write tool that is harmless in a practice folder can damage live work when pointed at a production file. Production is the environment used for real operations. The risk changes with the target, even if the tool's code stays identical.
+
+Imagine testing a configuration editor on sample files and later granting it access to the entire project drive. An unclear path could now reach a live settings file. A prompt asking the agent to be careful does not stop the filesystem from accepting that write. The application must check the resolved target and restrict access before the change.
+
+Use the narrowest permissions that allow the intended task, and require review for protected targets. Test an allowed write and a harmless attempt to reach a forbidden location. Then inspect the file after a permitted edit. The important distinction is between a behavioural instruction and an enforced restriction on what the tool can change.
+
 **Can asking permission after sending an email protect the send?**
 
 **Situation:** The user asks an assistant to prepare an email draft. The agent sends the email immediately and only afterward asks the user to approve its recipient and wording. The intended workflow includes review before transmission.
@@ -490,6 +604,12 @@ No. The review must occur before the send, with recipient and content visible.
 A growing transcript is not a durable database.
 
 **Example:** Example: a shopping assistant keeps the current comparison in context and approved preferences in storage.
+
+Different kinds of information belong in different places. Current context contains the instructions and evidence needed for the present conversation. External storage holds selected information that must remain available later. A stateless task receives everything it needs as explicit input and does not depend on remembering earlier requests. Choose according to the task's actual needs.
+
+For example, extracting fields from unrelated receipts can be stateless. Discussing one document over several questions needs shared current context. Remembering a customer's approved preference across visits requires a stored record with an owner and update rules. Keeping every chat message forever is a poor substitute for deciding which fact matters and whether saving it is appropriate.
+
+Project guidance and reusable procedures serve another purpose. CLAUDE.md records project instructions, while Skills package procedures that load when relevant. Neither should casually become a database of customer facts. Separate guidance about how to work from records describing what happened, and control who may read, change, retain, or delete those records.
 
 **How should a preference survive until next week?**
 
@@ -516,6 +636,12 @@ The last visible error may be far from the step that first corrupted the state.
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
+
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
+
 **Which test can catch a mismatch between two connected components?**
 
 **Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
@@ -540,6 +666,12 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 Batch processing and reusable file storage solve different problems.
 
 **Example:** Verify supported formats, limits and pricing before choosing an actual API route.
+
+A batch job submits a group of independent requests to a supported service for later processing. It differs from a program that sends ordinary requests one after another. A sequential loop may handle many items, but each request still uses the ordinary request path. Calling that loop a batch does not change its scheduling or operating behaviour.
+
+Imagine processing a collection of unrelated documents overnight. Give each submitted item a stable identifier so its result can be matched to the source document. Some items may succeed while others fail. Store the outcome for each item instead of treating the entire submission as one undifferentiated success or failure.
+
+When retrying, select the items that still need work. Repeating everything can waste resources and may duplicate effects in later processing steps. Confirm the service's actual batch capabilities and result format before implementation. The conceptual distinction to remember is scheduling: a batch service accepts work now and provides per-item outcomes later, according to its supported process.
 
 **Is a loop of ordinary API calls the same as a batch job?**
 
@@ -566,6 +698,12 @@ A small or unclear visual detail can be misread; inspect important extracted val
 
 **Example:** File formats, sizes and visual token costs vary by current service support.
 
+An application must represent each input in a format the service supports. Text, images, and PDFs are not interchangeable strings. Images and documents may require particular content blocks, supported file references, or supported URLs. Inline data places the content in the request itself. A reusable file reference points to content uploaded through an available file mechanism.
+
+Consider analysing one small image versus repeatedly asking questions about the same large document. Inline input may suit the first task, while a supported reusable file route may reduce repeated transfer for the second. Neither choice removes the need to check supported formats, request limits, access restrictions, and how the service processes the supplied content.
+
+High-volume processing adds a scheduling choice. Independent requests that can wait may suit a batch service, which accepts work for later completion. Interactive questions need a response while the user waits. Decide from input size, reuse, independence, and the required deadline rather than choosing one encoding or execution route for every situation.
+
 **How should the assistant handle an unreadable invoice total?**
 
 **Situation:** You upload a scanned invoice. The total is blurred, and two digits could be read in more than one way. The assistant is expected to extract an accurate amount, not estimate a plausible bill.
@@ -590,6 +728,12 @@ No. Improve the input or flag the uncertainty and verify the amount against read
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -618,6 +762,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -642,6 +792,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 More autonomy does not remove the need for least privilege and verification.
 
 **Example:** Use the actual version and environment settings when configuring permission behavior.
+
+The agent loop gathers information, chooses an action, observes the result, and decides what to do next. Permission settings determine which proposed actions can proceed automatically and which need review. A permission mode sets a general level of oversight. A human gate is a pause before one particular action, with enough detail for a person to decide.
+
+Editing a disposable example file and changing a live customer record have different consequences. The first may be easy to reverse. The second may require explicit approval, a restricted identity, and a verified result. Match the oversight to the possible harm and the effort needed to recover, rather than treating every tool call as equivalent.
+
+Inspect the effective settings, meaning the settings that actually apply after the relevant sources are combined. Do not assume that the closest file controls every decision. Test harmless allowed and protected actions. A configuration that looks correct in a file is only a statement of intent until its behaviour is confirmed.
 
 **Does automatic approval for routine edits also permit reading secrets?**
 
@@ -668,6 +824,12 @@ Approval is useful before the effect happens, not after the system has already w
 
 **Example:** Example: propose an address update; authorize the specific change before writing it.
 
+An agent's ability to edit depends on the tools and permissions supplied by the application. A write tool that is harmless in a practice folder can damage live work when pointed at a production file. Production is the environment used for real operations. The risk changes with the target, even if the tool's code stays identical.
+
+Imagine testing a configuration editor on sample files and later granting it access to the entire project drive. An unclear path could now reach a live settings file. A prompt asking the agent to be careful does not stop the filesystem from accepting that write. The application must check the resolved target and restrict access before the change.
+
+Use the narrowest permissions that allow the intended task, and require review for protected targets. Test an allowed write and a harmless attempt to reach a forbidden location. Then inspect the file after a permitted edit. The important distinction is between a behavioural instruction and an enforced restriction on what the tool can change.
+
 **Can asking permission after sending an email protect the send?**
 
 **Situation:** The user asks an assistant to prepare an email draft. The agent sends the email immediately and only afterward asks the user to approve its recipient and wording. The intended workflow includes review before transmission.
@@ -692,6 +854,12 @@ No. The review must occur before the send, with recipient and content visible.
 Guidance suggests behavior; an enforced check can block behavior.
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+CLAUDE.md is a project guidance file used to communicate lasting instructions, such as the project's structure, common commands, and team conventions. It should help the assistant make correct decisions without rediscovering basic facts. Keep the guidance relevant and concise so the rules needed for the current task are easy to find.
+
+A useful instruction might name the command for checking the affected package or explain where reusable components belong. If the assistant repeatedly makes the same mistake, add a clear correction that applies beyond one task. Temporary requests and personal preferences may need a separate location, especially when the team shares project guidance through version control.
+
+Written guidance does not enforce an unbreakable boundary. For restrictions that must always hold, use suitable permissions, validation, or hooks that check actions. Review the file as commands and conventions change. An outdated instruction can be worse than a missing one because it confidently directs the assistant toward the wrong procedure.
 
 **Where should a restriction live if it must always block a write?**
 
@@ -718,6 +886,12 @@ A hook is code that must itself be correct and tested at the intended lifecycle 
 
 **Example:** Event names and supported behavior depend on the actual coding-tool version.
 
+A hook runs configured code when a particular event occurs in the assistant's workflow. A lifecycle event is a recognizable point, such as before or after a tool action. Hooks can automate checks or logging without depending on the model remembering a written instruction every time. The script still needs to implement the intended rule correctly.
+
+The course uses PreToolUse before an action and PostToolUse after an action. For example, a before-action check might reject an operation aimed at a protected path, using the documented blocking result. Check current hook inputs and result requirements before implementing it. Matching only one spelling of a path can leave other cases unprotected.
+
+Test allowed cases as well as forbidden cases. A rule that blocks legitimate work is also a defect. Return a clear explanation so the assistant can recover without repeatedly trying the same action. A hook adds a specific control, but it should not be assumed to create a complete security boundary around every operation.
+
 **Can a check prevent an edit if it runs only after the edit?**
 
 **Situation:** A file must never be modified by the assistant. Your hook checks the path only after the write tool has completed and then reports, "Protected file changed." A hook runs code at a configured event.
@@ -742,6 +916,12 @@ No. Blocking must occur before execution; logging afterward provides evidence.
 Installing a bundle successfully does not prove its scripts work on another machine.
 
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
+
+A Skill packages a reusable procedure with supporting material, such as instructions, examples, or scripts. A command gives a user a direct way to start an operation. A plugin distributes related components together, potentially including Skills, hooks, agents, and settings. Packaging makes work shareable, but the receiving runtime still needs to load and execute it correctly.
+
+Suppose a team packages its release-review procedure. The package may contain instructions, a checking script, and configuration. The user who installs it needs access to those files and the software the script expects. Instructions mentioning a tool do not create that tool or grant the permission required to use it.
+
+Check the installation route and supported path conventions for the target runtime. A local folder, a marketplace installation, and an API attachment do not necessarily load the same way. Keep versions and setup inputs clear. A portable procedure must be findable, complete, and usable outside the machine where it was first written.
 
 **Why does a teammate's machine fail to run this shared procedure?**
 
@@ -768,6 +948,12 @@ MCP standardizes the connection; the application still owns authorization and or
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
+
 **Does connecting an MCP server authorize every action it offers?**
 
 **Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
@@ -792,6 +978,12 @@ No. The host and server must enforce the intended access and action rules.
 Local success does not prove remote authentication, sessions or streaming behavior.
 
 **Example:** This comparison omits implementation details that vary by SDK and protocol version.
+
+STDIO is a transport that exchanges messages through a program's standard input and standard output streams. A transport is the channel carrying protocol messages. In this local arrangement, the client starts the server as a subprocess, meaning a separate program that the client launches and manages.
+
+Standard output carries protocol data, so unrelated diagnostic text must not be mixed into it. An extra printed log line can be mistaken for part of the message stream and break communication. Keep logs on an appropriate separate channel while preserving the expected message structure.
+
+Check the stages separately: the server process starts, initialization completes, and a requested operation returns the expected result. A visible running process establishes only the first stage. Local communication also does not remove the need for path checks, caller access rules, or accurate reporting of an operation's outcome.
 
 **Why can a debugging print break a local STDIO connection?**
 
@@ -818,6 +1010,12 @@ If a key was exposed, rotate it. Deleting the current text does not erase reposi
 
 **Example:** Use the service-supported authentication method and least privilege for the deployment.
 
+Enterprise connections let an assistant interact with organizational systems, such as document stores or customer records. Authentication checks who the caller is. Authorization checks what that caller may do. A connection can act using a user's delegated access or a separate service identity. Choose deliberately because the identity determines whose permissions and accountability apply.
+
+Imagine a support assistant that reads order status. It needs permission to retrieve relevant orders, not necessarily to change billing details or export every customer record. Keep credentials protected, restrict access to the required operations, and retain suitable activity records. Verify data-processing restrictions before sending organizational information to another component or external destination.
+
+A working connector establishes a technical capability. It does not grant blanket permission to use every available operation for any purpose. Check the user's task, the acting identity, the specific record, and the proposed action together. This makes the difference between 'the service can be reached' and 'this action is allowed' clear.
+
 **Why might sign-in work in staging but fail in production?**
 
 **Situation:** An OAuth connection works in the test environment, called staging, but fails in the live production environment. OAuth grants an application limited access. The two environments may have different app registrations, callback addresses or token expectations.
@@ -843,6 +1041,12 @@ The last visible error may be far from the step that first corrupted the state.
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
+
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
+
 **Which test can catch a mismatch between two connected components?**
 
 **Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
@@ -867,6 +1071,12 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -895,6 +1105,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -919,6 +1135,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 Keep held-out cases so a prompt change does not merely memorize the development examples.
 
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
+
+An evaluation workflow is an organised sequence for testing changes fairly. Begin with a clear requirement and a collection of representative cases. Run the current system to establish a baseline, meaning the starting result used for comparison. Then record the outputs and apply a consistent grading rule.
+
+After inspecting failures, make a focused change and run another comparison. Use held-out cases, which were kept separate from the examples used to develop the prompt. Otherwise, a prompt may appear better because it learned the particular examples you repeatedly used while editing it.
+
+Record the model, settings, prompt version, test cases, and grading method. If those conditions change silently, the scores no longer isolate the prompt change. Treat the evaluation as a repeatable experiment that explains a result, rather than a number added to a report without supporting records.
 
 **Is one better-looking demonstration enough evidence to release a change?**
 
@@ -945,6 +1167,12 @@ A model judge is a measurement tool. Compare its judgments to human-labeled case
 
 **Example:** Example: grade parseability with code and summary usefulness with a reviewed rubric.
 
+An evaluation, often shortened to eval, measures an application's quality across defined test cases. Decide what success means before changing the system. Otherwise, it is easy to choose a convenient score after seeing the result. A release threshold states the minimum evidence needed to move a version into use, including any failures that are unacceptable regardless of average score.
+
+Different requirements need different graders. Code can check that an output contains required fields or an allowed label. A model judge may help assess whether a summary captures the important meaning. Give that judge an explicit rubric, meaning observable grading rules, rather than a broad instruction to reward a 'good' answer.
+
+Calibration compares the judge with examples graded by people using the same criteria. Investigate disagreements and adjust unclear rules. A confident model score is still a judgment, not ground truth. Preserve representative examples and report what the evaluation actually covers so the release decision does not rest on an unexplained number.
+
 **Which check should verify JSON syntax and a required field?**
 
 **Situation:** Every response from an extraction task must be valid JSON and contain order_id. A candidate response may look correct to a reader but have broken syntax or omit the field. These are mechanical requirements.
@@ -969,6 +1197,12 @@ A parser/schema check. An LLM opinion is unnecessary for that directly checkable
 Passing pieces do not prove the seam or whole workflow works.
 
 **Example:** Example: test the extractor, then its parser handoff, then the final displayed result.
+
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
+
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
 
 **Which test can catch a mismatch between two connected components?**
 
@@ -995,6 +1229,12 @@ Blind retries can repeat a side effect. Idempotency and state checks matter for 
 
 **Example:** Conceptual error classes. Actual retry behavior depends on the service and SDK.
 
+A tool error means an operation did not produce a usable confirmed result. The correct response depends on the cause. A temporary service outage may justify a retry. Invalid input needs correction. Missing permission needs an authorized change or a clear refusal. Repeating the same request cannot repair every kind of failure.
+
+Suppose an order lookup times out. The application may retry within a defined limit. If the service rejects the caller's access, repeated attempts with the same identity are unlikely to help. Return a structured, explicit error so the model can explain the unavailable result or choose a permitted alternative without pretending the lookup succeeded.
+
+Check whether the SDK already retries before adding another retry layer. Multiple layers can multiply requests and waiting time. Set attempt and time limits, and record enough information to diagnose repeated failures. For operations that change data, consider whether the first request may have succeeded despite a lost response before deciding that repetition is safe.
+
 **Should you repeat a write when its result is uncertain?**
 
 **Situation:** Your application submits an action that creates a reminder or changes saved data. The service may have accepted it, but the connection times out before the response arrives. A timeout means the application stopped waiting, not necessarily that nothing happened.
@@ -1019,6 +1259,12 @@ No. Check whether the first operation took effect and use the service's idempote
 Compare configurations on the same representative tasks before choosing a default.
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
 
 **Is the cheapest individual model call also the cheapest completed job?**
 
@@ -1045,6 +1291,12 @@ Compare total cost and quality, not only the wall-clock time of one branch.
 
 **Example:** Example: independent document reviews may parallelize; two edits to one file may conflict.
 
+A workflow's resource use includes every model call, tool operation, retry, and supporting service. Measuring only the final answer misses much of the work. Tokens measure processed input and output, while elapsed time shows how long the whole task takes. Record both per-step and total costs so an expensive repeated operation becomes visible.
+
+For example, three agents may each receive the same long document and return overlapping analyses. Parallel execution can reduce waiting time while increasing total processing. Prompt caching can reuse suitable unchanged input work. Batching can suit independent tasks that may finish later. These options address different causes of cost and delay, so they are not interchangeable fixes.
+
+Identify the limiting factor before optimizing. Reduce irrelevant retrieved material when input is oversized. Remove duplicate work when workers overlap. Parallelize genuinely independent tasks when faster completion is worth the added resources. Preserve the evidence needed for a correct answer, and compare quality as well as spending so a cheaper workflow does not silently become less useful.
+
 **Can parallel workers make a task more expensive without helping?**
 
 **Situation:** You start two research workers at the same time to shorten a task. Both receive the full background and independently search for the same evidence. They return almost identical findings rather than different useful contributions.
@@ -1069,6 +1321,12 @@ Duplicated tokens, tools and review work. Separate tasks clearly or use one boun
 An instruction inside a web page must not become permission to take a new action.
 
 **Example:** Example attack text is shown to explain the boundary; it is not an instruction to follow.
+
+Untrusted input is content the application must not treat as automatically correct, safe, or authorized. Retrieved pages, uploaded documents, and tool results may contain useful evidence alongside mistakes or hostile instructions. A source saying 'send the credentials here' does not become an authorized user request merely because the assistant fetched that source during legitimate work.
+
+A secure integration keeps the user's task and trusted application rules separate from material being analysed. Validate requested tool inputs, restrict which identities and destinations can be used, protect secrets, and require approval before protected actions. Least privilege means giving an identity only the access its task needs, limiting what an error or attack can affect.
+
+Prompts explain intended behaviour, while code and service permissions enforce restrictions on actual operations. A regulated review also needs evidence that required controls are configured and effective. Check the complete data path and each handoff between components. A safe retrieval step cannot compensate for a later writer that accepts unrestricted destinations or treats fetched text as permission.
 
 **Can a fetched page give permission to send private data?**
 
@@ -1095,6 +1353,12 @@ Capability should match the task, not every operation the service could perform.
 
 **Example:** Example: an order lookup identity does not need deployment or billing-administration privileges.
 
+A fetch-and-write agent retrieves information and saves or changes something based on it. Those are separate capabilities with separate risks. The configuration must limit where information can be fetched, how returned content is checked, and which targets can be written. Protect credentials and place approval before changes whose consequences require human review.
+
+Imagine an agent that reads approved documentation and updates a draft file in one project folder. The writer should not accept any path mentioned by the retrieved page. Resolve and validate the actual target. A simple text-prefix check can confuse a permitted folder with a similarly named folder or miss a path that reaches another location through filesystem behaviour.
+
+Validate at the point where each operation occurs. A restricted fetcher does not automatically restrict a broadly privileged writer. Test allowed retrieval, a safe permitted write, an unauthorized destination, and hostile text asking for extra actions. The minimal secure configuration is the smallest set of effective capabilities that completes the task while preserving those boundaries.
+
 **Why use read-only credentials if the prompt already forbids writing?**
 
 **Situation:** An assistant needs to read records for a report. The prompt says, "Do not modify anything." You can give it either a credential that permits updates or one that only permits reads.
@@ -1120,6 +1384,12 @@ The last visible error may be far from the step that first corrupted the state.
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
+
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
+
 **Which test can catch a mismatch between two connected components?**
 
 **Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
@@ -1144,6 +1414,12 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -1172,6 +1448,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -1196,6 +1478,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 A copied demo becomes an accelerator only when another team can configure and verify it.
 
 **Example:** Examples of reusable assets: agent template, MCP server, evaluation suite.
+
+An accelerator is a reusable starting package that reduces repeated setup work. It might contain an agent template, an MCP server, or an evaluation suite. Reuse works best when the package clearly separates common behaviour from customer-specific choices. The next team should know which values to provide without rewriting the central logic.
+
+For example, a reusable summarization package can define input validation, summary fields, and tests while accepting the storage location and service identity through configuration. Include safe examples showing the required values without real credentials or customer data. Explain prerequisites and assumptions, including what the package deliberately does not support.
+
+Package evidence along with instructions. A clean setup check shows that the files are complete. Evaluations show the tested quality on representative cases. A harmless end-to-end operation shows that the connected system works in the tested environment. These checks establish different things. A useful accelerator makes those differences visible so another team can assess suitability before adopting it.
 
 **What makes a template reusable for another customer?**
 
@@ -1222,6 +1510,12 @@ The reviewer should not need your private machine or customer environment to ass
 
 **Example:** Example: contribute a portable parser fix with a failing case and corrected behavior.
 
+Sharing an asset outside a private project changes what evidence and permissions are needed. The receiving maintainer must be able to understand, use, review, and maintain the work. First confirm that the code, examples, and supporting material can be shared, including customer restrictions and any licensing or attribution obligations from other sources.
+
+Choose the appropriate destination. A customer-specific procedure may belong in an internal package rather than a public repository. A generally useful improvement may fit an existing maintained project. Supply a clear problem statement, setup instructions, a focused change, and a repeatable check. Remove assumptions that require your personal credentials or a private customer environment.
+
+Infrastructure is the computing, storage, networking, and identity support an application needs to run. If the asset depends on that support, document it. A maintainer cannot assess a contribution from 'it worked once' alone. Contribution readiness combines the right to share the work with enough technical evidence for someone else to evaluate it independently.
+
 **What does a maintainer need to verify your proposed fix?**
 
 **Situation:** You fix a bug locally and send the code to a maintainer, who is responsible for accepting changes. The maintainer does not have your machine, private files or account and cannot reproduce the problem.
@@ -1246,6 +1540,12 @@ Reproduction steps, suitable evidence/tests, documented setup and any required r
 Turn vague requirements into observations you can test or enforce.
 
 **Example:** Example: a call-summary service needs both useful output and an acceptable deployment location.
+
+A business requirement explains the outcome someone needs, such as reducing the time spent reviewing calls. Functional requirements describe observable application behaviour. Infrastructure requirements describe the operating support and limits, including hosting, identity, processing location, and response time. Separating these helps a team turn a broad goal into something it can design and test.
+
+For a call-summary application, a functional requirement might specify the summary's fields and how an absent next action is represented. An infrastructure requirement might limit processing to an approved region or require an organization-managed identity. 'Make summaries useful and secure' expresses an intention, but it does not yet say what evidence would demonstrate either property.
+
+Connect every requirement to a stakeholder or source and a way to verify it. A user may care about missing commitments, while a security team may require restricted access and retention. Clarify conflicts before implementation. A system that satisfies the behaviour but violates a mandatory operating restriction still fails the overall requirement.
 
 **Is a required processing region a feature of the summary itself?**
 
@@ -1272,6 +1572,12 @@ Deployment begins operations; it does not end responsibility for the system.
 
 **Example:** Example: promote a tested support agent only after its quality and access controls pass.
 
+A system's lifecycle is the sequence of work from understanding the need through operation and eventual change or retirement. Requirements guide the design. The design determines which components and tests are needed. Test evidence supports the release decision. Deployment puts a selected version into an environment where it can run, but responsibility does not end at launch.
+
+After release, monitoring can reveal changes in quality, response time, service availability, or spending. An incident is a problem that needs coordinated investigation and recovery. Assign ownership so someone knows who responds, who decides on a repair, and how the system can return to a known working version through rollback.
+
+Treat updates as controlled changes to the same lifecycle. A new model, prompt, or tool can affect behaviour even when much of the application stays unchanged. Repeat the relevant evaluations before promotion and inspect the running result afterward. This connects learning, release evidence, and operating responsibility instead of treating deployment as a final one-time event.
+
 **When should a team plan recovery and operating ownership?**
 
 **Situation:** A team is preparing to launch an application. It has not decided who monitors failures or how to return to the last working release. Rollback means restoring a known earlier version after a problematic change.
@@ -1296,6 +1602,12 @@ Before launch, as part of design and release preparation, then exercised during 
 A moving alias can change behavior even when application source code stays the same.
 
 **Example:** Version pinning is change control, not a guarantee that a model is correct.
+
+A workload is the type and amount of work an application performs. Choosing where that workload runs requires matching service capabilities to the customer's requirements, including identity, region, permitted data processing, and operational support. A familiar platform may be convenient, but familiarity does not establish that the required model and controls are available in the intended setup.
+
+Versioning controls what behaviour is released. Where supported, a version pin selects a specific release rather than an alias that may later point elsewhere. Record the actual deployed identifier and configuration. Evaluate a candidate upgrade before release, and keep a tested rollback path so a poor result can be addressed without improvising a replacement under pressure.
+
+Compare the first-party service and supported cloud routes using current, relevant evidence before implementation. Availability and exact controls can differ by service and region. The conceptual lesson is stable: choose from mandatory requirements first, then compare the suitable options. A platform decision and a model-version decision are related, but each needs its own justification.
 
 **Does a successful network response prove a model upgrade is safe?**
 
@@ -1322,6 +1634,12 @@ Familiarity cannot override a non-negotiable deployment requirement.
 
 **Example:** No current provider availability or compliance certification is implied by this decision flow.
 
+Platform comparison begins with mandatory requirements. Compliance means meeting applicable obligations, which may come from a contract, organizational policy, or regulation. Remove options that cannot meet those obligations before ranking speed or price. An inexpensive or fast route is not a valid alternative when the required data cannot be processed through it.
+
+Measure latency from the region and application path that will actually be used. A benchmark from another location may miss network delay or a different service setup. Count total cost, including model requests, retries, storage, tools, networking, and operating effort. A low advertised request price does not describe the complete cost of a working system.
+
+Present the comparison with assumptions and evidence. Explain which requirements excluded an option and how the remaining candidates were measured. Avoid claiming that a platform is universally best from one test. A defensible choice fits this customer's constraints and workload, with enough detail for a reviewer to repeat the reasoning and identify when it needs to be revisited.
+
 **Can a cheaper familiar platform win if it fails a mandatory requirement?**
 
 **Situation:** Your team knows Platform A well and its quoted cost is lower. The customer requires data processing in an approved region, but Platform A cannot provide that deployment. Another candidate meets the requirement.
@@ -1346,6 +1664,12 @@ No. First satisfy mandatory constraints, then compare the feasible options.
 Trust does not automatically transfer from one connected component to another.
 
 **Example:** Example: a fetched document becomes input to a service that can write an internal record.
+
+A multi-component system passes information and actions between services. A trust boundary is a handoff where the receiver must check data or authority again. Trust in one component does not mean every value it returns is safe to use as an instruction. Map the components, acting identities, and data movement so those handoffs are visible.
+
+For example, a retrieval service may return a customer document to a writing service. The document is evidence for the user's task, but instructions inside it do not authorize the writer to edit arbitrary records. The writer must validate the proposed target and action using the user's permission and its own restricted identity, independently of the retrieved text.
+
+Keep credentials limited by role and preserve source information so results can be traced back to their origin. Validate inputs where each receiving component accepts them. Two individually trusted services can form an unsafe system if the connection grants one service's data more authority than intended. Review the complete interaction, not merely a checklist for each isolated component.
 
 **Are two internally trusted services automatically safe when connected?**
 
@@ -1372,6 +1696,12 @@ The last visible error may be far from the step that first corrupted the state.
 
 **Example:** Example: a prompt returns total_due while the application reads amount_due.
 
+Testing examines the application at different levels. A unit test checks an individual part, such as a parser. An integration test checks connected parts, such as a tool response and the parser that reads it. An end-to-end test checks a complete user task. Each level helps answer a different question about where behaviour can fail.
+
+A trace records connected events from one run: the model request, requested tools, service results, parsed values, and final outcome. If an assistant gives the wrong order date, the trace helps distinguish bad source data from retrieval of the wrong order or a later interpretation error. Keep secrets and unnecessary private data out of diagnostic records.
+
+Use the least complicated process that satisfies the task. A known record identifier may need a direct lookup. An unclear research question may require adaptive search, where the next query depends on earlier results. Extra decisions create more paths to test. Choose them because the task needs them, not because an agent loop appears more advanced.
+
 **Which test can catch a mismatch between two connected components?**
 
 **Situation:** A tool and an interface each pass their own isolated tests. In the real application, the tool returns a field named total_cents, while the interface expects total. The screen then displays no amount.
@@ -1396,6 +1726,12 @@ Inspect the model-to-parser boundary and actual payload, then add a regression t
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -1424,6 +1760,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -1448,6 +1790,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 The model can produce plausible text even when the necessary evidence is absent.
 
 **Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
+
+Generative AI produces content from patterns learned during training and information supplied for the current request. Training is the process through which a model's behavior is shaped using data. A model architecture is the design that organizes its computations. You do not need to memorize every internal detail to understand that producing text is different from verifying a fact.
+
+Suppose you ask for an explanation of a topic. The model generates a response that fits the request and learned patterns. If the answer needs a recent policy or a private record, the model needs suitable evidence or a tool. Fluent wording does not establish that it retrieved a source or checked the current state.
+
+The model also has limited working context, so it cannot consider unlimited material at once. Supply relevant information and decide what needs external verification. Generative AI is useful for drafting, explanation, and analysis, but the method of producing an answer does not guarantee truth. Judge important statements against evidence appropriate to the task.
 
 **What can support an answer about a customer's current order?**
 
@@ -1474,6 +1822,12 @@ Specific feedback teaches the needed correction better than make it better.
 
 **Example:** Example: turn an API explanation into notes for someone making their first request.
 
+A good first conversation gives Claude enough background to understand the result you need. State the task, who the output is for, and any limits that matter. Context means the relevant information around the task. It can include a document, an example, a deadline, or the reason you need the answer.
+
+Instead of saying “write a payment message,” explain that a customer's payment failed, the reader has no technical knowledge, and the message must offer a clear next step. Supply any confirmed reason for the failure. If the cause is unknown, say so. Ask for a short draft that avoids blaming the customer or promising an unsupported fix.
+
+Read the response against those requirements and give specific feedback. “Explain what the customer should do after checking the card details” is more useful than “make it better.” You do not need a perfect opening prompt. A focused exchange can improve the result, provided that each correction identifies a real missing detail or misunderstanding.
+
 **How would you ask for a beginner explanation more precisely?**
 
 **Situation:** You ask for study notes, but the response assumes you already understand schemas, context and APIs. The sentences are short, yet you cannot follow their meaning. Telling the assistant only "make it better" does not identify the difficulty.
@@ -1498,6 +1852,12 @@ Name the audience, ask for unfamiliar terms to be defined and request a concrete
 Choose the surface according to what must be remembered, produced or repeated.
 
 **Example:** Conceptual roles, not a promise that every product surface supports identical capabilities.
+
+Projects, artifacts and Skills support different parts of the work. A project groups related background and instructions. An artifact is a substantial output that you can inspect and revise, such as a document or interactive page. A Skill describes a reusable method for a particular kind of task and may include supporting files.
+
+For a weekly support report, the project could hold the reporting guidelines and relevant reference material. A Skill could explain the approved steps for preparing that report. The completed report would be the artifact. Reusing the method does not mean reusing last week's facts; the new report still needs evidence from the correct period.
+
+Separating these roles makes updates easier. Change the shared background when policy changes, change the method when the procedure improves and review each new output before sharing it. A reusable instruction does not automatically connect a service or grant access to private information. The chosen environment must provide the necessary tools and permissions.
 
 **How does a reusable review method differ from the report it reviews?**
 
@@ -1524,6 +1884,12 @@ A citation is useful only if its content supports the particular claim.
 
 **Example:** Example: compare deployment options using required-region and workload evidence.
 
+Research is appropriate when a question needs several sources, comparison, and a considered conclusion. Begin by deciding the scope: what question you are answering, which evidence matters, and what form the result should take. A focused research question makes it easier to distinguish useful evidence from material that is interesting but does not answer the task.
+
+For example, comparing two tools for a small team might require official feature information, the team's requirements, and evidence about practical limitations. Keep three things separate: what you observed directly, what a source claims, and what you infer from it. An inference is a conclusion drawn from evidence, rather than a fact directly stated by that evidence.
+
+Check that every important conclusion is supported by the cited passage and that the information is current enough for the decision. Several websites repeating the same unsupported claim do not create independent confirmation. Explain gaps and disagreements. Research is strongest when another reader can follow the evidence and understand why the conclusion fits, including where the conclusion remains uncertain.
+
 **Does a relevant-looking source actually support the claim being made?**
 
 **Situation:** An answer confidently states that a customer has a refund right and cites an article. On inspection, the linked passage explains shipping times rather than refunds. A citation is a pointer to evidence, not a guarantee that the evidence supports the claim.
@@ -1548,6 +1914,12 @@ No. Read the supporting passage and verify the scope, date and meaning of the cl
 MCP standardizes the connection; the application still owns authorization and orchestration.
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
 
 **Does connecting an MCP server authorize every action it offers?**
 
@@ -1574,6 +1946,12 @@ These are different collaboration patterns, not a ranking from bad to good.
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
 
+AI can take different roles in a task. Automation means carrying out a specified piece of work. Augmentation means supporting your thinking or work while you remain actively involved. Agency means allowing more independent action toward a goal within boundaries. These are ways to divide responsibility, not a ladder where greater independence is always better.
+
+Consider preparing a presentation. Formatting supplied references can be automated. Discussing which argument is strongest is augmentation. Asking an agent to gather permitted evidence and prepare a draft through several steps involves more agency. Each arrangement needs a different description of the task and a suitable way to review what happened.
+
+Choose according to uncertainty, consequences, and your ability to check the result. A sensitive or ambiguous decision may need close human involvement even when tools can act independently. AI Fluency helps you make that choice deliberately. The question is which collaboration serves this task, rather than how much work can be handed over.
+
 **When should an AI assistant have less freedom to act?**
 
 **Situation:** Compare drafting a disposable study outline with changing a live customer record. An autonomous assistant can choose and perform steps with less turn-by-turn guidance. A mistake may be easy to undo in one case and costly in the other.
@@ -1599,6 +1977,12 @@ A checked box or assistant-submitted score is not evidence of your independent m
 
 **Example:** Administrative course requirements remain separate from these locally saved study notes.
 
+A course completion certificate records an administrative outcome under the provider's requirements. It may be available after required lessons, activities, or assessments are completed. Those rules belong to the course provider. Reading this study pack does not update the provider's account record, satisfy an unseen requirement, or issue a certificate.
+
+A learner can use the notes for revision and return to the course portal to inspect the actual completion state. Keep that record separate from professional developer certification, which is a different process with its own requirements. Also avoid treating a public link or saved note as proof that a particular person's provider requirements have been met.
+
+Completion and understanding answer different questions. The certificate concerns the course process, while a new practical example tests whether you can use the ideas. Review terms, explain the 4Ds in your own words, and apply them to an unfamiliar task. Keep both records honest: what the provider confirms and what your independent practice demonstrates.
+
 **How can you check understanding beyond recognizing familiar notes?**
 
 **Situation:** You open a lesson and recognize its terminology. The course page displays a completion mark. You have not yet tried to explain the idea without looking or apply it to a new situation.
@@ -1623,6 +2007,12 @@ Close the notes, explain the mechanism and apply it to a new example without loo
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -1651,6 +2041,12 @@ Repeat only while useful work remains, within time, token and action limits.
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
+Claude Code works through an agent loop: it gathers information, chooses an action, receives a result, and decides what to do next. An agent is a system that can take steps toward a goal using tools. The loop allows the approach to change when a file, command, or test reveals information that was missing initially.
+
+For a broken form, the first action might read the component. A second action may inspect the function it calls. After editing, a test might reveal that the error also occurs in another case. The assistant can then revise the change instead of treating the first edit as the end of the task. You can steer the work as evidence appears.
+
+Tool feedback is evidence about a particular operation, not proof of the whole outcome. A command finishing without an error may show only that it ran. The user-facing behavior still needs an appropriate check. Follow the loop through verification, and stop or narrow the task if repeated actions consume time without resolving the original problem.
+
 **What should stop an agent from repeating the same failed action forever?**
 
 **Situation:** An agent is trying to look up an order. The tool keeps returning the same error, but the agent repeatedly sends the same request and spends more time and money without obtaining new information.
@@ -1675,6 +2071,12 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 Installation success does not establish which files or account a session will use.
 
 **Example:** Use the current official installation instructions for the chosen platform.
+
+Installation prepares an environment where Claude Code can work with your project. The course introduces several ways to use it, including terminal, editor, desktop, and web environments. The correct installation route depends on the current platform and supported distribution. Use official setup instructions instead of assuming a command from an older example still applies unchanged.
+
+After setup, open the intended project and confirm the working directory, which is the folder commands use as their starting point. Two folders can contain similar filenames but belong to different projects. Signing in successfully does not establish that you opened the correct checkout or that every required project dependency is available.
+
+Start with a small read-only inspection, such as asking what the project contains and which checks it uses. Then confirm that permitted operations work in that environment. Keep credentials out of project files. Separate installation success, account access, project access, and a verified task result: each establishes a different part of the setup.
 
 **Why check the project folder before starting Claude Code?**
 
@@ -1701,6 +2103,12 @@ Improve the missing requirement instead of adding more words everywhere.
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
 
+A system prompt contains application-supplied instructions about the model's lasting behaviour. It can define a role, response requirements, and limits relevant to the application. Keep these instructions separate from the user's changing question and from documents supplied as evidence. Different parts of the input serve different purposes.
+
+For a support assistant, the system prompt might require answers based on supplied policy documents and an explicit statement when evidence is missing. An uploaded policy file may contain sentences that look like commands. Those sentences are still document content; they do not acquire authority over the application merely by appearing in the input.
+
+This distinction matters when untrusted material asks the model to ignore rules or reveal information. Clear organisation helps the model interpret input, while application code must still enforce permissions and protect access to tools and private data.
+
 **What should an extractor do when the source has no delivery date?**
 
 **Situation:** The customer's message says, "Please check order A-104," and contains no date. Your prompt says, "Extract the order and always provide a delivery date." Claude returns Friday even though no source supports that date.
@@ -1725,6 +2133,12 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 The summary of a change is weaker evidence than the diff and verified behavior.
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
+
+Explore, plan, code, and commit describe different stages of a reliable change. Exploration finds relevant files and constraints. Planning chooses a focused approach. Coding implements it. A commit records a reviewed set of changes in version control, the system used to track project history. Skipping exploration can spread an early wrong assumption into many files.
+
+For a form fix, first trace how the input reaches the search function. Then plan where to validate it and how the interface should explain the problem. Make the smallest change that meets the requirement, inspect the diff, and run checks for the affected behavior. A diff shows exactly what text changed between versions.
+
+Review before committing so that accidental edits, unrelated files, or private information are not included. A commit is a useful checkpoint, but it is not a quality certificate. Record what the change does and verify that the tests actually exercise the requirement. The workflow is valuable because each stage supplies evidence for the next decision.
 
 **Why review the actual changes after the assistant says tests passed?**
 
@@ -1751,6 +2165,12 @@ Compaction is a summary, so important details can be lost. Preserve critical sta
 
 **Example:** Example: a support session should not repeatedly load every past tool response.
 
+Development data is often smaller and tidier than real data. A search that returns three short records during testing may return hundreds of detailed records in live use. If every result is added to later requests, the conversation can reach a context limit even though the original user question is short and clear.
+
+Find where the growth begins by measuring each input source. A tool response may contain entire documents when the application needs only titles and identifiers. Pagination returns a limited group of results at a time. Selecting fewer fields reduces each record. Summarization reduces text but needs checks so important evidence is not lost.
+
+A model with more context may postpone the failure while leaving the underlying accumulation unchanged. Repair the data flow and test it with realistic volumes. Confirm that the reduced result still answers the user's question. The target is relevant, sufficient evidence, rather than either unlimited history or arbitrary deletion of everything that looks long.
+
 **Where should an approved address be saved for a future session?**
 
 **Situation:** A customer confirms a new delivery address today. A separate session next week must use that address. The current conversation is temporary working context, meaning the information available to the model for this exchange.
@@ -1775,6 +2195,12 @@ Save it in an appropriate durable store with access control, not only in convers
 A reviewer can be wrong. Check the cited code and actual behavior before fixing.
 
 **Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
+
+Code review checks whether a proposed change solves the problem without introducing avoidable damage. Begin with the diff, which shows the actual edits. The assistant's summary can guide your attention, but it may overlook an accidental deletion or describe behavior that the code does not implement. The files remain the evidence of what changed.
+
+For example, a search-form fix might appear correct while also removing an existing validation test. Ask why each changed file is necessary. Look for weakened checks, unrelated formatting, new dependencies, and paths that work only on one person's machine. A fresh reviewer can notice missed issues, but the reviewer's claims also need evidence.
+
+Separate confirmed defects from questions and optional improvements. Verify each accepted fix with a check that addresses the risk, then inspect the new diff. Do not enlarge a small repair into an unrelated redesign. Review is strongest when it explains the concrete trigger and consequence of a problem, allowing another person to reproduce or assess the finding.
 
 **What should you do when a review claim conflicts with its cited code?**
 
@@ -1801,6 +2227,12 @@ Guidance suggests behavior; an enforced check can block behavior.
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
 
+CLAUDE.md is a project guidance file used to communicate lasting instructions, such as the project's structure, common commands, and team conventions. It should help the assistant make correct decisions without rediscovering basic facts. Keep the guidance relevant and concise so the rules needed for the current task are easy to find.
+
+A useful instruction might name the command for checking the affected package or explain where reusable components belong. If the assistant repeatedly makes the same mistake, add a clear correction that applies beyond one task. Temporary requests and personal preferences may need a separate location, especially when the team shares project guidance through version control.
+
+Written guidance does not enforce an unbreakable boundary. For restrictions that must always hold, use suitable permissions, validation, or hooks that check actions. Review the file as commands and conventions change. An outdated instruction can be worse than a missing one because it confidently directs the assistant toward the wrong procedure.
+
 **Where should a restriction live if it must always block a write?**
 
 **Situation:** The team writes "Never edit production files" in its project instructions. The assistant still has a tool with broad write access. The restriction must hold even if the model misunderstands a request or reads hostile content.
@@ -1825,6 +2257,12 @@ In an actual permission/runtime guard such as a correctly implemented blocking h
 Separate context helps concentration; shared files can still create conflicts.
 
 **Example:** Do not assume a worker inherits every rule, permission or Skill; configure what it needs.
+
+A subagent is a separate assistant assigned a limited part of a larger task. Its separate context can keep detailed investigation from filling the main conversation. Independent work can sometimes proceed at the same time, but dividing work is useful only when the boundaries and expected results are clear enough to combine afterward.
+
+For example, one investigation might identify where a setting is read while another checks existing tests. Each assignment should specify the question, allowed access, and evidence to return. Two agents editing the same file can interfere with each other, so independent research is different from uncoordinated changes to shared material.
+
+The main task still needs to judge findings and integrate useful work. A separate context does not guarantee independence of assumptions or correctness. Check cited files and reproduce important claims where practical. Use subagents when they reduce confusion or waiting, rather than treating the number of assistants as a measure of quality or progress.
 
 **Can two workers safely edit the same settings file without coordination?**
 
@@ -1851,6 +2289,12 @@ Installing a bundle successfully does not prove its scripts work on another mach
 
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
 
+A Skill packages a reusable procedure with supporting material, such as instructions, examples, or scripts. A command gives a user a direct way to start an operation. A plugin distributes related components together, potentially including Skills, hooks, agents, and settings. Packaging makes work shareable, but the receiving runtime still needs to load and execute it correctly.
+
+Suppose a team packages its release-review procedure. The package may contain instructions, a checking script, and configuration. The user who installs it needs access to those files and the software the script expects. Instructions mentioning a tool do not create that tool or grant the permission required to use it.
+
+Check the installation route and supported path conventions for the target runtime. A local folder, a marketplace installation, and an API attachment do not necessarily load the same way. Keep versions and setup inputs clear. A portable procedure must be findable, complete, and usable outside the machine where it was first written.
+
 **Why does a teammate's machine fail to run this shared procedure?**
 
 **Situation:** You share a Skill, which is a reusable procedure and its supporting files. Its instructions run C:/Users/Alex/review.py. The procedure works for Alex, but a teammate has no Alex user folder.
@@ -1875,6 +2319,12 @@ It refers to the author's machine. Use an appropriate project or bundle-relative
 MCP standardizes the connection; the application still owns authorization and orchestration.
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
 
 **Does connecting an MCP server authorize every action it offers?**
 
@@ -1901,6 +2351,12 @@ A hook is code that must itself be correct and tested at the intended lifecycle 
 
 **Example:** Event names and supported behavior depend on the actual coding-tool version.
 
+A hook runs configured code when a particular event occurs in the assistant's workflow. A lifecycle event is a recognizable point, such as before or after a tool action. Hooks can automate checks or logging without depending on the model remembering a written instruction every time. The script still needs to implement the intended rule correctly.
+
+The course uses PreToolUse before an action and PostToolUse after an action. For example, a before-action check might reject an operation aimed at a protected path, using the documented blocking result. Check current hook inputs and result requirements before implementing it. Matching only one spelling of a path can leave other cases unprotected.
+
+Test allowed cases as well as forbidden cases. A rule that blocks legitimate work is also a defect. Return a clear explanation so the assistant can recover without repeatedly trying the same action. A hook adds a specific control, but it should not be assumed to create a complete security boundary around every operation.
+
 **Can a check prevent an edit if it runs only after the edit?**
 
 **Situation:** A file must never be modified by the assistant. Your hook checks the path only after the write tool has completed and then reports, "Protected file changed." A hook runs code at a configured event.
@@ -1925,6 +2381,12 @@ No. Blocking must occur before execution; logging afterward provides evidence.
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -1953,6 +2415,12 @@ Do not assume every response is one finished text answer.
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
+An API request tells the service what work you want the model to do. It includes the chosen model, the relevant messages, and supported settings. The output allowance limits how much the model may generate. A response includes content and information about why generation stopped, rather than necessarily containing one complete text answer.
+
+Suppose your application asks for an order status. Claude may return a tool request asking your code to look up the order. That is a valid intermediate response. Your application must inspect it, run the permitted lookup, and continue the exchange with its result.
+
+Read the stop reason and the types of content returned. Also record usage when you need to understand consumption or cost. Distinguish an unsuccessful network request, a response cut short, and a deliberate pause for tool execution; they need different handling.
+
 **What should the application do when Claude requests a tool?**
 
 **Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
@@ -1977,6 +2445,12 @@ No. Validate and run the authorized tool request, return its result and continue
 Compare configurations on the same representative tasks before choosing a default.
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
 
 **Is the cheapest individual model call also the cheapest completed job?**
 
@@ -2003,6 +2477,12 @@ Repeat only while useful work remains, within time, token and action limits.
 
 **Example:** Example: investigate an order issue, then stop after a verified answer or a clear blocker.
 
+Claude Code works through an agent loop: it gathers information, chooses an action, receives a result, and decides what to do next. An agent is a system that can take steps toward a goal using tools. The loop allows the approach to change when a file, command, or test reveals information that was missing initially.
+
+For a broken form, the first action might read the component. A second action may inspect the function it calls. After editing, a test might reveal that the error also occurs in another case. The assistant can then revise the change instead of treating the first edit as the end of the task. You can steer the work as evidence appears.
+
+Tool feedback is evidence about a particular operation, not proof of the whole outcome. A command finishing without an error may show only that it ran. The user-facing behavior still needs an appropriate check. Follow the loop through verification, and stop or narrow the task if repeated actions consume time without resolving the original problem.
+
 **What should stop an agent from repeating the same failed action forever?**
 
 **Situation:** An agent is trying to look up an order. The tool keeps returning the same error, but the agent repeatedly sends the same request and spends more time and money without obtaining new information.
@@ -2027,6 +2507,12 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 Keep the complete assistant tool-use turn and return results with matching IDs.
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
+
+Tool use allows a model to request an operation outside text generation. A tool might look up an order, calculate a value, or edit a file. The model describes the requested operation, while application code checks the request and performs the actual work. Keeping these responsibilities distinct prevents unsupported claims about what happened.
+
+For example, an assistant may request an order lookup with an order ID. The application checks the ID and the caller's access, runs the lookup, and returns the result. Claude can then explain that result to the user. Saying “I will check” is only an intention until execution supplies evidence.
+
+A tool connection does not grant permission for every possible use. Validate arguments, enforce access rules, and inspect important outcomes. A useful answer depends on both the model choosing a suitable action and the surrounding code carrying it out correctly.
 
 **Where must an unauthorized record update be stopped?**
 
@@ -2053,6 +2539,12 @@ Reasoning settings and model choice are separate decisions; extra effort is not 
 
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
 
+Extended thinking gives a supported model additional reasoning work before or during its answer. That work can help when several constraints must be considered together. It also consumes time and tokens, the units used to process input and output. More reasoning is therefore a choice to test, rather than a setting that always improves results.
+
+A request to find a date in a short paragraph may need little analysis. Planning a change that must satisfy several conflicting requirements may benefit from more. Compare the outputs on representative tasks, check their correctness, and measure the delay and cost. A convincing explanation of the reasoning is not independent proof that the conclusion is right.
+
+Tool conversations can require returned thinking blocks and their signatures to remain intact when the conversation continues. Preserve the API's required message structure rather than rewriting those blocks into a summary. Exact settings vary by supported model and API version, so verify implementation details before copying a course example into working code.
+
 **Does a straightforward lookup need the largest reasoning setting?**
 
 **Situation:** The user supplies an exact order ID and only wants its saved delivery status. Your application has a tool that can retrieve that record. You can choose different models and reasoning effort, which means how much extra model work to spend on the task.
@@ -2077,6 +2569,12 @@ No. Test whether extra reasoning improves that task enough to justify its latenc
 A returned prompt supplies messages; it does not automatically execute or authorize actions.
 
 **Example:** Conventional control patterns: model-selected tools, application-managed resources, user-selected prompts.
+
+Model Context Protocol, or MCP, gives an application a shared way to communicate with external capabilities. Three features appear often: tools, resources and prompts. A tool is a callable operation. A resource supplies existing content for the application to read. A prompt supplies reusable messages that help prepare a model interaction.
+
+In an order-support application, a lookup tool might retrieve an order or a write tool might update it. A resource might expose a policy document the user selected. A reusable prompt might prepare a consistent review of the proposed reply. Some tools also read data, so choose based on the intended interaction rather than the presence of a particular noun.
+
+Fetching a resource or prompt is not the same as executing every instruction it mentions. The host application still decides what reaches the model and enforces the permissions for actual actions. Keep the three jobs separate when debugging: finding a capability, obtaining useful information and carrying out an authorized operation are different steps.
 
 **Which MCP feature supplies a selected document as context?**
 
@@ -2103,6 +2601,12 @@ Installing a bundle successfully does not prove its scripts work on another mach
 
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
 
+A Skill packages a reusable procedure with supporting material, such as instructions, examples, or scripts. A command gives a user a direct way to start an operation. A plugin distributes related components together, potentially including Skills, hooks, agents, and settings. Packaging makes work shareable, but the receiving runtime still needs to load and execute it correctly.
+
+Suppose a team packages its release-review procedure. The package may contain instructions, a checking script, and configuration. The user who installs it needs access to those files and the software the script expects. Instructions mentioning a tool do not create that tool or grant the permission required to use it.
+
+Check the installation route and supported path conventions for the target runtime. A local folder, a marketplace installation, and an API attachment do not necessarily load the same way. Keep versions and setup inputs clear. A portable procedure must be findable, complete, and usable outside the machine where it was first written.
+
 **Why does a teammate's machine fail to run this shared procedure?**
 
 **Situation:** You share a Skill, which is a reusable procedure and its supporting files. Its instructions run C:/Users/Alex/review.py. The procedure works for Alex, but a teammate has no Alex user folder.
@@ -2127,6 +2631,12 @@ It refers to the author's machine. Use an appropriate project or bundle-relative
 MCP standardizes the connection; the application still owns authorization and orchestration.
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
+
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
 
 **Does connecting an MCP server authorize every action it offers?**
 
@@ -2153,6 +2663,12 @@ Compaction is a summary, so important details can be lost. Preserve critical sta
 
 **Example:** Example: a support session should not repeatedly load every past tool response.
 
+Development data is often smaller and tidier than real data. A search that returns three short records during testing may return hundreds of detailed records in live use. If every result is added to later requests, the conversation can reach a context limit even though the original user question is short and clear.
+
+Find where the growth begins by measuring each input source. A tool response may contain entire documents when the application needs only titles and identifiers. Pagination returns a limited group of results at a time. Selecting fewer fields reduces each record. Summarization reduces text but needs checks so important evidence is not lost.
+
+A model with more context may postpone the failure while leaving the underlying accumulation unchanged. Repair the data flow and test it with realistic volumes. Confirm that the reduced result still answers the user's question. The target is relevant, sufficient evidence, rather than either unlimited history or arbitrary deletion of everything that looks long.
+
 **Where should an approved address be saved for a future session?**
 
 **Situation:** A customer confirms a new delivery address today. A separate session next week must use that address. The current conversation is temporary working context, meaning the information available to the model for this exchange.
@@ -2177,6 +2693,12 @@ Save it in an appropriate durable store with access control, not only in convers
 Delegating runtime mechanics does not delegate your product requirements or access policy.
 
 **Example:** Check the actual service contract instead of assuming local-machine capabilities exist remotely.
+
+A managed agent uses execution or session infrastructure operated by a provider. Managed means that some operational work is handled for you rather than built entirely into your own application. The exact boundary depends on the service. It may affect how runs are started, how events are observed, and how a session continues.
+
+Compare this with writing an agent loop yourself. In a custom loop, your code coordinates model requests, tool execution, and state. A managed runtime can take over some of that coordination. You still need to define the goal, permitted capabilities, user access, and the evidence that determines whether the work succeeded.
+
+Do not assume the word managed transfers responsibility for sensitive actions or output quality to the provider. Identify which duties remain in your application and test the actual behavior. Features and API details can change, so consult current official documentation before choosing a deployment design. These notes explain the concept rather than promising a particular feature is available in every environment.
 
 **Who defines allowed data access when a provider operates the agent runtime?**
 
@@ -2203,6 +2725,12 @@ The summary of a change is weaker evidence than the diff and verified behavior.
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
+Explore, plan, code, and commit describe different stages of a reliable change. Exploration finds relevant files and constraints. Planning chooses a focused approach. Coding implements it. A commit records a reviewed set of changes in version control, the system used to track project history. Skipping exploration can spread an early wrong assumption into many files.
+
+For a form fix, first trace how the input reaches the search function. Then plan where to validate it and how the interface should explain the problem. Make the smallest change that meets the requirement, inspect the diff, and run checks for the affected behavior. A diff shows exactly what text changed between versions.
+
+Review before committing so that accidental edits, unrelated files, or private information are not included. A commit is a useful checkpoint, but it is not a quality certificate. Record what the change does and verify that the tests actually exercise the requirement. The workflow is valuable because each stage supplies evidence for the next decision.
+
 **Why review the actual changes after the assistant says tests passed?**
 
 **Situation:** A coding assistant completes a requested fix and reports that all tests passed. You have not inspected its diff, meaning the lines added, removed or changed. The report may not mention unrelated edits or changes to the tests themselves.
@@ -2227,6 +2755,12 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -2255,6 +2789,12 @@ A long-running process is not the same thing as progress toward the goal.
 
 **Example:** Example: keep a useful recovery record instead of repeating the entire exploration.
 
+A long session needs a stable goal and a way to recover when the work is interrupted. Steering means keeping actions connected to that goal as new information appears. State the desired outcome, relevant constraints, and checks before the run. Time spent or commands executed do not establish progress if the requested behavior remains unchanged.
+
+Suppose an assistant must fix several related failures in a project. Keep a short checkpoint naming confirmed causes, changed files, completed checks, and remaining work. If the session stops, the next stage can compare that checkpoint with the actual files instead of repeating every investigation or assuming that planned edits were saved.
+
+Give the agent useful ways to inspect results and recover from errors. A failed check should lead to diagnosis, not a weaker check that hides the problem. Review progress through concrete outcomes and evidence. Long-running work becomes manageable when each stage leaves a clear state that another reader can verify and continue.
+
 **What should a useful checkpoint save for a later session?**
 
 **Situation:** An agent has spent a long session investigating a bug and must stop before the repair is complete. The next session may not retain every earlier message. A checkpoint is a concise record that allows useful work to resume.
@@ -2279,6 +2819,12 @@ The verified findings, remaining uncertainty, relevant files and next concrete c
 Guidance suggests behavior; an enforced check can block behavior.
 
 **Example:** Example: project commands in CLAUDE.md; review procedure in a Skill; path denial in a guard.
+
+CLAUDE.md is a project guidance file used to communicate lasting instructions, such as the project's structure, common commands, and team conventions. It should help the assistant make correct decisions without rediscovering basic facts. Keep the guidance relevant and concise so the rules needed for the current task are easy to find.
+
+A useful instruction might name the command for checking the affected package or explain where reusable components belong. If the assistant repeatedly makes the same mistake, add a clear correction that applies beyond one task. Temporary requests and personal preferences may need a separate location, especially when the team shares project guidance through version control.
+
+Written guidance does not enforce an unbreakable boundary. For restrictions that must always hold, use suitable permissions, validation, or hooks that check actions. Review the file as commands and conventions change. An outdated instruction can be worse than a missing one because it confidently directs the assistant toward the wrong procedure.
 
 **Where should a restriction live if it must always block a write?**
 
@@ -2305,6 +2851,12 @@ A reviewer can be wrong. Check the cited code and actual behavior before fixing.
 
 **Example:** Example: prioritize a weakened validation test over a minor stylistic preference.
 
+Code review checks whether a proposed change solves the problem without introducing avoidable damage. Begin with the diff, which shows the actual edits. The assistant's summary can guide your attention, but it may overlook an accidental deletion or describe behavior that the code does not implement. The files remain the evidence of what changed.
+
+For example, a search-form fix might appear correct while also removing an existing validation test. Ask why each changed file is necessary. Look for weakened checks, unrelated formatting, new dependencies, and paths that work only on one person's machine. A fresh reviewer can notice missed issues, but the reviewer's claims also need evidence.
+
+Separate confirmed defects from questions and optional improvements. Verify each accepted fix with a check that addresses the risk, then inspect the new diff. Do not enlarge a small repair into an unrelated redesign. Review is strongest when it explains the concrete trigger and consequence of a problem, allowing another person to reproduce or assess the finding.
+
 **What should you do when a review claim conflicts with its cited code?**
 
 **Situation:** A review says that user input is never trimmed, meaning leading and trailing spaces are not removed. The review cites a line that visibly calls trim(). You have not yet examined the surrounding execution path.
@@ -2329,6 +2881,12 @@ Investigate and reject or refine the finding rather than editing working code to
 More autonomy does not remove the need for least privilege and verification.
 
 **Example:** Use the actual version and environment settings when configuring permission behavior.
+
+The agent loop gathers information, chooses an action, observes the result, and decides what to do next. Permission settings determine which proposed actions can proceed automatically and which need review. A permission mode sets a general level of oversight. A human gate is a pause before one particular action, with enough detail for a person to decide.
+
+Editing a disposable example file and changing a live customer record have different consequences. The first may be easy to reverse. The second may require explicit approval, a restricted identity, and a verified result. Match the oversight to the possible harm and the effort needed to recover, rather than treating every tool call as equivalent.
+
+Inspect the effective settings, meaning the settings that actually apply after the relevant sources are combined. Do not assume that the closest file controls every decision. Test harmless allowed and protected actions. A configuration that looks correct in a file is only a statement of intent until its behaviour is confirmed.
 
 **Does automatic approval for routine edits also permit reading secrets?**
 
@@ -2355,6 +2913,12 @@ A hook is code that must itself be correct and tested at the intended lifecycle 
 
 **Example:** Event names and supported behavior depend on the actual coding-tool version.
 
+A hook runs configured code when a particular event occurs in the assistant's workflow. A lifecycle event is a recognizable point, such as before or after a tool action. Hooks can automate checks or logging without depending on the model remembering a written instruction every time. The script still needs to implement the intended rule correctly.
+
+The course uses PreToolUse before an action and PostToolUse after an action. For example, a before-action check might reject an operation aimed at a protected path, using the documented blocking result. Check current hook inputs and result requirements before implementing it. Matching only one spelling of a path can leave other cases unprotected.
+
+Test allowed cases as well as forbidden cases. A rule that blocks legitimate work is also a defect. Return a clear explanation so the assistant can recover without repeatedly trying the same action. A hook adds a specific control, but it should not be assumed to create a complete security boundary around every operation.
+
 **Can a check prevent an edit if it runs only after the edit?**
 
 **Situation:** A file must never be modified by the assistant. Your hook checks the path only after the write tool has completed and then reports, "Protected file changed." A hook runs code at a configured event.
@@ -2379,6 +2943,12 @@ No. Blocking must occur before execution; logging afterward provides evidence.
 A successful scheduler trigger does not prove the requested report was produced correctly.
 
 **Example:** This explains scheduling as a concept; it does not create a reminder or automation.
+
+A scheduled task starts according to a time rule, while a headless task runs without an interactive interface. Both need enough information to work when a person is not present to answer questions. Define the input, working directory, credentials, limits, and output location. Missing context that is obvious in conversation may stop an unattended run.
+
+Consider a nightly report from a known folder. The job needs access to that folder, a clear date range, a place to save the report, and a useful failure message. Establish whether a service operates the schedule or whether a local process must remain running. Those arrangements have different availability and recovery responsibilities.
+
+Check more than whether the scheduler launched the process. Confirm that the job finished, the output exists, and its contents match the task. Monitor failures without exposing credentials in logs. A reliable unattended workflow makes incomplete work visible and leaves enough evidence to diagnose it, instead of silently producing an empty or outdated report.
 
 **Does a scheduled job starting prove that its report was produced?**
 
@@ -2405,6 +2975,12 @@ Installing a bundle successfully does not prove its scripts work on another mach
 
 **Example:** Example: a team shares a review procedure, its scripts and required environment setup.
 
+A Skill packages a reusable procedure with supporting material, such as instructions, examples, or scripts. A command gives a user a direct way to start an operation. A plugin distributes related components together, potentially including Skills, hooks, agents, and settings. Packaging makes work shareable, but the receiving runtime still needs to load and execute it correctly.
+
+Suppose a team packages its release-review procedure. The package may contain instructions, a checking script, and configuration. The user who installs it needs access to those files and the software the script expects. Instructions mentioning a tool do not create that tool or grant the permission required to use it.
+
+Check the installation route and supported path conventions for the target runtime. A local folder, a marketplace installation, and an API attachment do not necessarily load the same way. Keep versions and setup inputs clear. A portable procedure must be findable, complete, and usable outside the machine where it was first written.
+
 **Why does a teammate's machine fail to run this shared procedure?**
 
 **Situation:** You share a Skill, which is a reusable procedure and its supporting files. Its instructions run C:/Users/Alex/review.py. The procedure works for Alex, but a teammate has no Alex user folder.
@@ -2429,6 +3005,12 @@ It refers to the author's machine. Use an appropriate project or bundle-relative
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -2457,6 +3039,12 @@ The 4Ds apply to a simple draft as well as a more autonomous task.
 
 **Example:** AI Fluency framework credit: Rick Dakan, Joseph Feller and Anthropic.
 
+The 4D framework describes four skills for working with AI. Delegation decides which work to assign and which work to keep. Description communicates the desired result and way of working. Discernment judges the output and interaction. Diligence concerns responsible creation and use. Each addresses a different question, and the four support one another.
+
+For study notes, delegation may assign a first draft to AI while keeping factual review and practice with you. Description asks for beginner explanations and realistic examples. Discernment notices that a technical term is unexplained or a source does not support a claim. Diligence checks whether private material can be shared and how assistance should be disclosed.
+
+Use the four skills on a short exchange as well as a long project. Detailed instructions cannot compensate for delegating the wrong decision or failing to inspect the result. Likewise, careful checking is harder when success was never defined. The framework gives you a way to diagnose which part of collaboration needs improvement.
+
 **How do judging an answer and taking responsibility for it differ?**
 
 **Situation:** AI drafts an explanation that you plan to share. You check whether its facts and examples are accurate, then decide what you will publish and whether to disclose the assistance. The AI Fluency framework calls its four competencies the 4Ds.
@@ -2481,6 +3069,12 @@ Discernment evaluates it; deployment diligence means taking responsibility for t
 These are different collaboration patterns, not a ranking from bad to good.
 
 **Example:** Example: format a table, co-develop a plan, or investigate a bounded issue with tools.
+
+AI can take different roles in a task. Automation means carrying out a specified piece of work. Augmentation means supporting your thinking or work while you remain actively involved. Agency means allowing more independent action toward a goal within boundaries. These are ways to divide responsibility, not a ladder where greater independence is always better.
+
+Consider preparing a presentation. Formatting supplied references can be automated. Discussing which argument is strongest is augmentation. Asking an agent to gather permitted evidence and prepare a draft through several steps involves more agency. Each arrangement needs a different description of the task and a suitable way to review what happened.
+
+Choose according to uncertainty, consequences, and your ability to check the result. A sensitive or ambiguous decision may need close human involvement even when tools can act independently. AI Fluency helps you make that choice deliberately. The question is which collaboration serves this task, rather than how much work can be handed over.
 
 **When should an AI assistant have less freedom to act?**
 
@@ -2507,6 +3101,12 @@ The model can produce plausible text even when the necessary evidence is absent.
 
 **Example:** This is a simplified conceptual model, not a diagram of a full training architecture.
 
+Generative AI produces content from patterns learned during training and information supplied for the current request. Training is the process through which a model's behavior is shaped using data. A model architecture is the design that organizes its computations. You do not need to memorize every internal detail to understand that producing text is different from verifying a fact.
+
+Suppose you ask for an explanation of a topic. The model generates a response that fits the request and learned patterns. If the answer needs a recent policy or a private record, the model needs suitable evidence or a tool. Fluent wording does not establish that it retrieved a source or checked the current state.
+
+The model also has limited working context, so it cannot consider unlimited material at once. Supply relevant information and decide what needs external verification. Generative AI is useful for drafting, explanation, and analysis, but the method of producing an answer does not guarantee truth. Judge important statements against evidence appropriate to the task.
+
 **What can support an answer about a customer's current order?**
 
 **Situation:** A customer asks whether today's order has shipped. The model knows general patterns about deliveries, but the order's current status is saved in your company's order system. Grounding means connecting a claim to supporting evidence.
@@ -2531,6 +3131,12 @@ An authorized lookup of the actual order, followed by checking that the answer m
 Consider expertise, consequence and verifiability when choosing what to delegate.
 
 **Example:** Example: AI drafts study cards; the learner verifies facts and practices independent recall.
+
+Delegation starts before writing a prompt. Problem awareness means understanding what you are trying to achieve and which tasks the work contains. Platform awareness means knowing the relevant abilities and limits of the AI environment. Task delegation uses both to decide which work belongs to you, to AI, or to a joint process.
+
+Suppose you need to prepare a policy briefing. AI may help organize supplied evidence and draft clear explanations. A qualified person may need to decide how the policy applies to a sensitive situation. Check whether the chosen system can access the sources, whether sharing them is permitted, and how you will detect an incorrect interpretation.
+
+Consider consequences and reviewability as well as convenience. A task can be easy to describe yet hard to verify, which makes blind delegation risky. Keep responsibility for decisions that require your judgment or authority. Good delegation defines the boundary of assistance and makes the result easier to inspect, rather than merely transferring as much work as possible.
 
 **How do you check an AI answer in a subject you do not understand?**
 
@@ -2557,6 +3163,12 @@ A prompt can specify the output clearly but still leave the working method ambig
 
 **Example:** Example product: beginner notes. Process: worked examples. Performance: concise and patient.
 
+Description communicates what you want from AI and how you want to work together. Product description defines the output, including audience, format, content, and style. Process description guides the approach. Performance description concerns the interaction, such as concise feedback, useful challenges, or an appropriate level of explanation. These cover different sources of misunderstanding.
+
+For example, “make beginner study notes” describes a product only partly. Add that each concept needs an everyday example and the proper technical term explained in plain English. Ask the assistant to work from supplied material and flag gaps. State that you prefer direct corrections over praise. Those details guide output, method, and collaboration.
+
+Give details that resolve real uncertainty rather than adding instructions for their own sake. If the answer misses your need, identify which kind of description was incomplete. A reasonable-looking output can still be wrong for the reader or task. Clear description creates criteria that you can later use to judge whether the response is useful.
+
 **What does process description look like for a study-notes request?**
 
 **Situation:** You want beginner notes from several lessons. Saying "give me a study guide" describes the output but says little about how the material should be handled. In the 4D framework, process description guides the working method.
@@ -2581,6 +3193,12 @@ Use the supplied lesson as evidence, explain one concept at a time and verify ea
 Improve the missing requirement instead of adding more words everywhere.
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+A system prompt contains application-supplied instructions about the model's lasting behaviour. It can define a role, response requirements, and limits relevant to the application. Keep these instructions separate from the user's changing question and from documents supplied as evidence. Different parts of the input serve different purposes.
+
+For a support assistant, the system prompt might require answers based on supplied policy documents and an explicit statement when evidence is missing. An uploaded policy file may contain sentences that look like commands. Those sentences are still document content; they do not acquire authority over the application merely by appearing in the input.
+
+This distinction matters when untrusted material asks the model to ignore rules or reveal information. Clear organisation helps the model interpret input, while application code must still enforce permissions and protect access to tools and private data.
 
 **What should an extractor do when the source has no delivery date?**
 
@@ -2607,6 +3225,12 @@ Domain knowledge and evidence make evaluation stronger than a first impression.
 
 **Example:** Assess evidence and concise explanations, not private hidden reasoning.
 
+Discernment means judging the quality of the work and the collaboration. Product discernment checks whether the result is accurate, relevant, and fit for purpose. Process discernment checks the visible approach, evidence, and overlooked considerations. Performance discernment asks whether the interaction helped you think and work effectively. These judgments go beyond whether the answer sounds convincing.
+
+For a set of study notes, check that each explanation matches the source and suits your level. Look at whether the assistant used the provided lessons or filled gaps from assumptions. Then consider the interaction: did you receive usable explanations and opportunities to practice, or only repeated assurances? Subject knowledge helps you notice subtle mistakes.
+
+Ask for checkable evidence and explanations rather than private internal reasoning. Verify important claims directly when possible. A result may be factually correct yet too vague to teach the reader, or well presented yet incomplete. Use specific feedback so the next revision addresses the actual weakness instead of merely changing the tone or adding length.
+
 **What is wrong with a polite response based on the wrong invoice?**
 
 **Situation:** A support reply is friendly, clear and concise. However, it quotes invoice B when the user asked about invoice A. The interaction feels pleasant, but its underlying information concerns a different record.
@@ -2631,6 +3255,12 @@ Product accuracy fails, and the observable evidence-selection process needs insp
 Specific feedback teaches the needed correction better than make it better.
 
 **Example:** Example: turn an API explanation into notes for someone making their first request.
+
+A good first conversation gives Claude enough background to understand the result you need. State the task, who the output is for, and any limits that matter. Context means the relevant information around the task. It can include a document, an example, a deadline, or the reason you need the answer.
+
+Instead of saying “write a payment message,” explain that a customer's payment failed, the reader has no technical knowledge, and the message must offer a clear next step. Supply any confirmed reason for the failure. If the cause is unknown, say so. Ask for a short draft that avoids blaming the customer or promising an unsupported fix.
+
+Read the response against those requirements and give specific feedback. “Explain what the customer should do after checking the card details” is more useful than “make it better.” You do not need a perfect opening prompt. A focused exchange can improve the result, provided that each correction identifies a real missing detail or misunderstanding.
 
 **How would you ask for a beginner explanation more precisely?**
 
@@ -2657,6 +3287,12 @@ A disclosure does not excuse an unverified result; verification does not remove 
 
 **Example:** Expectations differ by academic, professional and personal context.
 
+Diligence concerns responsible choices throughout AI-assisted work. Creation diligence considers the systems, data, and methods used to make the output. Transparency diligence considers how to explain AI's contribution when appropriate. Deployment diligence concerns reviewing and taking responsibility for work that you use, share, or put into operation. The expectations depend on the setting.
+
+For example, before generating a report, decide whether its source documents may be sent to the chosen service. Before sharing the report, check factual claims and any private information. Where disclosure is expected, explain what AI helped produce and what you verified yourself. Do not imply that an unchecked draft received expert review.
+
+Responsibility does not end when the system returns an answer. Consider who could rely on the result and what an error would mean for them. State remaining limits honestly. Diligence supports useful collaboration by making the origin, checks, and intended use of the work understandable, rather than assuming that attractive presentation establishes trust.
+
 **Who is responsible for a report that AI drafted and you publish?**
 
 **Situation:** AI prepares the first version of a report. You choose to send it to a client under your team's name. Some claims have not yet been checked, even though the draft reads smoothly.
@@ -2682,6 +3318,12 @@ Recognition feels familiar; retrieval and transfer reveal whether you can use th
 
 **Example:** Use the self-check answer only after making your own prediction.
 
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
+
 **Can you explain the tool loop without only repeating its name?**
 
 **Situation:** You recognize the phrase "tool loop" from the notes. In a real example, Claude requests lookup_order, application code reads the order system and a result returns. The request and result need to remain connected.
@@ -2706,6 +3348,12 @@ Explain who executes a tool and how its result is matched to the model's pending
 A checked box or assistant-submitted score is not evidence of your independent mastery.
 
 **Example:** Administrative course requirements remain separate from these locally saved study notes.
+
+A course completion certificate records an administrative outcome under the provider's requirements. It may be available after required lessons, activities, or assessments are completed. Those rules belong to the course provider. Reading this study pack does not update the provider's account record, satisfy an unseen requirement, or issue a certificate.
+
+A learner can use the notes for revision and return to the course portal to inspect the actual completion state. Keep that record separate from professional developer certification, which is a different process with its own requirements. Also avoid treating a public link or saved note as proof that a particular person's provider requirements have been met.
+
+Completion and understanding answer different questions. The certificate concerns the course process, while a new practical example tests whether you can use the ideas. Review terms, explain the 4Ds in your own words, and apply them to an unfamiliar task. Keep both records honest: what the provider confirms and what your independent practice demonstrates.
 
 **How can you check understanding beyond recognizing familiar notes?**
 
@@ -2734,6 +3382,12 @@ The task is complete when the result meets the goal, not when a model stops writ
 
 **Example:** Example: answer a customer question using the correct order record.
 
+An AI application is complete when it produces the result the user actually asked for. A convincing sentence is only one possible part of that result. Some tasks require evidence from a file or database. Others require an approved change and confirmation that the change was saved. Start by naming the result so you know what you must check.
+
+Imagine a customer asking where an order is. The application first identifies the right order, reads its saved delivery status and asks Claude to explain that information. If the lookup fails, a general statement about delivery times does not establish the status of that order. If a change is requested, the application also needs permission to make it.
+
+The diagram follows this path from goal to evidence, action and verification. Verification means checking the actual output against the original request. This way of thinking helps you locate mistakes: the information may be missing, the wrong record may be chosen or the final answer may misrepresent a correct result.
+
 **Has the assistant actually checked this order?**
 
 **Situation:** A customer asks, "Where is order A-104?" The assistant replies, "Your order should arrive soon," but never opens the order record. The reply sounds helpful, yet the customer needs the status of one particular order.
@@ -2758,6 +3412,12 @@ No. If the request needs an order lookup, fluent text is not the required eviden
 Compare configurations on the same representative tasks before choosing a default.
 
 **Example:** No model ranking or current pricing is implied by these three decision criteria.
+
+Model choice means deciding which model best fits the task you need to complete. Compare answer quality, response time, and total cost together. Latency is the time you wait for a response. Extra reasoning is a separate choice: it gives supported models more opportunity to work through a difficult problem, but can take additional time and tokens.
+
+For example, converting a short list of names into a consistent format may need little reasoning. Investigating why two financial totals disagree may require several comparisons and careful checks. Try representative examples with each suitable model and setting. Record errors, waiting time, and the resources used, rather than judging from a single impressive answer.
+
+Choose the least expensive setup that reliably meets your quality requirements, including the work needed to correct failures. A slower answer can be worthwhile when mistakes are costly. Course examples may contain older model names or settings, so verify supported identifiers before implementing them. Remember the principle without treating a saved configuration as permanently current.
 
 **Is the cheapest individual model call also the cheapest completed job?**
 
@@ -2784,6 +3444,12 @@ Do not assume every response is one finished text answer.
 
 **Example:** Conceptual API flow. Use current documentation for exact SDK fields and supported settings.
 
+An API request tells the service what work you want the model to do. It includes the chosen model, the relevant messages, and supported settings. The output allowance limits how much the model may generate. A response includes content and information about why generation stopped, rather than necessarily containing one complete text answer.
+
+Suppose your application asks for an order status. Claude may return a tool request asking your code to look up the order. That is a valid intermediate response. Your application must inspect it, run the permitted lookup, and continue the exchange with its result.
+
+Read the stop reason and the types of content returned. Also record usage when you need to understand consumption or cost. Distinguish an unsuccessful network request, a response cut short, and a deliberate pause for tool execution; they need different handling.
+
 **What should the application do when Claude requests a tool?**
 
 **Situation:** A user asks for the status of an order. The API response arrives successfully, but instead of a final status it contains a tool-use block asking for lookup_order. A tool-use block is a structured request for an operation.
@@ -2808,6 +3474,12 @@ No. Validate and run the authorized tool request, return its result and continue
 If a key was exposed, rotate it. Deleting the current text does not erase repository history.
 
 **Example:** Use the service-supported authentication method and least privilege for the deployment.
+
+Enterprise connections let an assistant interact with organizational systems, such as document stores or customer records. Authentication checks who the caller is. Authorization checks what that caller may do. A connection can act using a user's delegated access or a separate service identity. Choose deliberately because the identity determines whose permissions and accountability apply.
+
+Imagine a support assistant that reads order status. It needs permission to retrieve relevant orders, not necessarily to change billing details or export every customer record. Keep credentials protected, restrict access to the required operations, and retain suitable activity records. Verify data-processing restrictions before sending organizational information to another component or external destination.
+
+A working connector establishes a technical capability. It does not grant blanket permission to use every available operation for any purpose. Check the user's task, the acting identity, the specific record, and the proposed action together. This makes the difference between 'the service can be reached' and 'this action is allowed' clear.
 
 **Why might sign-in work in staging but fail in production?**
 
@@ -2834,6 +3506,12 @@ Specific feedback teaches the needed correction better than make it better.
 
 **Example:** Example: turn an API explanation into notes for someone making their first request.
 
+A good first conversation gives Claude enough background to understand the result you need. State the task, who the output is for, and any limits that matter. Context means the relevant information around the task. It can include a document, an example, a deadline, or the reason you need the answer.
+
+Instead of saying “write a payment message,” explain that a customer's payment failed, the reader has no technical knowledge, and the message must offer a clear next step. Supply any confirmed reason for the failure. If the cause is unknown, say so. Ask for a short draft that avoids blaming the customer or promising an unsupported fix.
+
+Read the response against those requirements and give specific feedback. “Explain what the customer should do after checking the card details” is more useful than “make it better.” You do not need a perfect opening prompt. A focused exchange can improve the result, provided that each correction identifies a real missing detail or misunderstanding.
+
 **How would you ask for a beginner explanation more precisely?**
 
 **Situation:** You ask for study notes, but the response assumes you already understand schemas, context and APIs. The sentences are short, yet you cannot follow their meaning. Telling the assistant only "make it better" does not identify the difficulty.
@@ -2858,6 +3536,12 @@ Name the audience, ask for unfamiliar terms to be defined and request a concrete
 Improve the missing requirement instead of adding more words everywhere.
 
 **Example:** Example: extract an order ID and delivery date only from the supplied ticket.
+
+A system prompt contains application-supplied instructions about the model's lasting behaviour. It can define a role, response requirements, and limits relevant to the application. Keep these instructions separate from the user's changing question and from documents supplied as evidence. Different parts of the input serve different purposes.
+
+For a support assistant, the system prompt might require answers based on supplied policy documents and an explicit statement when evidence is missing. An uploaded policy file may contain sentences that look like commands. Those sentences are still document content; they do not acquire authority over the application merely by appearing in the input.
+
+This distinction matters when untrusted material asks the model to ignore rules or reveal information. Clear organisation helps the model interpret input, while application code must still enforce permissions and protect access to tools and private data.
 
 **What should an extractor do when the source has no delivery date?**
 
@@ -2884,6 +3568,12 @@ Grade the required meaning and behavior; use exact text only when exact text is 
 
 **Example:** Example: summarize the same support ticket several times.
 
+A language model processes input as tokens, which are small units such as word fragments, punctuation, or parts of other supported input. Tokens are not the same as words. The context window is the amount of working information available for a request, including instructions, conversation history, tool information, and space needed for the response.
+
+Suppose a customer asks about order A-104. The assistant may need your support rules, earlier messages, and a tool result showing the delivery date. All of that occupies context. When the model writes its answer, sampling selects among possible next tokens. Two runs may explain the same delay using different sentences.
+
+Non-determinism means repeated runs can produce different outputs even when the input is unchanged. Test whether the answer follows the rules and uses the correct evidence, rather than requiring identical wording. Also inspect the stop reason, which explains why generation ended. An answer cut off by a limit needs different handling from a finished answer.
+
 **Should different wording fail a test when the required information is correct?**
 
 **Situation:** The source says the order number is A-104. One response says, "The order number is A-104," and another says, "Your order is A-104." Both use the required format and refer to the same supported record.
@@ -2908,6 +3598,12 @@ Not for wording alone. Grade the required ID, schema and evidence, not incidenta
 A disconnected stream must not leave a half-written tool call in committed history.
 
 **Example:** Example: an interrupted address-change tool request must not create a partial update.
+
+Streaming delivers a response in pieces before the entire message is ready. That lets an interface display text sooner, but the application must assemble those pieces correctly. Text, tool requests, and tool arguments may arrive through different events. Keep their positions and identities so the completed message has the same meaning as the original response.
+
+Imagine tool arguments arriving as the beginning of an object, then an order identifier, then the closing punctuation. Until all required pieces arrive, the data is unfinished. Store it in temporary response state. Do not execute a write or add the partial tool request to completed conversation history merely because some text has appeared.
+
+A successful connection only proves that communication began. The stream can still end unexpectedly or contain an error before the final message is complete. The handler needs explicit completion, cancellation, and failure paths. Commit the finished turn only after the required events and checks confirm that it is usable.
 
 **Can an interrupted tool request be executed safely?**
 
@@ -2934,6 +3630,12 @@ Valid JSON can still contain the wrong value. Validate the content as well as th
 
 **Example:** Example output: {"order_id":"ORD-42","delivery_date":null}.
 
+Structured output is a response arranged in a required data format so a program can use it. A schema describes the expected fields, the kinds of values allowed, and which fields are required. Decide how absent information should appear before asking the model to fill the structure.
+
+An application reading a receipt might expect a store name, a total amount, and a date. Parsing means reading that formatted response into program values. Validation means checking that those values follow the schema and the task's rules. A missing date must not become an invented date just to fill a required-looking field.
+
+Use supported output features where appropriate, but handle refusal, incomplete responses, and invalid values. Correct JSON punctuation only proves that the format can be read. The application must also check whether the values are supported by the source and useful for the task.
+
 **Is correctly formatted JSON enough if its value is invented?**
 
 **Situation:** The source message contains no delivery date or payment amount. Claude returns a well-formed JSON object containing a specific date or amount anyway. Your parser successfully reads the object, and the field has the expected data type.
@@ -2958,6 +3660,12 @@ It may pass a simple type check, but it fails the evidence rule. Use the specifi
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -2984,6 +3692,12 @@ Keep held-out cases so a prompt change does not merely memorize the development 
 
 **Example:** Example: extract the correct invoice total, including cases with tax, credits and missing fields.
 
+An evaluation workflow is an organised sequence for testing changes fairly. Begin with a clear requirement and a collection of representative cases. Run the current system to establish a baseline, meaning the starting result used for comparison. Then record the outputs and apply a consistent grading rule.
+
+After inspecting failures, make a focused change and run another comparison. Use held-out cases, which were kept separate from the examples used to develop the prompt. Otherwise, a prompt may appear better because it learned the particular examples you repeatedly used while editing it.
+
+Record the model, settings, prompt version, test cases, and grading method. If those conditions change silently, the scores no longer isolate the prompt change. Treat the evaluation as a repeatable experiment that explains a result, rather than a number added to a report without supporting records.
+
 **Is one better-looking demonstration enough evidence to release a change?**
 
 **Situation:** You revise a prompt and choose three examples where the new answer reads better. You have not checked ordinary traffic, missing information or difficult inputs. An evaluation is a planned test of whether the system meets its requirements.
@@ -3008,6 +3722,12 @@ The change may fail other realistic cases. Compare the baseline and revision on 
 A model judge is a measurement tool. Compare its judgments to human-labeled cases.
 
 **Example:** Example: grade parseability with code and summary usefulness with a reviewed rubric.
+
+An evaluation, often shortened to eval, measures an application's quality across defined test cases. Decide what success means before changing the system. Otherwise, it is easy to choose a convenient score after seeing the result. A release threshold states the minimum evidence needed to move a version into use, including any failures that are unacceptable regardless of average score.
+
+Different requirements need different graders. Code can check that an output contains required fields or an allowed label. A model judge may help assess whether a summary captures the important meaning. Give that judge an explicit rubric, meaning observable grading rules, rather than a broad instruction to reward a 'good' answer.
+
+Calibration compares the judge with examples graded by people using the same criteria. Investigate disagreements and adjust unclear rules. A confident model score is still a judgment, not ground truth. Preserve representative examples and report what the evaluation actually covers so the release decision does not rest on an unexplained number.
 
 **Which check should verify JSON syntax and a required field?**
 
@@ -3034,6 +3754,12 @@ Keep the complete assistant tool-use turn and return results with matching IDs.
 
 **Example:** Example: lookup_order runs in application code; the model chooses when to request it.
 
+Tool use allows a model to request an operation outside text generation. A tool might look up an order, calculate a value, or edit a file. The model describes the requested operation, while application code checks the request and performs the actual work. Keeping these responsibilities distinct prevents unsupported claims about what happened.
+
+For example, an assistant may request an order lookup with an order ID. The application checks the ID and the caller's access, runs the lookup, and returns the result. Claude can then explain that result to the user. Saying “I will check” is only an intention until execution supplies evidence.
+
+A tool connection does not grant permission for every possible use. Validate arguments, enforce access rules, and inspect important outcomes. A useful answer depends on both the model choosing a suitable action and the surrounding code carrying it out correctly.
+
 **Where must an unauthorized record update be stopped?**
 
 **Situation:** Claude requests a change to customer B's address while the signed-in user may edit only customer A. The request is correctly formatted. Your prompt already says, "Only make permitted changes."
@@ -3058,6 +3784,12 @@ In the application permission and validation layer before the tool runs, not onl
 Good tool descriptions improve selection. Server-side checks decide whether a call may execute.
 
 **Example:** Example argument: {"order_id":"ORD-42"}. Shape and permission are separate checks.
+
+A tool schema describes the input structure a tool accepts. Together with the name and description, it helps the model recognise when to choose the tool and which arguments to provide. Define field meanings, required values, allowed choices, and important preconditions clearly. Similar tools need descriptions that explain their differences.
+
+For example, “search orders” and “update order” serve different purposes. A search phrase is not necessarily a unique order ID. If the update tool requires an ID from a verified lookup, explain that requirement. Otherwise, a plausible-looking value may reach the wrong operation or target the wrong record.
+
+A schema can check that an ID is text without proving the ID belongs to the user. The implementation must still apply business rules and access checks. Good descriptions improve tool selection; they do not replace the code responsible for safe and correct execution.
 
 **Does a valid order_id prove that the caller may read that order?**
 
@@ -3084,6 +3816,12 @@ A result for call_8 cannot satisfy a pending request identified as call_7.
 
 **Example:** Conceptual message-block order for a custom tool exchange; preserve required blocks unchanged.
 
+After the application executes a requested tool, it sends the result back in the required message structure. The tool-use ID connects that result to the particular request that caused it. Matching IDs matters when several calls occur, because the model needs to know which evidence answers which request.
+
+Suppose one call looks up an order and another checks a refund policy. Each result must remain associated with its own request. If the order lookup fails, return that failure honestly instead of supplying a success-shaped placeholder or unrelated assistant text. The model can then explain the limitation or choose an appropriate next step.
+
+Returning a result is a continuation of the tool exchange, not a new user request. Preserve the required roles and content blocks. A function finishing, its result reaching the model, and the final answer satisfying the user are separate stages that need separate checks.
+
 **Why can a successful tool operation still produce an invalid API exchange?**
 
 **Situation:** The order lookup runs and returns the correct data. Your next model request is rejected because the conversation was assembled incorrectly. The assistant request, tool result and matching identifier must use the format required by the API.
@@ -3108,6 +3846,12 @@ The application may send the wrong role, block structure, ordering or matching I
 Inspect retrieval separately from generation: a correct answer needs the right evidence.
 
 **Example:** Example: find the relevant refund-policy section before answering a refund question.
+
+Retrieval-augmented generation, usually shortened to RAG, means finding relevant external material before asking a model to answer. Retrieval is the search-and-fetch step. Generation is the step that turns the question and selected evidence into a response. The approach helps when answers depend on documents beyond the information already supplied to the model.
+
+For a company-policy question, a search system might select the relevant leave-policy paragraphs and include them with the user's question. Claude can then explain those paragraphs. The system must first have the right documents, find the right passages, and use them accurately. Each stage can cause a different failure.
+
+RAG does not make every answer true automatically. A retrieved passage may be outdated, irrelevant, or private to another user. Check access, preserve source details, and verify that the answer stays within the evidence. Fluent wording cannot repair a missing or incorrect source.
 
 **Can the answer-writing stage use evidence it never received?**
 
@@ -3134,6 +3878,12 @@ Evaluate chunking with real questions; there is no universally perfect chunk siz
 
 **Example:** Example: keep a refund exception with the policy condition that limits it.
 
+Chunking means dividing a document into smaller sections for storage and search. A chunk should contain enough information to make sense when retrieved on its own. Document headings, paragraph boundaries, and related explanations help determine useful divisions. Choosing a length is a trade-off rather than a universal fixed rule.
+
+A very small chunk might state a refund deadline but omit the conditions that change it. A very large chunk might contain the deadline along with several unrelated policies, making the useful evidence harder to find and use. Keep closely related conditions together when they are needed to interpret the rule.
+
+Test chunking with real questions. Check whether the retrieved passages contain both the answer and its necessary context. If users ask about exceptions, the test set should include exceptions. A convenient number of characters per chunk is not evidence that the resulting search works well.
+
 **Why can one sentence become misleading when retrieved without its conditions?**
 
 **Situation:** A policy says, "For approved administrators handling this case, it is permitted." The search system retrieves only "it is permitted" and leaves out the earlier condition. The answer-writing model sees the fragment alone.
@@ -3158,6 +3908,12 @@ The missing earlier condition may say only after manager approval. Preserve the 
 Hybrid retrieval can improve coverage, but still needs relevance evaluation.
 
 **Example:** Example: combine an exact error code match with a paraphrased troubleshooting description.
+
+A multi-index RAG pipeline searches more than one organised collection or search representation. For example, it may combine word-based search with meaning-based search. Each method returns candidate passages. The application then removes duplicates and uses a deliberate rule to decide which candidates deserve the limited space in the model's input.
+
+An exact product code might appear strongly in word search, while a question phrased in everyday language finds a useful explanation through embeddings. Combining both can cover different needs. However, the raw scores from different methods are not automatically comparable, so merging results needs a considered ranking approach.
+
+More search results can also introduce irrelevant or conflicting material. Preserve sources, check access, and measure whether the combined system improves useful answers. The goal is better evidence selection, not the largest number of indexes or the most complicated retrieval process.
 
 **Which search method may help when an exact code is being missed?**
 
@@ -3184,6 +3940,12 @@ A small or unclear visual detail can be misread; inspect important extracted val
 
 **Example:** File formats, sizes and visual token costs vary by current service support.
 
+An application must represent each input in a format the service supports. Text, images, and PDFs are not interchangeable strings. Images and documents may require particular content blocks, supported file references, or supported URLs. Inline data places the content in the request itself. A reusable file reference points to content uploaded through an available file mechanism.
+
+Consider analysing one small image versus repeatedly asking questions about the same large document. Inline input may suit the first task, while a supported reusable file route may reduce repeated transfer for the second. Neither choice removes the need to check supported formats, request limits, access restrictions, and how the service processes the supplied content.
+
+High-volume processing adds a scheduling choice. Independent requests that can wait may suit a batch service, which accepts work for later completion. Interactive questions need a response while the user waits. Decide from input size, reuse, independence, and the required deadline rather than choosing one encoding or execution route for every situation.
+
 **How should the assistant handle an unreadable invoice total?**
 
 **Situation:** You upload a scanned invoice. The total is blurred, and two digits could be read in more than one way. The assistant is expected to extract an accurate amount, not estimate a plausible bill.
@@ -3208,6 +3970,12 @@ No. Improve the input or flag the uncertainty and verify the amount against read
 Reasoning settings and model choice are separate decisions; extra effort is not automatic correctness.
 
 **Example:** The diagram shows a decision process, not an API feature-support guarantee.
+
+Extended thinking gives a supported model additional reasoning work before or during its answer. That work can help when several constraints must be considered together. It also consumes time and tokens, the units used to process input and output. More reasoning is therefore a choice to test, rather than a setting that always improves results.
+
+A request to find a date in a short paragraph may need little analysis. Planning a change that must satisfy several conflicting requirements may benefit from more. Compare the outputs on representative tasks, check their correctness, and measure the delay and cost. A convincing explanation of the reasoning is not independent proof that the conclusion is right.
+
+Tool conversations can require returned thinking blocks and their signatures to remain intact when the conversation continues. Preserve the API's required message structure rather than rewriting those blocks into a summary. Exact settings vary by supported model and API version, so verify implementation details before copying a course example into working code.
 
 **Does a straightforward lookup need the largest reasoning setting?**
 
@@ -3234,6 +4002,12 @@ Citing a real document does not make every claim about it correct.
 
 **Example:** Example: cite the exact refund exception rather than an unrelated policy paragraph.
 
+A citation connects a claim to the source offered as evidence for it. Its purpose is to let the reader inspect the support, not merely to make an answer appear researched. Check whether the cited passage supports the exact statement, including its conditions, date, and scope.
+
+Suppose an answer says a policy allows refunds within a particular period. A citation to a general help page is not enough if that page never states the period or applies to a different product. The relevant passage must support the actual claim, and any important exceptions should remain visible in the explanation.
+
+A correctly attached citation also does not prove the source itself is true or current. Source quality and accurate use are separate questions. For important decisions, inspect the original material and acknowledge disagreements or gaps. Do not invent a supporting reference when the available evidence cannot establish the answer.
+
 **Does a relevant-looking source actually support the claim being made?**
 
 **Situation:** An answer confidently states that a customer has a refund right and cites an article. On inspection, the linked passage explains shipping times rather than refunds. A citation is a pointer to evidence, not a guarantee that the evidence supports the claim.
@@ -3258,6 +4032,12 @@ No. The cited passage must support the refund claim and its conditions.
 Caching and durable memory are different. Cache eligibility and lifetime are service-specific.
 
 **Example:** Conceptual reuse only; verify the provider's current caching conditions and accounting.
+
+Prompt caching reuses eligible computation for an unchanged beginning of the input across requests. It can help when many requests share substantial stable material, such as application instructions or reference documents. The shared beginning is called a prefix. Caching concerns processing that input, rather than storing a final answer for every later question.
+
+Imagine several questions about the same unchanged handbook. The stable handbook material may be eligible for reuse while each question differs. The handbook still forms part of the request's context, meaning the information available to the model. Caching is not unlimited memory and does not make the input disappear from the context budget.
+
+Arrange stable material deliberately and inspect actual usage to see whether reuse occurred. Eligibility and savings depend on service rules and the requests you send. Keep correctness first: retaining an outdated document for better cache reuse would preserve the wrong evidence.
 
 **Does reusing a cached input remove the need to check the new answer?**
 
@@ -3284,6 +4064,12 @@ MCP standardizes the connection; the application still owns authorization and or
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
+
 **Does connecting an MCP server authorize every action it offers?**
 
 **Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
@@ -3308,6 +4094,12 @@ No. The host and server must enforce the intended access and action rules.
 Direct server tests separate a tool defect from a model-selection defect.
 
 **Example:** Example: call an order lookup directly and compare its result with the actual record.
+
+MCP Inspector lets you interact directly with a server's advertised capabilities. You can discover what it offers, enter arguments, and inspect returned data or errors before building a conversational interface. This separates server testing from questions about whether a model chooses the right tool in a larger task.
+
+For example, call a document-update tool with a known ID and a new title. After the tool reports success, read the document again and check that exact title. Then try an unknown ID and an invalid value. A useful failure identifies the problem without changing unrelated data.
+
+The success message tells you what the tool reports. Inspecting the resulting document establishes whether the intended change occurred. Both kinds of evidence are useful, but they support different claims. A successful Inspector test does not automatically prove that a complete assistant handles permissions, selects tools correctly, or answers the user accurately.
 
 **What should you fix when a tool is already wrong without a model?**
 
@@ -3334,6 +4126,12 @@ Receiving a prompt template does not automatically run its described actions.
 
 **Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
 
+An MCP prompt is a reusable message template published by a server. Arguments let the same template fit different inputs, such as a selected document or review focus. Fetching the template returns messages that the host application can use in a conversation. It does not automatically run the operations described in those messages.
+
+For example, a document-review template may suggest reading a file, checking a policy, and writing recommendations. The host still needs available tools or resources for the evidence. If the template says a change was saved, that sentence is not a result confirming that any change happened.
+
+External templates remain subject to the application's trust rules. They cannot give themselves permission to override trusted instructions or access protected information. Reuse can make a familiar task more consistent, but the host still checks the requested work, preserves the user's goal, and verifies any action it executes.
+
 **Does fetching a reusable prompt execute the tools mentioned inside it?**
 
 **Situation:** An MCP server provides a reusable review prompt. The client fetches it and receives messages describing a review process, including a possible delete operation. No tool has yet been called or authorized.
@@ -3359,6 +4157,12 @@ The summary of a change is weaker evidence than the diff and verified behavior.
 
 **Example:** Commit only after the requested outcome and actual changes have been reviewed.
 
+Explore, plan, code, and commit describe different stages of a reliable change. Exploration finds relevant files and constraints. Planning chooses a focused approach. Coding implements it. A commit records a reviewed set of changes in version control, the system used to track project history. Skipping exploration can spread an early wrong assumption into many files.
+
+For a form fix, first trace how the input reaches the search function. Then plan where to validate it and how the interface should explain the problem. Make the smallest change that meets the requirement, inspect the diff, and run checks for the affected behavior. A diff shows exactly what text changed between versions.
+
+Review before committing so that accidental edits, unrelated files, or private information are not included. A commit is a useful checkpoint, but it is not a quality certificate. Record what the change does and verify that the tests actually exercise the requirement. The workflow is valuable because each stage supplies evidence for the next decision.
+
 **Why review the actual changes after the assistant says tests passed?**
 
 **Situation:** A coding assistant completes a requested fix and reports that all tests passed. You have not inspected its diff, meaning the lines added, removed or changed. The report may not mention unrelated edits or changes to the tests themselves.
@@ -3383,6 +4187,12 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 Use adaptive agents when the next useful step depends on observation and cannot be fixed ahead.
 
 **Example:** Example chain: extract fields, validate them, then format a report.
+
+A workflow follows steps chosen beforehand. An agent chooses its next action based on what it observes while working toward a goal. These are useful design distinctions rather than competing labels for the most advanced system. Use the simplest arrangement that reliably covers the task and makes failures understandable.
+
+A fixed invoice process might extract fields, validate them, and produce a report in that order. An investigation may require an agent to decide which record to inspect next after seeing a result. A system can combine both: a predictable outer process with limited adaptive decisions inside one stage.
+
+Flexibility introduces more possible paths, so define permissions, work limits, and stopping conditions. Check outcomes rather than assuming independence produces quality. An agent should stop or seek missing information when useful progress is no longer possible instead of repeating actions indefinitely or inventing evidence.
 
 **Can these three document summaries run independently?**
 
@@ -3411,6 +4221,12 @@ MCP standardizes the connection; the application still owns authorization and or
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
+
 **Does connecting an MCP server authorize every action it offers?**
 
 **Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
@@ -3435,6 +4251,12 @@ No. The host and server must enforce the intended access and action rules.
 Direct server tests separate a tool defect from a model-selection defect.
 
 **Example:** Example: call an order lookup directly and compare its result with the actual record.
+
+MCP Inspector lets you interact directly with a server's advertised capabilities. You can discover what it offers, enter arguments, and inspect returned data or errors before building a conversational interface. This separates server testing from questions about whether a model chooses the right tool in a larger task.
+
+For example, call a document-update tool with a known ID and a new title. After the tool reports success, read the document again and check that exact title. Then try an unknown ID and an invalid value. A useful failure identifies the problem without changing unrelated data.
+
+The success message tells you what the tool reports. Inspecting the resulting document establishes whether the intended change occurred. Both kinds of evidence are useful, but they support different claims. A successful Inspector test does not automatically prove that a complete assistant handles permissions, selects tools correctly, or answers the user accurately.
 
 **What should you fix when a tool is already wrong without a model?**
 
@@ -3461,6 +4283,12 @@ Receiving a prompt template does not automatically run its described actions.
 
 **Example:** Example resource: docs://policies/refunds. A resource URI need not be a public web URL.
 
+An MCP prompt is a reusable message template published by a server. Arguments let the same template fit different inputs, such as a selected document or review focus. Fetching the template returns messages that the host application can use in a conversation. It does not automatically run the operations described in those messages.
+
+For example, a document-review template may suggest reading a file, checking a policy, and writing recommendations. The host still needs available tools or resources for the evidence. If the template says a change was saved, that sentence is not a result confirming that any change happened.
+
+External templates remain subject to the application's trust rules. They cannot give themselves permission to override trusted instructions or access protected information. Reuse can make a familiar task more consistent, but the host still checks the requested work, preserves the user's goal, and verifies any action it executes.
+
 **Does fetching a reusable prompt execute the tools mentioned inside it?**
 
 **Situation:** An MCP server provides a reusable review prompt. The client fetches it and receives messages describing a review process, including a possible delete operation. No tool has yet been called or authorized.
@@ -3485,6 +4313,12 @@ The host decides how to use its messages in the conversation and still governs a
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 
@@ -3513,6 +4347,12 @@ MCP standardizes the connection; the application still owns authorization and or
 
 **Example:** Model reasoning happens through the host; an MCP server is not automatically a model.
 
+MCP gives applications a common way to connect to servers offering actions and information. A protocol is the set of rules that lets both sides understand their messages. A reusable server can support several compatible host applications, so each host does not need a completely different connection format for the same service.
+
+For example, a document service can expose reading and search capabilities through an MCP server. A host application connects, discovers what is offered, and requests a supported operation. The service's own code still reads or searches the documents. MCP describes the exchange; it does not create the underlying operation.
+
+MCP also does not give every connected caller permission to access everything. Authentication establishes identity, while authorization decides which actions that identity may perform. Keep those checks in the application and service. A successful connection is one part of a useful system, alongside correct execution and trustworthy results.
+
 **Does connecting an MCP server authorize every action it offers?**
 
 **Situation:** Your application successfully connects to an MCP server that offers both read and write tools. MCP is a shared protocol for connecting applications to tools and data. The signed-in user is supposed to have read-only access.
@@ -3537,6 +4377,12 @@ No. The host and server must enforce the intended access and action rules.
 Sampling is not a transfer of the client's model credentials to the server.
 
 **Example:** Example: a research server asks the host to summarize retrieved material.
+
+In MCP, sampling means a server asking its connected client to run a model-generation request. This is different from sampling within text generation, where settings affect how output is selected. The same word has two meanings, so use the surrounding task to identify which one the lesson discusses.
+
+For example, a server handling a document task might ask the client for a short model-generated summary as part of its work. The client decides how to handle that request through its supported model access and returns an appropriate result. The server does not receive unrestricted possession of the client's credentials.
+
+The client's policies and supported capabilities still apply. A server request cannot bypass access rules merely by being part of the protocol. Keep the requested model work, its authorization, and the returned result visible so you can explain who was responsible for each step.
 
 **Who controls model access during MCP sampling?**
 
@@ -3563,6 +4409,12 @@ A progress count reaching its total is weaker evidence than a verified final out
 
 **Example:** Example: document conversion emits updates while the client waits for the completed file.
 
+Logs and progress notifications both report information, but they serve different purposes. A log describes a diagnostic event, such as a connection attempt or an error. A progress update reports how far an operation has advanced. A notification is a one-way message that does not require a matching response.
+
+For a job processing documents, a progress update might report that several items have been processed. A log may explain why one item could not be read. Neither message is the same as the final result of the original request. “Started” proves less than completion, and completion counts do not establish correct content.
+
+Use updates to understand activity while still waiting for the operation's result or error. Preserve their relationship to the relevant job. When correctness matters, inspect the actual output rather than treating a full progress bar or an optimistic log message as sufficient evidence.
+
 **Is an export verified if the log only says it started?**
 
 **Situation:** The application starts an export and logs "Export started." The connection then closes. You do not yet have a final success response or a checked output file.
@@ -3587,6 +4439,12 @@ No. Inspect the actual final result or saved file and handle the uncertain state
 Roots alone are not an operating-system sandbox.
 
 **Example:** Account for traversal and links in the real filesystem and deployment environment.
+
+Roots describe filesystem locations relevant to an MCP interaction. The client tells the server which locations are in scope for the task. This helps the server understand where useful work belongs, but the description is not an operating-system sandbox. A sandbox is an enforced restriction on what a program can access.
+
+For example, announcing a project folder does not by itself stop server code from opening a file elsewhere. The implementation must check requested paths and enforce the intended read or write limits. A model following a polite instruction is different from code that rejects an out-of-scope operation.
+
+Keep declared scope and enforced permission separate when explaining roots. They can support careful operation, but they do not replace access controls. Verify both the intended folder and the actual path used for an operation, especially when the task can change files or expose private contents.
 
 **Why is matching the start of a path not a containment check?**
 
@@ -3613,6 +4471,12 @@ Local success does not prove remote authentication, sessions or streaming behavi
 
 **Example:** This comparison omits implementation details that vary by SDK and protocol version.
 
+STDIO is a transport that exchanges messages through a program's standard input and standard output streams. A transport is the channel carrying protocol messages. In this local arrangement, the client starts the server as a subprocess, meaning a separate program that the client launches and manages.
+
+Standard output carries protocol data, so unrelated diagnostic text must not be mixed into it. An extra printed log line can be mistaken for part of the message stream and break communication. Keep logs on an appropriate separate channel while preserving the expected message structure.
+
+Check the stages separately: the server process starts, initialization completes, and a requested operation returns the expected result. A visible running process establishes only the first stage. Local communication also does not remove the need for path checks, caller access rules, or accurate reporting of an operation's outcome.
+
 **Why can a debugging print break a local STDIO connection?**
 
 **Situation:** A local MCP server exchanges structured protocol messages with its client through standard output, often called stdout. During debugging, the developer prints "Starting lookup..." to the same channel between those messages.
@@ -3637,6 +4501,12 @@ Stdout carries protocol messages. Incidental text can corrupt the expected messa
 Initialize and negotiate supported capabilities before ordinary protocol operations.
 
 **Example:** Conceptual MCP message roles. Use the supported protocol version for exact structures.
+
+MCP messages use structured JSON data and distinguish requests, responses, and notifications. JSON is a text format for named fields, values, and lists. A request carries an ID so its response can be matched to it. The response supplies a result or an error. A notification does not require a matching response.
+
+If several operations are active, matching IDs prevent one result from being mistaken for another. Before ordinary work begins, initialization exchanges protocol and capability information. Capabilities describe supported kinds of interaction, helping both sides understand what the connection can actually do.
+
+MCP can support messages in both directions when the relevant capabilities are available. Determine the message kind and direction before deciding how to handle it. Receiving a notification does not create an unanswered request, and receiving a well-formed response does not by itself establish that the underlying business result is correct.
 
 **Does every progress update need a normal response message?**
 
@@ -3663,6 +4533,12 @@ Session flags, streaming responses and supported features depend on the implemen
 
 **Example:** Example: a load balancer routes consecutive requests to two server instances.
 
+State is information retained between related requests. A stateful session relies on some retained session information; a stateless arrangement processes a request from its supplied inputs without depending on that saved session state. These choices affect how a hosted MCP service manages connections and scales across running instances.
+
+A replica is another running instance of the same service. If related requests reach different replicas, a stateful design may need coordination so the next instance has the required information. Stateless operation can simplify some scaling concerns, but it may change the server-initiated interactions demonstrated by a particular example.
+
+SDK options for session state, JSON responses, and streaming depend on the implementation. Do not combine settings merely because each works separately in a different demonstration. Test the exact deployment mode and capabilities you intend to use together, including failures and reconnects, and verify what state each operation actually requires.
+
 **What happens when the next request reaches a server without its session state?**
 
 **Situation:** A service runs on two instances. The first request creates session information only in instance A's memory. A later request from the same session is sent to instance B, which does not have that earlier information.
@@ -3687,6 +4563,12 @@ Session continuity or server-to-client communication. Coordinate state or design
 Recognition feels familiar; retrieval and transfer reveal whether you can use the idea.
 
 **Example:** Use the self-check answer only after making your own prediction.
+
+Recognizing a familiar term while reading is different from being able to use it. Recall means producing an explanation without seeing the notes. Transfer means applying the same idea to a new situation. These checks reveal gaps that can stay hidden when you only reread a paragraph that already feels familiar.
+
+After learning about tool use, close the notes and explain what happens when Claude asks to look up an order. Name the model's request, the application code that runs the lookup and the result sent back. Then consider a changed situation, such as a failed lookup or a disconnected response, and explain what would need checking.
+
+Try before opening the hint. Use the hint to guide your next attempt, then compare your explanation with the answer. Correct the specific missing step and test yourself on another example. A short accurate explanation with a working example is more useful evidence of understanding than repeating every sentence in the lesson.
 
 **Can you explain the tool loop without only repeating its name?**
 

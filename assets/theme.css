@@ -131,3 +131,11 @@ html[data-theme="dark"] .practice-question{border-color:#415448}html[data-theme=
 .practice-question .practice-task{margin-bottom:16px}
 .visual-lesson .practice-situation,.visual-lesson .practice-task{font-size:15px;line-height:1.8}
 @media(max-width:650px){.practice-situation,.practice-task{font-size:16px;line-height:1.85}.visual-lesson .practice-situation,.visual-lesson .practice-task{font-size:15px}}
+
+
+/* Full explanations use ordinary paragraphs, matching the existing notes. */
+.lesson-explanation,.lesson-detail{max-width:76ch;line-height:1.85}
+.lesson-detail{margin:0 0 16px;font-size:inherit}
+.topic-explanation{margin:18px 0 22px;max-width:76ch}
+.topic-explanation p{font-size:16px;line-height:1.85;font-weight:400;margin:0 0 15px}
+@media(max-width:650px){.lesson-explanation,.lesson-detail,.topic-explanation p{font-size:16px;line-height:1.9}}

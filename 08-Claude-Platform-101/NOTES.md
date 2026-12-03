@@ -44,21 +44,33 @@ No. Validate and run the authorized tool request, return its result and continue
 <a id="c08-l001"></a>
 #### 001. What is the Claude Platform?
 
-The Claude Platform lets application code send model requests and read responses. Your application chooses the input, model settings and available capabilities (operations or kinds of interaction a system supports). It still handles identity, saved state, validation, errors and the user experience. Access to a model does not automatically build the rest of a reliable application.
+The Claude Platform allows application code to send model requests and receive responses. An API is the interface through which one program requests a service from another. Your application supplies the input, selects supported model settings, and decides which capabilities are available. The platform connection is one part of an application, not the whole application.
+
+A customer-support application, for example, must know who the customer is, retrieve the correct order, and decide which actions are allowed. The model can help interpret the question and draft an answer. Your application still controls identity, saved records, validation, errors, and what the customer sees when a request cannot be completed.
+
+Design responsibilities explicitly. Decide which information reaches the model, how tool requests are checked, and what establishes success. A working text response does not demonstrate reliable account handling or safe changes to records. Build and test the surrounding application according to the consequences of its actions, rather than assuming model access supplies those safeguards automatically.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486250)
 
 <a id="c08-l002"></a>
 #### 002. Your first API call
 
-Use an appropriate credential (a key or other proof used to establish identity or access), send a valid request and inspect the returned content, usage and stop reason (the response field explaining why generation paused or ended). Keep API keys (secret values an application presents to access a service) out of prompts and source control (a system that records file changes and their history). A small successful call confirms that the connection works. It does not prove that later tool calls, error handling or live production (the live environment used for real work or real users) operations will also work.
+An API call is a request sent by your application to a service. The first call checks the basic connection: valid credentials, a supported model, and a correctly structured request. A credential proves access to an account or service. An API key is sensitive, so keep it outside prompts, public files, and committed source code.
+
+Start with a small task whose expected behavior is clear, such as returning a short greeting. Read the returned content and metadata, which is information about the response rather than the answer text itself. Usage indicates consumed resources. The stop reason explains why generation ended, helping distinguish normal completion from a response stopped by a limit.
+
+A successful first call confirms only that this request worked. It does not prove that later tools, retries, invalid inputs, or live operations will behave correctly. Add checks as the application grows, and handle failures in a way the user can understand. Use current official request examples when writing code because supported fields and model identifiers can change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486251)
 
 <a id="c08-l003"></a>
 #### 003. Choosing the right model
 
-Compare quality, latency (the time you wait for a response) and total cost on examples similar to your task. More capable models may help complex work but add little to a simple transformation. Record the version you choose. Before implementing a course example, check the currently supported model identifier rather than assuming an older name still has the same support.
+Choosing a model is a comparison against the work your application must do. Quality means meeting the task's actual requirements. Latency means response time, and total cost includes retries and human corrections as well as the initial request. A model that seems cheaper per call may become expensive if it frequently produces unusable results.
+
+For example, standardized label extraction and a complex document comparison place different demands on a model. Prepare realistic examples for both normal and difficult cases. Run the same cases with suitable models, then examine factual errors, missing requirements, waiting time, and resource use. A single successful demonstration does not establish reliability.
+
+Record the chosen version and the evidence behind the decision so that later comparisons are meaningful. Recheck supported identifiers before implementation, especially when adapting saved course code. Model names and availability can change. Keep the decision process stable: choose the setup that meets the required quality at an acceptable time and cost for your particular workload.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486252)
 
@@ -93,21 +105,33 @@ A bounded stopping/recovery policy and a way to recognize repeated failure.
 <a id="c08-l004"></a>
 #### 004. The agent loop explained
 
-The model chooses an action, the runtime (the environment or software that runs the code and tools) runs it and the resulting observation informs the next decision. Repeat until the goal is met or a limit or error stops the task. Set limits on repeated steps and cost. Where possible, judge (the code, model or person that scores an output) success by checking the actual result outside the model's own description. Agent loop means the repeated process of choosing an action, running it and inspecting the result.
+An agent loop connects model decisions to actions in an environment. The model requests a step, the runtime executes it, and the result becomes information for the next decision. Runtime means the code and environment responsible for carrying out those steps. The process repeats until the goal is met or a stopping condition is reached.
+
+Imagine an assistant checking a delayed order. It first requests the order record, observes the delivery status, and then decides whether another lookup is needed. The application performs the lookup and returns the result. A tool error is also an observation: the next step may be to retry appropriately, ask for missing information, or report that the task cannot be completed.
+
+Set limits on steps, time, and spending so a mistaken strategy cannot continue indefinitely. Define success using the actual outcome, such as the correct record being retrieved or the intended change being saved. The model saying “done” is a useful message to inspect, but it is not independent evidence that the outside world now matches the request.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486254)
 
 <a id="c08-l005"></a>
 #### 005. What is tool use?
 
-Tools are actions described to the model. For client tools (a tool whose operation your application code runs), your application validates the request, executes it and sends the result back with a matching ID. Treat the model's arguments (input values passed to a function, tool or message template) as untrusted input (content that must not be assumed correct, safe or authorized). A tool request does not by itself authorize (check whether the caller may perform the action) reading a protected record, changing a file or sending information elsewhere. Tool use means the model requesting an operation and receiving its result.
+Tool use lets a model request an operation beyond writing an answer. A tool definition describes what the operation does and which inputs it accepts. For a client tool, your application receives the request, checks it, executes the operation, and returns the result. The definition alone does not create the code that performs the action.
+
+Suppose a tool can look up an order using an order number. The model supplies arguments, meaning the requested input values. Your application must check their structure and confirm that the current user may read that order. It then returns the result with the matching identifier so the conversation connects the observation to the correct request.
+
+Treat model-generated arguments as untrusted input, just like values submitted through a form. Valid formatting does not establish permission or correctness. Reading a record, updating it, and sending it to another service require separate decisions. Design useful error results so the assistant can explain a failure without inventing information or claiming that an operation succeeded.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486255)
 
 <a id="c08-l006"></a>
 #### 006. What is thinking?
 
-Extra reasoning (the model working through a task before giving its answer) can help difficult tasks, but uses more time and resources. Test whether it improves your workload (the kinds and amount of tasks the system handles) and use settings supported by the chosen model. Preserve required response blocks when continuing the conversation. A confident explanation or a longer reasoning effort is not a substitute for checking the final answer.
+Extra reasoning gives a supported model additional opportunity to work through a difficult task before producing its final answer. It can help when the problem requires several connected decisions. It also uses time and resources. A longer response or a more confident explanation does not, by itself, show that the answer became more accurate.
+
+For example, comparing several policy conditions may benefit from additional reasoning, while changing the capitalization of a short list may not. Evaluate both using representative cases. Keep the model, input, and scoring criteria clear so you can tell whether a change in reasoning settings actually helped rather than merely making the output more elaborate.
+
+Use only settings supported by the chosen model and current API. When continuing a conversation, preserve any response blocks required by that interface rather than rebuilding the exchange from an incomplete text excerpt. Judge the final answer using evidence and the task requirements. You do not need access to private internal reasoning to check whether an external claim is correct.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486256)
 
@@ -142,28 +166,44 @@ A resource is a natural fit. A tool can also read data, but choose by the intera
 <a id="c08-l007"></a>
 #### 007. Built-in tools
 
-Some supported tools run on the provider's side. Custom client tools (a tool whose operation your application code runs) run in your application. Describing a tool does not automatically create the code that executes it. Check who runs it, where data may go, what result format it returns and how failures are reported. These responsibilities differ between tool types. Built-in tool means a tool provided as part of the supported service or product.
+Built-in tools are capabilities supplied as part of a supported service or product. Some run on the provider's side, while custom client tools run in your application's environment. The distinction determines who executes the operation, what configuration is needed, and which failures your code must handle. A tool name alone does not answer those questions.
+
+Compare a supported provider-run operation with a custom tool that reads your company's order database. For the custom tool, your application must implement access checks, the database request, and the returned result. For either type, establish what information is sent, where it is processed, what permissions apply, and how the assistant receives an error.
+
+Check current documentation for the exact tool and deployment you intend to use. Availability and supported parameters can differ. Test an actual operation, including a failure case, before relying on it. The important design habit is to assign execution, data handling, and verification responsibilities explicitly instead of assuming every tool follows the same pattern.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486258)
 
 <a id="c08-l008"></a>
 #### 008. Skills
 
-A Skill provides a reusable procedure and supporting files inside a compatible runtime (the environment or software that runs the code and tools). Uploading or attaching a Skill is different from leaving a folder on your own computer. Check the current support of the API (an interface that lets one program request work or data from another) and runtime you are using. List required packages, tools and files so that the procedure can actually run there.
+A Skill provides a reusable procedure and supporting files within a compatible execution environment. It may describe a report format or include code for processing a document. The procedure needs to be available where the task runs. A folder on your laptop does not automatically become accessible to a remote API request.
+
+Suppose a Skill produces a report from a spreadsheet. The runtime needs the Skill's instructions, the spreadsheet, the required packages, and any tools used to inspect or create files. Attaching one file does not necessarily supply the rest. A missing dependency can prevent the procedure from running even when its instructions are well written.
+
+Check current API and runtime support, then verify the complete setup with a representative task. Inspect the saved output rather than relying only on a completion message. Keep reusable guidance separate from credentials and private source data. The Skill teaches a method, while the environment supplies the resources and permissions needed to carry out that method.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486259)
 
 <a id="c08-l009"></a>
 #### 009. MCP
 
-MCP (Model Context Protocol, a shared way for applications to connect to tools and data) provides a shared way to communicate with servers (software that offers operations or information to connected clients) that offer tools, resources (in MCP, data the application can read as context) and prompts. It reduces custom connection code for each service. It does not remove access checks or data validation. A tool performs an action, a Skill supplies a procedure, and a transport (the communication channel carrying protocol messages) carries messages; they solve different parts of the system.
+MCP, the Model Context Protocol, is a shared way for compatible applications to communicate with servers offering capabilities and information. A tool performs an operation. A resource supplies information, while a prompt can provide a reusable interaction pattern. A common protocol can reduce the amount of custom connection code needed for each service.
+
+For example, a server might expose a document search tool that several compatible clients can call. The transport carries the messages between client and server. It is different from the tool's purpose and from a Skill that explains how to use search within a larger procedure. Keeping those roles separate makes configuration problems easier to diagnose.
+
+A common connection standard does not remove authorization, validation, or privacy responsibilities. Check the account, allowed operations, input values, and returned evidence. Confirm current compatibility before building an integration. A connected server is useful only when the intended operation works and its results can be used safely and accurately for the user's task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486260)
 
 <a id="c08-l010"></a>
 #### 010. Context management
 
-A request has limited working context: instructions, history, tool descriptions, results and evidence. Watch how that input grows. Fetch relevant portions and preserve important facts when summarizing. A long context window (the maximum working information the model can handle in one request) does not make it useful to resend every old result forever. Keep the information the next decision actually needs.
+Context management means choosing which working information the next model decision needs. Instructions, conversation history, tool definitions, tool results, and supplied evidence all compete for limited space. Sending more text does not always provide more useful information. Irrelevant or conflicting material can make an important fact harder to identify.
+
+Consider an assistant processing a support case over several steps. It needs the customer's current question, the relevant order details, and important decisions already made. It probably does not need every earlier search result in full. Retrieve relevant passages, remove repeated output where appropriate, and summarize cautiously while preserving details that affect the answer.
+
+Watch context growth as the conversation continues and make deliberate decisions about what remains. A summary can save space, but it can also lose a qualification or mistake an assumption for a fact. Retain source references for important claims and fetch the original information when needed. A long context window is a capacity, not an instruction to keep everything forever.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486261)
 
@@ -198,14 +238,22 @@ The application owner still defines and enforces appropriate access, configurati
 <a id="c08-l011"></a>
 #### 011. What are managed agents?
 
-A managed runtime (an execution environment operated by a service provider) can operate infrastructure (the computing, storage, networking and identity services needed to run the application) for agent (an AI system that chooses actions and checks their results toward a goal) runs and sessions. Check what the provider handles and what you still define: goals, tools, access, application behavior and evaluations (planned tests of whether a system meets its requirements). Availability and API (an interface that lets one program request work or data from another) details can change with versions. Consult the current official documentation before building a deployment (putting a version of an application into an environment where it will run) around a particular supported feature. Managed agent means an agent using execution or session infrastructure operated by a provider.
+A managed agent uses execution or session infrastructure operated by a provider. Managed means that some operational work is handled for you rather than built entirely into your own application. The exact boundary depends on the service. It may affect how runs are started, how events are observed, and how a session continues.
+
+Compare this with writing an agent loop yourself. In a custom loop, your code coordinates model requests, tool execution, and state. A managed runtime can take over some of that coordination. You still need to define the goal, permitted capabilities, user access, and the evidence that determines whether the work succeeded.
+
+Do not assume the word managed transfers responsibility for sensitive actions or output quality to the provider. Identify which duties remain in your application and test the actual behavior. Features and API details can change, so consult current official documentation before choosing a deployment design. These notes explain the concept rather than promising a particular feature is available in every environment.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486263)
 
 <a id="c08-l012"></a>
 #### 012. Building your first managed agent
 
-Define the agent (an AI system that chooses actions and checks their results toward a goal), its environment and allowed capabilities (operations or kinds of interaction a system supports). Run a task with clear limits and inspect its outputs and events. Compare the setup with a loop you write yourself. Managed execution (an execution environment operated by a service provider) does not transfer responsibility for sensitive actions or for checking that the result satisfies the user's actual request. Managed agent means an agent using execution or session infrastructure (the computing, storage, networking and identity services needed to run the application) operated by a provider.
+Building a managed agent begins with a defined task and an environment suited to that task. Decide what the agent may read, what actions it may request, and where it should place results. Set limits before execution. Managed infrastructure can coordinate a run, but it cannot infer every boundary or success criterion from a vague goal.
+
+For a document-summary agent, provide the intended files and require evidence references in the output. Observe the run's events, meaning recorded updates about its progress or actions. Inspect whether it read the correct inputs and produced a saved result. Try a missing-file case as well, so you know how the application reports an incomplete task.
+
+Compare the responsibilities with a loop you operate yourself: which state, execution, and recovery work does the provider handle, and which work remains yours? Check current setup instructions for exact API details. Review important results and sensitive actions according to their consequences. A completed run is evidence of execution, while a verified output establishes whether the user's goal was met.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486264)
 
@@ -240,7 +288,11 @@ The changes can include unrelated edits, weakened tests or hardcoded values not 
 <a id="c08-l013"></a>
 #### 013. Building with Claude Code
 
-Use Claude Code to inspect the project, connect the required service and run checks. Supply the real API contract (rules about requests and responses exchanged with a service) and protect credentials (keys or other proofs used to establish identity or access). Review the diff (the exact lines or content added, removed or changed) and test failure cases. Code that compiles has passed a syntax (the formatting and grammar rules a language or data format requires)-related check; it has not necessarily proved correct data handling, useful error behavior or readiness for production (the live environment used for real work or real users).
+Claude Code can help implement an application that uses the Platform by inspecting the project, writing integration code, and running available checks. Supply the actual API contract, meaning the current rules for requests and responses. Protect credentials and state the intended behavior. An assistant cannot reliably implement requirements that exist only as unstated assumptions.
+
+For example, ask it to connect a small support form to a model request while keeping API keys on the appropriate protected side. Review how the code handles invalid input, service errors, and unfinished responses. The application needs a useful message when a request fails, rather than a blank screen or a false claim of success.
+
+Inspect the diff and test outcomes that matter to the user. Compilation checks whether code meets certain language and build requirements; it does not prove correct account access, sound data handling, or useful error behavior. Use evidence from representative operations and failure cases before describing the integration as ready for real users.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/claude-platform-101/486266)
 
@@ -275,8 +327,11 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c08-l014"></a>
 #### 014. Claude Platform 101 Quiz
 
-Review requests and responses, model choice, the agent loop (the repeated process of choosing an action, running it and inspecting the result), tools, reasoning (the model working through a task before giving its answer), Skills (a reusable set of task instructions and supporting files), MCP (Model Context Protocol, a shared way for applications to connect to tools and data), context (the instructions and information available to the model for its current response) and managed execution (an execution environment operated by a service provider). Earlier saved records contain completion evidence. These summaries explain the concepts but do not reproduce (repeat the setup and steps to check the result) the provider's official question bank or establish your independent understanding of the material.
+This checkpoint connects the Platform concepts into one application. Explain how a request reaches a model, how a response returns, and where your application remains responsible. Distinguish model selection, extra reasoning, context management, and tool execution. These choices affect different parts of the system, even when they all influence the final user experience.
 
+Use an order-support example. Describe the credential needed by the application, the user's identity check, the tool that retrieves the order, and the observation returned to the model. Explain where an agent loop repeats and what limit would stop it. Then compare a custom tool, a built-in tool, a Skill, an MCP connection, and managed execution.
+
+Earlier saved records contain course completion evidence, but they do not establish independent understanding now. These summaries do not reproduce the provider's official question bank. Make your own explanation first, check it against the notes, and revisit the exact distinction you missed. Understanding should transfer to a different application, not depend on remembering one familiar example.
 
 **Try it yourself — original revision practice.** Try first, then reveal a hint and the answer.
 

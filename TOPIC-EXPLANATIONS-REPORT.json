@@ -1,0 +1,38 @@
+{
+  "lessons_expanded": 280,
+  "courses": 13,
+  "paragraphs_per_lesson": 3,
+  "lesson_word_counts": {
+    "minimum": 132,
+    "median": 159.0,
+    "maximum": 175
+  },
+  "html_lesson_placements": 1120,
+  "markdown_lesson_placements": 560,
+  "diagram_concepts_explained": 74,
+  "illustrated_html_placements": 213,
+  "illustrated_markdown_placements": 147,
+  "practice_questions_and_answers_preserved": true,
+  "diagram_assets_preserved": true,
+  "source_notices_preserved": true,
+  "broken_local_links": [],
+  "pages": {
+    "01-MSO-Foundations/NOTES.html": 8,
+    "02-Production-Grade-Prompting-Agents-Tool-Use/NOTES.html": 28,
+    "03-Claude-Code-MCP-Integration/NOTES.html": 21,
+    "04-Production-Engineering-Evals-Security/NOTES.html": 22,
+    "05-Accelerators-IP-Contribution/NOTES.html": 24,
+    "06-Claude-101/NOTES.html": 14,
+    "07-Claude-Code-101/NOTES.html": 13,
+    "08-Claude-Platform-101/NOTES.html": 14,
+    "09-Claude-Code-in-Action/NOTES.html": 10,
+    "10-AI-Fluency/NOTES.html": 15,
+    "11-Building-with-Claude-API/NOTES.html": 84,
+    "12-Introduction-to-MCP/NOTES.html": 13,
+    "13-Advanced-MCP/NOTES.html": 14,
+    "ALL-LESSONS.html": 280,
+    "ILLUSTRATIONS.html": 0,
+    "index.html": 280,
+    "START-HERE.html": 280
+  }
+}

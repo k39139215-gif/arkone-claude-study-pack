@@ -43,7 +43,11 @@ Discernment evaluates it; deployment diligence means taking responsibility for t
 <a id="c10-l001"></a>
 #### 001. Introduction to AI Fluency
 
-AI Fluency means working with AI effectively, efficiently, ethically and safely. The course focuses on collaboration skills that last beyond a particular prompt trick. Use the four competencies (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) together on concrete tasks. Start by identifying where you struggle and what a useful result from working with AI would look like.
+AI Fluency means being able to work with AI effectively, efficiently, ethically, and safely. It concerns the quality of the collaboration, not only knowledge of prompts or features. Effective work achieves the intended result. Efficient work uses effort sensibly. Responsible work considers the people, information, and consequences involved in producing and using that result.
+
+For example, asking AI to create study notes is only the beginning. You need to choose suitable material, describe your level, check the explanations, and use the notes to practice. A polished set of pages can still fail if it omits a topic or teaches a misleading definition. The learner remains involved in deciding what useful means.
+
+The course introduces four connected competencies to support that judgment. Use them on a real task and notice where the collaboration breaks down. You may need a clearer goal, a better description, a stronger check, or a more responsible choice about data. These habits remain useful even when the interface and model change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291863)
 
@@ -78,14 +82,22 @@ When the task is consequential, uncertain or benefits from frequent expert judgm
 <a id="c10-l002"></a>
 #### 002. Why do we need AI Fluency?
 
-Automation (having AI or software carry out a specified task) asks AI to carry out a specified task. Augmentation (using AI as a partner to support your own thinking or work) uses AI as a partner in thinking or doing the work. Agency (allowing AI to choose or perform actions toward a goal within stated limits) allows more independent action within stated goals and boundaries. These are ways to divide work, not a ranking in which more independence is always better. Choose according to the task and its consequences.
+AI can take different roles in a task. Automation means carrying out a specified piece of work. Augmentation means supporting your thinking or work while you remain actively involved. Agency means allowing more independent action toward a goal within boundaries. These are ways to divide responsibility, not a ladder where greater independence is always better.
+
+Consider preparing a presentation. Formatting supplied references can be automated. Discussing which argument is strongest is augmentation. Asking an agent to gather permitted evidence and prepare a draft through several steps involves more agency. Each arrangement needs a different description of the task and a suitable way to review what happened.
+
+Choose according to uncertainty, consequences, and your ability to check the result. A sensitive or ambiguous decision may need close human involvement even when tools can act independently. AI Fluency helps you make that choice deliberately. The question is which collaboration serves this task, rather than how much work can be handed over.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291870)
 
 <a id="c10-l003"></a>
 #### 003. The 4D Framework
 
-Delegation (deciding which work to give AI, keep yourself or do together) decides what work to give AI. Description (in the 4D framework, communicating the result and working interaction you want) communicates the result and interaction you want. Discernment (judging the result, visible method and usefulness of the interaction) checks what happens and whether it is useful. Diligence (taking responsibility for the systems, disclosure and work you use or share) keeps the work responsible. Use all four for a single draft as well as for a longer-running agent (an AI system that chooses actions and checks their results toward a goal). Better instructions alone do not replace checking the result. 4Ds means Delegation, Description, Discernment and Diligence: four connected AI collaboration skills.
+The 4D framework describes four skills for working with AI. Delegation decides which work to assign and which work to keep. Description communicates the desired result and way of working. Discernment judges the output and interaction. Diligence concerns responsible creation and use. Each addresses a different question, and the four support one another.
+
+For study notes, delegation may assign a first draft to AI while keeping factual review and practice with you. Description asks for beginner explanations and realistic examples. Discernment notices that a technical term is unexplained or a source does not support a claim. Diligence checks whether private material can be shared and how assistance should be disclosed.
+
+Use the four skills on a short exchange as well as a long project. Detailed instructions cannot compensate for delegating the wrong decision or failing to inspect the result. Likewise, careful checking is harder when success was never defined. The framework gives you a way to diagnose which part of collaboration needs improvement.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291876)
 
@@ -120,14 +132,22 @@ An authorized lookup of the actual order, followed by checking that the answer m
 <a id="c10-l004"></a>
 #### 004. Generative AI fundamentals
 
-Generative AI creates content from learned patterns and the information supplied in the request. The course introduces training (the process used to adjust a model from examples before it is used to answer), model architectures (the overall design and connections among a system's parts) and limited context (the instructions and information available to the model for its current response). Producing an answer is different from looking up a verified fact. Decide which evidence or tools your task needs instead of assuming that every fluent statement came from a reliable source.
+Generative AI produces content from patterns learned during training and information supplied for the current request. Training is the process through which a model's behavior is shaped using data. A model architecture is the design that organizes its computations. You do not need to memorize every internal detail to understand that producing text is different from verifying a fact.
+
+Suppose you ask for an explanation of a topic. The model generates a response that fits the request and learned patterns. If the answer needs a recent policy or a private record, the model needs suitable evidence or a tool. Fluent wording does not establish that it retrieved a source or checked the current state.
+
+The model also has limited working context, so it cannot consider unlimited material at once. Supply relevant information and decide what needs external verification. Generative AI is useful for drafting, explanation, and analysis, but the method of producing an answer does not guarantee truth. Judge important statements against evidence appropriate to the task.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291879)
 
 <a id="c10-l005"></a>
 #### 005. Capabilities & limitations
 
-AI can work with language and adapt to a conversation, but it can hallucinate (an AI-generated claim that is wrong or unsupported but may sound convincing), lack current information or make reasoning (the model working through a task before giving its answer) errors. It also has limited context (the instructions and information available to the model for its current response). Combine its capabilities (operations or kinds of interaction a system supports) with your knowledge of the subject and checks against evidence. An answer sounding plausible does not prove that its facts or conclusions are accurate.
+AI can work flexibly with language, produce drafts, explain ideas, and adapt to feedback. Those strengths coexist with limitations. A hallucination is a generated statement that is unsupported or wrong, even when it sounds plausible. The system can also lack current information, miss a requirement, or make a reasoning error.
+
+For example, an assistant may summarize a report clearly but accidentally reverse a comparison between two groups. Familiar formatting and confident prose can hide that error. Check the original numbers and ask whether the conclusion follows. If a task depends on a recent rule, verify a suitable current source rather than treating a fluent answer as a lookup.
+
+Use subject knowledge and external checks alongside AI's strengths. Keep input focused because context is limited, and be explicit about gaps. A useful response can state that evidence is missing instead of filling it with a guess. Understanding limitations helps you choose where assistance saves work and where independent checking remains essential.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291880)
 
@@ -162,14 +182,22 @@ Not from fluency alone. Add reliable external checks or appropriate human expert
 <a id="c10-l006"></a>
 #### 006. A closer look at Delegation
 
-Problem awareness means understanding the goal and the work it involves. Platform awareness means knowing what the chosen AI system can and cannot do. Task delegation (deciding which work to give AI, keep yourself or do together) divides work between you, AI and joint effort. Consider the consequences, required expertise and ability to check the result before handing over an action.
+Delegation starts before writing a prompt. Problem awareness means understanding what you are trying to achieve and which tasks the work contains. Platform awareness means knowing the relevant abilities and limits of the AI environment. Task delegation uses both to decide which work belongs to you, to AI, or to a joint process.
+
+Suppose you need to prepare a policy briefing. AI may help organize supplied evidence and draft clear explanations. A qualified person may need to decide how the policy applies to a sensitive situation. Check whether the chosen system can access the sources, whether sharing them is permitted, and how you will detect an incorrect interpretation.
+
+Consider consequences and reviewability as well as convenience. A task can be easy to describe yet hard to verify, which makes blind delegation risky. Keep responsibility for decisions that require your judgment or authority. Good delegation defines the boundary of assistance and makes the result easier to inspect, rather than merely transferring as much work as possible.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291883)
 
 <a id="c10-l007"></a>
 #### 007. Project planning and Delegation
 
-Choose a manageable project, define success and divide it into tasks. For each task, identify the skills, AI capabilities (operations or kinds of interaction a system supports) and human contribution needed. Save the plan and revisit its assumptions. For example, AI can draft study cards; you check them against the material and practice answering without help. Delegation means deciding which work to give AI, keep yourself or do together.
+Project planning turns a broad aim into manageable tasks with a defined result. State what success looks like, list the work needed, and identify the skills and information each task requires. Then decide the human and AI contribution. A plan is useful when it exposes assumptions before they become costly work.
+
+For a study project, tasks might include collecting the syllabus, drafting lesson explanations, checking coverage, creating practice questions, and testing recall. AI can draft and organize material. You check it against the source and answer practice questions without assistance. Decide where evidence is needed, such as a lesson checklist or verified examples, rather than relying on page count.
+
+Save the plan and revise it when information changes. A missing source or unavailable capability can require a different division of work. Delegation is an ongoing judgment, not a one-time handoff. Keep the final learning goal visible so that attractive notes or many completed actions do not replace evidence that you can explain and apply the material.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291886)
 
@@ -204,7 +232,11 @@ Use the supplied lesson as evidence, explain one concept at a time and verify ea
 <a id="c10-l008"></a>
 #### 008. A closer look at Description
 
-Product description (in the 4D framework, communicating the result and working interaction you want) states the output, audience, format and style you want. Process description guides how to approach the work. Performance description states how you want the collaboration to feel, such as concise feedback or challenges to weak assumptions. A reasonable-looking response can still miss your need if one of these is unclear.
+Description communicates what you want from AI and how you want to work together. Product description defines the output, including audience, format, content, and style. Process description guides the approach. Performance description concerns the interaction, such as concise feedback, useful challenges, or an appropriate level of explanation. These cover different sources of misunderstanding.
+
+For example, “make beginner study notes” describes a product only partly. Add that each concept needs an everyday example and the proper technical term explained in plain English. Ask the assistant to work from supplied material and flag gaps. State that you prefer direct corrections over praise. Those details guide output, method, and collaboration.
+
+Give details that resolve real uncertainty rather than adding instructions for their own sake. If the answer misses your need, identify which kind of description was incomplete. A reasonable-looking output can still be wrong for the reader or task. Clear description creates criteria that you can later use to judge whether the response is useful.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291891)
 
@@ -239,7 +271,11 @@ Specify that unsupported fields must be null or explicitly unknown, then validat
 <a id="c10-l009"></a>
 #### 009. Effective prompting techniques
 
-Provide useful context (the instructions and information available to the model for its current response), show examples, state constraints and break complicated work into meaningful stages. Allow additional reasoning (the model working through a task before giving its answer) where it is supported and helpful, and specify role or tone when relevant. Improve the prompt in response to a specific failure. Ask AI to help clarify it, then check whether the extra detail actually helps the task.
+A prompt is the request and instructions you give the AI. Effective prompting supplies relevant context, a clear task, constraints, and a way to recognize a useful result. Examples can demonstrate a format or difficult decision. Breaking complex work into meaningful stages can make progress and errors easier to inspect.
+
+Instead of asking “explain everything,” identify the learner, topic, expected depth, and evidence available. For example, ask for a clear explanation of context windows using a support-chat example, then ask a question that tests the distinction from saved memory. If the explanation remains confusing, point to the missing connection rather than adding vague requests for greater quality.
+
+Reasoning settings and role instructions can help when supported and relevant, but they do not guarantee accuracy. Improve prompts in response to observed failures and compare the results. You can ask AI to help clarify a request, then judge whether the revision actually helps. More words are useful only when they communicate information the task needs.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291895)
 
@@ -274,7 +310,11 @@ Product accuracy fails, and the observable evidence-selection process needs insp
 <a id="c10-l010"></a>
 #### 010. A closer look at Discernment
 
-Product discernment (judging the result, visible method and usefulness of the interaction) checks the result's accuracy and relevance. Process discernment checks the visible method, evidence and missed considerations. Performance discernment checks whether the interaction helped you. Knowledge of the subject helps detect subtle mistakes. Judge (the code, model or person that scores an output) evidence and checkable explanations; you do not need access to private internal reasoning (the model working through a task before giving its answer) to assess the result.
+Discernment means judging the quality of the work and the collaboration. Product discernment checks whether the result is accurate, relevant, and fit for purpose. Process discernment checks the visible approach, evidence, and overlooked considerations. Performance discernment asks whether the interaction helped you think and work effectively. These judgments go beyond whether the answer sounds convincing.
+
+For a set of study notes, check that each explanation matches the source and suits your level. Look at whether the assistant used the provided lessons or filled gaps from assumptions. Then consider the interaction: did you receive usable explanations and opportunities to practice, or only repeated assurances? Subject knowledge helps you notice subtle mistakes.
+
+Ask for checkable evidence and explanations rather than private internal reasoning. Verify important claims directly when possible. A result may be factually correct yet too vague to teach the reader, or well presented yet incomplete. Use specific feedback so the next revision addresses the actual weakness instead of merely changing the tone or adding length.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291898)
 
@@ -309,7 +349,11 @@ Name the audience, ask for unfamiliar terms to be defined and request a concrete
 <a id="c10-l011"></a>
 #### 011. The Description-Discernment loop
 
-Describe the task, inspect the response, give precise feedback and improve the instructions or plan. Repeat while the result improves, then decide what to keep. For example, ask for beginner notes, notice unexplained jargon, request plain explanations and test yourself on a new situation. Recognizing familiar wording is weaker than using the idea yourself. Description means in the 4D framework (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills), communicating the result and working interaction you want. Discernment means judging the result, visible method and usefulness of the interaction.
+The Description-Discernment loop is a repeated process of communicating a need, inspecting the response, and refining the work. Description supplies the target. Discernment identifies the gap between that target and the result. Precise feedback then improves the instructions or output. The loop works best when each revision addresses an observed problem.
+
+For example, ask for beginner-friendly notes and read a lesson. You notice that “latency” appears without explanation. Tell the assistant to define it as the time you wait for a response and show why it matters in a live conversation. Then inspect another lesson to check whether the improvement transfers beyond that one word.
+
+Repeat while the result improves, then decide what to keep. More revisions are not automatically better, especially if they add repetition or distract from the goal. Test yourself using a new situation: recognizing familiar wording is weaker than explaining the concept independently. The loop should improve understanding and usefulness, not merely produce a more polished appearance.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291901)
 
@@ -344,7 +388,11 @@ You remain responsible for the version you use or share, including appropriate v
 <a id="c10-l012"></a>
 #### 012. A closer look at Diligence
 
-Creation diligence (taking responsibility for the systems, disclosure and work you use or share) concerns which systems and methods you choose. Transparency (being clear about AI's contribution and relevant limits of the work) diligence concerns how you disclose AI's contribution when appropriate. Deployment (putting a version of an application into an environment where it will run) diligence means checking and taking responsibility for work you use or share. Expectations depend on the setting. Explain what AI helped with, what you verified and which limitations remain.
+Diligence concerns responsible choices throughout AI-assisted work. Creation diligence considers the systems, data, and methods used to make the output. Transparency diligence considers how to explain AI's contribution when appropriate. Deployment diligence concerns reviewing and taking responsibility for work that you use, share, or put into operation. The expectations depend on the setting.
+
+For example, before generating a report, decide whether its source documents may be sent to the chosen service. Before sharing the report, check factual claims and any private information. Where disclosure is expected, explain what AI helped produce and what you verified yourself. Do not imply that an unchecked draft received expert review.
+
+Responsibility does not end when the system returns an answer. Consider who could rely on the result and what an error would mean for them. State remaining limits honestly. Diligence supports useful collaboration by making the origin, checks, and intended use of the work understandable, rather than assuming that attractive presentation establishes trust.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291904)
 
@@ -379,21 +427,33 @@ Explain who executes a tool and how its result is matched to the model's pending
 <a id="c10-l013"></a>
 #### 013. Conclusion
 
-The four competencies (Delegation, Description, Discernment and Diligence: four connected AI collaboration skills) support each other whether AI performs a task, works alongside you or acts more independently. Fluency grows through practice, feedback and reflection. Write a personal policy covering what you will delegate (deciding which work to give AI, keep yourself or do together), which data stays private, how you check quality and when you disclose AI assistance.
+The four AI Fluency competencies work together across different kinds of collaboration. Delegation assigns work. Description communicates the goal. Discernment checks the result and interaction. Diligence guides responsible choices and use. The same skills apply when AI performs a fixed task, supports your thinking, or takes several independent steps within defined boundaries.
+
+Write a personal working policy using a familiar task. Decide which parts you are comfortable delegating, which information must stay private, how you check accuracy, and when you disclose assistance. For study work, you might use AI to explain and quiz, verify important points against sources, and practice recalling the answer without help.
+
+Fluency grows through practice, feedback, and reflection rather than memorizing a framework once. Review an example that went poorly and identify the specific competency that needed attention. Then change your approach on a new task. The aim is informed judgment that remains useful when particular products, features, or prompting habits change.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/291908)
 
 <a id="c10-l014"></a>
 #### 014. Certificate of completion
 
-This administrative item records course completion and provides a certificate when the provider's requirements are met. Those requirements are separate from the professional developer certification. A completion certificate records a course outcome; it does not by itself prove that you can recall the concepts or apply them to a new problem.
+A course completion certificate records an administrative outcome under the provider's requirements. It may be available after required lessons, activities, or assessments are completed. Those rules belong to the course provider. Reading this study pack does not update the provider's account record, satisfy an unseen requirement, or issue a certificate.
+
+A learner can use the notes for revision and return to the course portal to inspect the actual completion state. Keep that record separate from professional developer certification, which is a different process with its own requirements. Also avoid treating a public link or saved note as proof that a particular person's provider requirements have been met.
+
+Completion and understanding answer different questions. The certificate concerns the course process, while a new practical example tests whether you can use the ideas. Review terms, explain the 4Ds in your own words, and apply them to an unfamiliar task. Keep both records honest: what the provider confirms and what your independent practice demonstrates.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/309598)
 
 <a id="c10-l015"></a>
 #### 015. Additional activities
 
-Make a personal fluency plan, save reusable prompts and collect examples of feedback that improved a result. Practice with a familiar subject, an unfamiliar subject or a puzzle with clear constraints. Compare outputs against stated criteria. Record where your own judgment mattered and choose one or two skills to improve through deliberate practice.
+Additional activities turn the framework into a personal learning habit. Choose one or two collaboration skills to improve rather than trying every technique at once. Keep examples of prompts, responses, and feedback that changed the outcome. The useful record explains why a revision helped, not only which wording you happened to use.
+
+Try one task in a subject you know well and another where you have less knowledge. In the familiar subject, notice mistakes you can detect immediately. In the unfamiliar subject, identify what evidence you need before trusting the result. A puzzle with clear constraints can also show how well the assistant follows rules and how carefully you inspect them.
+
+Compare outputs against stated criteria and record where your judgment mattered. Did you identify a missing source, narrow an unsafe delegation, or explain the audience more clearly? Build reusable prompts only after understanding what problem they solve. Deliberate practice means choosing a specific weakness, checking the result, and adjusting your next attempt based on evidence.
 
 [Source lesson/module](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations/314863)
 
